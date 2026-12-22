@@ -20,6 +20,7 @@ function firstPopulate() {
       const c = vnoise(x * .22, y * .22, 77) * 1.5 * dens, r = Math.random(); let nb = 0; for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) if ((o[K(x + a, y + b)] || {}).t === 'tree') nb++;
       if (r < c && !nb) o[K(x, y)] = treeObj(id); else if (r < c + (id === 'farm' ? .17 : .012) && id !== 'mist') o[K(x, y)] = chance(.5) || id !== 'farm' ? { t: 'weed', v: ri(0, 5) } : chance(.35) ? { t: 'twig', v: ri(0, 5), hp: 1 } : { t: 'rock', c: '9a9a94', v: ri(0, 5), hp: 2 }; else if (r < c + .075 && r > c + .068 && id !== 'farm' && id !== 'ember') o[K(x, y)] = { t: 'bush', v: ri(0, 11) };
     }
+    for (const k in BIGMAP[id] || {}) for (let i = 0; i < BIGMAP[id][k]; i++) placeBig(id, k);
     dailySpawn(id, 2);
   }
   objsOf('house'); objsOf('greenhouse');
@@ -27,6 +28,7 @@ function firstPopulate() {
 function dailySpawn(id, mul = 1) {
   const o = objsOf(id), n = t => Object.values(o).filter(q => q.t === t).length, F = seasonForage(id), dru = prof('druid') ? 1.5 : 1, lim = id === 'farm' ? 5 : 16;
   if (F.length) { const add = Math.round((id === 'farm' ? 1 : 5) * mul * dru); if (n('forage') < lim) scatter(id, add, () => ({ t: 'forage', id: pick(F).id })); }
+  if (mul === 1 && id !== 'farm' && S.days % 7 === 0) for (const k in BIGMAP[id] || {}) if (bigCount(o, k) < BIGMAP[id][k] && chance(k === 'meteor' ? .15 : .6)) placeBig(id, k);
   if (n('dig') < 4) scatter(id, chance(.7) ? ri(1, 2) : 0, () => ({ t: 'dig' }), [G.GRASS, G.SAND, G.JUNGLE, G.MUD, G.DIRT, G.ASH, G.MIST]);
   if (id === 'beach' && chance(.35)) scatter(id, 1, (x, y, m) => y > 13 ? { t: 'forage', id: 'message_in_a_bottle' } : null, [G.SAND]);
   if (chance(id === 'mist' ? .25 : .05 + luck() * .004) && !n('spark')) scatter(id, 1, () => ({ t: 'spark' }));
@@ -49,7 +51,28 @@ function enterFloor(id, f) {
 const leaveDungeon = () => { const h = DUN[MAP.dun].home; enterMap(h[0], h[1], h[2], 0); };
 let warping = 0; function fade(fn) { if (warping) return; warping = 1; fadeTo(1, () => { fn(); fadeTo(0, () => { warping = 0; }); }); }
 // ---------- collision ----------
-const solidObj = o => o.t === 'tree' || o.t === 'stump' || o.t === 'rock' || o.t === 'dchest' || o.t === 'pot' || o.t === 'bush' || o.t === 'twig' || o.t === 'dead' || o.t === 'scrap' || o.t === 'ftree' && o.g > 5 || (o.t === 'p' && ITEMS[o.id] && ITEMS[o.id].kind !== 'path' && ITEMS[o.id].art[0] !== 'f_rug') || o.t === 'sap' && o.g > 1;
+// Big obstacles fill 2x2 tiles and shrug off weak tools. One line each: tool, lowest tier that bites, toughness, what falls out, xp.
+const BIG = {
+  stump: { n: 'Great Stump', tool: 'axe', tier: 1, hp: 14, drop: [['hardwood', 2, 3], ['wood', 4, 8]], xp: 30 },
+  log: { n: 'Fallen Giant', tool: 'axe', tier: 2, hp: 24, drop: [['hardwood', 5, 8], ['damar_resin', 1, 2]], xp: 48 },
+  ironwood: { n: 'Petrified Ironwood', tool: 'axe', tier: 4, hp: 48, drop: [['hardwood', 12, 18], ['coal', 6, 10], ['damar_resin', 3, 5]], xp: 120 },
+  boulder: { n: 'Mossy Boulder', tool: 'pick', tier: 1, hp: 14, drop: [['stone', 12, 18], ['coal', 0, 2]], xp: 30 },
+  basalt: { n: 'Basalt Block', tool: 'pick', tier: 2, hp: 26, drop: [['stone', 18, 28], ['iron_ore', 3, 6], ['mossy_geode', 0, 1]], xp: 52 },
+  goldrock: { n: 'Gold-Veined Crag', tool: 'pick', tier: 3, hp: 38, drop: [['stone', 14, 20], ['gold_ore', 4, 7], ['river_quartz', 1, 3]], xp: 90 },
+  meteor: { n: 'Fallen Star', tool: 'pick', tier: 5, hp: 80, drop: [['starmetal_ore', 3, 5], ['stone', 10, 20]], xp: 260 },
+};
+const BIGMAP = { farm: { stump: 7, log: 5, boulder: 8, basalt: 4, ironwood: 2, meteor: 1 }, jungle: { stump: 6, log: 6, ironwood: 2 }, mangrove: { stump: 4, log: 2 }, mountain: { boulder: 5, basalt: 4, goldrock: 2 }, highland: { boulder: 5, log: 3, goldrock: 2 }, padang: { boulder: 4, stump: 3 }, ember: { basalt: 6, goldrock: 3, meteor: 1 }, mist: { ironwood: 3, stump: 3 }, coral: { boulder: 4, stump: 2 }, city: { basalt: 5, boulder: 6, ironwood: 2 } };
+const bigCount = (o, k) => Object.values(o).filter(q => q.t === 'big' && q.k === k).length;
+function placeBig(id, k) { const m = getMap(id), o = objsOf(id); for (let i = 0; i < 90; i++) { const x = ri(4, m.w - 6), y = ri(id === 'farm' ? 22 : 5, m.h - 7); let ok = 1; for (let a = 0; a < 2; a++) for (let b = 0; b < 2; b++) if (!free(m, o, x + a, y + b) && !['weed', 'twig', 'rock'].includes((o[K(x + a, y + b)] || {}).t) || SOLIDG.has(m.at(x + a, y + b)) || m.solidSet.has(K(x + a, y + b)) || nearDoor(m, x + a, y + b) || m.at(x + a, y + b) === G.DIRT && (id !== 'farm' || Math.abs(x - 34.5) < 3 || y > 21 && y < 28)) ok = 0; for (let a = -1; ok && a < 3; a++) for (let b = -1; b < 3; b++) { const q = o[K(x + a, y + b)]; if (q && (q.t === 'big' || q.t === 'bigp') || m.solidSet.has(K(x + a, y + b)) || SOLIDG.has(m.at(x + a, y + b))) ok = 0; } if (!ok) continue; const s = (S.maps[id] || {}).soil || {}; if ([0, 1].some(a => [0, 1].some(b => s[K(x + a, y + b)]))) continue; for (let a = 0; a < 2; a++) for (let b = 0; b < 2; b++) o[K(x + a, y + b)] = { t: 'bigp', x, y }; o[K(x, y)] = { t: 'big', k, hp: BIG[k].hp }; return 1; } return 0; }
+let hitTier = 0, clankAt = -9;
+function hitBig(x, y, o, tool, pow) {
+  const B = BIG[o.k], cx = (x + 1) * T, cy = (y + 1) * T; if (tool !== B.tool) return false;
+  if (hitTier < B.tier && !S.cheat.onehit) { sfx('clank', cx, cy); fx.burst(cx, cy, ['#ffffff', '#ffe9a0'], 4); o.sh = 4; if (clock - clankAt > 2) { clankAt = clock; toast(`${B.n}: your ${tool === 'axe' ? 'axe' : 'pickaxe'} bounces off. It takes the ${ITEMS[tool + '_' + B.tier].n} or better.`, tool + '_' + B.tier); } return true; }
+  o.hp -= pow; o.sh = 8; sfx(tool === 'axe' ? 'chop' : 'mine'); fx.burst(cx, cy, tool === 'axe' ? ['#a86', '#864'] : ['#bbb', '#888'], 7);
+  if (o.hp <= 0) { const O = objs(); for (let a = 0; a < 2; a++) for (let b = 0; b < 2; b++) delete O[K(x + a, y + b)]; sfx(tool === 'axe' ? 'fall' : 'break'); shake = 7; fx.burst(cx, cy, tool === 'axe' ? ['#c98a4a', '#864', '#6c5'] : ['#ccc', '#999', '#777'], 26, 2.4); for (const [id, a, b] of B.drop) { const n = ri(a, b); if (n) dropItem(cx + rnd(-8, 8), cy, id, n); } gainXP(tool === 'axe' ? 'foraging' : 'mining', B.xp); S.stats.bigs = (S.stats.bigs || 0) + 1; }
+  return true;
+}
+const solidObj = o => o.t === 'big' || o.t === 'bigp' || o.t === 'tree' || o.t === 'stump' || o.t === 'rock' || o.t === 'dchest' || o.t === 'pot' || o.t === 'bush' || o.t === 'twig' || o.t === 'dead' || o.t === 'scrap' || o.t === 'ftree' && o.g > 5 || (o.t === 'p' && ITEMS[o.id] && ITEMS[o.id].kind !== 'path' && ITEMS[o.id].art[0] !== 'f_rug') || o.t === 'sap' && o.g > 1;
 function solid(x, y) { if (SOLIDG.has(MAP.at(x, y))) return true; const k = K(x, y); if (MAP.solidSet.has(k)) return true; const o = objs()[k]; if (o && solidObj(o)) return true; return MAP.id === 'farm' && !!farmBld(x, y); }
 function canStand(px, py, r = 4.5, fly) { for (const [a, b] of [[-r, -5], [r, -5], [-r, 0], [r, 0]]) { const x = Math.floor((px + a) / T), y = Math.floor((py + b) / T); if (fly ? [G.WALL, G.VOID].includes(MAP.at(x, y)) : solid(x, y)) return false; } return true; }
 function moveBody(b, dx, dy, r, fly) { let m = 0; if (dx && canStand(b.x + dx, b.y, r, fly)) { b.x += dx; m = 1; } if (dy && canStand(b.x, b.y + dy, r, fly)) { b.y += dy; m = 1; } return m; }
@@ -76,6 +99,7 @@ const toolCost = (t, tier, sk) => Math.max(.6, (t === 'rod' ? 3.5 : 2) - tier * 
 function swing(it, dur) { P.swing = dur; P.swDur = dur; P.swTool = it.id; }
 function hitObj(x, y, tool, pow) {
   const O = objs(), k = K(x, y), o = O[k]; if (!o) return false; const cx = x * T + 8, cy = y * T + 8;
+  if (o.t === 'big') return hitBig(x, y, o, tool, pow); if (o.t === 'bigp') { const q = O[K(o.x, o.y)]; return q ? hitBig(o.x, o.y, q, tool, pow) : (delete O[k], false); }
   if (o.t === 'twig') { if (tool !== 'axe' && tool !== 'sickle' && tool !== 'weapon') return false; delete O[k]; fx.burst(cx, cy, ['#a8662c', '#d89a50'], 6); sfx('snap'); dropItem(cx, cy, 'wood', ri(1, 2)); gainXP('foraging', 1); return true; }
   if (o.t === 'weed' && tool !== 'hoe') { delete O[k]; fx.burst(cx, cy, ['#6b4', '#8d6'], 7); sfx('cut'); if (chance(.6)) dropItem(cx, cy, 'plant_fiber', ri(1, 2)); if (chance(.04)) dropItem(cx, cy, pick(Object.values(CROPS).filter(c => c.src === 's' && inSeason(c, 'farm'))).seed); if (chance(.05)) spawnBug(cx, cy); gainXP('foraging', 1); return true; }
   if (o.t === 'dead' && (tool === 'axe' || tool === 'weapon')) { o.hp -= pow; o.sh = 8; sfx('chop'); fx.burst(cx, cy - 6, ['#9a8a80', '#6a5a58'], 5); if (o.hp <= 0) { delete O[k]; dropItem(cx, cy, 'wood', ri(3, 6)); if (chance(.2)) dropItem(cx, cy, 'coal', ri(1, 3)); gainXP('foraging', 9); sfx('fall'); S.stats.cleared = (S.stats.cleared || 0) + 1; } return true; }
@@ -100,7 +124,7 @@ function breakRock(x, y, o) {
 const digArtifact = z0 => { const z = bioOf(z0), a = Object.values(ARTIFACTS).filter(a => a.zone === z); if (!a.length) return 'clay'; a.sort((p, q) => (S.found[p.id] || 0) - (S.found[q.id] || 0)); return chance(.6) ? a[Math.floor(Math.random() * Math.ceil(a.length / 2))].id : pick(a).id; };
 function digLoot(cx, cy) { const r = Math.random(), z = MAP.dun || MAP.id; gainXP('foraging', 8); if (r < .5) dropItem(cx, cy, digArtifact(z)); else if (r < .62) dropItem(cx, cy, 'scrap_map'); else if (r < .66) dropItem(cx, cy, 'sailors_map'); else if (r < .7) dropItem(cx, cy, pick(Object.keys(BOOKS).filter(b => BOOKS[b].tier === 1))); else if (r < .85) dropItem(cx, cy, 'clay', ri(3, 7)); else dropItem(cx, cy, pick(['worm_bait', 'river_quartz', 'beach_glass', 'cowrie_shell']), ri(1, 5)); }
 function doHoe(it, tiles) {
-  let any = 0; for (const [x, y] of tiles) { if (hitObj(x, y, 'hoe', 1)) { any = 1; continue; } if (S.hunt && S.hunt.map === MAP.id && dist(x, y, S.hunt.x, S.hunt.y) < 1.5) { foundTreasure(x, y); any = 1; continue; } if (!canTill(x, y)) continue; const k = K(x, y); if (MAP.farm || MAP.id === 'coral') { if (!soil()[k]) { soil()[k] = { g: 0, w: S.weather === 'rain' || S.weather === 'storm' ? (outdoor() ? 1 : 0) : 0 }; any = 1; } } else any = 1; fx.burst(x * T + 8, y * T + 10, ['#a86', '#864'], 3); if (chance(.025)) dropItem(x * T + 8, y * T + 8, 'clay'); if (S.hunt && S.hunt.map === MAP.id) { const d = dist(x, y, S.hunt.x, S.hunt.y); if (d < 14) fx.text(x * T + 8, y * T - 4, d < 3 ? 'Burning hot!' : d < 6 ? 'Hot' : d < 10 ? 'Warm' : 'Cool', d < 6 ? '#ff9a6a' : '#a8dcff'); } }
+  let any = 0; for (const [x, y] of tiles) { if (hitObj(x, y, 'hoe', 1)) { any = 1; continue; } if (S.hunt && S.hunt.map === MAP.id && dist(x, y, S.hunt.x, S.hunt.y) < 1.5) { foundTreasure(x, y); any = 1; continue; } if (!canTill(x, y)) continue; const k = K(x, y); if (MAP.farm || MAP.id === 'coral' || MAP.id === 'city') { if (!soil()[k]) { soil()[k] = { g: 0, w: S.weather === 'rain' || S.weather === 'storm' ? (outdoor() ? 1 : 0) : 0 }; any = 1; } } else any = 1; fx.burst(x * T + 8, y * T + 10, ['#a86', '#864'], 3); if (chance(.025)) dropItem(x * T + 8, y * T + 8, 'clay'); if (S.hunt && S.hunt.map === MAP.id) { const d = dist(x, y, S.hunt.x, S.hunt.y); if (d < 14) fx.text(x * T + 8, y * T - 4, d < 3 ? 'Burning hot!' : d < 6 ? 'Hot' : d < 10 ? 'Warm' : 'Cool', d < 6 ? '#ff9a6a' : '#a8dcff'); } }
   sfx('dig'); if (any) useEnergy(toolCost('hoe', it.tier, 'farming') * (1 + tiles.length * .06)); return any;
 }
 function doCan(it, tiles) {
@@ -109,7 +133,7 @@ function doCan(it, tiles) {
   let n = 0; for (const [x, y] of tiles) { fx.water(x * T + 8, y * T + 8); const s = soil()[K(x, y)]; if (s && !s.w && S.water > 0) { s.w = 1; S.water--; n++; } } sfx('water'); useEnergy(toolCost('can', it.tier, 'farming') * (1 + tiles.length * .05)); hudDirty = 1; return 1;
 }
 const canMax = t => [40, 55, 75, 95, 120, 160, 240, 400, 900, 2500, 99999][t];
-const needTool = (x, y) => { const o = objs()[K(x, y)]; if (o) { if (o.t === 'tree' || o.t === 'stump' || o.t === 'dead' || o.t === 'twig') return 'axe'; if (o.t === 'scrap') return 'pick'; if (o.t === 'sap') return 'axe'; if (o.t === 'rock' || o.t === 'pot') return 'pick'; if (o.t === 'weed') return 'sickle'; if (o.t === 'dig') return 'hoe'; } const s = soil()[K(x, y)]; if (s && s.c && !s.w && !isRipe(s)) return 'can'; return null; };
+const needTool = (x, y) => { let o = objs()[K(x, y)]; if (o && o.t === 'bigp') o = objs()[K(o.x, o.y)]; if (o) { if (o.t === 'big') return BIG[o.k].tool; if (o.t === 'tree' || o.t === 'stump' || o.t === 'dead' || o.t === 'twig') return 'axe'; if (o.t === 'scrap') return 'pick'; if (o.t === 'sap') return 'axe'; if (o.t === 'rock' || o.t === 'pot') return 'pick'; if (o.t === 'weed') return 'sickle'; if (o.t === 'dig') return 'hoe'; } const s = soil()[K(x, y)]; if (s && s.c && !s.w && !isRipe(s)) return 'can'; return null; };
 function target() { // tile being aimed at
   if (mouse.on && mouse.aim) { const mx = Math.floor(mouse.wx / T), my = Math.floor(mouse.wy / T), [px, py] = tileP(); if (Math.max(Math.abs(mx - px), Math.abs(my - py)) <= 1) return [mx, my]; }
   const [px, py] = tileP(), [dx, dy] = DV[P.dir]; return [px + dx, py + dy];
@@ -131,6 +155,7 @@ function primary(first) { // main action button
   useTool(tool, tx, ty, first);
 }
 function useTool(tool, tx, ty, first) {
+  hitTier = tool.tier || 0;
   const t = tool.tool;
   if (t === 'rod') { if (first) castRod(tool); return; }
   if (t === 'net') { swing(tool, .34); swingNet(tool); return; }
@@ -140,7 +165,7 @@ function useTool(tool, tx, ty, first) {
   swing(tool, Math.max(.2, .34 - tool.tier * .018)); const sk = t === 'pick' ? 'mining' : 'foraging';
   if (t === 'sickle') { let c = 0; const r = tool.tier >= 7 ? tool.tier - 4 : tool.tier >= 3 ? 2 : 1; for (let a = -r; a <= r; a++) for (let b = -r; b <= r; b++) { const x = tx + a, y = ty + b; if ((objs()[K(x, y)] || {}).t === 'weed') { hitObj(x, y, 'sickle', 1); c++; } if (isRipe(soil()[K(x, y)])) { harvest(x, y); c++; } } if (!c) sfx('swish'); return; }
   const pow = 1 + tool.tier * .95 + skb(sk) * .06;
-  if (tool.tier > 6) { const r = tool.tier - 6, m = r > 3 ? 6 : r, [ax, ay] = DV[P.dir]; let n = 0; for (let a = -m; a <= m; a++) for (let b = -m; b <= m; b++) { const x = tx + a + ax * (m - 1), y = ty + b + ay * (m - 1), o = objs()[K(x, y)]; if (o && (t === 'axe' ? ['tree', 'stump', 'sap', 'weed', 'dead', 'twig'] : ['rock', 'pot', 'scrap']).includes(o.t) && hitObj(x, y, t, pow * (r + 1))) n++; } if (n) { useEnergy(toolCost(t, tool.tier, sk) * .7); shake = Math.max(shake, 3); return; } }
+  if (tool.tier > 6) { const r = tool.tier - 6, m = r > 3 ? 6 : r, [ax, ay] = DV[P.dir]; let n = 0; for (let a = -m; a <= m; a++) for (let b = -m; b <= m; b++) { const x = tx + a + ax * (m - 1), y = ty + b + ay * (m - 1), o = objs()[K(x, y)]; if (o && (t === 'axe' ? ['tree', 'stump', 'sap', 'weed', 'dead', 'twig', 'big'] : ['rock', 'pot', 'scrap', 'big']).includes(o.t) && hitObj(x, y, t, pow * (r + 1))) n++; } if (n) { useEnergy(toolCost(t, tool.tier, sk) * .7); shake = Math.max(shake, 3); return; } }
   if (hitObj(tx, ty, t, S.cheat.onehit ? 999 : pow)) useEnergy(toolCost(t, tool.tier, sk)); else { sfx('swish'); if (t === 'pick' && soil()[K(tx, ty)] && !soil()[K(tx, ty)].c) delete soil()[K(tx, ty)]; }
 }
 const needHit = (t, x, y) => t === 'can' ? MAP.at(x, y) === G.WATER : (objs()[K(x, y)] || {}).t === 'dig';

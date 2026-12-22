@@ -17,16 +17,16 @@ class GMap {
 const MAPS = {};
 const MAPDEFS = {
   farm() {
-    const m = new GMap('farm', 72, 52, G.GRASS);
-    m.rect(0, 0, 72, 3, G.CLIFF).rect(0, 0, 2, 52, G.CLIFF).rect(70, 0, 2, 52, G.CLIFF).rect(0, 49, 72, 3, G.CLIFF);
-    for (let i = 0; i < 72; i++) { if (vnoise(i * .3, 1, 9) > .5) m.set(i, 3, G.CLIFF); }
-    for (let y = 14; y < 47; y++) for (let x = 4; x < 68; x++) { const e = Math.min(x - 3, 68 - x, 47 - y, y - 13); if (e + (vnoise(x * .3, y * .3, 12) - .5) * 5 > 1 && vnoise(x * .17, y * .17, 31) < .63) m.set(x, y, G.DIRT); }
-    m.blob(54, 13, 8, 5, G.WATER).blob(14, 40, 6, 4, G.WATER);
-    m.rect(34, 0, 3, 6, G.DIRT).rect(34, 46, 3, 6, G.DIRT).rect(66, 24, 6, 3, G.DIRT);
-    m.path([[35, 5], [35, 25], [35, 47]], 2, G.DIRT).path([[13, 13], [20, 16], [35, 25], [68, 25]], 2, G.DIRT);
+    const m = new GMap('farm', 86, 64, G.GRASS);
+    m.rect(0, 0, 86, 3, G.CLIFF).rect(0, 0, 2, 64, G.CLIFF).rect(84, 0, 2, 64, G.CLIFF).rect(0, 61, 86, 3, G.CLIFF);
+    for (let i = 0; i < 86; i++) { if (vnoise(i * .3, 1, 9) > .5) m.set(i, 3, G.CLIFF); }
+    for (let y = 14; y < 59; y++) for (let x = 4; x < 82; x++) { const e = Math.min(x - 3, 82 - x, 59 - y, y - 13); if (e + (vnoise(x * .3, y * .3, 12) - .5) * 5 > 1 && vnoise(x * .17, y * .17, 31) < .63) m.set(x, y, G.DIRT); }
+    m.blob(66, 13, 8, 5, G.WATER).blob(13, 52, 6, 4, G.WATER);
+    m.rect(34, 0, 3, 6, G.DIRT).rect(34, 58, 3, 6, G.DIRT).rect(80, 24, 6, 3, G.DIRT);
+    m.path([[35, 5], [35, 25], [35, 59]], 2, G.DIRT).path([[13, 13], [20, 16], [35, 25], [82, 25]], 2, G.DIRT);
     m.bld({ k: 'home', x: 9, y: 11, w: 7, d: 4, door: 3, act: 'house' });
     m.bld({ k: 'glass', x: 24, y: 11, w: 7, d: 4, door: 3, act: 'greenhouse' });
-    m.exit(34, 0, 3, 1, 'jungle', 35, 56).exit(34, 51, 3, 1, 'beach', 11, 3).exit(71, 24, 1, 3, 'village', 2, 25);
+    m.exit(34, 0, 3, 1, 'jungle', 35, 56).exit(34, 63, 3, 1, 'beach', 11, 3).exit(85, 24, 1, 3, 'village', 2, 25);
     m.lights = [[17, 12]]; m.farm = 1; m.fish = 'r'; return m;
   },
   village() {
@@ -40,7 +40,7 @@ const MAPDEFS = {
     [['dewi', 4, 'Dewi\'s Weaving House', '37a', 'fb5', 'royal_batik'], ['hall', 27, 'Village Hall', 'fed', 'b43', 'royal_seal'], ['home1', 14, '', 'da7', '864'], ['home2', 43, '', '8c9', '953'], ['home3', 53, '', 'f9a', '745'], ['home4', 63, '', 'adf', '864']].forEach(([k, x, n, wall, roof, ic]) => m.bld({ k, x, y: 39, w: 7, d: 3, door: 3, act: k, name: n, wall, roof, icon: ic }));
     m.bld({ k: 'statue', x: 36, y: 25, w: 3, d: 2, act: 'statue' });
     m.bld({ k: 'board', x: 31, y: 21, w: 2, d: 1, act: 'board', name: 'Notice board' }); m.bld({ k: 'trishaw', x: 42, y: 21, w: 3, d: 1, act: 'trishaw', name: 'Trishaw stop' });
-    m.exit(0, 24, 1, 3, 'farm', 69, 25).exit(36, 0, 3, 1, 'mountain', 29, 42).exit(36, 51, 3, 1, 'beach', 41, 3).exit(73, 24, 1, 3, 'mangrove', 2, 23);
+    m.exit(0, 24, 1, 3, 'farm', 83, 25).exit(36, 0, 3, 1, 'mountain', 29, 42).exit(36, 51, 3, 1, 'beach', 41, 3).exit(73, 24, 1, 3, 'mangrove', 2, 23);
     m.lights = [[27, 19], [47, 19], [27, 31], [47, 31], [10, 24], [64, 24], [37, 8], [37, 44]]; m.fish = 'r'; return m;
   },
   beach() {
@@ -51,7 +51,7 @@ const MAPDEFS = {
     m.rect(40, 13, 3, 18, G.PLANK).rect(36, 28, 11, 3, G.PLANK);
     m.bld({ k: 'fishshop', x: 27, y: 10, w: 7, d: 3, door: 3, act: 'fishshop', name: 'Kapitan Bala\'s Boathouse', wall: '6bc', roof: '357', icon: 'red_snapper' });
     m.bld({ k: 'lighthouse', x: 68, y: 10, w: 5, d: 3, door: 2, act: 'lighthouse', name: 'Old Lighthouse' }); m.bld({ k: 'boat', x: 47, y: 30, w: 4, d: 2, act: 'boat', name: 'Kapitan Bala\'s boat' });
-    m.exit(10, 0, 3, 1, 'farm', 35, 49).exit(40, 0, 3, 1, 'village', 37, 49); m.lights = [[39, 14], [42, 22], [36, 28], [26, 11], [34, 11]]; m.fish = 'o'; return m;
+    m.exit(10, 0, 3, 1, 'farm', 35, 61).exit(40, 0, 3, 1, 'village', 37, 49); m.lights = [[39, 14], [42, 22], [36, 28], [26, 11], [34, 11]]; m.fish = 'o'; return m;
   },
   jungle() {
     const m = new GMap('jungle', 74, 60, G.JUNGLE); m.rect(0, 0, 74, 3, G.CLIFF).rect(0, 0, 2, 60, G.CLIFF).rect(0, 58, 74, 2, G.CLIFF).rect(72, 0, 2, 60, G.CLIFF);
