@@ -4,7 +4,7 @@ Written by `node tools/audio-check.js`. "Measured" means the signal passed the a
 
 **Status: technically validated, waiting for the owner to listen.** Sound effects live in `src/11b-sounds.js`, ambience in `src/11c-ambience.js` and music in `src/11c-music.js`. The game only asks for them by name, so any one of the three can be rewritten without touching the other two or the game.
 
-162 sounds (600 variants), 29 seamless textures, 17 instruments, 25 compositions. 321 register lines, 0 missing, 0 measurement flags.
+162 sounds (600 variants), 29 seamless textures, 73 instruments, 25 compositions. 321 register lines, 0 missing, 0 measurement flags.
 
 ## Actions
 
@@ -109,7 +109,7 @@ Written by `node tools/audio-check.js`. "Measured" means the signal passed the a
 | coral | beds | sea, crickets | in game | measured |  |
 | coral | wild calls | wild_gull, ani_parrot, wild_gecko, wild_whale | in game | measured |  |
 | coral | music | beach | in game | measured |  |
-| ember | beds | lava, wasteland | in game | measured |  |
+| ember | beds | lava, wind | in game | measured |  |
 | ember | wild calls | wild_rubble, wild_groan | in game | measured |  |
 | ember | music | ember | in game | measured |  |
 | mist | beds | mist_hum | in game | measured |  |
@@ -119,8 +119,8 @@ Written by `node tools/audio-check.js`. "Measured" means the signal passed the a
 | house | wild calls | wild_cicak, creak | in game | measured |  |
 | greenhouse | beds | m_drip | in game | measured |  |
 | greenhouse | wild calls | wild_songbird | in game | measured |  |
-| bandar | beds | lapping, crowd, crickets | in game | measured |  |
-| bandar | wild calls | wild_gull, wild_horn, bell, ani_cat, rope | in game | measured |  |
+| bandar | beds | lapping, crickets | in game | measured |  |
+| bandar | wild calls | wild_gull, rope, creak, wild_horn, bell, ani_cat | in game | measured |  |
 | bandar | music | bandar | in game | measured |  |
 | stilt | beds | lapping, jungle_night | in game | measured |  |
 | stilt | wild calls | wild_gull, creak, rope, wild_koel, wild_bullfrog, wild_gecko | in game | measured |  |
@@ -139,7 +139,7 @@ Written by `node tools/audio-check.js`. "Measured" means the signal passed the a
 | caves | wild calls | drip, wild_rubble, wild_crystal | in game | measured |  |
 | caves | music | caves, crystal | in game | measured |  |
 | temple | beds | cave_air, lapping | in game | measured |  |
-| temple | wild calls | drip, wild_groan, wild_chime | in game | measured |  |
+| temple | wild calls | wild_groan, wild_chime | in game | measured |  |
 | temple | music | temple | in game | measured |  |
 | volcano | beds | lava, cave_air | in game | measured |  |
 | volcano | wild calls | wild_rubble, wild_groan | in game | measured |  |
@@ -384,7 +384,7 @@ Written by `node tools/audio-check.js`. "Measured" means the signal passed the a
 
 ## Composed but not reached by a rule yet
 
-net, trishaw, sail, giftbad, stomp, explosive_fuse, mon_dragon, wild_tractor, kompang
+net, trishaw, giftbad, stomp, explosive_fuse, mon_dragon, wild_tractor, sail, kompang
 
 ## Measurement flags
 

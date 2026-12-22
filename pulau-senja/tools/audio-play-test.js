@@ -1,5 +1,5 @@
 // Plays the engine inside the real game world in a headless browser and checks its behaviour. Run: node tools/audio-play-test.js
-const fs = require('fs'), path = require('path'), { chromium } = require('playwright'), src = path.join(__dirname, '../src'), read = f => fs.readFileSync(path.join(src, f), 'utf8'), LIB = ['01-core.js', '11a-dsp.js', '11b-sounds.js', '11c-ambience.js', '11c-music.js'];
+const fs = require('fs'), path = require('path'), { chromium } = require('playwright'), src = path.join(__dirname, '../src'), read = f => fs.readFileSync(path.join(src, f), 'utf8'), LIB = ['01-core.js', '11a-dsp.js', '11b-sounds.js', '11b-tuned.js', '11b-voices.js', '11c-ambience.js', '11c-instruments.js', '11c-music.js'];
 (async () => { const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] }), p = await b.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message)); const f = path.join(require('os').tmpdir(), 'senja-audio-test.html');
   const rest = fs.readdirSync(src).filter(f => f.endsWith('.js') && f < '12' && !LIB.includes(f)).sort().map(read).join('\n');
   fs.writeFileSync(f, `<!doctype html><body><script id="audiolib">${LIB.map(read).join('\n')}</script><script>${rest}

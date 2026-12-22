@@ -31,13 +31,15 @@ Run heavy checks two or three at a time. More than that can cause false failures
 - 01 to 03 data, 04 to 05 art, 06 maps, 07 people and stories, 08 state, tales and courtship, 09 play, 10 drawing, 11 sound, 12 to 15 screens and input.
 - `shell/` holds the page and CSS. `font/` holds the fonts. `tools/make-digits.js` draws the game's own digits and round capitals.
 - Saves: `senja_slot_N` in localStorage, with the day before in `senja_back_N`. `upgradeSave` fills in anything an older save lacks. Never rename an item id without handling it there.
-- Money lives in `01b-economy.js`. Sound is data in 11b, 11c-ambience and 11c-music, and is only called by name.
+- Money lives in `01b-economy.js`. Sound is only called by name. `11b-sounds.js` holds sounds the owner approved by ear: do not change them. `11b-voices.js` holds the ones remade after that listen, with their numbers in `11b-tuned.js`. `11c-instruments.js` is the band, `11c-music.js` the songs (each with its own style, metre, beat and band), `11c-ambience.js` the places.
 
 ## Decisions to keep
 - All art, sound and text are original. The game never touches the network.
 - Depth over item count: a new item must do something no other item does.
 - About three quarters of days are quiet on purpose.
-- Audio is measured, not approved. Do not claim anybody listened.
+- Audio: the owner listened once and approved 165 sounds and sent back 81. Those 81 were remade and wait for a second listen (the sound room opens on them). Do not claim you listened.
+- Checking a sound without ears: play it to YAMNet (public sound recognition, `mediapipe-models/audio_classifier/yamnet`), and see what it calls it. On the first set it agreed with the owner: leaves were "crackle, fire", coins "ringtone", the cow "vehicle". It is a development aid only and is not shipped.
+- Never use rising sine "bubbles" for water, or a few pure tones for metal, bone or stone: the owner hears them as drips and ringtones.
 - No em dashes in game text, buttons at least 44 px, everything usable by keyboard.
 - No pull request, publishing or paid services unless the owner asks.
 
@@ -50,7 +52,7 @@ Run heavy checks two or three at a time. More than that can cause false failures
 - Picked up items show over the player's head (`pickupPop`). Choosing a slot shows its name above it (`nameTip`).
 
 ## Not done
-Nothing on the original plan is open. **Next:** what the owner and family report after playing, and the owner's verdict on the sound.
+Nothing on the original plan is open. **Next:** what the owner and family report after playing, and the owner's second listen in the sound room.
 
 ## Ideas the owner wants kept for later (do not build until asked)
 - A horse to ride: earn Altan's friendship, win a race, then get and name your own horse. Faster than the buffalo. Riding today is only the water buffalo, through the Buffalo Bell from Budi at 6 hearts (`P.ride` in `09-game.js`).
