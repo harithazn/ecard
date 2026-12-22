@@ -17,6 +17,7 @@ Read this first when picking the work up again. Update it at every checkpoint.
 | `node tools/obtain-check.js` | every item has a source | PASS |
 | `node tools/tales-check.js parts`, `year 1`, `year 2`, `year 3` | every tale, and a simulated year | PASS |
 | `node tools/oil-check.js` | builds and runs the well under all three pacts | PASS |
+| `node tools/look-check.js` | no object on the ground is invisible (New Senja's dead trees and scrap once were) | PASS |
 | `node tools/turn-check.js` | upright phone plays sideways: stick, taps, sliders, scrolling | PASS |
 | `node tools/purpose-audit.js`, `powers-play-test.js` | every item has a use, and it works | PASS, 91 of 91 |
 | `node tools/chain-audit.js`, `economy-model.js` | recipes and money | PASS |
@@ -43,6 +44,8 @@ Run heavy checks two or three at a time. More than that can cause false failures
 - The well and the Cahaya Platform: words and steps `07i-oil.js`, rules `08d-oil.js`, map and art `06f-rig.js`, screens `14b-oil-screens.js`, goods `03g-oil-goods.js`. State is `S.oil`. The three pacts change speed, share, wear and price.
 - Touch screens are always wide. `01b-view.js` measures the window and turns the page when the phone is upright. Never read `innerWidth` or `clientX` elsewhere: use `VIEW` and `viewXY`. In the style sheet use `--vw`, `--vh`, `--sl` and so on, and `@layout short|slim|slimtall|mid|tallwide{}` instead of size media queries.
 - Example mods, `README.txt`, and the zip.
+- `05h-ground-art.js`: angular stones (`PEBBLES`, `CRAGS` hold the shapes), tilled soil, dead trees and ruins. A new object kind needs a `case` in `10-render.js`; `look-check.js` catches a missing one.
+- Picked up items show over the player's head (`pickupPop`). Choosing a slot shows its name above it (`nameTip`).
 
 ## Not done
 Nothing on the original plan is open. **Next:** what the owner and family report after playing, and the owner's verdict on the sound.

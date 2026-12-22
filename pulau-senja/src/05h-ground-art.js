@@ -1,0 +1,58 @@
+// ---------- stones, tilled soil, and what the old town left behind ----------
+// A stone is cut from flat planes, so it has faces and corners. Each shape below is a list of blocks: x, y, width, height, seed, how flat the top is.
+function stoneBlock(W, H, [bx, by, w, h, seed, top = .42], c, crisp) {
+  const p = new Px(W, H), R = mulberry(seed * 97 + 13), n = 6 + (seed % 3), a = w / 2, b = h / 2, off = R() * 6.28, P = [];
+  for (let i = 0; i < n; i++) { const t = off + (i + (R() - .5) * .75) / n * 6.28; P.push([Math.cos(t), Math.sin(t), .74 + R() * .24, .8 + R() * .9]); } P.push([0, 1, .8, 1.5]);
+  const lit = P.map(([x, y, , s]) => { const l = (-.52 * x * s - .7 * y * s + .5) / Math.hypot(s, 1); return l > .72 ? 1.5 : l > .42 ? .8 : l > .1 ? 0 : l > -.25 ? -.9 : -1.7; }), id = (x, y) => { const u = (x + .5 - bx - a) / a, v = (y + .5 - by - b) / b; let z = top + v * .1 - u * .05, k = -1; P.forEach((q, i) => { const m = (q[2] - u * q[0] - v * q[1]) * q[3]; if (m < z) { z = m; k = i; } }); return z < 0 ? -9 : k; };
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const k = id(x, y); if (k === -9) continue; let t = k < 0 ? 1.1 : lit[k]; const r = id(x + 1, y), d = id(x, y + 1), g = q => q === -9 ? 9 : q < 0 ? 1.1 : lit[q]; if (g(r) < t - .5 || g(d) < t - .5) t += .7; else if (hash2(x >> 1, y >> 1, seed) > .86) t += crisp ? -.55 : -.4; else if (hash2(x, y, seed + 3) > .95) t += .5; p.set(x, y, tone(c, t)); }
+  return p;
+}
+function stoneArt(W, H, blocks, c) { const p = new Px(W, H); for (const b of blocks) p.blit(stoneBlock(W, H, b, c, W > 20).out(-2.8), 0, 0); return p; }
+function crack(p, c, x, y, seed, len) { const R = mulberry(seed); let d = R() < .5 ? 1 : -1; for (let i = 0; i < len; i++) { if (p.get(x, y) === -1) break; p.set(x, y, tone(c, -2.4)); if (p.get(x + 1, y) !== -1) p.set(x + 1, y, tone(c, 1.2)); y++; if (R() < .6) x += d; if (R() < .2) d = -d; } }
+const PEBBLES = [
+  [[1, 5, 16, 12, 4]], [[3, 1, 12, 16, 11, .3]], [[6, 3, 11, 13, 6], [1, 9, 9, 8, 15]], [[1, 7, 11, 10, 21], [8, 4, 9, 13, 8, .3]],
+  [[4, 2, 10, 10, 17], [1, 9, 8, 8, 5], [9, 8, 8, 9, 23]], [[2, 3, 14, 14, 14, .6]],
+];
+const CRAGS = [
+  [[3, 6, 36, 33, 4, .4]], [[8, 1, 22, 33, 11, .3], [21, 16, 19, 23, 8], [2, 21, 17, 18, 15]], [[2, 11, 25, 27, 14, .55], [18, 6, 22, 32, 6, .34]],
+  [[2, 14, 38, 24, 26, .5], [11, 5, 19, 19, 17]], [[4, 3, 19, 35, 23, .28], [16, 9, 23, 30, 5, .45], [1, 27, 13, 12, 9]],
+];
+const rockSprite = (c, v, ore) => spr('rock' + c + v + (ore || ''), () => {
+  const p = stoneArt(18, 18, PEBBLES[v % 6], c), R = mulberry(v + 5); if (ore) for (let i = 0, k = 0; k < 4 && i < 60; i++) { const x = 3 + R() * 11 | 0, y = 5 + R() * 9 | 0; if ([[0, 0], [2, 0], [0, 2], [2, 1]].some(([a, b]) => p.get(x + a, y + b) === -1)) continue; k++; p.rect(x, y, 3, 2, ore).set(x + 1, y - 1, tone(ore, 1.6)).set(x, y, 'ffffff').rect(x + 1, y + 2, 2, 1, tone(ore, -1.8)); }
+  return p.canvas();
+});
+function cragArt(k, c, v) {
+  const p = k === 'basalt' ? new Px(42, 40) : stoneArt(42, 40, CRAGS[v % 5], c), R = mulberry(v * 7 + 3);
+  if (k === 'basalt') { for (let i = 0; i < 6; i++) { const x = 3 + i * 6, h = 14 + Math.round([[6, 13, 18, 15, 9, 1], [1, 8, 5, 16, 19, 11], [15, 19, 9, 3, 12, 7], [9, 3, 14, 18, 7, 13], [18, 12, 15, 5, 9, 2]][v % 5][i]), b = 38 - (i % 2); for (let y = b - h; y < b; y++) for (let q = 0; q < 6; q++) p.set(x + q, y, tone(c, (q < 2 ? .8 : q > 3 ? -1.2 : 0) + ((y + i * 5 + v) % 11 === 0 ? -1.2 : 0))); p.poly([[x, b - h], [x + 2, b - h - 2], [x + 5, b - h - 2], [x + 6, b - h], [x + 5, b - h + 2], [x + 1, b - h + 2]], tone(c, 1.7)); } return p.out(); }
+  for (let i = 0; i < 2 + v % 2; i++) crack(p, c, 9 + R() * 22 | 0, 12 + R() * 10 | 0, v * 9 + i, 5 + R() * 6 | 0); return p;
+}
+// ---- tilled soil: one soft patch of turned earth, however many squares it covers. mask: up 1, right 2, down 4, left 8, then the four corners
+function soilSprite(wet, mask, v) {
+  return spr('soil' + wet + '/' + mask + '/' + v, () => {
+    const p = new Px(16, 16), c = wet ? '74462a' : 'b0733f', up = mask & 1, rt = mask & 2, dn = mask & 4, lf = mask & 8, R = mulberry(v * 31 + 7), cut = (a, b) => a + b < 4 && a * b < 2;
+    const gone = (x, y) => x < 0 && !lf || x > 15 && !rt || y < 0 && !up || y > 15 && !dn || !up && !lf && cut(x, y) || !up && !rt && cut(15 - x, y) || !dn && !lf && cut(x, 15 - y) || !dn && !rt && cut(15 - x, 15 - y) || up && rt && !(mask & 16) && x > 15 && y < 0 || dn && rt && !(mask & 32) && x > 15 && y > 15 || dn && lf && !(mask & 64) && x < 0 && y > 15 || up && lf && !(mask & 128) && x < 0 && y < 0;
+    for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) { if (gone(x, y)) continue; const n = hash2(x + v * 17, y, 4); let t = n > .93 ? .5 : n < .06 ? -.5 : 0; if ([[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]].some(([a, b]) => gone(x + a, y + b))) t = gone(x, y + 1) ? -1.2 : -1.9; else if (gone(x, y - 2)) t = -.9; else if (gone(x, y + 2)) t = .8; p.set(x, y, tone(c, t)); }
+    for (let i = 0; i < 5; i++) { const x = 2 + (i * 5 + R() * 3) % 11 | 0, y = 3 + i * 2.3 + R() | 0; if (i % 2) p.set(x, y, tone(c, 1)).set(x + 1, y, tone(c, .8)).set(x + 1, y + 1, tone(c, -1)).set(x, y + 1, tone(c, -.6)); else p.rect(x, y, 2, 1, tone(c, -.9)).set(x + 2, y - 1, tone(c, -.7)); }
+    return p.canvas();
+  });
+}
+const soilMask = (So, x, y) => [[0, -1], [1, 0], [0, 1], [-1, 0], [1, -1], [1, 1], [-1, 1], [-1, -1]].reduce((m, [a, b], i) => m | (So[K(x + a, y + b)] ? 1 << i : 0), 0);
+// ---- New Senja before you: dead trees and the ruins of the first town
+const deadTreeSprite = v => spr('deadtree' + v, () => {
+  const p = new Px(40, 50), c = ['7c6458', '6e5c5c', '866a50'][v % 3], R = mulberry(v * 53 + 19), H = [25, 20, 28, 13, 23, 17][v % 6], lean = [0, 4, -3, 0, -5, 3][v % 6];
+  const limb = (x, y, a, len, th) => { const X = x + Math.cos(a) * len, Y = y + Math.sin(a) * len; p.line(x, y, X, Y, tone(c, -.7), th); p.line(x - (th > 1 ? 1 : 0), y, X, Y, tone(c, .9)); if (len > 4) { limb(X, Y, a - .35 - R() * .4, len * .62, th - 1); limb(X, Y, a + .3 + R() * .5, len * .55, th - 1); } };
+  for (const [a, w] of [[-1, 8], [1, 8], [-.3, 5], [.5, 5]]) p.poly([[17, 40], [20 + a * w, 48], [20 + a * w + 2, 48], [23, 40]], tone(c, a < 0 ? .3 : -1));
+  for (let y = 0; y < H; y++) { const t = y / H, w = 3.6 - t * 1.5, x = 20 + lean * t * t; for (let q = -w; q <= w; q++) p.set(x + q, 46 - y, tone(c, (q < -1 ? 1 : q > 1 ? -1.4 : 0) + (hash2(q + 9 | 0, y >> 2, v) > .75 ? -.9 : 0))); }
+  const tx = 20 + lean, ty = 47 - H; if (v % 6 === 3) p.poly([[tx - 4, ty + 1], [tx - 3, ty - 5], [tx - 1, ty - 1], [tx + 1, ty - 7], [tx + 3, ty + 1]], tone(c, .7)); else { limb(tx, ty, -2.3 - R() * .3, 8, 2); limb(tx, ty, -.9 + R() * .3, 9, 2); limb(tx, ty, -1.6, 6, 2); } limb(20 + lean * .3, 46 - H * .55, v % 2 ? -.5 : -2.6, 6, 2);
+  p.ell(20, 37, 1.6, 2.2, '2a1c1c', 1); return p.out().canvas();
+});
+const scrapSprite = v => spr('scrapheap' + v, () => {
+  const p = new Px(24, 26), wood = 'a06c3c', rust = 'b8582c', brick = 'b8604a';
+  if (v % 6 === 0) { for (const [x, y, l, d, k] of [[1, 20, 21, 0, -.5], [3, 16, 19, -1, .2], [1, 12, 17, 1, -.2], [6, 8, 13, -2, .5]]) for (let q = 0; q < l; q++) { const Y = y + Math.round(q / l * d); p.rect(x + q, Y, 1, 4, tone(wood, k + (q > l - 3 ? 1 : 0))).set(x + q, Y, tone(wood, k + 1.1)).set(x + q, Y + 3, tone(wood, k - 1.5)); if (q === 3 || q === l - 5) p.set(x + q, Y + 1, 'e4e4e4'); } }
+  if (v % 6 === 1) { p.ell(12, 21, 7, 3.4, rust); for (let y = 7; y < 21; y++) for (let x = -7; x < 7; x++) p.set(12 + x, y, tone(rust, (x < -4 ? 1 : x > 3 ? -1.4 : 0) + (hash2(x + 9, y >> 1, 3) > .8 ? -.9 : 0) + (y === 11 || y === 17 ? 1.1 : y === 12 || y === 18 ? -1.4 : 0))); p.ell(12, 7, 7, 3, tone(rust, .6), 1).ell(12, 7, 5.4, 2, '2c1a18', 1).rect(9, 13, 5, 3, '4a90b0'); }
+  if (v % 6 === 2) { const top = [15, 9, 5, 7, 12, 18]; for (let i = 0; i < 6; i++) for (let y = top[i]; y < 24; y++) for (let x = i * 4 - 1; x < i * 4 + 3; x++) { const r = (y >> 2), m = y % 4 === 3 || (x + (r % 2) * 3) % 6 === 5; p.set(x + 1, y, m ? 'd0b89c' : tone(brick, (hash2((x + (r % 2) * 3) / 6 | 0, r, 7) - .5) * 1.8 + (y === top[i] ? 1.2 : 0))); } p.rect(17, 21, 5, 3, brick).rect(17, 21, 5, 1, tone(brick, 1.2)); }
+  if (v % 6 === 3) { for (let i = 0; i < 90; i++) { const a = i / 90 * TAU; p.ell(12 + Math.cos(a) * 8.6, 14 + Math.sin(a) * 8.6, 1.2, 1.2, tone(wood, -Math.sin(a + .7) * 1.2), 1); } for (const a of [.4, 1.45, 2.5, 4.6, 5.65]) p.line(12, 14, 12 + Math.cos(a) * 8, 14 + Math.sin(a) * 8, tone(wood, .3), 2); p.ell(12, 14, 2.4, 2.4, '8a94a0').rect(1, 22, 9, 3, tone(wood, -.5)).rect(1, 22, 9, 1, tone(wood, .8)); }
+  if (v % 6 === 4) { p.box(3, 10, 17, 14, wood).rect(5, 12, 13, 10, tone(wood, -1.9)); for (const x of [5, 9, 14]) p.rect(x, 12, 3, x === 9 ? 5 : 10, tone(wood, .4)).rect(x, 12, 1, x === 9 ? 5 : 10, tone(wood, 1.2)); p.poly([[2, 10], [16, 3], [19, 5], [6, 11]], tone(wood, .7)).ell(12, 21, 2, 1.6, 'e8dcc0', 1); for (const [x, y] of [[4, 11], [18, 11], [4, 22], [18, 22]]) p.set(x, y, 'e0e0e0'); }
+  if (v % 6 === 5) { const m = '7c98a4'; p.line(2, 21, 19, 13, m, 4).line(2, 19, 18, 11, tone(m, 1.4)).ell(19, 12, 2.6, 3.6, tone(m, .8), 1).ell(19, 12, 1.4, 2.3, '1c2430', 1); for (let i = 0; i < 8; i++) { const a = i / 8 * TAU; p.rect(8 + Math.cos(a) * 5, 14 + Math.sin(a) * 5, 3, 3, tone(rust, -.4)); } p.ell(9, 15, 5, 5, rust).ell(9, 15, 1.8, 1.8, '2a1a18', 1).line(12, 23, 21, 21, rust, 2); }
+  return p.out().canvas();
+});
