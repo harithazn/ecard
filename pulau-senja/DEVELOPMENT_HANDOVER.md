@@ -45,6 +45,7 @@ Run heavy checks two or three at a time. More than that can cause false failures
 - Touch screens are always wide. `01b-view.js` measures the window and turns the page when the phone is upright. Never read `innerWidth` or `clientX` elsewhere: use `VIEW` and `viewXY`. In the style sheet use `--vw`, `--vh`, `--sl` and so on, and `@layout short|slim|slimtall|mid|tallwide{}` instead of size media queries.
 - Example mods, `README.txt`, and the zip.
 - `05h-ground-art.js`: angular stones (`PEBBLES`, `CRAGS` hold the shapes), tilled soil, dead trees and ruins. A new object kind needs a `case` in `10-render.js`; `look-check.js` catches a missing one.
+- Crops are squeezed towards the middle of their square in `cropSprite` (13 to 15 pixels wide) so there is always a gap. Fences join through `fenceLinks`.
 - Picked up items show over the player's head (`pickupPop`). Choosing a slot shows its name above it (`nameTip`).
 
 ## Not done
