@@ -100,7 +100,7 @@ raju|Raju|Self-declared best barber in the world|1,9|coconut_oil,frangipani,roti
 4 Raju trims a scarecrow for practice, steps back and says, "He has a date tonight." The scarecrow does look better.
 8 Raju's father sits in the chair at last and says nothing for the whole cut. Then he looks in the mirror, straightens his collar, and says, "Doctor."
 ? coconut_oil*3 ~ Three bottles of coconut oil. The moustache drinks more than I do. ~ Observe the shine! You can see your future in it.
-melati|Melati|Street sweeper who knows everything|3,13|teh_tarik,marigold,trade_bead_string|dish,flower|trash|5 plaza,11 market,16 pier,20 home|skin:a56a44 scarf:c8a03a face:pear eyes:droop nose:potato mouth:buck brow:unibrow2 shirt:7a5a3a trim:e8d8a0 out:shirt ex:unibrow+mole+warts+jowls lip:a85a4a body:big pat:1 dress:1
+melati|Melati|Street sweeper who knows everything|3,13|teh_tarik,marigold,trade_bead_string|dish,flower|trash|5 plaza,11 market,16 pier,20 home|skin:a56a44 scarf:c8a03a face:pear eyes:droop nose:potato mouth:buck brow:bushy shirt:7a5a3a trim:e8d8a0 out:shirt ex:unibrow+mole+warts+jowls lip:a85a4a body:big pat:1 dress:1
 > People say anything in front of a broom.|The baker loves the florist. The florist loves the baker. I sweep between them and scream inside.|Your boots! I just did that bit. Fine. Walk. Make it count.
 + I have found eleven wedding rings. I returned ten. One fellow asked me to sweep it back.|Ugly face, clean streets. I made peace with that at sixteen. The streets are lucky.
 * Nobody ever swept for me. So I started with everybody else.
@@ -135,7 +135,7 @@ rosnah|Rosnah|Baker of enormous cakes|0,22|vanilla_pod,durian_cheesecake,fine_ka
 4 Rosnah has you hold up one tier while she builds four more. Your arms shake for an hour. You get the top.
 8 Rosnah carries a tiny cake across the whole island to Cik Melur's door. On top, in icing: SORRY ABOUT 1998. They eat it on the step with one fork.
 ? sugar*10 ~ Ten bags of sugar. Yes, ten. Do not look at me like that. ~ Sweet of you. Ha! I have been saving that one since breakfast.
-tariq|Tariq|Storm sailor and heart-breaker|3,26|bluefin_tuna,compass_note2,stormberry|fish,treasure|book|8 dock,16 pier,20 noodle,24 home|marry:1 skin:8a5434 hair:2a1a14 hs:dread face:square eyes:sharp eye:3a9a9a beauty:1 shirt:f4ead4 trim:8a4a2a out:vest ex:hoop+scar+beads mouth:smirk pants:3a4a5a
+tariq|Tariq|Storm sailor and heart-breaker|3,26|bluefin_tuna,mist_compass,stormberry|fish,treasure|book|8 dock,16 pier,20 noodle,24 home|marry:1 skin:8a5434 hair:2a1a14 hs:dread face:square eyes:sharp eye:3a9a9a beauty:1 shirt:f4ead4 trim:8a4a2a out:vest ex:hoop+scar+beads mouth:smirk pants:3a4a5a
 > The storm asked my name once. I told it to get in line.|I have a girl in every port. They are all my aunts.|You ever sail at night with no moon? No? Free Thursday?
 + I tell the one about the whale because the true ones are not funny.|Every time I leave I say I will not miss this place. I am getting worse at it.
 * I do not chase storms. I am looking for a boat that went into one. My father's.
@@ -177,7 +177,7 @@ kasim|Kasim|Grumpiest cat owner alive|3,28|smoked_fish,salted_fish_crisps,wool_c
 4 Kasim is asleep in his chair, covered in cats. He opens one eye. "Tell nobody," he says, unable to move.
 8 A young man stands at the gate with a suitcase and a kitten inside his coat. "Found it on the road," he says. Kasim scowls so hard that it wobbles. "Well. Do not let the heat out."
 ? sardine*6 ~ Six sardines. They are for me. I eat them raw. On the floor. In eleven bowls. ~ Hmph. Adequate. Trouble likes you. She has poor judgement.
-yuki|Yuki|Kite maker|0,2|silk_cloth,common_mormon,mochi_note2|bug,artisan|material|9 plaza,16 pier,20 home|marry:1 skin:f8dcc4 hair:e8e4f0 hs:bob face:oval eyes:bright eye:6a9ad0 lip:e88a9a shirt:8ac8e8 trim:fff8e8 out:robe ex:stud pat:leaf mouth:smile
+yuki|Yuki|Kite maker|0,2|silk_cloth,common_mormon,ondeh_ondeh|bug,artisan|material|9 plaza,16 pier,20 home|marry:1 skin:f8dcc4 hair:e8e4f0 hs:bob face:oval eyes:bright eye:6a9ad0 lip:e88a9a shirt:8ac8e8 trim:fff8e8 out:robe ex:stud pat:leaf mouth:smile
 > A kite is a letter to somebody above you.|Too much string and it forgets you. Too little and it resents you.|My hair went white in one night. It was a very good night, actually. There was a comet.
 + I cut the string on one every new year. I like not knowing where.|You always look up when I am working. Most people look at their feet.
 * I was a pilot. I do not fly now. I send small paper ones instead of me.
@@ -190,7 +190,7 @@ halim|Halim|Toll collector, amateur poet|2,16|bark_cloth_scroll,pink_lotus,ginge
 * I do not want to be famous. I want one line, just one, that somebody says to themselves on a bad day.
 4 Halim recites the long one. It is forty minutes. In the thirty-first minute there is one line about rain that you will never forget.
 8 Written on the harbour wall in chalk, in a stranger's hand: The rain does not ask if the roof is ready. Halim stands in front of it until dark.
-? papyrus_note2 ~ - ~ -
+? writing_ink*2 ~ I have run out of ink at the best line I have ever written. Two bottles, or it dies with me. ~ Hear it! 'The toll is ten, the heart is free.' You cried. I saw you.
 sofea|Sofea|Young mayor with old problems|1,12|kampung_coffee,royal_seal,sunflower|artisan,dish,flower|trash,drop|8 office,13 market,17 office,22 home|marry:1 skin:d9a074 scarf:d8d0c0 face:oval eyes:calm eye:7a5a3a lip:c0586a shirt:3a5a7a trim:e8c05a out:coat ex:brooch+bags gem:e8c05a mouth:soft dress:1
 > I promised a bridge. I now know a great deal about bridges.|Vote for whoever you like. I counted your eyebrows, not your ballot.|There are two hundred letters on my desk, and one hundred and ninety are about parking.
 + I won by one vote. I still do not know whose. I act as though it was everybody's.|Coffee is not a meal? Then what have I been doing?
@@ -218,7 +218,7 @@ laut|Tok Laut|Elder of the water village|0,20|tidemother,whale_song_stone,seawee
 * The tide is higher every year. I measure it on the pole at night, so that nobody sees me doing it.
 4 Tok Laut lets you hear a stone that hums when you hold it to your ear. "Whales," he says. "Gossiping. It is mostly about boats."
 8 Tok Laut shows you the notches on the pole, and then a drawing of the village on taller legs. "We have moved before," he says. "We will ask the water nicely, and we will build higher."
-? ironwood2 ~ - ~ -
+? hardwood_beam*4 ~ Four good beams. The old jetty post has started to lean like a drunk uncle. ~ Solid. My grandchildren will tie boats to that.
 mutiara|Mutiara|Pearl diver|1,25|black_pearl,mermaid_comb,poke_bowl|gem,fish,forage|material|7 jetty,13 deck,19 jetty,22 home|marry:1 skin:8a5434 hair:1a2430 hs:wavy face:heart eyes:fox eye:2ab0b0 lip:c85a5a shirt:2a9a9a trim:f8f0e8 out:tank ex:pearls+earrings+tattoo ear:fff8f0 mouth:smile
 > Down there nobody can ask me anything.|I have found nine hundred pearls and kept one. It is a very ugly one.|You breathe too loudly to be a diver. It is all right, I like knowing where you are.
 + My ears ring all day from the deep. In the evening it sounds a bit like singing.|The first rule is do not chase. If it is yours, it will wait.
@@ -247,14 +247,14 @@ hantu|Pak Hantu|Man everybody thinks is a ghost|2,25|ghost_fungus,fried_egg,shad
 4 Pak Hantu makes you a fried egg at midnight. It has a little smile on it. "It is meant to be a ghost," he says. "I have a sense of humour. Nobody checks."
 8 The lamps go out in a storm, and one by one they come back on. In the morning there is a plate on every single step of the village, and this time each has his name on it. His real one. It is Hassan.
 ? firefly*3 ~ Three fireflies, for a lamp that will not stay lit. I will let them go after. ~ Oh, look at them. You were not scared at all, were you?
-dayang|Dayang|Champion boat racer|3,3|flying_fish,sugarcane_juice,tigers_eye2|fish,dish|book,flower|6 jetty,12 deck,17 jetty,21 home|marry:1 skin:9a6240 hair:241416 hs:pony face:diamond eyes:sharp eye:a87a3a lip:a84a4a shirt:e8703a trim:2a4a6a out:tank ex:headband+tattoo mouth:smirk
+dayang|Dayang|Champion boat racer|3,3|flying_fish,sugarcane_juice,tiger_eye|fish,dish|book,flower|6 jetty,12 deck,17 jetty,21 home|marry:1 skin:9a6240 hair:241416 hs:pony face:diamond eyes:sharp eye:a87a3a lip:a84a4a shirt:e8703a trim:2a4a6a out:tank ex:headband+tattoo mouth:smirk
 > Race you. Do not worry about the head start, I will take it for you.|Seven trophies. I use them to hold rice.|I do not do slow. Slow is just falling over with good manners.
 + My arms are bigger than my father's. He is very proud, and also he has stopped arm wrestling.|I had an offer from the mainland team. Money, shoes, everything. I said I would think. It has been a year.
 * If I leave and I lose, I cannot come back as the one who never loses.
 4 Dayang puts you at the front of the boat and shouts. By the end you have no arms, no voice, and second place. "Second!" she howls, delighted. "With a farmer!"
 8 Dayang loses. A girl of fifteen beats her by half a boat. Dayang stares, then lifts the girl on to her shoulders and roars louder than anybody. That night she packs one small bag.
 ? sugarcane*8 ~ Eight sticks of sugarcane. Fuel. Do not talk to me about vegetables. ~ Chew, spit, row, win. That is the whole science.
-sotong|Uncle Sotong|Squid enthusiast|1,20|grilled_squid,cuttlefish,vampire_squid|fish|flower,gem|8 jetty,15 floatshop,21 home|skin:e0ac80 hair:4a3a5a hs:balding face:wide eyes:crossed2 nose:pig mouth:buck brow:sad shirt:7a5a9a trim:f0e0f0 out:tee pat:dots ex:crosseyed+freckles+bigears body:big
+sotong|Uncle Sotong|Squid enthusiast|1,20|grilled_squid,cuttlefish,vampire_squid|fish|flower,gem|8 jetty,15 floatshop,21 home|skin:e0ac80 hair:4a3a5a hs:balding face:wide eyes:bug nose:pig mouth:buck brow:sad shirt:7a5a9a trim:f0e0f0 out:tee pat:dots ex:crosseyed+freckles+bigears body:big
 > Three hearts, blue blood, ten arms. And what have you got? Two arms. Sad.|They say I look like a squid. I say, which one? There are three hundred kinds.|I do not eat them. I only eat the ones I disagree with.
 + I wrote a letter to the university about squid dreams. They wrote back! They said please stop.|Nobody picks the odd-looking one for the team. Squid would. Squid need ten.
 * I found one that glows in a colour that has no name. I named it after my mother.
@@ -310,7 +310,7 @@ jati|Jati|Highland woodcutter who apologises to trees|2,17|hardwood,wild_honeyco
 4 Jati takes you to the ridge tree and says your name to it, out loud, formally. The wind drops. "It says all right," he reports.
 8 Lightning takes the ridge tree in the night. Jati does not speak for three days. Then he shows you a tray: four hundred seedlings, one for each year. "Hold this," he says. "We are going to be busy."
 ? pine_resin*10 ~ Ten lumps of resin. Some of the old ones have wounds. I patch them. ~ That will hold. It says thank you. Not in words. Do not be strange.
-kabut|Kabut|Hermit who came down the hill once|3,1|mist_fern,truffle2,edelweiss|forage,special|artisan,dish|10 woods,19 home|skin:a8906a hair:8a8a7a hs:wild face:lantern eyes:beady nose:hook mouth:tusk beard:8a8a7a bs:long shirt:5a5a3a out:hood ex:warts+soot+bigears+unibrow f:0 brow:bushy
+kabut|Kabut|Hermit who came down the hill once|3,1|mist_fern,ash_truffle,edelweiss|forage,special|artisan,dish|10 woods,19 home|skin:a8906a hair:8a8a7a hs:wild face:lantern eyes:beady nose:hook mouth:tusk beard:8a8a7a bs:long shirt:5a5a3a out:hood ex:warts+soot+bigears+unibrow f:0 brow:bushy
 > Too many people. There are two of us. That is one too many.|I had a conversation in the spring. I am still recovering.|Do not feed the fog.
 + You are quiet for a loud species.|I came down for salt. That was four years ago. I forgot the salt.
 * I was a judge. In a city. I sent a man away, and I was wrong. I went up the hill before anybody could send me.
@@ -324,7 +324,7 @@ orked|Orked|Orchid thief turned orchid guard|1,14|moon_orchid,blue_morpho,passio
 4 Orked blindfolds you and walks you to a cliff. When the cloth comes off, the whole rock is in flower. "Now you know," she says. "Now you are a guard too."
 8 A van without lights comes up the hill road. Orked goes out to meet it alone. An hour later she returns with two sulking boys carrying shovels. "New gardeners," she says. "They start at six."
 ? purple_orchid*3 ~ Three purple orchids. Grown, not taken. I can tell. I can always tell. ~ Clean roots. No guilt on them at all. Lovely.
-bayu|Bayu|Windmill keeper and glider pilot|3,10|phoenix_plume,milled_rice,spring_rolls|grain,bug|fish|8 mill,17 terrace,21 home|marry:1 skin:e0ac80 hair:c8884a hs:messy face:long eyes:bright2 eye:4a8ac0 beauty:1 shirt:e8dcc0 trim:4a7a9a out:vest ph:goggles ex:freckles mouth:grin pants:7a5a3a
+bayu|Bayu|Windmill keeper and glider pilot|3,10|phoenix_plume,milled_rice,spring_rolls|grain,bug|fish|8 mill,17 terrace,21 home|marry:1 skin:e0ac80 hair:c8884a hs:messy face:long eyes:bright eye:4a8ac0 beauty:1 shirt:e8dcc0 trim:4a7a9a out:vest ph:goggles ex:freckles mouth:grin pants:7a5a3a
 > The wind is north-east and in a good mood!|I have crashed nine times. That is nine landings.|If I run off the edge, do not worry. If I run back, worry.
 + The mill pays for the glider. The glider wrecks the mill. It is a very balanced life.|Up there your farm looks like a stamp. I would send a letter with it.
 * I counted, once. Forty seconds in the air. It is the only time that my head is quiet.
@@ -428,7 +428,7 @@ sarnai|Sarnai|Falconer who does not trust you yet|3,6|ash_feather,rabbit_charm_f
 * A falcon always can leave. Each time. That is the whole point of a falcon.
 4 Sarnai slides her glove on to your hand and whistles. For one second the sky folds up and lands on your wrist.
 8 Sarnai unties the leather from the falcon's leg and throws it in the fire. The bird circles once, twice, gone. In the morning she is on the tent pole, looking bored. Sarnai is smiling at you, a little shyly, as if you had come back too.
-? leather2 ~ - ~ -
+? spider_cord*2 ~ My falcon's lines are fraying. Two lengths of spider cord. If she flies off because of you, I will know. ~ She took it from your hand. She does not do that. Hm.
 temuri|Temuri|Bone collector|2,21|megalodon_tooth,giants_finger_bone,bone_shard|artifact,drop|flower,dish|10 ruins,18 camp,22 home|skin:c8b090 hair:7a6a5a hs:balding face:gaunt eyes:oddeyes nose:long mouth:snaggle brow:sad shirt:6a5a4a trim:e8dcc0 out:hood ex:oddeyes+gaunt+bags+warts+fangs body:thin
 > You have an excellent skull. I mean that as a friend.|This one is a jaw. This one is also a jaw. I call this area Jaws.|I washed my hands. Before. Not since.
 + Children think that I am a monster. I let them hold the dinosaur, and then I am the best monster.|Bones do not judge a face. They have seen what is under all of them, and it is the same grin.
@@ -456,7 +456,7 @@ erden|Erden|Boy who is going to be khan|3,18|clay_toy_buffalo,roasted_corn,tiger
 * What if I am khan and nobody follows?
 4 Erden gives orders to nine goats and a dog. Eight goats obey. He makes the ninth goat his adviser.
 8 A sandstorm hits the camp. A small voice yells directions, and grown men run to where it points. Afterwards Erden counts heads twice, then eats. Last.
-? wooden_sword2 ~ - ~ -
+? plank*6 ~ Six planks! For a wall! And a sword. Mostly a sword. ~ Behold! It is also a bit of a wall!
 jebat|Jebat|Swordsman looking for a worthy duel|0,10|iron_kris_blade,ember_kris,nasi_ulam|weapon,artifact|flower|8 ruins,18 camp,23 home|marry:1 skin:a56a44 hair:141018 hs:long face:diamond eyes:sharp eye:6a3a3a beauty:1 f:0 shirt:2a2430 trim:a82a3a out:robe ex:scar+headband brow:firm mouth:flat pants:2a2430
 > Draw. ...That is a carrot.|I have beaten everyone from here to the coast. The coast was quite good.|A blade is ninety-nine parts not using it.
 + I do not lose. It is very lonely, and I am told it is also annoying.|You asked if I was hungry, not how many I had beaten. Nobody has done that.
@@ -541,6 +541,34 @@ bongsu|Bongsu|Shy giant of the jungle|2,15|wild_honeycomb,purple_yam_cake,forest
 4 Bongsu gives you a crown he has woven from vines. His hands are the size of spades, and there is not one broken petal.
 8 The village comes up the path with torches again. Bongsu shuts his eyes. When he opens them there is a table, a cake, and a very small girl offering him a chair. The chair breaks. Everyone cheers.
 ? wild_honeycomb*2 ~ Two honeycombs. I would ask the bees, but they know I am shy and take advantage. ~ Sweet. Thank you. You can keep the leaf.
+lampu|Lampu|Lamplighter afraid of the dark|1,8|storm_lantern,firefly,honey|gem,dish|drop|17 v:plaza,20 v:hill,22 home|marry:1 skin:c98d5e hair:3a2a4a hs:under face:oval eyes:doe eye:c8902a lip:b85a5a f:1 shirt:e8a83a trim:5a3a2a out:vest beauty:1 ex:hoop+freckles
+> I light forty-one lamps a night. I run between the last six.|Look, you can see the ferry lamps from here. They look like slow stars.|I am not scared of the dark. I am scared of what it is hiding politely.
++ My little brother was the brave one. He used to hold the ladder.|You have a good lantern voice. Warm. It carries.
+* When the lighthouse went out I was nine. I decided somebody had to be next.
+4 Lampu asks you to hold the ladder. At the forty-first lamp the match goes out. You both stand there in the dark, and nothing happens at all. "Oh," she whispers. "It is only night."
+8 Lampu brings you to the hill with no lantern. You lie back in the grass until the sky fills up. "Somebody lights those too," she says, and does not reach for a match once.
+? storm_lantern ~ One lantern that rain cannot kill. For the last post, by the cliff. ~ It has not flickered once. I walked the last six tonight. Walked!
+tukang|Old Tukang|Inventor of things that nearly work|2,20|engine,clockwork_buffalo,kampung_coffee|material,artisan|flower|8 v:pond,15 v:plaza,21 home|skin:d8a478 hair:e8e8f0 hs:wild face:long eyes:round nose:long mouth:grin brow:bushy glasses:1 beard:e8e8f0 bs:goatee age:1 shirt:6a5a4a apron:8a6a4a trim:c8a040 out:coat ex:soot+bigears+wrinkles ph:goggles
+> It is a self-stirring kettle. Stand back. Further.|I have burned down four sheds. The fifth is stone. I learn!|A machine is a question with screws in it.
++ The eyebrows are drawn on. I do not discuss it.|You turned a rock into a gear? With your own hands? Marry my shed.
+* My first invention was a music box for my wife. It is the only one that ever worked properly.
+4 Old Tukang's walking chair walks. It walks through the fence, the pond and the notice board. He rides it the whole way, saluting.
+8 He gives you the music box to repair. It needs nothing, only winding. He sits quite still until the last note. "There," he says. "Now two people know the tune."
+? gear*6 ~ Six gears. Same size, please. I will explain afterwards, from a distance. ~ It spins! It SPINS! It is not meant to spin! Get down!
+serai|Serai|Village healer's rebellious granddaughter|0,19|wild_salve,ghost_pepper_lantern,black_opal|spice,forage|fish|9 v:hill,14 v:plaza,19 cafe,22 home|marry:1 f:1 skin:a86c46 hair:2a4a3a hs:mohawk face:diamond eyes:sharp eye:6ac08a lip:5a2a4a shirt:2a2a35 trim:8ac04a out:tank beauty:1 ex:stud+tattoo
+> My grandmother cures fevers. I cure boredom.|Do not touch that jar. Or do. I am taking notes.|Everyone says I have her hands. Nobody asks if she wanted them back.
++ I know the name of every leaf on this hill. Do not tell anybody. I have a reputation.|You are allowed to sit here. That is a rare privilege. Ask the chickens.
+* I dream about leaving. In the dream I keep turning around for my mortar and pestle.
+4 A child falls from a tree and Serai is there before anyone, hands steady, voice low. Afterwards she sees you watching. "If you say one nice thing I will bite you."
+8 She shows you the wall where the healers of her family wrote their names. There is a gap at the end. She holds out the chalk to you. "I cannot reach," she says. She can absolutely reach.
+? wild_salve*3 ~ Three jars of salve. The clinic is short. I am not HELPING, I am just standing near it with medicine. ~ Good consistency. Fine. Very good consistency. Go away. Come back tomorrow.
+gema|Gema|Echo collector|1,24|conch_shell,moonsilver_bar,echo_queen_veil|gem,forage|trash|10 j:glade,16 j:river,21 home|skin:e8b88c hair:d8e0f0 hs:long face:heart eyes:soft eye:8a7ad0 lip:c87a90 f:1 shirt:8a9ac8 trim:f0f0ff out:robe ex:pearls+paint beauty:1 marry:1
+> Say something. Go on. I will keep it.|This jar has the last bell of the old lighthouse in it.|Valleys never lie. They only repeat.
++ I had a voice once, a big one. I spent it all in one night, on a stage, for people who were eating.|Your footsteps are in jar sixty-two. They are very sure of themselves.
+* The Queen in the caves and I learned the same song. She stayed inside it. I walked out.
+4 Gema opens a jar beside your ear. It is rain on a tin roof, and a child laughing. "Mine," she says. "Before." She closes it before it can finish.
+8 At the river Gema opens every jar she owns. For one minute the valley is full of everybody it has ever loved. Then she sings. It is quiet, cracked and entirely new.
+? conch_shell*2 ~ Two conch shells. They are the only jars the sea trusts. ~ Listen. No, wait for it. There. That is you, laughing. You did not know I kept that one.
 `;
 const FAVOURS = {
   harun: ['bronze_drum', 'The hall used to have a bronze drum. We sold it in a hard year. If you ever dig one up, the village would like to hear it again.', 'Boom. There. Did you feel that? That was forty years going home.'], siti: ['tomato*15', 'Fifteen tomatoes, sayang. I promised the whole school lunch, and then I counted the school.', 'You are too thin to be this kind. Sit. Eat one yourself.'], rimba: ['spirit_lotus', 'A lotus grows where the mist sleeps. Bring one, and I will tell you which of my stories are true.', 'Ah. All of them. All of them are true.'], bala: ['mackerel*5', 'Five mackerel. I told a tourist I catch five before breakfast.', 'It is after breakfast. He is still asleep. We are safe.'], mei: ['iron_bar*8', 'Eight bars of iron. I want to make something that is not a tool.', 'It is a flower. Shut up. It is a very strong flower.'], jaya: ['wood*80', 'Eighty wood. Somebody small has asked me for a rocking horse. It got out of hand.', 'It is a rocking dragon now. It seats four.'], anjali: ['jungle_antidote*3', 'Three antidotes. The clinic is low, and Aiman has discovered bees.', 'Thank you. He has now discovered wasps.'], ravi: ['red_chili*12', 'Twelve red chilies. I am going to make a grown man cry, with his permission.', 'He cried. He proposed to the soup. A triumph.'], nurul: ['scrap_map*2', 'Two old map scraps. I think that they fit together, and I have not slept since I thought it.', 'They fit. Look at the edge. LOOK AT THE EDGE.'], kai: ['coconut*6', 'Six coconuts. The kids on the beach are doing their first real wave today.', 'Everybody fell off. Best day ever.'], lani: ['bone_flute', 'There is a flute made of bone, buried somewhere in the jungle. I have heard it in a dream three times.', 'It is in B flat. It is in B FLAT!'], dewi: ['cotton*6', 'Six cotton. The next pattern has you in it. You are a small bird.', 'There. The bird is stubborn. I am very pleased with the bird.'], hana: ['blue_morpho', 'A blue morpho. Alive, unharmed, and only for an hour. I promise.', 'Fifty-nine minutes. Look at her go. Thank you.'], budi: ['kangkung*20', 'Twenty kangkung for Minister. She has a birthday and she expects it.', 'She ate the ribbon as well. She loves it.'], wan: ['ginger*5', 'Five ginger. My knees are predicting something.', 'Rain by Thursday. You see? Better than the radio.'], melur: ['sunflower*4', 'Four sunflowers. A lady is coming who has not smiled since the harvest.', 'She smiled at the third one. I gave you the credit.'], aiman: ['scrap_map', 'I need ONE treasure map. For science. And for treasure.', 'I found a spoon! It is a CURSED spoon!'], suri: ['river_quartz*4', 'Four river quartz. I am building a radio to talk to the moon.', 'I got a reply. It said please stop. It may have been Pak Harun.'], teo: ['trade_bead_string', 'A string of old trade beads. I sold mine when I was young and stupid. I am now only one of those.', 'I will not tell you what this is worth. I will tell you what it means. Another day.'],

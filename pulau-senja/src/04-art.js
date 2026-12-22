@@ -10,7 +10,7 @@ function tone(c, n) {
   c = hx(c); if (!n) return c; const key = c * 256 + Math.round(n * 16) + 128; let o = _tn.get(key); if (o !== undefined) return o;
   let [h, s, v] = hsv(c); const grey = s < .1;
   if (n < 0) { const k = -n; if (grey) { h = 262; s = Math.min(.42, s + .075 * k); } else { const goal = h < 75 ? -28 : h < 200 ? 205 : h < 300 ? 262 : 300; const d = goal - h; h += Math.sign(d) * Math.min(Math.abs(d), (h >= 75 && h < 200 ? 13 : 8.5) * k); s = Math.min(.96, s + (1 - s) * .13 * k); } v *= Math.pow(.79, k); }
-  else { const k = n; if (grey) { h = 48; s = Math.min(.14, s + .02 * k); } else { const goal = h < 200 ? 56 : h < 300 ? 190 : 390; const d = goal - h; h += Math.sign(d) * Math.min(Math.abs(d), 9 * k); s *= Math.pow(.86, k); } v += (1 - v) * Math.min(.9, .34 * k); }
+  else { const k = n, leaf = h > 68 && h < 185 && s > .35, skin = h > 8 && h < 40 && s < .62; if (grey) { h = 48; s = Math.min(.14, s + .02 * k); } else { const goal = leaf ? 72 : h < 200 ? 50 : h < 300 ? 190 : 390; const d = goal - h; h += Math.sign(d) * Math.min(Math.abs(d), (leaf ? 13 : 9) * k); s = leaf ? Math.min(.93, s + .05 * k) : s * Math.pow(skin ? .86 : .92, k); } v += (1 - v) * Math.min(.9, .34 * k); }
   o = rgb(h, s, v); _tn.set(key, o); return o;
 }
 const css = c => '#' + hx(c).toString(16).padStart(6, '0');

@@ -49,13 +49,12 @@ const placedCanvas = id => spr('pl_' + id, () => placedSprite(ITEMS[id]).canvas(
 const saplingSprite = s => spr('sap' + s, () => { const p = new Px(20, 28); p.line(10, 27, 10, 20 - s * 5, '965', 1 + (s > 1)); for (let i = 0; i < 2 + s * 2; i++) leafAt(p, 10, 22 - i * 3, i % 2 ? .85 : -.85, -.5, 4 + s, '5b4', 1.6); return p.out().canvas(); });
 const stumpSprite = () => spr('stump', () => { const p = new Px(18, 14); p.ell(8.5, 8, 7, 5, '965').ell(8.5, 5.5, 5.6, 3, 'db8').ell(8.5, 5.5, 3, 1.5, 'b85', 1); return p.out().canvas(); });
 const rockSprite = (c, v, ore) => spr('rock' + c + v + (ore || ''), () => {
-  const p = new Px(18, 18), R = mulberry(v + 5); p.poly([[2, 14], [2 + R() * 2, 7], [6 + R() * 2, 3], [12, 4 + R() * 2], [16, 9], [15, 15], [10, 16.5], [4, 16]], c, (x, y) => tone(c, x + y < 14 ? 1 : x + y > 23 ? -2 : x + y > 19 ? -1 : 0));
-  p.line(7, 6, 10, 9, tone(c, -2)).line(10, 9, 9, 12, tone(c, -2)).set(5, 7, tone(c, 2)).set(6, 6, tone(c, 2));
-  if (ore) [[5, 8], [10, 6], [8, 12], [12, 11]].forEach(([x, y]) => p.rect(x, y, 3, 2, ore).set(x, y, tone(ore, 2)).set(x + 2, y + 1, tone(ore, -1)));
+  const p = new Px(18, 18), R = mulberry(v + 5), k = [[8, 11, 6.6, 5.2], [11.5, 9, 4.6, 4.6], [6, 8.5, 4.2, 4]]; k.forEach(([x, y, a, b]) => p.ell(x + R() - .5, y + R() - .5, a, b, c)); for (let i = 0; i < 3; i++) { const x = 5 + R() * 6, y = 7 + R() * 5; p.line(x, y, x + 2.5, y + 2, tone(c, -2.2)).set(x, y + 1, tone(c, 1.3)); }
+  if (ore) [[5, 9], [10, 6], [8, 12], [12, 11]].forEach(([x, y]) => p.rect(x - 1, y, 4, 2, ore).rect(x, y - 1, 2, 1, tone(ore, 1.6)).set(x - 1, y, 'ffffff').rect(x, y + 2, 2, 1, tone(ore, -1.8)));
   return p.out().canvas();
 });
-const weedSprite = v => spr('weed' + v, () => { const p = new Px(18, 18), c = ['6b4', '5a4', '7c5'][v % 3]; for (let i = 0; i < 6; i++) leafAt(p, 5 + i * 1.6, 16, (i - 2.5) * .22, -.95, 6 + hash2(i, v) * 6, c, 1); if (v % 3 === 1) p.ell(9, 5, 1.6, 1.6, 'f8b'); return p.out().canvas(); });
-const bushSprite = v => spr('bush' + v, () => { const p = new Px(28, 22), c = ['4a4', '3a5', '5b4'][v % 3]; [[8, 14, 7], [19, 14, 7], [13, 9, 8], [13, 15, 7]].forEach(([x, y, r]) => p.ell(x, y, r, r * .8, c)); const f = ['f58', 'fc4', 'fff', 'e6d'][v % 4]; for (let i = 0; i < 7; i++) { const x = 5 + hash2(i, v) * 18, y = 5 + hash2(i, v, 2) * 13; p.ell(x, y, 1.2, 1.2, f).set(x, y, 'fe8'); } return p.out().canvas(); });
+const weedSprite = v => spr('weed' + v, () => { const p = new Px(18, 20), c = ['3aa01c', '2a8a2a', '5ab41c'][v % 3], R = mulberry(v + 11); for (let i = 0; i < 13; i++) { const x = 3 + i * .95, h = 8 + R() * 9, l = (i - 6) * .55 + R() - .5; for (let k = 0; k < h; k++) { const t = k / h; p.set(x + l * t * t, 18 - k, tone(c, -1.9 + t * 3.2 + (i % 3 - 1) * .3)); if (t < .6) p.set(x + 1 + l * t * t, 18 - k, tone(c, -2.4 + t * 2.2)); } } if (v % 3 === 1) for (const [x, y] of [[5, 6], [9, 3], [13, 7]]) p.set(x, y, 'ffe060').set(x + 1, y, 'ff9ac0').set(x - 1, y, 'ff9ac0').set(x, y - 1, 'ffc0d8').set(x, y + 1, 'e87aa8'); return p.out(-2.6).canvas(); });
+const bushSprite = v => spr('bush' + v, () => { const q = leafy(28, 23, [[8, 14, 7], [19, 14, 7], [13, 9, 8], [13, 15, 7]], TREECOL.fruit, v * 5 + 1, ['ff4a80', 'ffb81a', 'ffffff', 'd86af0'][v % 4]); return q.canvas(); });
 // ---------- crops in the ground ----------
 function cropSprite(id, stage, max) {
   return spr('crop' + id + stage + '/' + max, () => {

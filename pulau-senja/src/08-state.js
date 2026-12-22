@@ -11,7 +11,7 @@ function lsDel(k) { try { localStorage.removeItem(k); } catch (e) { /* storage u
 function newState(o) {
   const s = {
     v: 1, slot: o.slot, name: o.name || 'Farmer', farm: o.farm || 'Senja', look: o.look, diff: o.diff || 'normal', day: 1, season: 0, year: 1, days: 1, time: 360, weather: 'sun', tomorrow: 'sun', gold: 500, inv: Array(24).fill(null), sel: 0, energy: 100, hp: 100, water: 40,
-    map: 'farm', x: 13 * T, y: 13 * T, dir: 0, houseLv: 0, maps: {}, blds: [], npc: {}, skills: {}, prof: {}, stats: {}, found: {}, museum: [], cooked: [], crafted: [], recipes: [], shipped: {}, restore: {}, deep: { caves: 0, temple: 0, volcano: 0 }, bosses: {}, seen: { farm: 1 }, flags: {}, story: 0, ship: [], mail: [],
+    map: 'farm', x: 13 * T, y: 13 * T, dir: 0, houseLv: 0, maps: {}, blds: [], npc: {}, skills: {}, prof: {}, stats: {}, found: {}, museum: [], cooked: [], crafted: [], recipes: [], shipped: {}, restore: {}, deep: { caves: 0, temple: 0, volcano: 0 }, bosses: {}, seen: { farm: 1 }, flags: {}, city: { y: 0, q: null }, favs: {}, made: {}, mkt: {}, story: 0, ship: [], mail: [],
     pearls: 0, perks: {}, buffs: [], equip: { hat: null, charm1: null, charm2: null, boots: null }, tide: { n: 0, last: '', done: 0 }, hunt: null, board: [], ach: {}, cheat: {}, cheated: 0, spouse: null, pet: o.pet || 'cat', petName: o.petName || 'Kopi', petLove: 0, petDay: 0, feed: 0, animalId: 1, playSec: 0,
   };
   for (const k in SKILLS) s.skills[k] = 0; for (const k in NPCS) s.npc[k] = { p: 0, met: 0, wk: 0, gift: 0, talk: 0, sc: 0 };

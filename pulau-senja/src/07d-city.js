@@ -107,6 +107,7 @@ const cityYear = () => S.city ? S.city.y : 0, eraOf = y => ERAS.filter(e => e[0]
 const cityHas = f => PROJECTS.slice(0, cityYear()).some(p => p.k === 'g' && p.a[0] === f);
 // lots: eight columns of plots on five streets, filled in the order the city chose
 const LOTS = []; for (const row of [2, 1, 3, 0, 4]) for (const c of [3, 4, 2, 5, 1, 6, 0, 7]) LOTS.push([6 + c * 10 + (c > 3 ? 4 : 0), 12 + row * 12]);
-const LOTOF = {}; { let n = 0; for (const p of PROJECTS) if (p.k === 'b') LOTOF[p.id] = n++; for (const p of PROJECTS) if (p.k === 'u') LOTOF[p.id] = LOTOF[+p.a[0] - 1]; }
+// when every lot is taken, new towers rise where the smallest early buildings stood (project numbers, oldest first)
+const RENEW = [6, 9, 14, 16, 12, 13, 33, 24, 25, 26, 32, 30, 28, 27, 18, 40, 45, 41, 42], LOTOF = {}; { let n = 0; for (const p of PROJECTS) if (p.k === 'b') LOTOF[p.id] = n < 40 ? n++ : LOTOF[RENEW[n++ - 40] - 1]; for (const p of PROJECTS) if (p.k === 'u') LOTOF[p.id] = LOTOF[+p.a[0] - 1]; }
 const cityLots = () => { const at = {}; for (const p of PROJECTS.slice(0, cityYear())) if (p.k !== 'g') at[LOTOF[p.id]] = { p, spr: p.k === 'u' ? p.a.slice(1) : p.a }; return at; };
 PROJECTS.forEach(p => p.mats.forEach(([i]) => { if (!ITEMS[i]) console.error('project', p.n, 'missing', i); }));
