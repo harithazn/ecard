@@ -80,7 +80,7 @@ function buildRoom(id) {
   return m;
 }
 const homeTitle = who => { const L = who.map(i => NPCS[i].n); return `Home of ${L.length > 2 ? L.slice(0, -1).join(', ') + ' and ' + L[L.length - 1] : L.join(' and ')}`; };
-const roomOK = id => { try { return typeof id === 'string' && id.startsWith('in:') && !!getMap(id); } catch (e) { return false; } };
+const roomOK = id => { try { return typeof id === 'string' && /^(in|dev):/.test(id) && !!getMap(id); } catch (e) { return false; } };
 // ---- who lives and works where, read once from the maps themselves
 let LIVES = null; function livesIn() {
   if (LIVES) return LIVES; const home = {}, work = {}, inn = {}, door = {}; for (const pm of ['village', 'beach', 'jungle', 'mountain', 'bandar', 'stilt', 'highland', 'padang']) for (const b of MAPDEFS[pm]().blds) { if (!planOf(b, pm)) continue; const id = `in:${pm}:${b.k}`, X = b.x + b.door; door[id] = [X, b.y + 1]; for (const n in NPCS) { const h = NPCS[n].home; if ((h[2] || 'village') === pm && Math.abs(h[0] - X) < 2 && Math.abs(h[1] - b.y) < 3) { home[n] = id; (inn[id] = inn[id] || []).push(n); } } const k = keeperOf(b.act); if (k && NPCS[k] && NPCS[k].s[0][1] === pm) work[k] = [id, b.act]; }
