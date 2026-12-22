@@ -63,6 +63,7 @@ Nothing on the original plan is open. **Next:** what the owner and family report
 ## Crop and dish pictures
 - `src/05i-plant-art.js`: `CROPART`, one 24 by 24 drawing of what each crop gives. `a.cut(...)` marks parts shown only in the bag (cut halves).
 - `src/05j-plants.js`: `PLANTS`, one line per crop saying how it grows (habit, height, leaf, fruit size, where it sits). `plantSprite` draws it on a 52 by 72 canvas with the ground at row 66. Climbers use tied bamboo sticks. The last step trims the foot to at most 15 of the square's 16 pixels.
+- Rows: `rowSprite` and `rowRank`. A plant with others planted in front of it is drawn up to 12 pixels higher and shaded at the foot; plants mirror at random. Soil edges (`soilSprite`) spill 3 pixels over the ground and fade out.
 - What is ready to pick gets a black line (`inkOut`): the fruit, or the whole plant for leaf crops. Unripe plants keep the soft coloured line. Fruit trees do the same.
 - `src/05k-dish-art.js`: `DISHART`, one drawing per dish, made from its ingredients.
 - `icon(id)` gives the bag picture; `icon(id, 1)` gives a small one drawn for the world. A new crop or dish needs its own line in these files, or `plant-check` fails. Mod crops borrow the look of the crop they name.

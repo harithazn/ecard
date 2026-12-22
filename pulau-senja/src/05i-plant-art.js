@@ -81,7 +81,15 @@ const CROPART = {
   red_dragon_fruit: (a, c) => dragonF(a, c, '8acc4a', c),
   white_dragon_fruit: (a, c) => { dragonF(a, tone(c, .5), 'b8dc6a', c); if (a.k < 1) return a; a.o(15, 16, 7, 6.6, tone(c, -.6)).o(15, 16, 5.6, 5.2, 'fffafc'); return dots(a, [12, 14, 15, 12, 18, 14, 13, 17, 16, 16, 18, 18, 15, 19], '2a2030'); },
   golden_dragon_fruit: (a, c) => { a.e(12, 13, 7, 9.4, c); for (const [x, y] of [[7, 7], [12, 6], [17, 8], [6, 13], [11, 12], [16, 14], [8, 18], [14, 19]]) a.e(x, y, 2, 1.8, tone(c, .6)).d(x, y - 2, '8a5a2a', 1.5); return a.l(12, 4, 12, 1, '9ab84a', 3); },
-  banana: (a, c) => a.c(4, 3, 16, .2, 1.35, tone(c, -.8), 4.4).c(2, 1, 16, .15, 1.3, c, 4.6).d(19, 4, '7a5a2a', 3).d(5, 16, '5a4020', 2),
+  // a comb: fingers side by side from one crown, tips curling up at the outside
+  banana: (a, c) => {
+    for (let py = Math.round(a.y + 4 * a.k); py <= a.y + 23 * a.k; py++) for (let px = Math.round(a.x); px <= a.x + 24 * a.k; px++) {
+      const y = (py - a.y) / a.k, x = (px - a.x) / a.k - 11.7, sp = 2.5 + 2 * Math.sin((y - 4) / 19 * 2.1), i = Math.round(x / sp); if (Math.abs(i) > 2) continue;
+      const f = x / sp - i, left = 23 - i * i * .9 - Math.abs(i) * .4 - y; if (left < 0 || left < 2.6 && Math.abs(f + i * .06) > .3) continue;
+      a.q.set(px, py, left < 1.6 ? '5a4020' : f > .5 - .9 / (sp * a.k) && i < 2 ? tone(c, -2.4) : tone(c, (f < -.12 ? 1 : f > .2 ? -.9 : 0) - (i > 0 ? .4 : 0)));
+    }
+    return a.p([7, 1, 17, 1, 18, 6, 6, 6], '8a8a34').l(12, 0, 12, 2, '6a6a2a', 3);
+  },
   plantain: (a, c) => { a.l(3, 4, 19, 4, '7a6a3a', 3); for (const [x, l] of [[4, 12], [9, 15], [14, 16], [19, 13]]) a.b(x, 5, 1.5, l, 2.6, x % 2 ? c : tone(c, -.5), 'b', .3).l(x - 1, 8, x - 1, 6 + l * .7, tone(c, 1.3)).d(x - .6, 4 + l, '3a3020', 2); return a; },
   papaya: (a, c) => { a.b(5, 4, .85, 19, 6, '9ab83a', 'd').b(8, 3, .85, 18, 5.6, c, 'd'); if (a.k < 1) return a.b(8, 3, .85, 18, 5.6, 'c8c03a', 'd').b(9, 5, .85, 14, 3, 'f0a83a', 'o').l(6, 4, 4, 1, GR, 2); a.b(10, 7, .85, 11, 2.6, 'ffc8a0', 'o'); return dots(a, [12, 9, 14, 11, 13, 12, 16, 13, 15, 14, 17, 15], '2a2a20', 1.5).l(6, 4, 4, 1, GR, 2); },
   roselle: (a, c) => { for (const g of [-2.5, -2, UP, -1.14, -.64]) a.b(12, 18, g, 14, 3, tone(c, Math.abs(g - UP) < .1 ? .6 : 0), 'l', (g - UP) * -.35); return a.e(12, 18, 5, 4, c).l(12, 21, 12, 23, '7a9a3a', 2).b(12, 21, 2.7, 5, 1.4, GR).b(12, 21, .4, 5, 1.4, GR); },

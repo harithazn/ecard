@@ -27,13 +27,33 @@ function cragArt(k, c, v) {
   for (let i = 0; i < 2 + v % 2; i++) crack(p, c, 9 + R() * 22 | 0, 12 + R() * 10 | 0, v * 9 + i, 5 + R() * 6 | 0); return p;
 }
 // ---- tilled soil: one soft patch of turned earth, however many squares it covers. mask: up 1, right 2, down 4, left 8, then the four corners
+// Drawn 3 pixels larger all round: the earth thins out and crumbles over the ground beside it, with no hard rim.
 function soilSprite(wet, mask, v) {
   return spr('soil' + wet + '/' + mask + '/' + v, () => {
-    const p = new Px(16, 16), c = wet ? '74462a' : 'b0733f', up = mask & 1, rt = mask & 2, dn = mask & 4, lf = mask & 8, R = mulberry(v * 31 + 7), cut = (a, b) => a + b < 4 && a * b < 2;
-    const gone = (x, y) => x < 0 && !lf || x > 15 && !rt || y < 0 && !up || y > 15 && !dn || !up && !lf && cut(x, y) || !up && !rt && cut(15 - x, y) || !dn && !lf && cut(x, 15 - y) || !dn && !rt && cut(15 - x, 15 - y) || up && rt && !(mask & 16) && x > 15 && y < 0 || dn && rt && !(mask & 32) && x > 15 && y > 15 || dn && lf && !(mask & 64) && x < 0 && y > 15 || up && lf && !(mask & 128) && x < 0 && y < 0;
-    for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) { if (gone(x, y)) continue; const n = hash2(x + v * 17, y, 4); let t = n > .93 ? .5 : n < .06 ? -.5 : 0; if ([[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]].some(([a, b]) => gone(x + a, y + b))) t = gone(x, y + 1) ? -1.2 : -1.9; else if (gone(x, y - 2)) t = -.9; else if (gone(x, y + 2)) t = .8; p.set(x, y, tone(c, t)); }
-    for (let i = 0; i < 5; i++) { const x = 2 + (i * 5 + R() * 3) % 11 | 0, y = 3 + i * 2.3 + R() | 0; if (i % 2) p.set(x, y, tone(c, 1)).set(x + 1, y, tone(c, .8)).set(x + 1, y + 1, tone(c, -1)).set(x, y + 1, tone(c, -.6)); else p.rect(x, y, 2, 1, tone(c, -.9)).set(x + 2, y - 1, tone(c, -.7)); }
-    return p.canvas();
+    const cv2 = document.createElement('canvas'); cv2.width = cv2.height = 22; const g2 = cv2.getContext('2d'), c = wet ? '6e4226' : 'a0642f', up = mask & 1, rt = mask & 2, dn = mask & 4, lf = mask & 8, R = mulberry(v * 31 + 7), OUT = 1.6, RAD = 7.5;
+    // an edge wanders in and out, but always comes back to the same place at the corners of the square so that neighbours meet
+    const wob = (t, k) => Math.sin(clamp(t, 0, 16) / 16 * Math.PI) * (Math.sin(t * .9 + v * 2.1 + k * 1.7) * 1.3 + (hash2(t / 2 | 0, v + k * 7, 6) - .5) * 2.4);
+    const depth = (x, y) => { // how far inside the patch a pixel lies
+      let d = 9; const X = x + .5, Y = y + .5, L = X + OUT + wob(Y, 1), Q = 16 - X + OUT + wob(Y, 2), U = Y + OUT + wob(X, 3), D = 16 - Y + OUT + wob(X, 4);
+      const round = (a, b) => a < RAD && b < RAD ? RAD - Math.hypot(RAD - a, RAD - b) : Math.min(a, b);
+      if (!lf) d = Math.min(d, L); if (!rt) d = Math.min(d, Q); if (!up) d = Math.min(d, U); if (!dn) d = Math.min(d, D);
+      if (!lf && !up) d = Math.min(d, round(L, U)); if (!rt && !up) d = Math.min(d, round(Q, U)); if (!lf && !dn) d = Math.min(d, round(L, D)); if (!rt && !dn) d = Math.min(d, round(Q, D));
+      for (const [a, b, m, X0, Y0] of [[up, rt, 16, 16, 0], [dn, rt, 32, 16, 16], [dn, lf, 64, 0, 16], [up, lf, 128, 0, 0]]) if (a && b && !(mask & m)) d = Math.min(d, Math.hypot(X - X0, Y - Y0) + OUT);
+      return d;
+    };
+    const dot = (x, y, col, a) => { g2.globalAlpha = a; g2.fillStyle = '#' + hx(col).toString(16).padStart(6, '0'); g2.fillRect(x + 3, y + 3, 1, 1); };
+    for (let y = -3; y < 19; y++) for (let x = -3; x < 19; x++) {
+      if (x < 0 && lf || x > 15 && rt || y < 0 && up || y > 15 && dn) continue; // the next square paints there itself
+      const d = depth(x, y), n = hash2(x + 40 + v * 17, y + 40, 4); if (d <= -.4) continue; let t = n > .92 ? .6 : n < .08 ? -.6 : 0;
+      if (d < .5) { if (n > .72) dot(x, y, tone(c, -.3), .55); continue; } // loose crumbs
+      if (d < 1.5) { dot(x, y, tone(c, .3), n > .55 ? .62 : .3); continue; }
+      if (d < 2.6) { dot(x, y, tone(c, .2 + t), n > .3 ? .82 : .58); continue; }
+      if (d < 4 && !up && y < 6) t -= .7; else if (d < 4 && !dn && y > 10) t += .6; // the bed lies a little lower than the ground
+      dot(x, y, tone(c, t), 1);
+    }
+    const clod = (x, y, t) => { if (depth(x, y) > 3) dot(x, y, tone(c, t), 1); };
+    for (let i = 0; i < 5; i++) { const x = 2 + (i * 5 + R() * 3) % 11 | 0, y = 3 + i * 2.3 + R() | 0; if (i % 2) { clod(x, y, 1); clod(x + 1, y, .8); clod(x + 1, y + 1, -1); clod(x, y + 1, -.6); } else { clod(x, y, -.9); clod(x + 1, y, -.9); clod(x + 2, y - 1, -.7); } }
+    return cv2;
   });
 }
 const soilMask = (So, x, y) => [[0, -1], [1, 0], [0, 1], [-1, 0], [1, -1], [1, 1], [-1, 1], [-1, -1]].reduce((m, [a, b], i) => m | (So[K(x + a, y + b)] ? 1 << i : 0), 0);
