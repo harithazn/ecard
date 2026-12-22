@@ -3,7 +3,7 @@ let cv, cx2, VW = 480, VH = 270, ZOOM = 3, DPR = 1, camX = 0, camY = 0, clock = 
 const mouse = { on: 0, aim: 0, sx: 0, sy: 0, wx: 0, wy: 0 };
 const mk = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, w | 0); c.height = Math.max(1, h | 0); return c; };
 function resize() {
-  DPR = window.devicePixelRatio || 1; const w = innerWidth * DPR, h = innerHeight * DPR, port = h > w; ZOOM = clamp(Math.round(Math.min(w / (port ? 230 : 400), h / (port ? 400 : 250))) + OPT.zoom, 1, 12);
+  DPR = window.devicePixelRatio || 1; if (!measureView()) return; const w = VIEW.w * DPR, h = VIEW.h * DPR, port = h > w; ZOOM = clamp(Math.round(Math.min(w / (port ? 230 : 400), h / (port ? 400 : 250))) + OPT.zoom, 1, 12);
   VW = Math.ceil(w / ZOOM); VH = Math.ceil(h / ZOOM); cv.width = VW; cv.height = VH; cv.style.width = VW * ZOOM / DPR + 'px'; cv.style.height = VH * ZOOM / DPR + 'px'; cx2 = cv.getContext('2d', { alpha: false }); cx2.imageSmoothingEnabled = false;
   lightCv = mk(Math.ceil(VW / 2), Math.ceil(VH / 2)); lcx = lightCv.getContext('2d'); camSnap = 1;
 }

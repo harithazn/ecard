@@ -1,0 +1,10 @@
+{
+  "name": "Kitchen Garden",
+  "about": "Three more vegetables from Grandmother's back door.",
+  "crops": [
+    { "name": "Curry Leaf Bush", "days": 7, "regrow": 2, "price": 34, "seedPrice": 60, "seasons": "BSMH", "looksLike": "kangkung", "about": "One leaf, and the whole street knows what is for dinner." },
+    { "name": "Snake Bean", "days": 8, "regrow": 3, "price": 48, "seedPrice": 70, "seasons": "BS", "looksLike": "okra", "about": "Longer than the cook." },
+    { "name": "Blue Ginger", "days": 9, "regrow": 0, "price": 120, "seedPrice": 65, "seasons": "MH", "looksLike": "ginger", "about": "Not blue. Everybody asks." }
+  ],
+  "letters": ["Somebody has left a bundle of curry leaves on your step, with no note. You can smell who it was."]
+}

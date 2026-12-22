@@ -11,10 +11,10 @@ Grades: **Satisfactory**, **Partly**, **Deficient**, **Not built**.
 | 3 | Emotional attachment | Partly | 100 people with their own tastes, scenes at 4 and 8 hearts, and a personal favour. 47 adults can be courted, each with a married life of their own. | Whether the writing moves anybody needs people. |
 | 4 | Freedom | Satisfactory | Daily tasks are never forced. Friendship no longer fades when ignored. Tales can be declined. | None. |
 | 5 | Pacing and variety | Partly | One simulated real year at three island days a day: 73% quiet days, longest calm 7 days, 17 to 24 new things every month, mystery ends on real day 354 (seed 1; seeds 2 and 3 also pass). | A simulated schedule is not a felt one. Needs people. |
-| 6 | Complexity and access | Partly | Smart tool choice, help page, hints in the journal. All 70 screens fit on desktop, tablet, phone and sideways phone with 44 px buttons. | Fixed: "five" read as "Ave", and capital B read as G. Screen reader use of the canvas world is not supported. |
+| 6 | Complexity and access | Partly | Smart tool choice, help page, hints in the journal. All 74 screens fit on desktop, tablet and phone with 44 px buttons. Phones and tablets always play wide, even held upright. | Fixed: "five" read as "Ave", and capital B read as G. Screen reader use of the canvas world is not supported. |
 | 7 | World identity | Satisfactory | Own art, own music, tropical crops, people and festivals. | Artistic judgement is the owner's. |
-| 8 | Long-term play | Partly | 48 mystery parts, 100 city years, 211 tales, 365 tide doors. | The oil rig is **not built**. |
-| 9 | Progression | Satisfactory | Day 7 money is 1,771 for a casual player and 6,603 for a near perfect one (`economy-model.js`). | Recheck after the oil rig. |
+| 8 | Long-term play | Partly | 48 mystery parts, 100 city years, 211 tales, 365 tide doors. | The oil rig is built: nine jobs, three kinds of agreement, a drill to work by ear (`oil-check.js`). |
+| 9 | Progression | Satisfactory | Day 7 money is 1,771 for a casual player and 6,603 for a near perfect one (`economy-model.js`). | Rechecked after the oil rig: unchanged. A well run with care earns about 490 to 810 coins a day before the platform. |
 | 10 | Reliability | Partly | Two island years: 174 KB save, about 80 MB of memory, mornings under 20 ms. Frame work under 3 ms on every map in software drawing. No network requests. | Fixed: a damaged save now comes back as the day before. Real phones and Safari are untested. |
 | 11 | Relationships | Satisfactory | `hearts-check.js`: all 100 taste profiles differ, and all 47 courtships can be finished and saved. | See below. |
 | 12 | Audio | Partly | Every sound is measured (`AUDIO-REGISTER.md`). | Nobody has listened. Waiting for the owner. |

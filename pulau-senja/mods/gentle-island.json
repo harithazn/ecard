@@ -1,0 +1,5 @@
+{
+  "name": "Gentle Island",
+  "about": "For younger players: longer days, lighter work, faster feet.",
+  "rules": { "energyMult": 0.6, "dayLength": 1.4, "moveSpeed": 1.15 }
+}

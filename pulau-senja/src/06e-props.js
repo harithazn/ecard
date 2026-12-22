@@ -37,7 +37,7 @@ const PROPS = { // each: sprite(v) → Px with its feet on the bottom row
 const FLOATY = new Set(['post', 'buoy', 'searock', 'lily', 'lotus', 'duck']);
 const propSpr = (k, v) => spr('prop' + k + v, () => { const s = PROPS[k](v); return s.canvas ? s.canvas() : s; });
 function dressMap(m) {
-  m.props = []; m.balls = []; if (m.indoor || m.dun || m.id === 'greenhouse') return m; const R = mulberry(m.seed + 7), sea = ['beach', 'bandar', 'coral', 'ember', 'stilt'].includes(m.id), LAND = [G.GRASS, G.JUNGLE], taken = new Set();
+  m.props = []; m.balls = []; if (m.indoor || m.dun || m.id === 'greenhouse' || m.id === 'rig') return m; const R = mulberry(m.seed + 7), sea = ['beach', 'bandar', 'coral', 'ember', 'stilt'].includes(m.id), LAND = [G.GRASS, G.JUNGLE], taken = new Set();
   for (const l of m.lights) taken.add(K(...l)); if (m.id === 'farm') for (let y = 8; y < 21; y++) for (let x = 7; x < 34; x++) taken.add(K(x, y));
   const ok = (x, y, ts = LAND) => ts.includes(m.at(x, y)) && !m.solidSet.has(K(x, y)) && !taken.has(K(x, y)) && !m.exits.some(e => x >= e.x - 3 && x <= e.x + e.w + 2 && y >= e.y - 3 && y <= e.y + e.h + 2) && !m.blds.some(b => b.door !== undefined && Math.abs(x - b.x - b.door) < 2 && y > b.y && y < b.y + 4);
   const add = (k, x, y, o = {}) => { const w = o.w || 1; for (let i = 0; i < w; i++) { taken.add(K(x + i, y)); if (o.solid !== 0) m.solidSet.add(K(x + i, y)); } m.props.push({ k, x: (x + w / 2) * T, y: (y + 1) * T - 1, tx: x, ty: y, v: o.v !== undefined ? o.v : R() * 12 | 0, flat: o.flat }); };

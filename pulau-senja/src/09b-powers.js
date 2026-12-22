@@ -150,6 +150,7 @@ function dawnWork(was) { // runs once each morning, after the crops have grown
 function addBuff(it, t) { const k = it.buff.slice(0, 3), v = +it.buff.slice(3), val = { spd: v * 4, atk: v * 5, def: v * 3, nrg: v }[k] || v; S.buffs = S.buffs.filter(b => b.k !== k); S.buffs.push({ k, v: val, t, id: it.id }); dirtyEff(); }
 // ---- inventions you hold
 function useGadget(it) {
+  const wet = DV.some(([a, b]) => MAP.at(tileP()[0] + a, tileP()[1] + b) === G.WATER); if (it.id === 'outboard_motor') { useMotor(wet); return; } if (it.id === 'diving_hood') { useHood(wet); return; } if (it.id === 'export_seal') { useSeal(); return; }
   const [tx, ty] = target(), k = K(tx, ty), s = soil()[k], o = objs()[k], [dx, dy] = DV[P.dir];
   switch (it.id) {
     case 'grafting_knife': {

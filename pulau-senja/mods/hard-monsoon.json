@@ -1,0 +1,5 @@
+{
+  "name": "Hard Monsoon",
+  "about": "For farmers who find the island too kind: tiring work and lower prices.",
+  "rules": { "energyMult": 1.35, "sellMult": 0.8 }
+}

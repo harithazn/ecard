@@ -138,7 +138,7 @@ Written by `tools/purpose-audit.js`. Each functional item, what it does for the 
 | Aquarium | Keep one ordinary fish and it raises more of its kind. | aquarium |
 | Wall Shrine | Offer a flower each day for a luckier one. | wall_shrine |
 
-## Inventions (14)
+## Inventions (17)
 
 | Item | What it does | Power |
 |---|---|---|
@@ -156,6 +156,9 @@ Written by `tools/purpose-audit.js`. Each functional item, what it does for the 
 | Wayang Decoy | A shadow puppet. For twelve seconds every foe goes after it and forgets you. | wayang_decoy |
 | Hornbill Whistle | A hornbill flies out and brings back the nearest wild plant, however far. Three times a day. | hornbill_whistle |
 | Yesterday Glass | Turn it, and it is four hours ago. You keep everything you did. Works once a week, for one Storm Cell. | yesterday_glass |
+| Outboard Motor | Hang it on any boat, at any water, in any weather, and go to any dock you know. Drinks one Fuel Drum a trip. | outboard_motor |
+| Diving Hood | Walk on the sea bed for an hour, once a day, and bring up what lies there. Every coast keeps something different. | diving_hood |
+| Export Seal | Seals tonight's shipping crate for a far port, where nobody has too much of anything. Your goods cannot crowd their own price. | export_seal |
 
 ## Machines (38)
 
@@ -200,7 +203,7 @@ Written by `tools/purpose-audit.js`. Each functional item, what it does for the 
 | Cabinet Bench | Makes furniture for a fraction of the shop price. | its own recipes |
 | Packing Table | Combines finished goods into gift sets for the export boat. | its own recipes |
 
-## Placed and single-use (37)
+## Placed and single-use (38)
 
 | Item | What it does | Power |
 |---|---|---|
@@ -211,6 +214,7 @@ Written by `tools/purpose-audit.js`. Each functional item, what it does for the 
 | Garden Gate | You can walk through it. Buffalo cannot. | deco |
 | Garden Path | Walk a little faster. Use stone, clay or a cowrie on it to change its look. | path |
 | Crystal Path | Hums underfoot. You walk a quarter faster, and it glows at night. | path |
+| Asphalt Road | No weed, stone or seedling will ever settle within two tiles of it. | path |
 | Campfire | Cook anywhere outdoors. | kitchen |
 | Mini Shipping Box | A second place to sell overnight. | ship |
 | Storage Chest | Holds 36 stacks. | chest |

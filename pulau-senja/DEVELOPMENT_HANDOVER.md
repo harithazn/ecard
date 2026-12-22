@@ -10,12 +10,14 @@ Read this first when picking the work up again. Update it at every checkpoint.
 ## Commands (Node 22; the checks also need Playwright with Chromium)
 | Command | What it does | Last result |
 |---|---|---|
-| `node build.js` | builds `dist/index.html` and `dist/sound-room.html` | OK |
+| `node build.js` | builds `dist/index.html`, `dist/sound-room.html` and `dist/banana-creek.zip` | OK |
 | `node tools/play-check.js [desktop\|phone]` | first days with real input | PASS on both |
 | `node tools/hearts-check.js` | all relationships | PASS |
 | `node tools/strain-check.js` | speed, memory, saves, reachable doors | PASS |
 | `node tools/obtain-check.js` | every item has a source | PASS |
 | `node tools/tales-check.js parts`, `year 1`, `year 2`, `year 3` | every tale, and a simulated year | PASS |
+| `node tools/oil-check.js` | builds and runs the well under all three pacts | PASS |
+| `node tools/turn-check.js` | upright phone plays sideways: stick, taps, sliders, scrolling | PASS |
 | `node tools/purpose-audit.js`, `powers-play-test.js` | every item has a use, and it works | PASS, 91 of 91 |
 | `node tools/chain-audit.js`, `economy-model.js` | recipes and money | PASS |
 | `node tools/audio-check.js` (over a minute), `audio-play-test.js` | sound measurements | see `docs/AUDIO-REGISTER.md`; 28 of 28 |
@@ -37,13 +39,15 @@ Run heavy checks two or three at a time. More than that can cause false failures
 - No em dashes in game text, buttons at least 44 px, everything usable by keyboard.
 - No pull request, publishing or paid services unless the owner asks.
 
-## Not done, in order
-1. Oil rig, onshore then offshore. It opens through the mystery: flags `surveyed`, `oil_permit`, `oil_sea`, and the choice `pact_green`, `pact_shared` or `pact_bold` must change its terms. Crude leads to fuel, plastic, asphalt and wax, which feed machines, Heavy Works and New Senja.
-2. Example mods in `mods/` (the folder is empty), README, zip step in `build.js`.
-3. Full check on all screen sizes, offline, then delivery.
+## Built last
+- The well and the Cahaya Platform: words and steps `07i-oil.js`, rules `08d-oil.js`, map and art `06f-rig.js`, screens `14b-oil-screens.js`, goods `03g-oil-goods.js`. State is `S.oil`. The three pacts change speed, share, wear and price.
+- Touch screens are always wide. `01b-view.js` measures the window and turns the page when the phone is upright. Never read `innerWidth` or `clientX` elsewhere: use `VIEW` and `viewXY`. In the style sheet use `--vw`, `--vh`, `--sl` and so on, and `@layout short|slim|slimtall|mid|tallwide{}` instead of size media queries.
+- Example mods, `README.txt`, and the zip.
 
-**Next task:** write `src/07i-oil-rig.js` (data and rules), then its map art and screen.
+## Not done
+Nothing on the original plan is open. **Next:** what the owner and family report after playing, and the owner's verdict on the sound.
 
 ## Known gaps
+- `play-check.js phone` failed once while other checks were running, and the failing step was not captured. It then passed 13 times in a row, busy machine included. Keep the output if it happens again.
 - No human play-test. Real phones and Safari untested.
 - Balance after day 28 is modelled only.

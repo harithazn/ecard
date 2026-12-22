@@ -1,0 +1,58 @@
+BANANA CREEK
+A tropical farming game. One file, no internet, no accounts.
+
+HOW TO START
+Computer (Windows, Mac, Linux)
+  1. Unzip the folder first. Do not play from inside the zip.
+  2. Double-click "Banana Creek.html". It opens in your browser.
+     Chrome, Edge, Firefox and Safari should all work.
+Android phone or tablet
+  1. Copy the zip to the phone and unzip it with the Files app.
+  2. Tap "Banana Creek.html" and choose Chrome.
+iPhone or iPad
+  Apple's Files app only shows a preview of a page like this, and the
+  preview may not run the game or keep your save. Play on a computer or an
+  Android phone if you can. If you know how to put the file on a private
+  web page, Safari can open it from there.
+
+The game is always played wide. If your phone is upright, or its screen
+rotation is locked, just turn the phone on its side.
+
+CONTROLS
+                 Computer                     Phone
+Walk             W A S D or arrow keys        stick on the left
+Do things        Space or click               red button on the right
+Choose a tool    1 to 0, wheel, Q and R       tap it in the bar
+Menu             E or Escape                  Menu button, top right
+Fishing          hold to reel, let go when the fish runs
+
+SAVES
+Sleeping saves the game. Saves live in the browser, on that one device.
+Clearing browser data erases them, and so can moving the game file.
+To keep a copy or move to another device: Menu, Options, and copy the save
+code. On the other device choose "Load a save code" on the first screen.
+There are three places, so three people can share one device.
+
+CHEATS
+Menu, Cheats. Free shopping, no tiredness, travel anywhere, any item, and
+more. They change only the farm you are playing. Nobody will judge you.
+
+MODS
+Menu, Cheats, then "Add a mod file". Three examples are in "mods":
+  gentle-island.json    longer days and lighter work, good for children
+  hard-monsoon.json     tiring work and lower prices
+  kitchen-garden.json   three new crops
+Open one in a text editor to see how it is made. You can change:
+  rules    energyMult, dayLength, growSpeed, moveSpeed, sellMult (1 = normal)
+  crops    name, days, regrow, price, seedPrice, seasons, looksLike, about
+           (seasons: B Bloom, S Sun, M Monsoon, H Harvest)
+  items    name, category, price, energy, looksLike, about
+  letters  lines for quiet mornings
+Only add mods from people you trust.
+
+SOUND ROOM
+"extras/Sound Room.html" plays every sound and tune by itself.
+
+LETTERING
+The game uses the font Pixelify Sans under the SIL Open Font License.
+The licence is in "extras/Font Licence.txt".
