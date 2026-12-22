@@ -3,6 +3,7 @@
 item('Storm Cell', 'material', 600, ['stormcell', '9ff', '46c'], 'A little weather, caught and corked. Strange machines run on it.', { src: 'A Storm Mast on a stormy night, or a Parts Bench' });
 addChain('parts_bench', 'storm_cell', [['copper_wire', 4], ['jelly_tentacle', 3], ['silver_bar', 1], ['river_quartz', 1]], 1, 10);
 rows(`
+Tool Table|d_table|c08a4a|8a94a4|wood*20,stone*10|foraging:0|device|Lay a tool on it with the right bars and it is better a few days later. You need the lesson for that metal from Mei Lin.
 Storm Mast|d_mast|a8b4c0|ffd84a|copper_wire*4,iron_bar*4,bamboo_board*3|mining:6|device|Lightning strikes it on stormy nights, and sometimes in plain rain, and leaves a Storm Cell. Only one mast is struck a night.
 Tempo Coil|d_coil|d89040|9ff|copper_wire*8,gold_bar*2,gear*4|mining:9|device|Feed it a Storm Cell and every machine within four tiles finishes at once.
 Cloud Jar|d_jar|cfeaff|5a8ac0|glass_pane*4,paper*4,slime_jelly*6|farming:7|device|Leave it out in the rain and it fills with three clouds. Open one on a dry day to water the whole field.

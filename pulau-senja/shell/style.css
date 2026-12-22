@@ -111,3 +111,9 @@ textarea,input[type=text],input[type=search]{width:100%;min-height:44px;padding:
 .win.spill{width:min(640px,100%)}.spill .gotrow{display:flex;gap:14px;align-items:center;margin-bottom:12px}.spill .gotrow h3,.spill .gotrow p{margin:0}
 @layout short{.catch .prize{width:150px;height:118px}.catch .prize img{width:100px!important;height:100px!important}.catch h3{font-size:22px}}
 body:has(#deco) #toasts{top:calc(78px + var(--st))}@layout slim{body:has(#deco) #toasts{top:calc(170px + var(--st))}}
+
+/* --- rebuilding the village --- */
+.siteshow{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:end;justify-items:center;background:linear-gradient(#a8dcec,#dff2d8 72%,#8cc152 72%,#6fae3e);border:2px solid var(--line);border-radius:4px;padding:10px 8px 6px;margin-bottom:10px}.siteshow img{width:200px;max-width:100%;height:auto}.siteshow i{align-self:center;color:var(--dark);font-size:16px}.site .stock .bar{max-width:260px;margin:5px 0 2px}.site .full,.shop .full{opacity:.72}
+.town .stock article{grid-template-columns:92px 1fr auto}.town .sitepic{width:88px;height:auto;max-height:96px;object-fit:contain;object-position:bottom}.town .buy{flex-direction:column;align-items:flex-end;gap:2px}
+@layout short{.siteshow img{width:116px}}@layout slim{.siteshow img{width:124px}}
+@layout slim{.town .stock article{grid-template-columns:70px 1fr}.town .sitepic{width:66px}.town .buy{flex-direction:row}}

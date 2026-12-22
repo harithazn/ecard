@@ -96,6 +96,7 @@ let atCounter = null;
 function useDoor(b) {
   if (b.act === 'album') { openHome(); return; }
   if (b.k === 'folk') { sfx('ui'); toast(b.look, null); return; } if (b.k === 'fit') { if (!b.act) { sfx('ui'); toast(b.look, null); return; } atCounter = MAP.keeper && npcs.some(n => n.id === MAP.keeper) ? MAP.keeper : null; buildingAct(b.act); if (!uiOpen) atCounter = null; return; }
+  if (!MAP.room && ruined(b.k)) { openSite(b.k); return; }
   if (MAP.room || !planOf(b, MAP.id)) { buildingAct(b.act); return; } const home = /^home\d?$/.test(b.act), hr = S.time / 60, [o, c] = shopHours(b.act);
   if (home && !homeOpen()) { toast('The lamps are out. Everybody is asleep.', null); sfx('no'); return; } if (SHOPHOURS.includes(b.act) && (hr < o || hr >= c)) { buildingAct(b.act); return; }
   const id = roomId(b); sfx(DOORSND[b.act] || 'door'); fade(() => { delete MAPS[id]; const m = getMap(id); enterMap(id, ...m.door, 3); });

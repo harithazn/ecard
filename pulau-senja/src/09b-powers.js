@@ -110,11 +110,12 @@ function useFurniture(o) {
 }
 function tidyInto(o) { let n = 0; S.inv.forEach((s, i) => { if (s && o.inv.some(q => q && q.id === s.id)) { const left = addTo(o.inv, s.id, s.n, s.q || 0); n += s.n - left; if (left) s.n = left; else S.inv[i] = null; } }); hudDirty = 1; if (n) { sfx('place_soft'); toast(`${n} things put where they belong.`, o.id); } return n; }
 // ---- inventions you place
-const DEVACT = { storm_mast: 'Check', tempo_coil: 'Charge', cloud_jar: 'Open', season_dome: 'Warm', twin_gate: 'Step through', crab_porter: 'Pay', monkey_foreman: 'Pay', golem_farmhand: 'Wind up' };
+const DEVACT = { tool_table: 'Work', storm_mast: 'Check', tempo_coil: 'Charge', cloud_jar: 'Open', season_dome: 'Warm', twin_gate: 'Step through', crab_porter: 'Pay', monkey_foreman: 'Pay', golem_farmhand: 'Wind up' };
 const gatesAt = () => { const L = []; for (const m in S.maps) for (const k in S.maps[m].objs) if (S.maps[m].objs[k].id === 'twin_gate') L.push([m, ...unK(k)]); return L; };
 const feedDevice = (o, id, days, what) => { if (countInv(id) < 1) { toast(`${ITEMS[o.id].n} has ${o.fuel || 0} days left. It wants ${what}.`, o.id); return; } takeFrom(S.inv, id, 1); o.fuel = Math.min(60, (o.fuel || 0) + days); sfx('load'); hudDirty = 1; toast(`${ITEMS[o.id].n}: ${o.fuel} days.`, o.id); };
 function useDevice(o, x, y) {
   switch (o.id) {
+    case 'tool_table': openToolTable(o); return;
     case 'storm_mast': if (o.job) { give('storm_cell', o.job.n); delete o.job; sfx('ready'); } else toast('Quiet. It is waiting for bad weather.', o.id); return;
     case 'tempo_coil': { const busy = near4(objs(), x, y, 4).map(([, q]) => q).filter(q => q.job && q.id !== 'planter' && abs() < q.job.end); if (!busy.length) { toast('No machine is working within four tiles.', o.id); return; } if (countInv('storm_cell') < 1) { toast('It needs a Storm Cell.', 'storm_cell'); return; } takeFrom(S.inv, 'storm_cell', 1); for (const q of busy) q.job.end = abs(); shake = 6; sfx('thunder'); fx.burst(x * T + 8, y * T, ['#9ff', '#fff'], 40, 3); hudDirty = 1; return; }
     case 'cloud_jar': if (!o.full) { toast('Empty. Leave it out in the rain.', o.id); return; } o.full--; for (const s of Object.values(soil())) s.w = 1; sfx('water'); fx.burst(x * T + 8, y * T - 8, ['#cfe8ff', '#8ac0ff', '#fff'], 50, 3.4); toast(`The whole field is watered. ${o.full} left in the jar.`, o.id); return;

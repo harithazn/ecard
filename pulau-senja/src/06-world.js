@@ -157,6 +157,7 @@ const GCOL = { Bloom: { grass: '44a81c', jungle: '1f8a30' }, Sun: { grass: '6cb4
 };
 // ---------- buildings ----------
 function houseSprite(o) {
+  if (ruined(o.k)) return ruinSprite(o, sitePhase(o.k));
   if (o.k === 'fit') return pieceSprite(o.pk, o.o); if (o.k === 'folk') return personSprite(o.id, o.lk, 0, 0); if (o.k === 'bed') return pieceSprite('bigbed', { v: S.houseLv, a: ['a8622e', '9a5228', '8a4426', '7a3a2a', 'b87a30'][S.houseLv], b: ['4a8f9a', '3a6ab0', 'c8483a', '7a4aa0', 'd8942a'][S.houseLv] }); if (o.k === 'kitchen') return pieceSprite('range', { a: ['a8622e', '9a5228', '8a4426', '7a3a2a', 'b87a30'][S.houseLv] }); if (o.k === 'calendar' || o.k === 'album') return pieceSprite(o.k);
   const wide = worldSprite(o); if (wide) return wide;
   return spr('bld' + o.k + o.x + (o.k === 'glass' ? S.flags.greenhouse : '') + (o.k === 'lighthouse' ? restoreCount() : '') + (o.k === 'home' ? S.houseLv : ''), () => {

@@ -10,6 +10,7 @@ Object.assign(ICON, {
 });
 Object.assign(PLACED, {
   gate(p, a, b) { p.rect(0, 7, 2, 15, b).rect(14, 7, 2, 15, b).rect(2, 10, 12, 2, a).rect(2, 17, 12, 2, a); for (let i = 3; i < 13; i += 3) p.rect(i, 8, 2, 12, tone(a, 1)); p.set(11, 14, 'fc4').set(12, 14, 'fc4'); },
+  d_table(p, a, b) { p.rect(1, 13, 3, 9, '7a4a24').rect(12, 13, 3, 9, '7a4a24').rect(3, 18, 10, 2, '8a5a2c'); p.box(0, 10, 16, 4, a); for (let i = 2; i < 15; i += 4) p.set(i, 12, tone(a, -1.6)); p.rect(1, 6, 4, 4, tone(b, -.6)).rect(0, 5, 6, 2, b).set(1, 5, 'e8f0f8'); p.line(9, 9, 13, 5, 'a86a30', 2).rect(12, 3, 3, 4, b).set(12, 3, 'e8f0f8'); p.rect(6, 15, 4, 3, 'c8583a').rect(6, 15, 4, 1, 'e87a50'); },
   d_mast(p, a, b) { p.rect(3, 19, 10, 3, '765').rect(5, 17, 6, 2, '876').rect(7, 3, 2, 14, a).line(3, 9, 12, 9, a).line(4, 13, 11, 13, a).ell(7.5, 2, 2, 2, b).set(3, 8, b).set(12, 8, b); },
   d_coil(p, a, b) { p.box(2, 17, 12, 5, '654').rect(6, 6, 4, 11, '432'); for (let i = 0; i < 5; i++) p.ell(7.5, 7.5 + i * 2, 4.6, 1.2, i % 2 ? tone(a, -1) : a); p.ell(7.5, 4, 3.4, 3.2, b).set(6, 3, 'fff'); },
   d_jar(p, a, b) { p.ell(7.5, 14, 6.6, 7.6, a).ell(7.5, 16, 5, 4.4, b).rect(4, 5, 8, 3, 'a86').ell(5, 15, 2.6, 2, 'fff').ell(9, 14, 3, 2.4, 'fff').set(3, 11, 'fff').set(3, 12, 'fff'); },
