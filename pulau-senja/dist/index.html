@@ -5191,7 +5191,7 @@ function doHoe(it, tiles) {
 function doCan(it, tiles) {
   const [fx0, fy0] = tiles[0]; if (MAP.at(fx0, fy0) === G.WATER || (MAP.blds.some(b => b.k === 'statue' && dist(fx0, fy0, b.x + 1, b.y) < 3))) { S.water = canMax(it.tier); sfx('splash'); toast('Watering can filled.', it.id); hudDirty = 1; return 1; }
   if (S.water <= 0 && !S.cheat.energy) { toast('The can is empty. Fill it at any water.', it.id); sfx('no'); return 0; }
-  let n = 0; for (const [x, y] of tiles) { fx.water(x * T + 8, y * T + 8); const s = soil()[K(x, y)]; if (s && !s.w && S.water > 0) { s.w = 1; S.water--; n++; } } sfx('water'); useEnergy(shade() * toolCost('can', it.tier, 'farming') * (1 + tiles.length * .05)); hudDirty = 1; return 1;
+  let n = 0; for (const [x, y] of tiles) { fx.water(x * T + 8, y * T + 8); const s = soil()[K(x, y)]; if (s && !s.w && (S.water > 0 || S.cheat.energy)) { s.w = 1; if (!S.cheat.energy) S.water--; n++; } } sfx('water'); useEnergy(shade() * toolCost('can', it.tier, 'farming') * (1 + tiles.length * .05)); hudDirty = 1; return 1;
 }
 const shade = () => ef('shade') && outdoor() && S.weather === 'sun' && S.time < 1080 ? .67 : 1;
 const canMax = t => [40, 55, 75, 95, 120, 160, 240, 400, 900, 2500, 99999][t];
