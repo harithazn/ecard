@@ -2,7 +2,7 @@
 let S = null;
 const DIFF = { easy: { n: 'Relaxed', hp: .7, dmg: .55, sell: 1.1, en: .7, d: 'Work tires you less, monsters are gentler, goods sell for a little more.' }, normal: { n: 'Classic', hp: 1, dmg: 1, sell: 1, en: 1, d: 'The way the island was meant to be.' }, hard: { n: 'Seasoned', hp: 1.35, dmg: 1.4, sell: .92, en: 1.2, d: 'Tougher monsters, tired arms and thinner profits. For people who plan.' } };
 const memStore = {}; // fallback when the browser blocks storage for local files
-const OPT = Object.assign({ smart: 1, zoom: 0, dayLen: 1, stick: 1, flash: 1, seenHelp: 0 }, JSON.parse(lsGet('senja_opts') || '{}'));
+const OPT = Object.assign({ smart: 1, zoom: 0, dayLen: 1, stick: 1, flash: 1, scenes: 1, fxFull: 1, seenHelp: 0 }, JSON.parse(lsGet('senja_opts') || '{}'));
 const saveOpts = () => lsSet('senja_opts', JSON.stringify(OPT));
 function lsGet(k) { try { const v = localStorage.getItem(k); return v === null ? (memStoreGet(k)) : v; } catch (e) { return memStoreGet(k); } }
 function memStoreGet(k) { return memStore[k] || null; }
