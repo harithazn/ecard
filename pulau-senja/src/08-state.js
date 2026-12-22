@@ -1,0 +1,85 @@
+// ---------- game state ----------
+let S = null;
+const DIFF = { easy: { n: 'Relaxed', hp: .7, dmg: .55, sell: 1.1, en: .7 }, normal: { n: 'Classic', hp: 1, dmg: 1, sell: 1, en: 1 }, hard: { n: 'Seasoned', hp: 1.35, dmg: 1.4, sell: .92, en: 1.2 } };
+const memStore = {}; // fallback when the browser blocks storage for local files
+const OPT = Object.assign({ music: .5, sfx: .7, smart: 1, zoom: 0, dayLen: 1, stick: 1, flash: 1, seenHelp: 0 }, JSON.parse(lsGet('senja_opts') || '{}'));
+const saveOpts = () => lsSet('senja_opts', JSON.stringify(OPT));
+function lsGet(k) { try { const v = localStorage.getItem(k); return v === null ? (memStoreGet(k)) : v; } catch (e) { return memStoreGet(k); } }
+function memStoreGet(k) { return memStore[k] || null; }
+function lsSet(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { memStore[k] = v; return false; } }
+function lsDel(k) { try { localStorage.removeItem(k); } catch (e) { /* storage unavailable */ } delete memStore[k]; }
+function newState(o) {
+  const s = {
+    v: 1, slot: o.slot, name: o.name || 'Farmer', farm: o.farm || 'Senja', look: o.look, diff: o.diff || 'normal', day: 1, season: 0, year: 1, days: 1, time: 360, weather: 'sun', tomorrow: 'sun', gold: 500, inv: Array(24).fill(null), sel: 0, energy: 100, hp: 100, water: 40,
+    map: 'farm', x: 13 * T, y: 13 * T, dir: 0, houseLv: 0, maps: {}, blds: [], npc: {}, skills: {}, prof: {}, stats: {}, found: {}, museum: [], cooked: [], crafted: [], recipes: [], shipped: {}, restore: {}, deep: { caves: 0, temple: 0, volcano: 0 }, bosses: {}, seen: { farm: 1 }, flags: {}, story: 0, ship: [], mail: [],
+    pearls: 0, perks: {}, buffs: [], equip: { hat: null, charm1: null, charm2: null, boots: null }, tide: { n: 0, last: '', done: 0 }, hunt: null, board: [], ach: {}, cheat: {}, cheated: 0, spouse: null, pet: o.pet || 'cat', petName: o.petName || 'Kopi', petLove: 0, petDay: 0, feed: 0, animalId: 1, playSec: 0,
+  };
+  for (const k in SKILLS) s.skills[k] = 0; for (const k in NPCS) s.npc[k] = { p: 0, met: 0, wk: 0, gift: 0, talk: 0, sc: 0 };
+  Object.keys(DISHES).filter(d => DISHES[d].from === 'start').forEach(d => s.recipes.push(d));
+  return s;
+}
+const objsOf = id => id === 'dun' ? MAP.objs : (S.maps[id] || (S.maps[id] = { objs: {}, soil: {} })).objs;
+const objs = () => MAP.dun ? MAP.objs : objsOf(MAP.id), soil = () => MAP.dun ? MAP.soil : S.maps[MAP.id].soil;
+const abs = () => S.days * 1440 + S.time;
+// ---------- saving ----------
+function saveGame(quiet) {
+  if (!S) return false; const c = Object.assign({}, S);
+  if (MAP && MAP.dun) { const h = DUN[MAP.dun].home; c.map = h[0]; c.x = h[1] * T + 8; c.y = (h[2] + 1) * T; }
+  const ok = lsSet('senja_slot_' + S.slot, JSON.stringify(c)); if (!quiet) toast(ok ? 'Game saved.' : 'This browser blocks saving for local files. Use Export in Options to keep a copy.', 'book_save'); return ok;
+}
+const loadRaw = slot => { try { return JSON.parse(lsGet('senja_slot_' + slot)); } catch (e) { return null; } };
+function upgradeSave(s) { const d = newState({ slot: s.slot, look: s.look }); for (const k in d) if (s[k] === undefined) s[k] = d[k]; for (const k in NPCS) if (!s.npc[k]) s.npc[k] = d.npc[k]; for (const k in d.skills) if (s.skills[k] === undefined) s.skills[k] = 0; s.inv = s.inv.map(i => i && ITEMS[i.id] ? i : null); s.ship = s.ship.filter(i => ITEMS[i.id]); return s; }
+const encodeSave = s => btoa(unescape(encodeURIComponent(JSON.stringify(s)))), decodeSave = t => JSON.parse(decodeURIComponent(escape(atob(t.trim()))));
+// ---------- effects ----------
+let effCache = null; const dirtyEff = () => { effCache = null; };
+function ef(k) {
+  if (!effCache) { const e = {}, add = (a, m = 1) => { for (const q in a) e[q] = (e[q] || 0) + a[q] * m; }; for (const q of Object.values(S.equip)) if (q && ITEMS[q]) add(ITEMS[q].eff); for (const b of S.buffs) add({ [b.k]: b.v }); const p = S.perks, n = p.naga || 0;
+    add({ nrg: (p.vigor || 0) * 20, hp: (p.blood || 0) * 20, spd: (p.swift || 0) * 4, far: (p.green || 0) + n * 2, fsh: (p.tide || 0) + n * 2, min: (p.stone || 0) + n * 2, for: n * 2, atk: (p.claw || 0) * 6, def: (p.hide || 0) * 3, lck: p.fortune || 0, gold: (p.trade || 0) * 3, xp: (p.scholar || 0) * 8, frn: (p.heart || 0) * 15, mag: p.reach || 0, reg: p.regen || 0 });
+    if (S.flags.trophy) add({ hp: 50, nrg: 50 }); if (S.flags.library) add({ xp: 25 }); if (prof('guard')) add({ hp: 40 }); if (prof('fight')) add({ atk: 10 }); if (prof('brute')) add({ atk: 15 }); if (prof('scout')) add({ crit: 8 }); if (prof('goldfield')) add({ far: 3 }); effCache = e; }
+  return effCache[k] || 0;
+}
+const prof = k => { for (const s in PROF) for (let i = 0; i < 6; i++) if (PROF[s][i][2] === k) return S.prof[s + [5, 10, 15][i >> 1]] === i % 2; return false; };
+const lvlOf = xp => { let l = 0; while (l < 20 && xp >= XPT[l + 1]) l++; return l; };
+const lvl = sk => lvlOf(S.skills[sk]); const skb = sk => lvl(sk) + ef({ farming: 'far', foraging: 'for', mining: 'min', fishing: 'fsh', combat: 'none', cooking: 'none' }[sk]);
+const maxHP = () => 100 + lvl('combat') * 8 + ef('hp'), maxEN = () => 100 + Math.floor((lvl('farming') + lvl('foraging') + lvl('mining') + lvl('fishing') + lvl('cooking')) * 2.4) + ef('nrg');
+const luck = () => S ? ef('lck') + (S.dayLuck || 0) + (S.cheat.luck ? 10 : 0) : 0;
+function gainXP(sk, n) { const a = lvl(sk); S.skills[sk] += n * (1 + ef('xp') / 100); const b = lvl(sk); if (b > a) { sfx('level'); toast(`${SKILLS[sk]} level ${b}!`, 'book_' + sk); fx.text(P.x, P.y - 30, SKILLS[sk] + ' up!', '#ffe07a'); const nw = Object.values(CRAFTS).filter(c => c.unlock === sk + ':' + b); if (nw.length) toast('New to craft: ' + nw.map(c => ITEMS[c.id].n).join(', '), nw[0].id); if ([5, 10, 15].includes(b)) S.pendProf = (S.pendProf || []).concat(sk + b); dirtyEff(); } }
+// ---------- inventory ----------
+const QN = ['', 'Good', 'Fine', 'Perfect'], QM = [1, 1.25, 1.5, 2];
+const stackMax = it => ['tool', 'weapon', 'hat', 'charm', 'boots'].includes(it.cat) ? 1 : 999;
+function note(id) { if (!S.found[id]) { S.found[id] = 0; } S.found[id]++; }
+function addTo(arr, id, n, q = 0) { const it = ITEMS[id], mx = stackMax(it); if (mx > 1) for (const s of arr) if (s && s.id === id && (s.q || 0) === q && s.n < mx) { const k = Math.min(n, mx - s.n); s.n += k; n -= k; if (!n) return 0; } for (let i = 0; i < arr.length && n > 0; i++) if (!arr[i]) { const k = Math.min(n, mx); arr[i] = { id, n: k, q }; n -= k; } return n; }
+function give(id, n = 1, q = 0, quiet) { if (!ITEMS[id]) { console.warn('no item', id); return 0; } if (id === 'sea_pearl_shard') { S.shards = (S.shards || 0) + n; note(id); while (S.shards >= 4) { S.shards -= 4; S.pearls++; toast('Four shards became a Sea Pearl!', 'white_pearl'); } if (!quiet) toast('Sea Pearl Shard', id); return 0; } const first = !S.found[id]; note(id); S.stats['got_' + id] = (S.stats['got_' + id] || 0) + n; const left = addTo(S.inv, id, n, q); if (!quiet && n - left > 0) { pickupToast(id, n - left, q); if (first && !['tool'].includes(ITEMS[id].cat)) fx.text(P.x, P.y - 34, 'New!', '#fff2a8'); } if (left > 0) { dropItem(P.x, P.y, id, left, q); toast('Your bag is full.', 'storage_chest'); } return left; }
+const countInv = (id, arr = S.inv) => arr.reduce((a, s) => a + (s && isWild(id, s.id) ? s.n : 0), 0);
+function chests() { const r = []; for (const m in S.maps) for (const o of Object.values(S.maps[m].objs)) if (o.t === 'p' && o.inv && ITEMS[o.id].kind === 'chest') r.push(o.inv); return r; }
+const countAll = id => countInv(id) + chests().reduce((a, c) => a + countInv(id, c), 0);
+function takeFrom(arr, id, n) { const idx = arr.map((s, i) => i).filter(i => arr[i] && isWild(id, arr[i].id)).sort((a, b) => ITEMS[arr[a].id].p * QM[arr[a].q || 0] - ITEMS[arr[b].id].p * QM[arr[b].q || 0]); for (const i of idx) { const k = Math.min(n, arr[i].n); arr[i].n -= k; n -= k; if (!arr[i].n) arr[i] = null; if (!n) break; } return n; }
+function takeAll(id, n) { n = takeFrom(S.inv, id, n); for (const c of chests()) if (n) n = takeFrom(c, id, n); return n; }
+const held = () => S.inv[S.sel]; const heldItem = () => held() ? ITEMS[held().id] : null;
+function useHeld(n = 1) { const h = held(); if (!h) return; h.n -= n; if (h.n <= 0) S.inv[S.sel] = null; hudDirty = 1; }
+const bestTool = t => S.inv.filter(s => s && ITEMS[s.id].tool === t).map(s => ITEMS[s.id]).sort((a, b) => b.tier - a.tier)[0];
+const bestWeapon = () => { const h = heldItem(); if (h && h.cat === 'weapon') return h; return S.inv.filter(s => s && ITEMS[s.id].cat === 'weapon').map(s => ITEMS[s.id]).sort((a, b) => b.tier - a.tier)[0]; };
+function sellPrice(id, q = 0) { const it = ITEMS[id]; if (it.noSell) return 0; let m = 1 + ef('gold') / 100; const c = it.cat; if (it.crop && prof('growsell')) m += .1; if (c === 'artisan' && prof('artisan')) m += .25; if (c === 'animal' && prof('keepsell')) m += .25; if (c === 'fish' && prof('fishsell')) m += .25; if (c === 'gem' && prof('gemsell')) m += .3; if (id.endsWith('_bar') && prof('barsell')) m += .5; if (c === 'bug' && prof('bugsell')) m += 1; if (c === 'dish' && prof('dishsell')) m += .3; return Math.max(1, Math.floor(it.p * QM[q] * m * DIFF[S.diff].sell * (TWEAK.sellMult || 1))); }
+const shipValue = (id, q, n) => { const v = sellPrice(id, q) * n; return Math.max(n, Math.floor(v * marketRate(((S.mkt || {})[id] || 0) + v / 2))); }; // half of this load counts against its own price
+function pay(n) { if (S.cheat.free) return true; if (S.gold < n) { toast('Not enough coins.', 'lucky_coin'); sfx('no'); return false; } S.gold -= n; S.stats.spent = (S.stats.spent || 0) + n; hudDirty = 1; sfx('coin'); return true; }
+function earn(n) { S.gold += n; S.stats.earned = (S.stats.earned || 0) + n; hudDirty = 1; }
+function useEnergy(n) { if (S.cheat.energy) return true; S.energy -= n * DIFF[S.diff].en * (TWEAK.energyMult || 1); hudDirty = 1; if (S.energy <= 0) { if (!S.tired) { S.tired = 1; toast('You are worn out. Eat something or go to bed.', 'coconut_water'); } if (S.energy < -20) { knockOut('You collapsed from exhaustion.'); return false; } } return true; }
+function heal(h, e) { S.hp = Math.min(maxHP(), S.hp + h); S.energy = Math.min(maxEN(), S.energy + e); if (S.energy > 5) S.tired = 0; hudDirty = 1; }
+function eat(slot) {
+  const s = S.inv[slot]; if (!s) return; const it = ITEMS[s.id]; if (!it.e && !it.heal) { toast('That is not food.'); return; }
+  const m = (1 + (s.q || 0) * .3) * (prof('portion') ? 1.25 : 1), e = it.heal ? it.heal * .6 : it.e * m, h = it.heal || it.e * m * .55; heal(h, e);
+  if (it.buff) { const k = it.buff.slice(0, 3), v = +it.buff.slice(3) + (prof('spice') ? (k === 'nrg' ? 10 : 1) : 0), val = { spd: v * 4, atk: v * 5, def: v * 3, nrg: v }[k] || v; S.buffs = S.buffs.filter(b => b.k !== k); S.buffs.push({ k, v: val, t: 420 * (prof('simmer') ? 2 : 1), id: it.id }); dirtyEff(); toast(`${BUFFNAMES[k]} boosted.`, it.id); }
+  s.n--; if (!s.n) S.inv[slot] = null; sfx('eat'); fx.text(P.x, P.y - 28, `+${Math.round(e)}`, '#ffe07a'); S.stats.eaten = (S.stats.eaten || 0) + 1; hudDirty = 1;
+}
+// ---------- social ----------
+const HEART = 250, hearts = id => Math.min(10, Math.floor(S.npc[id].p / HEART)), heartsN = n => Object.keys(NPCS).filter(i => hearts(i) >= n).length;
+function befriend(id, n) { const a = hearts(id); S.npc[id].p = clamp(S.npc[id].p + n * (n > 0 ? 1 + ef('frn') / 100 : 1), 0, HEART * 10); const b = hearts(id); if (b > a) { toast(`${NPCS[id].n}: ${b} hearts`, 'friendship_beads'); for (const d of Object.values(DISHES)) { const [w, h] = d.from.split(':'); if (w === id && b >= +h && !S.recipes.includes(d.id)) { S.recipes.push(d.id); S.mail.push({ t: NPCS[id].n, x: `I wrote down my recipe for ${ITEMS[d.id].n}. Cook it with a friend.`, i: [[d.id, 1]] }); } } if (id === 'budi' && b >= 6 && !S.flags.bell) { S.flags.bell = 1; S.mail.push({ t: 'Budi', x: 'Minister has a daughter. She likes you. Ring this bell outdoors and she will carry you.', i: [['buffalo_bell', 1]] }); } if (b >= 10 && NPCS[id].marry && !S.flags.pendant) { S.flags.pendant = 1; S.mail.push({ t: 'Kapitan Bala', x: 'I can tell when somebody is in love. It is the walking into poles. Come see me about a Shell Pendant.', i: [] }); } } }
+function giftTaste(id, it) { const n = NPCS[id]; if (n.love.includes(it)) return 2; const c = ITEMS[it].cat; if (n.dis.includes(c) || c === 'trash') return -1; if (n.like.includes(c)) return 1; if (it.endsWith('_garland')) return 1; return 0; }
+// ---------- comfort, animals, totals ----------
+const animalsAll = () => S.blds.flatMap(b => b.an || []);
+const comfort = () => S.maps.house ? Object.values(S.maps.house.objs).reduce((a, o) => a + (o.t === 'p' && ITEMS[o.id].comfort || 0), 0) : 0;
+function harmony() {
+  const tot = Object.values(ITEMS).filter(i => !i.modded).length, r = [['Items discovered', Object.keys(S.found).filter(i => ITEMS[i] && !ITEMS[i].modded).length, tot], ['Lighthouse wings', restoreCount(), 8], ['Story chapters', Math.min(S.story, STORY.length - 1), STORY.length - 1], ['Best friends (8 hearts)', heartsN(8), Object.keys(NPCS).length], ['Dungeon floors', S.deep.caves + S.deep.temple + S.deep.volcano, 260], ['Skill levels', Object.keys(SKILLS).reduce((a, k) => a + lvl(k), 0), 120], ['Dishes cooked', S.cooked.length, Object.keys(DISHES).length], ['Things crafted', S.crafted.length, Object.keys(CRAFTS).length], ['Workshop goods made', Object.keys(S.made || {}).length, CHAINS.length], ['New Senja years', cityYear(), 100], ['Museum shelves', Math.min(300, S.museum.length), 300], ['Pearl blessings', Object.values(S.perks).reduce((a, b) => a + b, 0), PERKS.reduce((a, p) => a + p[3], 0)]];
+  return { rows: r, total: Math.floor(r.reduce((a, [, x, y]) => a + Math.min(1, x / y), 0) / r.length * 100) };
+}
+const TWEAK = {};
