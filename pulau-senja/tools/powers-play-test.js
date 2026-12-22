@@ -10,6 +10,7 @@ const T_=[],ok=(n,c,x='')=>T_.push([n,!!c,x]);</script>`); await p.goto('file://
     const arena = () => { S.hp = 1e5; enterFloor('caves', 3); for (const k in MAP.objs) delete MAP.objs[k]; const c = [MAP.w >> 1, MAP.h >> 1]; MAP.solidSet = new Set(); MAP.at = (x, y) => x < 1 || y < 1 || x > MAP.w - 2 || y > MAP.h - 2 ? G.WALL : G.CAVE; P.x = c[0] * T + 8; P.y = c[1] * T + 12; P.dir = 2; monsters = []; shots = []; P.inv = 0; P.swing = 0; };
     const foe = (dx = 18, dy = 0, o = {}) => { const m = makeMonster(DUN.caves.mons[0], 20, 0, 0); Object.assign(m, { x: P.x + dx, y: P.y + dy, hp: 1e4, max: 1e4, awake: 1, vx: 0, vy: 0, spd: 0 }, o); monsters.push(m); return m; }, hit = (id, m) => { P.swing = 0; attack(ITEMS[id], m); };
     const W = {
+      brittle: () => { arena(); bag(['moonglass_keris']); S.glassy = 0; const m = foe(18, 0, { hp: 1e6 }); let n = 0; while (countInv('moonglass_keris') && n < 50) { hurtFoe(m, ITEMS.moonglass_keris); n++; } return n === 30; },
       poke: () => { arena(); objs()[K(...target())] = { t: 'tree', k: 'palm' }; lucky(.1, () => attack(ITEMS.bamboo_stick)); return drops.some(d => d.id === 'coconut'); },
       reap: () => { arena(); const [x, y] = target(); for (const i of [-1, 0, 1]) objs()[K(x, y + i)] = { t: 'weed', v: 0 }; attack(ITEMS.farm_parang); return ![-1, 0, 1].some(i => objs()[K(x, y + i)]); },
       snipe: () => { arena(); const [x, y] = tileP(); objs()[K(x + 2, y)] = { t: 'pot' }; attack(ITEMS.palm_slingshot); for (let i = 0; i < 60; i++) updateMonsters(.016); return !objs()[K(x + 2, y)]; },

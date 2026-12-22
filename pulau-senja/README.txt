@@ -18,6 +18,12 @@ iPhone or iPad
 The game is always played wide. If your phone is upright, or its screen
 rotation is locked, just turn the phone on its side.
 
+YOUR JOB
+You are the new mayor of Banana Creek. A great wind broke nearly every roof.
+Gather the materials, pay the crew, and bring everybody home. The far
+villages need you too. Tap "Full sheet" on any item to see how to get it and
+what it is for. Every cut scene can be skipped, and watched again in Options.
+
 CONTROLS
                  Computer                     Phone
 Walk             W A S D or arrow keys        stick on the left
@@ -35,12 +41,12 @@ To keep a copy or move to another device: Menu, Options, and copy the save
 code. On the other device choose "Load a save code" on the first screen.
 There are three places, so three people can share one device.
 
-CHEATS
-Menu, Cheats. Free shopping, no tiredness, travel anywhere, any item, and
+CHEATS (DEVELOPER MODE)
+Menu, Options, and turn on Developer mode. A new page appears in the menu. Free shopping, no tiredness, travel anywhere, any item, and
 more. They change only the farm you are playing. Nobody will judge you.
 
 MODS
-Menu, Cheats, then "Add a mod file". Three examples are in "mods":
+Turn on Developer mode (see above), then "Add a mod file". Three examples are in "mods":
   gentle-island.json    longer days and lighter work, good for children
   hard-monsoon.json     tiring work and lower prices
   kitchen-garden.json   three new crops

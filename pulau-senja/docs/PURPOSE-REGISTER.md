@@ -69,7 +69,7 @@ Written by `tools/purpose-audit.js`. Each functional item, what it does for the 
 | Steel Toe Boots | Walk into weeds, twigs and small stones to kick them apart. | kick |
 | Naga Steel Greaves | The heaviest armour there is. Nothing knocks you back. | steady |
 
-## Weapons (29)
+## Weapons (30)
 
 | Item | What it does | Power |
 |---|---|---|
@@ -102,6 +102,7 @@ Written by `tools/purpose-audit.js`. Each functional item, what it does for the 
 | Spear of First Dawn | Double damage to ghosts, mummies and shadows, and it lights the dark. | spear, dawn |
 | Heavens Blowpipe | One breath, and darts fall on every foe you can see. | sling, rain |
 | Hammer of the Mountain | The ground answers: rocks shatter and foes lose their footing. | hammer, quake |
+| Moonglass Keris | Cuts three times as deep as steel. It is glass, so it breaks after thirty good blows. | sword, brittle |
 
 ## Books (13)
 
@@ -138,10 +139,11 @@ Written by `tools/purpose-audit.js`. Each functional item, what it does for the 
 | Aquarium | Keep one ordinary fish and it raises more of its kind. | aquarium |
 | Wall Shrine | Offer a flower each day for a luckier one. | wall_shrine |
 
-## Inventions (17)
+## Inventions (18)
 
 | Item | What it does | Power |
 |---|---|---|
+| Tool Table | Lay a tool on it with the right bars and it is better a few days later. You need the lesson for that metal from Mei Lin. | tool_table |
 | Storm Mast | Lightning strikes it on stormy nights, and sometimes in plain rain, and leaves a Storm Cell. Only one mast is struck a night. | storm_mast |
 | Tempo Coil | Feed it a Storm Cell and every machine within four tiles finishes at once. | tempo_coil |
 | Cloud Jar | Leave it out in the rain and it fills with three clouds. Open one on a dry day to water the whole field. | cloud_jar |

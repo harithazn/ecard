@@ -5,7 +5,7 @@ Read this first when picking the work up again. Update it at every checkpoint.
 ## State
 - Branch `claude/clever-darwin-w5okn2`, folder `pulau-senja/`. The newest commit that touches this file is the current stable build (`git log -1 -- DEVELOPMENT_HANDOVER.md`).
 - The game is playable from title to ending. `dist/index.html` is the whole game in one offline file.
-- Usage percentage cannot be read from inside a session, so a checkpoint is committed after every finished piece of work.
+- Commit a checkpoint after every finished piece of work.
 
 ## Commands (Node 22; the checks also need Playwright with Chromium)
 | Command | What it does | Last result |
@@ -17,6 +17,9 @@ Read this first when picking the work up again. Update it at every checkpoint.
 | `node tools/obtain-check.js` | every item has a source | PASS |
 | `node tools/tales-check.js parts`, `year 1`, `year 2`, `year 3` | every tale, and a simulated year | PASS |
 | `node tools/oil-check.js` | builds and runs the well under all three pacts | PASS |
+| `node tools/rebuild-check.js`, `roads-check.js` | broken places in all five villages, lessons, tool table; closed roads, shop days, trust | PASS |
+| `node tools/sheets-check.js [dir] [pc\|phone]` | every item sheet says how to get it and what it is for | PASS |
+| `node tools/names-check.js` | no name is used twice across files. Run after every edit | PASS |
 | `node tools/look-check.js` | no object on the ground is invisible (New Senja's dead trees and scrap once were) | PASS |
 | `node tools/rooms-check.js` | walks into every house and shop (New Senja at year 30, 60 and 100 too), uses the counter, checks the way out; puts down and picks up every furniture piece | PASS |
 | `node tools/plant-check.js` | every crop and dish has its own picture, unlike the others in shape and not only colour; every plant's foot leaves soil showing | PASS |
@@ -74,6 +77,15 @@ Run heavy checks two or three at a time. More than that can cause false failures
 - Lamps: `setLamps` moves each lamp off roads, water and doorways. `clearYard` takes trees off paths and doorsteps. `place-check.js` proves it for every map and New Senja at eight ages; `move-check.js` covers lifting, scattering, the full bag and the dark screen.
 - Water is only heard near water. Leaves and wind no longer hiss all day on land.
 - The owner reported a blank screen when sailing. It could not be reproduced (724 random trips). `fade` now always lifts the dark, and `unstick` does so after four seconds whatever happens. If it returns, ask which island and device.
+
+## The great wind (a new farm starts in ruins; `S.town.old` marks a farm from before, where everything stands and is open)
+- Rule for money: materials are gathered, money pays people. No dead ends: whatever a broken place asks for can be had without it.
+- `08e-town.js`: `SITES` for the village, wages, `STORY` changes, lessons (`LESSONFEE`, `TABLEDAYS`). `08h-far.js`: the four far villages, `REGIONS` (a crew each, so four can work at once; a whole village sells 15% cheaper for good). `06h-ruins.js` cuts each ruin out of the finished house; `tentRuin` does the tents of Padang. `09f-town.js` puts people beside their tents, `09g-tent-talk.js` is what they say. Screens in `14c`.
+- Broken shops sell only what `TENTGOODS` lists, mostly recipes. The store and Jaya's workshop survived, as the owner asked.
+- `09h-roads.js`: `ROADS` closed until something is done or mended, `SHUTDAY` (all open on Monday, Wednesday and Saturday only), `TRUST` hearts to enter an empty home. `08f-favours.js`: deliveries with pay and a deadline, lucky gifts, the to-do list.
+- Cut scenes: `14f-cutscenes.js` is the engine (`playCut`, always skippable, `OPT.scenes`), `14g-scenes.js` the scenes and the list for watching again. `tools/lab.js open({scenes:1})` turns them on.
+- Motion: `10c-motion.js`. It thins itself out on slow devices (`fxq`) and has a switch in Options.
+- Item sheets: `13c-sheets.js` reads every sentence from the rules themselves (`waysIn`, `waysOut`), and shop shelves by letting a copy of the save look at every shop in all seasons (`shopDex`). `WILD` holds boulders, trees and rocks with swings for each tool.
 
 ## Not done
 Nothing on the original plan is open. **Next:** what the owner and family report after playing, and the owner's second listen in the sound room.

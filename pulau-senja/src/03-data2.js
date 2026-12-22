@@ -130,7 +130,7 @@ function defDish([n, ings, shape, c1, c2, buff, from]) {
   const it = item(n, 'dish', cost * 1.35 + 35, ['dish_' + shape, c1, c2], 'A home-cooked island dish.', { e: Math.round(40 + Math.pow(cost, .72)), buff: buff || '', src: 'Kitchen recipe' });
   DISHES[it.id] = { id: it.id, ings: list, from: from || '', cost: Math.round(100 + cost * 1.6) };
 }
-const BUFFNAMES = { spd: 'Speed', lck: 'Luck', fsh: 'Fishing', far: 'Farming', min: 'Mining', for: 'Foraging', atk: 'Attack', def: 'Defense', reg: 'Regeneration', nrg: 'Max energy' };
+const BUFFNAMES = { spd: 'Speed', lck: 'Luck', fsh: 'Fishing', far: 'Farming', min: 'Mining', for: 'Foraging', atk: 'Attack', def: 'Defense', reg: 'Regeneration', nrg: 'Max energy', frn: 'Friendship' };
 // ---------- tools ----------
 const TIERS = [['Old', 'a87', 'a63'], ['Copper', 'd84', 'a63'], ['Iron', 'ccd', '864'], ['Gold', 'fc4', '753'], ['Cobalt', '57e', '543'], ['Orichalcum', 'e6a', '433'], ['Starmetal', 'bff', '446'], ['Engine', 'f0a020', '4a4a55'], ['Heavy', 'ffc21a', '3a3a48'], ['Titan', 'e0483a', '2a2a3a'], ['Dewa', 'ffe26a', '7a4ad0']];
 // machines from the Merbau garage: name for levels 7 to 10
