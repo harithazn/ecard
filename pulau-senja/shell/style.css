@@ -38,9 +38,9 @@ h2,h3,h4{font-weight:600;margin:0;line-height:1.15}p{margin:0 0 .55em}button,inp
 /* --- touch controls --- */
 #stick,#actB{display:none;position:fixed;z-index:3}
 body.touch.play:not(.open) #stick{display:block}body.touch.play:not(.open) #actB{display:block}body.nostick #stick{display:none!important}
-#stick{left:calc(18px + var(--sl));bottom:calc(140px + var(--sb));width:124px;height:124px;border-radius:50%;background:rgba(61,36,24,.34);border:3px solid rgba(253,240,208,.6)}
-#stick i{position:absolute;left:35px;top:35px;width:48px;height:48px;border-radius:50%;background:var(--cream);border:3px solid var(--dark)}
-#actB{right:calc(20px + var(--sr));bottom:calc(152px + var(--sb));width:96px;height:96px;border-radius:50%;background:var(--red);border:4px solid var(--cream);color:#fff;font-size:18px;line-height:1.05;padding:4px}#actB.down{background:#8f2718;transform:translateY(2px)}
+#stick{left:calc(18px + var(--sl));bottom:calc(140px + var(--sb));width:124px;height:124px;background:center/100% 100% no-repeat;image-rendering:pixelated}
+#stick i{position:absolute;left:35px;top:35px;width:52px;height:52px;background:center/100% 100% no-repeat;image-rendering:pixelated}
+#actB{right:calc(20px + var(--sr));bottom:calc(152px + var(--sb));width:96px;height:96px;background:center/100% 100% no-repeat;image-rendering:pixelated;border:0;color:#fff;font-size:18px;line-height:1.05;padding:4px}#actB.down{filter:brightness(.72);transform:translateY(2px)}
 body.touch #prompt{display:none}
 @layout tallwide{#stick{bottom:calc(100px + var(--sb))}#actB{bottom:calc(110px + var(--sb))}}
 @layout short{#stick{bottom:calc(20px + var(--sb));width:112px;height:112px}#stick i{left:29px;top:29px}#actB{bottom:calc(24px + var(--sb));width:88px;height:88px}#goal{top:calc(66px + var(--st));width:236px;padding:4px 8px 6px;font-size:14px}#goal .th{font-size:15px}#goal .td{margin-top:3px;padding-top:3px}#goal .td::before{top:7px}#goal .td i,#goal em{font-size:13px}#vitals{width:160px;padding:4px 8px}#clock{padding:4px 10px}#menuB{top:calc(84px + var(--st))}}
@@ -135,3 +135,4 @@ body:has(#panel.cutting) :is(#hud,#toasts,#banner){visibility:hidden}@layout sho
 .showpic{display:grid;place-items:center;padding:14px;background:#a8d878;border:3px solid var(--teak);min-height:120px}.showpic canvas{image-rendering:pixelated;max-width:100%}.win header .mut{color:#e8d4b0}
 .indev #goal{display:none}
 @layout short{.showpic{min-height:0;padding:6px}.shown p{margin:4px 0}}
+.madespark{position:absolute;pointer-events:none;z-index:3}.detail{position:relative}

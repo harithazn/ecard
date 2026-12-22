@@ -18,7 +18,7 @@ function planFringe(m) {
 }
 const fringeSpr = f => f.t === 'tree' ? treeSprite(f.k, f.v) : f.t === 'dead' ? deadTreeSprite(f.v) : propSpr(f.k, f.v), fringeAt = f => f.t === 'tree' ? [f.x - 36, f.y - 89] : (c => [f.x - (c.width >> 1), f.y - c.height + 1])(fringeSpr(f));
 function paintFringe(m, g, W, H) {
-  const { back } = m.fr || planFringe(m); for (const f of back) { g.globalAlpha = .28; g.fillStyle = '#0c2030'; g.beginPath(); g.ellipse(f.x + 3, f.y - 1, f.t === 'low' ? 14 : 24, f.t === 'low' ? 4 : 7, 0, 0, 7); g.fill(); g.globalAlpha = 1; const [x, y] = fringeAt(f); g.drawImage(fringeSpr(f), Math.round(x), Math.round(y)); }
+  const { back } = m.fr || planFringe(m); for (const f of back) { g.globalAlpha = .28; g.fillStyle = '#0c2030'; { const [a, b] = f.t === 'low' ? [14, 4] : [24, 7]; for (let j = -b; j < b; j++) { const w = Math.round(a * Math.sqrt(1 - ((j + .5) / b) ** 2)); g.fillRect(f.x + 3 - w | 0, f.y - 1 + j | 0, w * 2, 1); } } g.globalAlpha = 1; const [x, y] = fringeAt(f); g.drawImage(fringeSpr(f), Math.round(x), Math.round(y)); }
   // the light thins out toward the last few steps of the map, but only over the woods
   const dark = (x, y, w, h, x0, y0, x1, y1) => { const q = g.createLinearGradient(x0, y0, x1, y1); q.addColorStop(0, 'rgba(8,22,30,.62)'); q.addColorStop(1, 'rgba(8,22,30,0)'); g.fillStyle = q; g.fillRect(x, y, w, h); }, D = 26, wood = (x, y) => m.at(x, y) === G.CLIFF;
   for (let y = 0; y < m.h; y++) { if (wood(0, y)) dark(0, y * T, D, T, 0, 0, D, 0); if (wood(m.w - 1, y)) dark(W - D, y * T, D, T, W, 0, W - D, 0); } for (let x = 0; x < m.w; x++) { if (wood(x, 0)) dark(x * T, 0, T, D, 0, 0, 0, D); if (wood(x, m.h - 1)) dark(x * T, H - D, T, D, 0, H, 0, H - D); }
