@@ -1,6 +1,6 @@
 // ---------- game state ----------
 let S = null;
-const DIFF = { easy: { n: 'Relaxed', hp: .7, dmg: .55, sell: 1.1, en: .7 }, normal: { n: 'Classic', hp: 1, dmg: 1, sell: 1, en: 1 }, hard: { n: 'Seasoned', hp: 1.35, dmg: 1.4, sell: .92, en: 1.2 } };
+const DIFF = { easy: { n: 'Relaxed', hp: .7, dmg: .55, sell: 1.1, en: .7, d: 'Work tires you less, monsters are gentler, goods sell for a little more.' }, normal: { n: 'Classic', hp: 1, dmg: 1, sell: 1, en: 1, d: 'The way the island was meant to be.' }, hard: { n: 'Seasoned', hp: 1.35, dmg: 1.4, sell: .92, en: 1.2, d: 'Tougher monsters, tired arms and thinner profits. For people who plan.' } };
 const memStore = {}; // fallback when the browser blocks storage for local files
 const OPT = Object.assign({ smart: 1, zoom: 0, dayLen: 1, stick: 1, flash: 1, seenHelp: 0 }, JSON.parse(lsGet('senja_opts') || '{}'));
 const saveOpts = () => lsSet('senja_opts', JSON.stringify(OPT));
@@ -12,7 +12,7 @@ function newState(o) {
   const s = {
     v: 1, slot: o.slot, name: o.name || 'Farmer', farm: o.farm || 'Banana Creek', look: o.look, diff: o.diff || 'normal', day: 1, season: 0, year: 1, days: 1, time: 360, weather: 'sun', tomorrow: 'sun', gold: 500, inv: Array(24).fill(null), sel: 0, energy: 100, hp: 100, water: 40,
     map: 'farm', x: 13 * T, y: 13 * T, dir: 0, houseLv: 0, maps: {}, blds: [], npc: {}, skills: {}, prof: {}, stats: {}, found: {}, museum: [], cooked: [], crafted: [], recipes: [], shipped: {}, restore: {}, deep: { caves: 0, temple: 0, volcano: 0 }, bosses: {}, seen: { farm: 1 }, flags: {}, city: { y: 0, q: null }, favs: {}, made: {}, mkt: {}, story: 0, ship: [], mail: [],
-    pearls: 0, perks: {}, buffs: [], equip: { hat: null, charm1: null, charm2: null, boots: null }, tide: { n: 0, last: '', done: 0 }, hunt: null, board: [], ach: {}, cheat: {}, cheated: 0, spouse: null, pet: o.pet || 'cat', petName: o.petName || 'Kopi', petLove: 0, petDay: 0, feed: 0, animalId: 1, playSec: 0,
+    pearls: 0, perks: {}, buffs: [], equip: { hat: null, charm1: null, charm2: null, boots: null }, tide: { n: 0, last: '', done: 0 }, hunt: null, board: [], ach: {}, cheat: {}, cheated: 0, spouse: null, love: null, pet: o.pet || 'cat', petName: o.petName || 'Kopi', petLove: 0, petDay: 0, feed: 0, animalId: 1, playSec: 0,
   };
   for (const k in SKILLS) s.skills[k] = 0; for (const k in NPCS) s.npc[k] = { p: 0, met: 0, wk: 0, gift: 0, talk: 0, sc: 0 };
   Object.keys(DISHES).filter(d => DISHES[d].from === 'start').forEach(d => s.recipes.push(d));

@@ -286,4 +286,3 @@ function icon(id) {
   return iconCache[id] = p.canvas();
 }
 const iconURLs = {};
-const iconURL = id => iconURLs[id] || (iconURLs[id] = icon(id).toDataURL());

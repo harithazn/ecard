@@ -142,7 +142,7 @@ tariq|Tariq|Storm sailor and heart-breaker|3,26|bluefin_tuna,mist_compass,stormb
 4 Tariq takes you out past the reef and cuts the sail. "Loud, isn't it," he says about the silence, "when you stop showing off."
 8 Tariq drops a wreath where the chart is marked with a small cross. Then he turns the wheel. "Home," he says, and seems surprised by which way he points.
 ? pine_resin*8 ~ Eight lumps of pine resin. She leaks when I flirt. The boat, I mean. ~ Dry as a joke. Come aboard any time. Mind the aunts.
-elok|Elok|Student who sleeps in the library|0,16|jade_tablet,hot_chocolate,star_compass|book,artifact|fish|9 office,15 library,22 home|marry:1 skin:e8c09a hair:2a2030 hs:pixie face:heart eyes:sleepy eye:6a5a4a shirt:6a8a5a trim:f0e4c8 out:hood ex:bags+stud glasses:1 gc:6a4a3a mouth:soft
+elok|Elok|Doctoral student who sleeps in the library|0,16|jade_tablet,hot_chocolate,star_compass|book,artifact|fish|9 office,15 library,22 home|marry:1 skin:e8c09a hair:2a2030 hs:pixie face:heart eyes:sleepy eye:6a5a4a shirt:6a8a5a trim:f0e4c8 out:hood ex:bags+stud glasses:1 gc:6a4a3a mouth:soft
 > I am not asleep. I am reading the inside of my eyelids.|I have six exams and one sock.|Did you know the first map of this island has a cow on it? The cow is to scale.
 + I came here for quiet. Then you started bringing snacks. I approve of this disturbance.|My family sold a field so I could study. I read every page twice.
 * If I fail, they sold it for nothing. I do not say that out loud. I just did.
