@@ -1,13 +1,13 @@
 /* Teak, cream and one hibiscus red. Pixelify Sans because it is drawn on a grid like the art; Georgia for anything longer than a label. */
 @font-face{font-family:Pix;font-weight:400;src:url(data:font/woff2;base64,/*FONT4*/) format("woff2")}
 @font-face{font-family:Pix;font-weight:600;src:url(data:font/woff2;base64,/*FONT6*/) format("woff2")}
-@font-face{font-family:Pix;font-weight:400;unicode-range:U+30-39;src:url(data:font/ttf;base64,/*DIG4*/) format("truetype")}
-@font-face{font-family:Pix;font-weight:600;unicode-range:U+30-39;src:url(data:font/ttf;base64,/*DIG6*/) format("truetype")}
+@font-face{font-family:Pix;font-weight:400;unicode-range:U+30-39,U+42-44,U+47,U+4F,U+51;src:url(data:font/ttf;base64,/*DIG4*/) format("truetype")}
+@font-face{font-family:Pix;font-weight:600;unicode-range:U+30-39,U+42-44,U+47,U+4F,U+51;src:url(data:font/ttf;base64,/*DIG6*/) format("truetype")}
 :root{--teak:#5a3320;--dark:#3d2418;--cream:#fdf0d0;--sand:#f3dcaa;--line:#d9b980;--red:#c23a28;--leaf:#2f6b3a;--mut:#6b4630;--batik:repeating-conic-gradient(from 45deg at 50% 50%,#e8b850 0 25%,#5a3320 0 50%) 0 0/12px 12px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#2a1c20;color:var(--dark);font:17px/1.4 Georgia,"Times New Roman",serif;touch-action:none;user-select:none;-webkit-user-select:none;font-variant-ligatures:none}
 #cv{position:fixed;inset:0;image-rendering:pixelated;display:block}
-h1,h2,h3,h4,button,.pix,#hud,#toasts,#picks,#banner,#reel,.slot b,.coin,.chips,small,label{font-family:Pix,Georgia,serif}
+*{font-variant-ligatures:none!important}h1,h2,h3,h4,button,.pix,#hud,#toasts,#picks,#banner,#reel,.slot b,.coin,.chips,small,label{font-family:Pix,Georgia,serif}
 h2,h3,h4{font-weight:600;margin:0;line-height:1.15}p{margin:0 0 .55em}button,input,textarea,select{font-size:17px;color:inherit}
 .px{image-rendering:pixelated}img{vertical-align:middle}
 :focus-visible{outline:3px solid #1f6fb0;outline-offset:2px}
@@ -45,7 +45,7 @@ body.touch #prompt{display:none}
 /* --- messages --- */
 #toasts{position:fixed;z-index:9;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none;width:min(420px,52vw)}
 .toast{background:var(--cream);border:2px solid var(--dark);border-radius:3px;padding:6px 12px;display:flex;gap:8px;align-items:center;line-height:1.2;transition:opacity .3s}.toast.out{opacity:0}
-@media(max-width:719px){#toasts{top:calc(170px + env(safe-area-inset-top));width:88vw}}@media(max-height:430px){#toasts{top:10px;width:44vw}}
+@media(max-width:719px){body:has(#panel .win) #toasts{top:auto;bottom:calc(84px + env(safe-area-inset-bottom))}#toasts{top:calc(170px + env(safe-area-inset-top));width:88vw}}@media(max-height:430px){#toasts{top:10px;width:44vw}}
 #picks{position:fixed;z-index:3;right:calc(14px + env(safe-area-inset-right));top:calc(156px + env(safe-area-inset-top));display:flex;flex-direction:column;gap:3px;align-items:flex-end;pointer-events:none;color:var(--cream)}.pick{background:rgba(61,36,24,.86);border-radius:3px;padding:2px 9px 2px 5px;display:flex;gap:6px;align-items:center;font-size:15px}
 #banner{position:fixed;z-index:3;left:50%;top:24%;transform:translate(-50%,-8px);font-size:34px;font-weight:600;color:#fff;text-shadow:0 3px 0 var(--dark),2px 0 var(--dark),-2px 0 var(--dark),0 -2px var(--dark);opacity:0;pointer-events:none;text-align:center;width:90vw;transition:opacity .4s,transform .4s}#banner.on{opacity:1;transform:translate(-50%,0)}
 #fade{position:fixed;inset:0;background:#1a1014;opacity:0;pointer-events:none;z-index:8;transition:opacity .22s}
@@ -75,7 +75,7 @@ body.touch #prompt{display:none}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.chips button{min-height:44px;padding:4px 12px;border:2px solid var(--line);background:#fff8e6;border-radius:4px;cursor:pointer;font-size:16px}.chips .on{background:var(--teak);color:var(--cream);border-color:var(--dark)}.chips button:hover:not(.on){background:#ffe4a8}
 section>h3{margin:18px 0 8px;font-size:21px}section:first-child>h3{margin-top:0}
 .quest{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.quest p{margin:2px 0 4px}.quest h4{font-size:19px}.quest.big{background:var(--sand);padding:12px;border:2px solid var(--teak);border-radius:4px}
-.folk{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:6px}.folk button{display:flex;flex-direction:column;align-items:center;padding:6px 4px;background:#fff8e6;border:2px solid var(--line);border-radius:4px;cursor:pointer;line-height:1.1;font-size:15px}.folk .on{border-color:var(--red);background:var(--sand)}.folk small{color:var(--mut)}.person{text-align:center;position:sticky;top:0}.hearts{color:var(--red);letter-spacing:1px;font-size:19px}.hearts i{color:#dcc59b;font-style:normal}.love{font-family:Pix;color:#9c2a1a}
+.folk{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:6px}.folk button{display:flex;flex-direction:column;align-items:center;padding:6px 4px;background:#fff8e6;border:2px solid var(--line);border-radius:4px;cursor:pointer;line-height:1.1;font-size:15px}.folk .on{border-color:var(--red);background:var(--sand)}.folk small{color:var(--mut)}.person{text-align:center;position:sticky;top:0}.hearts{color:var(--red);letter-spacing:1px;font-size:19px}.hearts i{color:#dcc59b;font-style:normal}.tastes{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;text-align:left;font-size:16px;margin:0 0 8px}.tastes dt{font-family:Pix;color:var(--mut)}.tastes dd{margin:0}.love{font-family:Pix;color:#9c2a1a}
 .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px 24px;margin-bottom:18px}.skills h4{display:flex;justify-content:space-between;font-size:20px;margin-bottom:5px}.skills p{margin:5px 0 0;font-size:15px}
 .ach{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px 18px;margin-top:8px;font-size:15px}.ach b{font:600 17px Pix;display:block}.ach .got b{color:var(--leaf)}.ach .bar{height:6px;margin-top:4px}
 .harm>div{display:grid;grid-template-columns:minmax(120px,190px) 1fr 104px;gap:10px;align-items:center;font-size:16px;padding:3px 0}.harm b{text-align:right;font-family:Pix;font-weight:400}details{margin-bottom:12px}summary{min-height:44px;display:list-item;padding:10px 0;cursor:pointer;font-family:Pix}

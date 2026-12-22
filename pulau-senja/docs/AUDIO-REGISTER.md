@@ -4,19 +4,21 @@ Written by `node tools/audio-check.js`. "Measured" means the signal passed the a
 
 **Status: technically validated, waiting for the owner to listen.** Sound effects live in `src/11b-sounds.js`, ambience in `src/11c-ambience.js` and music in `src/11c-music.js`. The game only asks for them by name, so any one of the three can be rewritten without touching the other two or the game.
 
-161 sounds (597 variants), 29 seamless textures, 17 instruments, 25 compositions. 301 register lines, 0 missing, 0 measurement flags.
+162 sounds (600 variants), 29 seamless textures, 17 instruments, 25 compositions. 317 register lines, 0 missing, 0 measurement flags.
 
 ## Actions
 
 | Element | Role | Audio | Status | Validation | Note |
 |---|---|---|---|---|---|
-| level | called from 08-state.js, 09-game.js, 09b-powers.js | level | in game | measured |  |
-| no | called from 08-state.js, 09-game.js | no | in game | measured |  |
+| level | called from 08-state.js, 09-game.js, 09b-powers.js, 13-screens.js | level | in game | measured |  |
+| no | called from 08-state.js, 09-game.js, 13-screens.js, 14-shops.js, 15-input-title.js | no | in game | measured |  |
 | coin | called from 08-state.js | coin | in game | measured |  |
-| quest | called from 08b-tales.js, 09-game.js | quest | in game | measured |  |
-| ui | called from 08b-tales.js, 12-ui-core.js | ui | in game | measured |  |
-| secret | called from 08b-tales.js, 09-game.js, 09b-powers.js | secret | in game | measured |  |
-| gift | called from 08b-tales.js | gift | in game | measured |  |
+| quest | called from 08b-tales.js, 09-game.js, 14-shops.js | quest | in game | measured |  |
+| ui | called from 08b-tales.js, 12-ui-core.js, 13-screens.js, 14-shops.js, 15-input-title.js | ui | in game | measured |  |
+| secret | called from 08b-tales.js, 09-game.js, 09b-powers.js, 14-shops.js | secret | in game | measured |  |
+| gift | called from 08b-tales.js, 14-shops.js, 15-input-title.js | gift | in game | measured |  |
+| heart | called from 08c-courtship.js, 14-shops.js | heart | in game | measured |  |
+| win | called from 08c-courtship.js, 13-screens.js, 14-shops.js | win | in game | measured |  |
 | boss | called from 09-game.js | boss | in game | measured |  |
 | clank | called from 09-game.js | clank | in game | measured |  |
 | harvest | called from 09-game.js, 09b-powers.js | harvest | in game | measured |  |
@@ -28,15 +30,15 @@ Written by `node tools/audio-check.js`. "Measured" means the signal passed the a
 | mine | called from 09-game.js, 09b-powers.js | mine | in game | measured |  |
 | break | called from 09-game.js, 09b-powers.js | break | in game | measured |  |
 | dig | called from 09-game.js, 09b-powers.js | dig | in game | measured |  |
-| splash | called from 09-game.js, 09b-powers.js, 10b-life.js | splash | in game | measured |  |
+| splash | called from 09-game.js, 09b-powers.js, 10b-life.js, 15-input-title.js | splash | in game | measured |  |
 | water | called from 09-game.js, 09b-powers.js | water | in game | measured |  |
-| swish | called from 09-game.js | swish | in game | measured |  |
+| swish | called from 09-game.js, 15-input-title.js | swish | in game | measured |  |
 | engine_tool | called from 09-game.js | engine_tool | in game | measured |  |
-| place | called from 09-game.js, 09b-powers.js | place | in game | measured |  |
+| place | called from 09-game.js, 09b-powers.js, 13-screens.js | place | in game | measured |  |
 | pet | called from 09-game.js | pet | in game | measured |  |
-| pop | called from 09-game.js | pop | in game | measured |  |
-| door | called from 09-game.js | door | in game | measured |  |
-| chest | called from 09-game.js | chest | in game | measured |  |
+| pop | called from 09-game.js, 13-screens.js | pop | in game | measured |  |
+| door | called from 09-game.js, 14-shops.js | door | in game | measured |  |
+| chest | called from 09-game.js, 13-screens.js, 14-shops.js | chest | in game | measured |  |
 | bell | called from 09-game.js | bell | in game | measured |  |
 | cast | called from 09-game.js, 09b-powers.js | cast | in game | measured |  |
 | catch | called from 09-game.js | catch | in game | measured |  |
@@ -48,18 +50,32 @@ Written by `node tools/audio-check.js`. "Measured" means the signal passed the a
 | step (chooses by ground) | called from 09-game.js | step_grass, step_sand, step_dirt, step_stone, step_wood, step_water, step_mud, step_ash, step_road, ride | in game | measured |  |
 | bite | called from 09-game.js | bite | in game | measured |  |
 | sleep | called from 09-game.js, 09b-powers.js | sleep | in game | measured |  |
-| anvil | called from 09b-powers.js | anvil | in game | measured |  |
+| anvil | called from 09b-powers.js, 14-shops.js | anvil | in game | measured |  |
 | gong | called from 09b-powers.js | gong | in game | measured |  |
 | crit | called from 09b-powers.js | crit | in game | measured |  |
 | place_soft | called from 09b-powers.js | place_soft | in game | measured |  |
 | type | called from 09b-powers.js | type | in game | measured |  |
-| page | called from 09b-powers.js, 12-ui-core.js | page | in game | measured |  |
+| page | called from 09b-powers.js, 12-ui-core.js, 13-screens.js, 14-shops.js | page | in game | measured |  |
 | load | called from 09b-powers.js | load | in game | measured |  |
 | ready | called from 09b-powers.js | ready | in game | measured |  |
 | thunder | called from 09b-powers.js, 10-render.js | thunder | in game | measured |  |
 | wild_hornbill | called from 09b-powers.js | wild_hornbill | in game | measured |  |
 | bounce | called from 10b-life.js | bounce | in game | measured |  |
 | flap | called from 10b-life.js | flap | in game | measured |  |
+| craft | called from 13-screens.js, 14-shops.js | craft | in game | measured |  |
+| coins_big | called from 13-screens.js, 14-shops.js | coins_big | in game | measured |  |
+| chest_shut | called from 13-screens.js | chest_shut | in game | measured |  |
+| ship | called from 13-screens.js | ship | in game | measured |  |
+| cook | called from 13-screens.js | cook | in game | measured |  |
+| knock | called from 13-screens.js | knock | in game | measured |  |
+| buy | called from 14-shops.js | buy | in game | measured |  |
+| eat | called from 14-shops.js | eat | in game | measured |  |
+| door_heavy | called from 14-shops.js | door_heavy | in game | measured |  |
+| ladder | called from 14-shops.js | ladder | in game | measured |  |
+| hit | called from 14-shops.js | hit | in game | measured |  |
+| m_grind | called from 14-shops.js | m_grind | in game | measured |  |
+| reel | called from 15-input-title.js | reel | in game | measured |  |
+| snapline | called from 15-input-title.js | snapline | in game | measured |  |
 | Weapon swing | chosen while playing | swing, shot | in game | measured |  |
 | Weapon lands | chosen while playing | hit, crit | in game | measured |  |
 | Machine finished | chosen while playing | ready | in game | measured |  |
@@ -364,7 +380,7 @@ Written by `node tools/audio-check.js`. "Measured" means the signal passed the a
 
 ## Composed but not reached by a rule yet
 
-reel, net, snapline, coins_big, craft, buy, chest_shut, ship, knock, trishaw, sail, ladder, heart, giftbad, win, stomp, explosive_fuse, mon_dragon, wild_tractor, kompang
+net, trishaw, sail, giftbad, stomp, explosive_fuse, mon_dragon, wild_tractor, kompang
 
 ## Measurement flags
 

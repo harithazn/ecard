@@ -1,0 +1,22 @@
+// Plays the relationships of all 100 people by the real rules: tastes, speed, milestones, courtship, wedding, save and load. Run: node tools/hearts-check.js
+const { open } = require('./lab');
+(async () => { const g = await open({ seed: 7 }), bad = []; await g.fresh();
+  const r = await g.E(`(()=>{const bad=[],N=Object.keys(NPCS),out={};
+   for(const k of N){if(NPCS[k].love.length<3)bad.push(k+' loves too little');if(HATES[k].length<2)bad.push(k+' hates '+HATES[k].length);if(NPCS[k].love.some(i=>HATES[k].includes(i)))bad.push(k+' both loves and hates');if(!NPCS[k].love.every(i=>ITEMS[i])||!NPCS[k].like.length||!NPCS[k].dis.length)bad.push(k+' tastes');if(NPCS[k].marry&&(NPCS[k].look.kid||!FANCY[k]||!HOMELIFE[k]))bad.push(k+' cannot court');if(!NPCS[k].marry&&FANCY[k])bad.push(k+' should not court');}
+   out.profiles=new Set(N.map(k=>NPCS[k].love+'|'+NPCS[k].like+'|'+NPCS[k].dis+'|'+HATES[k])).size;
+   const reset=k=>{S.npc[k]={p:0,met:1,wk:0,gift:0,talk:0,sc:0};S.favs={};S.love=null;S.spouse=null;story().on=[];S.inv.fill(null)};
+   const day=()=>{newDay(1);S.mail=[];for(const x of ['on'])story()[x]=story()[x].filter(r=>TALES[r.id].fav);closeUI(1);queue.length=0};
+   // how long friendship takes, giving the cheapest loved thing twice a week and talking daily, against only talking
+   const run=(k,gift,talk,lim)=>{reset(k);let d=0;for(;d<lim&&hearts(k)<9;d++){if(talk&&!S.npc[k].talk){S.npc[k].talk=1;befriend(k,20)}if(gift&&S.npc[k].wk<2){S.inv[0]={id:gift(k,d),n:1,q:0};S.sel=0;giftTo(k);closeUI(1);queue.length=0}day()}return d};
+   const cheap=k=>NPCS[k].love.slice().sort((a,b)=>ITEMS[a].p-ITEMS[b].p)[0];
+   out.daysToNine={sameLovedGiftOnly:run('kai',k=>cheap(k),0,400),sameLovedGiftAndTalk:run('kai',k=>cheap(k),1,400),variedLovedAndTalk:run('kai',(k,d)=>NPCS[k].love[d%4],1,400),talkOnly:run('kai',null,1,400)};
+   reset('kai');S.npc.kai.p=1000;for(let i=0;i<28;i++)day();if(S.npc.kai.p!==1000)bad.push('friendship drifted while ignored: '+S.npc.kai.p);
+   for(const [t,it] of [[2,NPCS.kai.love[0]],[-2,HATES.kai[0]]]){const a=S.npc.kai.p;S.npc.kai.wk=0;S.inv[0]={id:it,n:1,q:0};S.sel=0;giftTo('kai');closeUI(1);queue.length=0;if(Math.sign(S.npc.kai.p-a)!==Math.sign(t))bad.push('gift '+it+' moved '+(S.npc.kai.p-a))}
+   // courtship for every eligible person: each lock must hold, and each must be possible to open
+   let wed=0;for(const k of N.filter(k=>NPCS[k].marry)){reset(k);S.npc[k].p=HEART*8;S.inv[0]={id:Object.keys(ITEMS).find(i=>i.endsWith('_garland')),n:1,q:0};S.sel=0;if(!loveButtons(k).length)bad.push(k+' garland not offered');sweethearts(k);if(!notYet(k))bad.push(k+' proposal open at 8');S.npc[k].p=HEART*9;if(!notYet(k))bad.push(k+' proposal open on hearts alone');
+     talkTo(k);const f=story().on.find(r=>r.id==='fav_'+k);if(!f){bad.push(k+' never asked the favour');continue}if(uiOpen)closeUI(1);queue.length=0;if(S.npc[k].sc&2)bad.push(k+' deep scene before the favour');if(!f.on)accept(f);const m=stepOf(f).mats;m.forEach(([i,n])=>{for(let q=n;q>0;q-=99)addTo(S.inv,i,Math.min(99,q))});talkTo(k);closeUI(1);queue.length=0;if(S.favs[k]!==2){const b=0;endTale(f)}
+     for(let i=0;i<4&&!(S.npc[k].sc&2);i++){talkTo(k);closeUI(1);queue.length=0}if(!(S.npc[k].sc&2))bad.push(k+' deep scene never came');if(!notYet(k))bad.push(k+' no evenings needed');
+     let e=0;while(notYet(k)&&e<8){S.days+=4;love().date={day:S.days,at:FANCY[k].place};S.time=1100;const sp=dateSpot(k);if(!sp){bad.push(k+' has no place to wait');break}const pl=npcPlan(k);if(!pl||pl[0]!==sp[0])bad.push(k+' is not at the date');enterMap(...sp);if(!loveTalk(k)){bad.push(k+' date did not open');break}const bt=[...document.querySelectorAll('#panel .opts .btn')];if(bt.length!==3)bad.push(k+' date choices '+bt.length);bt[0].click();closeUI(1);queue.length=0;e++}
+     if(notYet(k))bad.push(k+' still: '+notYet(k));else{engage(k);closeUI(1);queue.length=0;const w=love().wed;while(S.days<w)day();S.spouse=k;love().wed=0;love().day=S.days;const c=JSON.stringify(S),u=upgradeSave(decodeSave(encodeSave(S)));if(JSON.stringify(u)!==c)bad.push(k+' save changed');if(!loveLine(k))bad.push(k+' silent spouse');day();wed++}}
+   out.couples=wed;return{bad,out}})()`);
+  bad.push(...r.bad); console.log(JSON.stringify(r.out, null, 1)); bad.slice(0, 30).forEach(b => console.log('FAIL', b)); g.errs.slice(0, 8).forEach(e => console.log('ERROR', e)); console.log(bad.length || g.errs.length ? 'FAIL' : 'PASS'); await g.close(); })();
