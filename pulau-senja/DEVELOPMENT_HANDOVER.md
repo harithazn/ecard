@@ -80,7 +80,7 @@ Run heavy checks two or three at a time. More than that can cause false failures
 
 - Making by hand: `14h-by-hand.js` (steps, no timer) and `14h-pixel-props.js` (every prop). The first of each recipe, craft, machine load or tool is made by hand; `OPT.hands` 0 turns it off. City projects are not included. Scenes are drawn on squares of 2 art pixels.
 - Pixel rule from the owner: no smooth or perfectly round shapes anywhere. No `arc` or `ellipse` in art; step edges, make them a little uneven, dither light. Finished items get pixel sparkles as well as rays (`sparkBurst`, `madeSpark`).
-- Whole game map: `13d-worldmap.js`, a button on the map page. Unvisited places sit under clouds.
+- Whole game map: `13d-worldmap.js`, a button on the map page. The places are boxes, so `wbend` bends the plan and `far`, `own` and `body` round it into one island; always place things with `wat`. Unvisited places sit under clouds.
 - Developer room: `14i-devroom.js`. Options, Developer mode, then tap the Developer tab ten times. Map ids start with `dev:`.
 - Odd things (puzzles like Virtual Villagers): `14j-mysteries.js`. `MYST` holds 14, each a list of steps (`item`, `help`, `wait`, `days`, `order`, `all`), state in `S.myst`. Clues open one a day or after a wrong try. Places are picked on first visit; on the farm they keep 7 tiles from anything the player made. `mystery-check.js` plays all of them.
 
