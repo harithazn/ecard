@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pulau Senja: sound room</title>
+<style>
+/* Teak, cream and one red: the game's own colours. Rows, not cards, because this is a checklist. */
+@font-face{font-family:Pix;src:url(data:font/woff2;base64,/*FONT*/) format("woff2")}
+*{box-sizing:border-box;font-variant-ligatures:none}body{margin:0;background:#fdf0d0;color:#3d2418;font:17px/1.45 Georgia,serif}h1,h2,button,select,.st{font-family:Pix,Georgia,serif;font-weight:400}
+header{background:#5a3320;color:#fdf0d0;padding:20px 16px 16px;border-bottom:6px solid #d8432f}.in,main{max-width:1040px;margin:auto}h1{margin:0 0 6px;font-size:32px}header p{margin:0 0 12px;max-width:62ch}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}button,select,input{min-height:44px;font-size:17px;border:2px solid #3d2418;border-radius:4px;padding:6px 14px;background:#fff8e6;color:#3d2418}button{cursor:pointer}button:hover{background:#ffe4a8}button:active{transform:translateY(1px)}:focus-visible{outline:3px solid #1f6fb0;outline-offset:2px}
+.bar{position:sticky;top:0;z-index:2;background:#f3dcaa;border-bottom:2px solid #3d2418;padding:10px 16px}.bar .in{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.bar label{display:flex;gap:8px;align-items:center}.bar input[type=range]{padding:0;width:130px}#left{margin-left:auto}
+main{padding:8px 16px 60px}h2{font-size:25px;margin:30px 0 2px}h2+p{margin:0 0 10px;max-width:64ch}
+.row{display:grid;grid-template-columns:104px minmax(130px,1fr) 190px auto;gap:10px 14px;align-items:center;padding:9px 0;border-top:1px solid #d9b980}.row b{display:block;font-size:18px}.row small{color:#6b4630;font-size:15px}.row canvas{width:190px;height:40px;background:#fff8e6;border:1px solid #d9b980}
+.v{display:flex;gap:8px}.v button[aria-pressed=true]{background:#2f6b3a;color:#fff}.v button.no[aria-pressed=true]{background:#a62a1a;color:#fff}.play{width:104px}.play.on{background:#d8432f;color:#fff;border-color:#3d2418}.note{grid-column:2/-1;display:none}.row.bad .note{display:block}.note input{width:100%}#none{display:none;padding:30px 0}
+@media(max-width:820px){.bar{position:static}.row{grid-template-columns:96px 1fr}.row canvas{width:100%;grid-column:1/-1}.v{grid-column:1/-1}.v button{flex:1}.note{grid-column:1/-1}.play{width:96px}#left{margin-left:0;width:100%}}
+</style></head><body>
+<header><div class="in"><h1>Sound room</h1><p>Every sound, song and soundscape in Pulau Senja, on one page. Play each one, then mark it as good or as needing a change. Your marks stay in this browser. When you are finished, copy the list and send it to me.</p><div class="tools"><button id="copy" type="button">Copy my list</button><button id="save" type="button">Save as a text file</button><span id="msg" class="st" role="status"></span></div></div></header>
+<div class="bar"><div class="in"><label>Show <select id="show"><option value="all">everything</option><option value="todo">not judged yet</option><option value="no">needs a change</option><option value="ok">good</option></select></label><label>Find <input id="find" type="search" size="12"></label><label>Volume <input id="vol" type="range" min="0" max="100" value="70"></label><button id="stop" type="button">Stop all</button><span id="left" class="st"></span></div></div>
+<main id="list"></main><p id="none" class="in">Nothing matches. Choose "everything" or clear the search.</p>
+<script id="audiolib">/*LIB*/</script><script>/*ROOM*/</script></body></html>

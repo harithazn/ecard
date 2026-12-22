@@ -2,7 +2,7 @@
 let S = null;
 const DIFF = { easy: { n: 'Relaxed', hp: .7, dmg: .55, sell: 1.1, en: .7 }, normal: { n: 'Classic', hp: 1, dmg: 1, sell: 1, en: 1 }, hard: { n: 'Seasoned', hp: 1.35, dmg: 1.4, sell: .92, en: 1.2 } };
 const memStore = {}; // fallback when the browser blocks storage for local files
-const OPT = Object.assign({ music: .5, sfx: .7, smart: 1, zoom: 0, dayLen: 1, stick: 1, flash: 1, seenHelp: 0 }, JSON.parse(lsGet('senja_opts') || '{}'));
+const OPT = Object.assign({ smart: 1, zoom: 0, dayLen: 1, stick: 1, flash: 1, seenHelp: 0 }, JSON.parse(lsGet('senja_opts') || '{}'));
 const saveOpts = () => lsSet('senja_opts', JSON.stringify(OPT));
 function lsGet(k) { try { const v = localStorage.getItem(k); return v === null ? (memStoreGet(k)) : v; } catch (e) { return memStoreGet(k); } }
 function memStoreGet(k) { return memStore[k] || null; }
@@ -69,7 +69,7 @@ function eat(slot) {
   const s = S.inv[slot]; if (!s) return; const it = ITEMS[s.id]; if (!it.e && !it.heal) { toast('That is not food.'); return; }
   const m = (1 + (s.q || 0) * .3) * (prof('portion') ? 1.25 : 1), e = it.heal ? it.heal * .6 : it.e * m, h = it.heal || it.e * m * .55; heal(h, e);
   if (it.buff) { const k = it.buff.slice(0, 3), v = +it.buff.slice(3) + (prof('spice') ? (k === 'nrg' ? 10 : 1) : 0), val = { spd: v * 4, atk: v * 5, def: v * 3, nrg: v }[k] || v; S.buffs = S.buffs.filter(b => b.k !== k); S.buffs.push({ k, v: val, t: 420 * (prof('simmer') ? 2 : 1), id: it.id }); dirtyEff(); toast(`${BUFFNAMES[k]} boosted.`, it.id); }
-  s.n--; if (!s.n) S.inv[slot] = null; sfx('eat'); fx.text(P.x, P.y - 28, `+${Math.round(e)}`, '#ffe07a'); S.stats.eaten = (S.stats.eaten || 0) + 1; hudDirty = 1;
+  s.n--; if (!s.n) S.inv[slot] = null; sfx(eatSound(it)); fx.text(P.x, P.y - 28, `+${Math.round(e)}`, '#ffe07a'); S.stats.eaten = (S.stats.eaten || 0) + 1; hudDirty = 1;
 }
 // ---------- social ----------
 const HEART = 250, hearts = id => Math.min(10, Math.floor(S.npc[id].p / HEART)), heartsN = n => Object.keys(NPCS).filter(i => hearts(i) >= n).length;
