@@ -35,7 +35,7 @@ function swingPower(w, foe) { // things a swing does besides hitting. returns tr
   switch (w.pw) {
     case 'poke': { const o = objs()[K(tx, ty)]; if (o && o.t === 'tree' && o.k === 'palm' && !o.cc) { o.cc = 1; o.sh = 8; if (chance(.6)) dropItem(tx * T + 8, ty * T + 8, 'coconut'); } else if (o && o.t === 'ftree' && o.fr) { while (o.fr > 0) { o.fr--; dropItem(tx * T + 8, ty * T + 8, o.id); } o.sh = 8; } break; }
     case 'reap': for (let i = -1; i <= 1; i++) { const [x, y] = side(i), o = objs()[K(x, y)]; if (o && ['weed', 'twig'].includes(o.t)) hitObj(x, y, 'weapon', 9); } break;
-    case 'quarry': for (let i = -1; i <= 1; i++) { const [x, y] = side(i), o = objs()[K(x, y)]; if (o && ['rock', 'pot'].includes(o.t)) hitObj(x, y, 'pick', 2 + weaponTier(w)); } break;
+    case 'quarry': for (let i = -1; i <= 1; i++) { const [x, y] = side(i), o = objs()[K(x, y)]; if (o && ['rock', 'pot'].includes(o.t)) { hitTier = weaponTier(w); hitObj(x, y, 'pick', 2 + weaponTier(w)); } } break;
     case 'lunge': P.kx = dx * 5; P.ky = dy * 5; P.inv = Math.max(P.inv, .35); break;
     case 'gong': if (++gongN % 3 === 0) { sfx('gong'); shake = 5; fx.burst(P.x, P.y - 8, ['#fc8', '#fff'], 26, 3); for (const m of monsters) if (dist(m.x, m.y, P.x, P.y) < 80) m.stun = m.boss ? .5 : 1.8; } break;
     case 'recall': shot({ vx: dx * 4.4, vy: dy * 4.4, back: 1, pierce: [], c: '#ff9a7a' }); return true;

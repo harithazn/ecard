@@ -66,6 +66,15 @@ Run heavy checks two or three at a time. More than that can cause false failures
 - Fish `05r-fish-art.js`: `FISHES` is one line per fish (length, depth, tail, fin, marking, extras); `SEAFOLK` draws everything that is not fish shaped. Gems `05s-gem-art.js`: `ROUGH` and `PEARLS` as found, `CUTFOR` picks the cut of each polished stone. These are the bag pictures; the world keeps the small `ICON` drawing, and mod fish fall back to it.
 - The Stardew art archive the owner linked is only for comparison. It must never enter the game or this repository.
 
+- Moving things: `09e-moving.js`. An axe or pickaxe lifts what people put there: a whack for plain things, a hold for things a tap would use. Whole buildings are moved by Jaya overnight, as the owner chose: `openMoves`, `lift` (choosing), `S.move` (the job), `dawnMove`. One a night, free. Farm fixtures are ordinary placed objects with `fx_` items (`firstFixtures` converts a farm once). House kit positions are `S.kit`, the house and greenhouse `S.site`, cleared wild greenery `S.gone`. Never write the house door as fixed numbers: use `homeStep(dx, dy)`.
+- Drops: `dropItem` breaks a pile into single pieces that fly apart and wait `hold` seconds. With a full bag they stay put. `S.left` keeps them per place until the next morning, placeable things for ever.
+- Tool levels: `needTier` for ores, gems and hardwood, `BIG` for the large obstacles. The one-hit cheat ignores both, as the owner expects.
+- Moments: `13b-moments.js`. `showCatch` is the fish pop-up. `spill` opens the bag when a reward does not fit; nothing is lost by closing it. Common pickings ask once per kind per day and then just stay on the ground. What is put down has `shy`, so it is not picked up again until the player walks away.
+- Picture: the canvas is drawn at `RS` times art size, and the camera slides by screen pixels locked to the player (`gliding`). `VW` and `VH` are one art pixel larger than the view. No camera easing: the owner saw it as shaking.
+- Lamps: `setLamps` moves each lamp off roads, water and doorways. `clearYard` takes trees off paths and doorsteps. `place-check.js` proves it for every map and New Senja at eight ages; `move-check.js` covers lifting, scattering, the full bag and the dark screen.
+- Water is only heard near water. Leaves and wind no longer hiss all day on land.
+- The owner reported a blank screen when sailing. It could not be reproduced (724 random trips). `fade` now always lifts the dark, and `unstick` does so after four seconds whatever happens. If it returns, ask which island and device.
+
 ## Not done
 Nothing on the original plan is open. **Next:** what the owner and family report after playing, and the owner's second listen in the sound room.
 
@@ -73,7 +82,7 @@ Nothing on the original plan is open. **Next:** what the owner and family report
 - A horse to ride: earn Altan's friendship, win a race, then get and name your own horse. Faster than the buffalo. Riding today is only the water buffalo, through the Buffalo Bell from Budi at 6 hearts (`P.ride` in `09-game.js`).
 
 ## Known gaps
-- `play-check.js phone` failed once while other checks were running, and the failing step was not captured. It then passed 13 times in a row, busy machine included. Keep the output if it happens again.
+- Many checks print FAIL but still exit 0. Always search their output for FAIL.
 - No human play-test. Real phones and Safari untested.
 - Balance after day 28 is modelled only. Catalogue prices are a guess and are not in the money model.
 - The coop, barn and shed on the farm still open a list instead of a room. The night seed stall in Kampung Air is an open stall.

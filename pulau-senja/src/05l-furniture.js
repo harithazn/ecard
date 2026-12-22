@@ -1,6 +1,6 @@
 // ---------- furniture and room fittings. One drawing serves the room, the bag icon and the shop shelf ----------
 // PIECE.name = [tiles wide, tiles deep, height in pixels, draw(p, L, R, B, o)]. L and R are the left and right edges, B the floor line. o.a is the wood, o.b the cloth or trim, o.v a variant, o.ic items to stand on it
-const FO = '35181c', WOODC = 'a8622e';
+const FO = '4e2822', WOODC = 'a8622e';
 const PIECE = {};
 const plank_ = (p, x, y, w, h, c, dir = 'h') => { // an outlined board with grain, a lit top edge and a dark foot
   p.rect(x, y, w, h, FO); for (let j = 1; j < h - 1; j++) for (let i = 1; i < w - 1; i++) { const u = dir === 'h' ? i : j, v = dir === 'h' ? j : i, g = hash2((u + v * 7) >> 2, v, 31), knot = hash2((x + i) >> 2, (y + j) >> 2, 77) > .975; p.set(x + i, y + j, tone(c, (g > .78 ? -.55 : g < .16 ? .45 : 0) + (j === 1 ? 1.1 : j === h - 2 ? -1 : 0) + (i === 1 ? .45 : i === w - 2 ? -.8 : 0) + (knot ? -1.1 : 0))); } return p; };

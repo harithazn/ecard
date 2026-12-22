@@ -4,14 +4,14 @@ Written by `node tools/audio-check.js`. "Measured" means the signal passed the a
 
 **Status: technically validated, waiting for the owner to listen.** Sound effects live in `src/11b-sounds.js`, ambience in `src/11c-ambience.js` and music in `src/11c-music.js`. The game only asks for them by name, so any one of the three can be rewritten without touching the other two or the game.
 
-162 sounds (600 variants), 29 seamless textures, 73 instruments, 25 compositions. 322 register lines, 0 missing, 0 measurement flags.
+163 sounds (606 variants), 29 seamless textures, 73 instruments, 25 compositions. 323 register lines, 0 missing, 0 measurement flags.
 
 ## Actions
 
 | Element | Role | Audio | Status | Validation | Note |
 |---|---|---|---|---|---|
 | level | called from 08-state.js, 09-game.js, 09b-powers.js, 13-screens.js | level | in game | measured |  |
-| no | called from 08-state.js, 09-game.js, 09c-rooms.js, 09d-decor.js, 13-screens.js, 14-shops.js, 15-input-title.js | no | in game | measured |  |
+| no | called from 08-state.js, 09-game.js, 09c-rooms.js, 09d-decor.js, 09e-moving.js, 13-screens.js, 14-shops.js, 15-input-title.js | no | in game | measured |  |
 | coin | called from 08-state.js | coin | in game | measured |  |
 | quest | called from 08b-tales.js, 09-game.js, 14-shops.js | quest | in game | measured |  |
 | ui | called from 08b-tales.js, 09c-rooms.js, 09d-decor.js, 12-ui-core.js, 13-screens.js, 14-shops.js, 15-input-title.js | ui | in game | measured |  |
@@ -22,27 +22,26 @@ Written by `node tools/audio-check.js`. "Measured" means the signal passed the a
 | clank | called from 08d-oil.js, 09-game.js, 14b-oil-screens.js | clank | in game | measured |  |
 | water | called from 08d-oil.js, 09-game.js, 09b-powers.js, 14b-oil-screens.js | water | in game | measured |  |
 | splash | called from 08d-oil.js, 09-game.js, 09b-powers.js, 10b-life.js, 15-input-title.js | splash | in game | measured |  |
-| place_soft | called from 08d-oil.js, 09b-powers.js, 09d-decor.js | place_soft | in game | measured |  |
+| place_soft | called from 08d-oil.js, 09b-powers.js, 09d-decor.js, 13-screens.js, 13b-moments.js | place_soft | in game | measured |  |
 | boss | called from 09-game.js | boss | in game | measured |  |
 | harvest | called from 09-game.js, 09b-powers.js | harvest | in game | measured |  |
 | plant | called from 09-game.js, 09b-powers.js | plant | in game | measured |  |
 | snap | called from 09-game.js | snap | in game | measured |  |
 | cut | called from 09-game.js, 09b-powers.js | cut | in game | measured |  |
-| chop | called from 09-game.js | chop | in game | measured |  |
+| chop | called from 09-game.js, 09e-moving.js | chop | in game | measured |  |
 | fall | called from 09-game.js | fall | in game | measured |  |
 | mine | called from 09-game.js, 09b-powers.js, 14b-oil-screens.js | mine | in game | measured |  |
-| break | called from 09-game.js, 09b-powers.js | break | in game | measured |  |
+| break | called from 09-game.js, 09b-powers.js, 09e-moving.js | break | in game | measured |  |
 | dig | called from 09-game.js, 09b-powers.js | dig | in game | measured |  |
 | swish | called from 09-game.js, 15-input-title.js | swish | in game | measured |  |
 | engine_tool | called from 09-game.js | engine_tool | in game | measured |  |
-| place | called from 09-game.js, 09b-powers.js, 09d-decor.js, 13-screens.js | place | in game | measured |  |
+| place | called from 09-game.js, 09b-powers.js, 09d-decor.js, 09e-moving.js, 13-screens.js | place | in game | measured |  |
 | pet | called from 09-game.js | pet | in game | measured |  |
 | pop | called from 09-game.js, 13-screens.js | pop | in game | measured |  |
 | door | called from 09-game.js, 14-shops.js | door | in game | measured |  |
 | chest | called from 09-game.js, 13-screens.js, 14-shops.js | chest | in game | measured |  |
 | bell | called from 09-game.js | bell | in game | measured |  |
 | cast | called from 09-game.js, 09b-powers.js | cast | in game | measured |  |
-| catch | called from 09-game.js | catch | in game | measured |  |
 | kill | called from 09-game.js | kill | in game | measured |  |
 | hurt | called from 09-game.js | hurt | in game | measured |  |
 | ko | called from 09-game.js | ko | in game | measured |  |
@@ -62,6 +61,7 @@ Written by `node tools/audio-check.js`. "Measured" means the signal passed the a
 | wild_hornbill | called from 09b-powers.js | wild_hornbill | in game | measured |  |
 | buy | called from 09d-decor.js, 14-shops.js | buy | in game | measured |  |
 | bounce | called from 10b-life.js | bounce | in game | measured |  |
+| plip | called from 10b-life.js | plip | in game | measured |  |
 | flap | called from 10b-life.js | flap | in game | measured |  |
 | craft | called from 13-screens.js, 14-shops.js, 14b-oil-screens.js | craft | in game | measured |  |
 | coins_big | called from 13-screens.js, 14-shops.js | coins_big | in game | measured |  |
@@ -88,19 +88,19 @@ Written by `node tools/audio-check.js`. "Measured" means the signal passed the a
 
 | Element | Role | Audio | Status | Validation | Note |
 |---|---|---|---|---|---|
-| farm | beds | leaves, crickets | in game | measured |  |
+| farm | beds | crickets | in game | measured |  |
 | farm | wild calls | wild_songbird, wild_dove, wild_mynah, wild_koel, wild_treefrog, wild_owl, wild_gecko, wild_cicak | in game | measured |  |
 | farm | music | bloom, sun, monsoon, harvest | in game | measured |  |
-| village | beds | leaves, crickets | in game | measured |  |
+| village | beds | crickets | in game | measured |  |
 | village | wild calls | wild_songbird, wild_dove, wild_mynah, bell, ani_rooster, wild_gecko, wild_cicak, ani_dog, wild_owl | in game | measured |  |
 | village | music | village | in game | measured |  |
 | beach | beds | sea | in game | measured |  |
 | beach | wild calls | wild_gull, wild_treefrog | in game | measured |  |
 | beach | music | beach | in game | measured |  |
-| jungle | beds | cicadas, leaves, jungle_night | in game | measured |  |
+| jungle | beds | cicadas, jungle_night | in game | measured |  |
 | jungle | wild calls | wild_hornbill, wild_songbird, wild_gibbon, wild_mynah, wild_koel, wild_treefrog, wild_owl, wild_gecko, wild_bullfrog | in game | measured |  |
 | jungle | music | jungle | in game | measured |  |
-| mountain | beds | wind, leaves, crickets | in game | measured |  |
+| mountain | beds | wind, crickets | in game | measured |  |
 | mountain | wild calls | wild_eagle, wild_songbird, wild_rubble, wild_owl | in game | measured |  |
 | mountain | music | mountain | in game | measured |  |
 | mangrove | beds | lapping, cicadas, jungle_night | in game | measured |  |
@@ -128,7 +128,7 @@ Written by `node tools/audio-check.js`. "Measured" means the signal passed the a
 | highland | beds | wind, crickets | in game | measured |  |
 | highland | wild calls | wild_songbird, wild_dove, wild_eagle, ani_goat, wild_owl, wild_cicak | in game | measured |  |
 | highland | music | mountain | in game | measured |  |
-| padang | beds | wind, leaves, crickets | in game | measured |  |
+| padang | beds | wind, crickets | in game | measured |  |
 | padang | wild calls | wild_songbird, wild_eagle, ani_buffalo, wild_owl | in game | measured |  |
 | padang | music | harvest | in game | measured |  |
 | city | soundscape, wasteland years then city years | wasteland, city, crowd, waste | in game | measured |  |
@@ -324,6 +324,7 @@ Written by `node tools/audio-check.js`. "Measured" means the signal passed the a
 | craft/device (8) | pick up, place, eat | pop, place | in game | measured |  |
 | craft/gadget (8) | pick up, place, eat | pop | in game | measured |  |
 | craft/decoy (1) | pick up, place, eat | pop | in game | measured |  |
+| fixture (9) | pick up, place, eat | pop, place | in game | measured |  |
 
 ## Obstacles
 
@@ -385,7 +386,7 @@ Written by `node tools/audio-check.js`. "Measured" means the signal passed the a
 
 ## Composed but not reached by a rule yet
 
-net, trishaw, giftbad, stomp, explosive_fuse, mon_dragon, wild_tractor, sail, kompang
+net, catch, trishaw, giftbad, stomp, explosive_fuse, mon_dragon, wild_tractor, sail, kompang, leaves
 
 ## Measurement flags
 

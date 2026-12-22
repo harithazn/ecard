@@ -27,7 +27,7 @@ const MAPDEFS = {
     m.bld({ k: 'home', x: 9, y: 11, w: 7, d: 4, door: 3, act: 'house' });
     m.bld({ k: 'glass', x: 24, y: 11, w: 7, d: 4, door: 3, act: 'greenhouse' });
     m.exit(34, 0, 3, 1, 'jungle', 35, 56).exit(34, 63, 3, 1, 'beach', 11, 3).exit(85, 24, 1, 3, 'village', 2, 25);
-    m.lights = [[17, 12]]; m.farm = 1; m.fish = 'r'; return m;
+    m.farm = 1; m.fish = 'r'; return m;
   },
   village() {
     const m = new GMap('village', 74, 52, G.GRASS);
@@ -76,15 +76,26 @@ const MAPDEFS = {
   coral() { const m = isle('coral', G.SAND, G.GRASS); m.bld({ k: 'cshop', x: 34, y: 24, w: 6, d: 3, door: 2, act: 'cshop', name: 'Coral Isle Trader', wall: 'f9a', roof: '3bc', icon: 'sunset_coral' }); m.fish = 's'; return m; },
   ember() { const m = isle('ember', G.ASH, G.ASH); m.rect(16, 6, 26, 6, G.CLIFF); m.blob(14, 22, 3, 2, G.LAVA).blob(42, 20, 3, 2, G.LAVA); m.bld({ k: 'volcano', x: 27, y: 12, w: 5, d: 3, door: 2, act: 'volcano', name: 'Gunung Api', big: 1 }); m.bld({ k: 'eshop', x: 36, y: 29, w: 6, d: 3, door: 2, act: 'eshop', name: 'Ember Isle Trader', wall: '544', roof: 'c42', icon: 'emberfruit' }); m.fish = 'o'; return m; },
   mist() { const m = isle('mist', G.MIST, G.MIST); m.blob(20, 18, 4, 3, G.WATER); m.bld({ k: 'altar', x: 27, y: 16, w: 5, d: 2, act: 'altar', name: 'Altar of the First Tide' }); m.fish = 'd'; return m; },
-  house() { const L = S ? S.houseLv : 0, w = 12 + L * 4, h = 10 + L * 2; const m = new GMap('house', w, h, G.VOID); m.rect(1, 1, w - 2, 3, G.HWALL).rect(1, 4, w - 2, h - 5, G.FLOOR); const d = w >> 1; m.set(d, h - 1, G.FLOOR); m.indoor = 1; m.door = [d, h - 2]; m.decor = houseLook(L, [['paper', 'f4dca8', 'd8783a'], ['plank', 'e8bc78', '9a6a3a'], ['paper', 'e4ecd0', '5a8a5a'], ['dado', 'f4e8d0', '7a3a4a'], ['batik', '2f7a8a', 'f0c860']][L], [['plank', 'c8874c'], ['plank', 'd09a58'], ['plank', 'b0683a'], ['plank', '9a5430'], ['plank', 'b87a48']][L]); m.exit(d, h - 1, 1, 1, 'farm', 12, 12); m.bld({ k: 'bed', x: 2, y: 6, w: 2, d: 3, act: 'bed' }); m.bld({ k: 'kitchen', x: w - 6, y: 4, w: 4, d: 1, act: 'kitchen' }); m.bld({ k: 'calendar', x: 6, y: 3, w: 1, d: 1, act: 'calendar' }); m.bld({ k: 'album', x: 4, y: 3, w: 1, d: 1, act: 'album', lab: 'Decorate' }); return m; },
-  greenhouse() { const m = new GMap('greenhouse', 20, 18, G.VOID); m.rect(1, 1, 18, 2, G.HWALL).rect(1, 3, 18, 14, G.FLOOR).rect(3, 4, 14, 11, G.SOIL); m.set(10, 17, G.FLOOR); m.rect(1, 3, 1, 3, G.WATER); m.indoor = 1; m.farm = 1; m.exit(10, 17, 1, 1, 'farm', 27, 12); m.fish = 'r'; return m; },
+  house() { const L = S ? S.houseLv : 0, w = 12 + L * 4, h = 10 + L * 2; const m = new GMap('house', w, h, G.VOID); m.rect(1, 1, w - 2, 3, G.HWALL).rect(1, 4, w - 2, h - 5, G.FLOOR); const d = w >> 1; m.set(d, h - 1, G.FLOOR); m.indoor = 1; m.door = [d, h - 2]; m.decor = houseLook(L, [['paper', 'f4dca8', 'd8783a'], ['plank', 'e8bc78', '9a6a3a'], ['paper', 'e4ecd0', '5a8a5a'], ['dado', 'f4e8d0', '7a3a4a'], ['batik', '2f7a8a', 'f0c860']][L], [['plank', 'c8874c'], ['plank', 'd09a58'], ['plank', 'b0683a'], ['plank', '9a5430'], ['plank', 'b87a48']][L]); m.exit(d, h - 1, 1, 1, 'farm', ...homeStep()); for (const [k, x, y, w_, d_, o] of [['bed', 2, 6, 2, 3], ['kitchen', w - 5, 4, 4, 1], ['calendar', 6, 3, 1, 1], ['album', 4, 3, 1, 1, { lab: 'Decorate' }]]) { let q = kitAt(k, x, y); if (!q) continue; const bad = ([X, Y]) => m.blds.some(b => X < b.x + b.w && b.x < X + w_ && Y - d_ < b.y && b.y - b.d < Y) || Y >= h - 2 && X <= d && X + w_ > d; if (bad(q)) q = [x, y]; for (let r = 1; bad(q) && r < w; r++) q = [r, y]; m.bld({ k, x: q[0], y: q[1], w: w_, d: d_, act: k, ...o }); } return m; },
+  greenhouse() { const m = new GMap('greenhouse', 20, 18, G.VOID); m.rect(1, 1, 18, 2, G.HWALL).rect(1, 3, 18, 14, G.FLOOR).rect(3, 4, 14, 11, G.SOIL); m.set(10, 17, G.FLOOR); m.rect(1, 3, 1, 3, G.WATER); m.indoor = 1; m.farm = 1; m.exit(10, 17, 1, 1, 'farm', siteOf('glass')[0] + 3, siteOf('glass')[1] + 1); m.fish = 'r'; return m; },
 };
 function isle(id, rim, inner) {
   const m = new GMap(id, 60, 48, G.WATER); m.blob(30, 23, 23, 17, rim).blob(30, 21, 17, 12, inner); m.rect(28, 36, 4, 9, G.PLANK).rect(25, 42, 10, 3, G.PLANK);
   m.path([[30, 36], [30, 18]], 2, id === 'coral' ? G.DIRT : id === 'ember' ? G.STONE : G.STONE); m.bld({ k: 'boat', x: 35, y: 44, w: 4, d: 2, act: 'boat', name: 'Boat home' }); m.lights = [[27, 40], [33, 40]]; return m;
 }
 let MAP = null;
-function getMap(id) { if (!MAPS[id]) MAPS[id] = id.startsWith('in:') ? buildRoom(id) : dressMap(MAPDEFS[id]()); return MAPS[id]; }
+// A lamp belongs beside the road: not in it, not in the sea, not at a door. Each one moves to the nearest spot that is right for it.
+const paved = g => g === G.DIRT || g === G.STONE || g === G.ROAD;
+function lampFits(m, x, y) {
+  const g = m.at(x, y); if (x < 1 || y < 2 || x > m.w - 2 || y > m.h - 2 || SOLIDG.has(g) || paved(g) || g === G.SOIL) return false; if (g === G.PLANK && m.id !== 'rig' && m.at(x - 1, y) !== G.WATER && m.at(x + 1, y) !== G.WATER) return false;
+  return !m.blds.some(b => x >= b.x - 1 && x <= b.x + b.w && y > b.y - b.d - 1 && y <= b.y || (b.door !== undefined || b.act) && Math.abs(x - b.x - (b.door === undefined ? b.w / 2 : b.door)) < 2.1 && y > b.y && y < b.y + 5);
+}
+function setLamps(m) {
+  if (m.indoor || m.dun || !m.lights.length) return m; const out = [];
+  for (const [x, y] of m.lights) { let best = null, bd = 99; for (let b = -7; b <= 7; b++) for (let a = -7; a <= 7; a++) { const d = Math.hypot(a, b); if (d < bd && lampFits(m, x + a, y + b) && !out.some(q => Math.hypot(q[0] - x - a, q[1] - y - b) < 3)) { bd = d; best = [x + a, y + b]; } } if (best) out.push(best); }
+  m.lights = out; return m;
+}
+function getMap(id) { if (!MAPS[id]) MAPS[id] = id.startsWith('in:') ? buildRoom(id) : resite(dressMap(setLamps(MAPDEFS[id]()))); return MAPS[id]; }
 // ---------- dungeons ----------
 const DUN = {
   caves: { floors: 100, lv: f => 1 + f * .5, themes: [[0, 'Mossy Halls', '6a6a58', '4a5248', 'cave'], [25, 'Crystal Galleries', '5d6480', '3f4468', 'cave'], [50, 'Bone Gardens', '85765f', '55483c', 'cave'], [75, 'Shadow Deep', '4a4260', '2a2440', 'cave']], rock: ['8a8878', '8088a0', 'a09080', '6a6288'], home: ['mountain', 18, 11], fish: 'c',

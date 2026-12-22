@@ -23,8 +23,9 @@ const objs = () => MAP.dun || MAP.room ? MAP.objs : objsOf(MAP.id), soil = () =>
 const abs = () => S.days * 1440 + S.time;
 // ---------- saving ----------
 function saveGame(quiet) {
-  if (!S) return false; const c = Object.assign({}, S);
+  if (!S) return false; if (dropsOf === S) stashDrops(); const c = Object.assign({}, S);
   if (MAP && MAP.dun) { const h = DUN[MAP.dun].home; c.map = h[0]; c.x = h[1] * T + 8; c.y = (h[2] + 1) * T; }
+  if (typeof lift !== 'undefined' && lift) [c.map, c.x, c.y, c.dir] = lift.back;
   const text = JSON.stringify(c), old = loadSlot(S.slot, 1); if (old && old.days !== c.days) { try { localStorage.setItem('senja_back_' + S.slot, JSON.stringify(old)); } catch (e) { /* no room for a second copy, the farm itself comes first */ } } // yesterday's farm, kept beside today's
   const ok = lsSet('senja_slot_' + S.slot, text); if (!quiet) toast(ok ? 'Game saved.' : 'This browser blocks saving for local files. Use Export in Options to keep a copy.', 'book_save'); return ok;
 }
@@ -51,7 +52,9 @@ const QN = ['', 'Good', 'Fine', 'Perfect'], QM = [1, 1.25, 1.5, 2];
 const stackMax = it => ['tool', 'weapon', 'hat', 'charm', 'boots'].includes(it.cat) ? 1 : 999;
 function note(id) { if (!S.found[id]) { S.found[id] = 0; } S.found[id]++; }
 function addTo(arr, id, n, q = 0) { const it = ITEMS[id], mx = stackMax(it); if (mx > 1) for (const s of arr) if (s && s.id === id && (s.q || 0) === q && s.n < mx) { const k = Math.min(n, mx - s.n); s.n += k; n -= k; if (!n) return 0; } for (let i = 0; i < arr.length && n > 0; i++) if (!arr[i]) { const k = Math.min(n, mx); arr[i] = { id, n: k, q }; n -= k; } return n; }
-function give(id, n = 1, q = 0, quiet) { if (!ITEMS[id]) { console.warn('no item', id); return 0; } if (id === 'sea_pearl_shard') { S.shards = (S.shards || 0) + n; note(id); while (S.shards >= 4) { S.shards -= 4; S.pearls++; toast('Four shards became a Sea Pearl!', 'white_pearl'); } if (!quiet) toast('Sea Pearl Shard', id); return 0; } const first = !S.found[id]; note(id); tell('got', id, n); S.stats['got_' + id] = (S.stats['got_' + id] || 0) + n; const left = addTo(S.inv, id, n, q); if (!quiet && n - left > 0) { pickupPop(id, n - left, q); if (first && !['tool'].includes(ITEMS[id].cat)) fx.text(P.x, P.y - 34, 'New!', '#fff2a8'); } if (left > 0) { dropItem(P.x, P.y, id, left, q); toast('Your bag is full.', 'storage_chest'); } return left; }
+const hasRoom = d => S.inv.some(s => !s || s.id === d.id && (s.q || 0) === (d.q || 0) && s.n < stackMax(ITEMS[d.id]));
+function give(id, n = 1, q = 0, quiet, keep) { // what does not fit goes to spill(), unless the caller keeps it and uses the number returned
+  if (!ITEMS[id]) { console.warn('no item', id); return 0; } if (id === 'sea_pearl_shard') { S.shards = (S.shards || 0) + n; note(id); while (S.shards >= 4) { S.shards -= 4; S.pearls++; toast('Four shards became a Sea Pearl!', 'white_pearl'); } if (!quiet) toast('Sea Pearl Shard', id); return 0; } const first = !S.found[id]; note(id); tell('got', id, n); S.stats['got_' + id] = (S.stats['got_' + id] || 0) + n; const left = addTo(S.inv, id, n, q); if (!quiet && n - left > 0) { pickupPop(id, n - left, q); if (first && !['tool'].includes(ITEMS[id].cat)) fx.text(P.x, P.y - 34, 'New!', '#fff2a8'); } if (left > 0 && !keep) { if (typeof spill === 'function') spill(id, left, q); else dropItem(P.x, P.y, id, left, q); } return left; }
 const countInv = (id, arr = S.inv) => arr.reduce((a, s) => a + (s && isWild(id, s.id) ? s.n : 0), 0);
 function chests() { const r = []; for (const m in S.maps) for (const o of Object.values(S.maps[m].objs)) if (o.t === 'p' && o.inv && ITEMS[o.id].kind === 'chest') r.push(o.inv); return r; }
 const countAll = id => countInv(id) + chests().reduce((a, c) => a + countInv(id, c), 0);

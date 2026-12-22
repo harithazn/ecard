@@ -12,13 +12,14 @@ const btn = (t, fn, cls = '', dis) => h('button', { class: 'btn ' + cls, type: '
 const qstar = q => q ? h('i', { class: 'q q' + q, title: QN[q] }) : null;
 // ---------- toasts, banners, fades ----------
 let toastLast = '', toastAt = 0;
-function toast(msg, id) { const now = Date.now(); if (msg === toastLast && now - toastAt < 1500) return; toastLast = msg; toastAt = now; const box = $('#toasts'); if (!box) return; const e = h('div', { class: 'toast' }, id ? ico(id, 28) : null, h('span', null, msg)); box.append(e); while (box.children.length > 4) box.firstChild.remove(); setTimeout(() => { e.classList.add('out'); setTimeout(() => e.remove(), 300); }, 2600 + msg.length * 35); }
+const heldToasts = []; // news waits until the fish has been admired
+function toast(msg, id) { if ($('#panel .catch')) { heldToasts.push([msg, id]); return; } const now = Date.now(); if (msg === toastLast && now - toastAt < 1500) return; toastLast = msg; toastAt = now; const box = $('#toasts'); if (!box) return; const e = h('div', { class: 'toast' }, id ? ico(id, 28) : null, h('span', null, msg)); box.append(e); while (box.children.length > 4) box.firstChild.remove(); setTimeout(() => { e.classList.add('out'); setTimeout(() => e.remove(), 300); }, 2600 + msg.length * 35); }
 let tipUntil = 0; const nameTip = () => { tipUntil = performance.now() + 1600; hudDirty = 1; setTimeout(() => { hudDirty = 1; }, 1650); };
 let banT = 0; function banner(t) { const b = $('#banner'); if (!t) { b.className = ''; return; } b.textContent = t; b.className = ''; void b.offsetWidth; b.className = 'on'; clearTimeout(banT); banT = setTimeout(() => { b.className = ''; }, 2400); }
 function fadeTo(a, cb) { const f = $('#fade'); f.style.opacity = a; f.style.pointerEvents = a ? 'auto' : 'none'; setTimeout(cb, 230); }
 // ---------- panels ----------
 let panelClose = null, lastFocus = null;
-function closeUI(silent) { const r = $('#panel'); if (!uiOpen && !r.firstChild) return; uiOpen = 0; atCounter = null; const c = panelClose; panelClose = null; r.replaceChildren(); r.className = ''; document.body.classList.remove('open'); hudDirty = 1; input.a = input.aNew = 0; actCd = .25; if (lastFocus && lastFocus.isConnected) lastFocus.focus(); if (c && !silent) c(); nextPanel(); }
+function closeUI(silent) { const r = $('#panel'); if (!uiOpen && !r.firstChild) return; uiOpen = 0; atCounter = null; const c = panelClose; panelClose = null; r.replaceChildren(); r.className = ''; document.body.classList.remove('open'); hudDirty = 1; input.a = input.aNew = 0; actCd = .25; if (lastFocus && lastFocus.isConnected) lastFocus.focus(); if (c && !silent) c(); heldToasts.splice(0).forEach(t => toast(...t)); nextPanel(); }
 const queue = []; const nextPanel = () => { if (!uiOpen && queue.length) queue.shift()(); };
 const later = fn => { if (uiOpen || warping) { queue.push(fn); if (warping && !uiOpen) setTimeout(nextPanel, 700); } else fn(); };
 function panel(o) { // {title, sub, icon, cls, body, foot, onclose, noclose}

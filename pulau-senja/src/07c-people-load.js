@@ -4,7 +4,7 @@ const SPOTS = {
   stilt: { deck: [40, 26], jetty: [14, 27], floatshop: [26, 18] }, highland: { teahouse: [24, 20], terrace: [44, 28], woods: [66, 14], mill: [60, 32], meadow: [30, 44], quarry2: [12, 34] }, padang: { camp: [44, 26], track: [66, 42], ruins: [20, 14], meadow2: [30, 42] },
   village: { plaza: [40, 28], pond: [24, 33], hill: [40, 9] }, jungle: { glade: [52, 42], river: [30, 34] },
 };
-const HOMES = { bandar: [[78, 13], [87, 13], [78, 27], [87, 27], [55, 43], [65, 43], [78, 43]], stilt: [[40, 14], [54, 14], [54, 38], [28, 38]], highland: [[36, 20], [54, 20], [18, 44], [42, 46]], padang: [[36, 24], [52, 24], [40, 34], [54, 34]], village: [[17, 40], [46, 40], [56, 40], [66, 40]], jungle: [[50, 15]] };
+const HOMES = { bandar: [[78, 13], [87, 13], [78, 27], [87, 27], [55, 43], [65, 43], [78, 43]], stilt: [[40, 14], [54, 14], [54, 38], [28, 38]], highland: [[36, 19], [54, 19], [18, 44], [42, 45]], padang: [[36, 24], [52, 24], [40, 34], [54, 34]], village: [[17, 40], [46, 40], [56, 40], [66, 40]], jungle: [[50, 15]] };
 {
   const lookOf = s => { const o = {}; s.trim().split(/\s+/).forEach(t => { const i = t.indexOf(':'), k = t.slice(0, i), v = t.slice(i + 1); o[k] = k === 'ex' ? v.replace(/\+/g, ' ') : /^(f|kid|age|beauty|glasses|marry|dress)$/.test(k) ? +v : v; }); if (o.pat === '1') delete o.pat; return o; };
   let map = 'bandar', cur = null, n = 0; const firstOf = { laut: 'stilt', seri: 'highland', nomad: 'padang', nila: 'village' }, seat = {};

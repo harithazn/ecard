@@ -73,5 +73,7 @@ function pieceSprite(k, o = {}) {
     const p = piecePx(k, { ...d, w }), c = p.canvas(); if (p.ic && p.ic.length) { const g = c.getContext('2d'); g.imageSmoothingEnabled = false; for (const [id, x, y, s] of p.ic) if (ITEMS[id]) { const i = icon(id, 1), z = Math.min(1, s / Math.max(i.width, i.height)); g.drawImage(i, Math.round(x + (s - i.width * z) / 2), Math.round(y + s - i.height * z), i.width * z, i.height * z); } if (p.lip) g.drawImage(p.canvas(), ...p.lip, ...p.lip); } return c;
   });
 }
-function piecePx(k, o) { const D = PIECE[k], w = o.w || D[0], p = new Px(w * 16 + 8, D[2] + 2); D[3](p, 4, w * 16 + 3, D[2], o); return p.out(-3.6); }
-const pieceOf = it => it && it.cat === 'furniture' && it.art[0].slice(0, 2) === 'f_' && PIECE[it.art[0].slice(2)] ? it.art[0].slice(2) : null, footOf = it => { const k = pieceOf(it); return k && k !== 'rug' ? PIECE[k][0] : 1; };
+function piecePx(k, o) { const D = PIECE[k], w = o.w || D[0], p = new Px(w * 16 + 8, D[2] + 2); D[3](p, 4, w * 16 + 3, D[2], o); return edge1(p); }
+// One thin soft line. Where a piece already ends in its own dark line it gets no second one.
+function edge1(p) { const s = p.d.slice(), W = p.w, H = p.h, f = hx(FO); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (s[y * W + x] === -1) for (const [a, b] of [[0, 1], [1, 0], [-1, 0], [0, -1]]) { const X = x + a, Y = y + b, c = X >= 0 && Y >= 0 && X < W && Y < H ? s[Y * W + X] : -1; if (c !== -1 && c !== f) { p.d[y * W + x] = tone(c, -2.3); break; } } return p; }
+const pieceOf = it => it && it.cat === 'furniture' && it.art[0].slice(0, 2) === 'f_' && PIECE[it.art[0].slice(2)] ? it.art[0].slice(2) : null, footOf = it => { const k = pieceOf(it); return k && k !== 'rug' ? PIECE[k][0] : it && it.wide || 1; };
