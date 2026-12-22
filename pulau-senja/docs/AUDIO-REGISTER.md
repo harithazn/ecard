@@ -2,38 +2,38 @@
 
 Written by `node tools/audio-check.js`. "Measured" means the signal passed the automatic checks (no clipping, no offset, right loudness, clean start and end, no harsh top end). It does not mean anyone has listened to it. Listening approval happens in `sound-room.html`.
 
-161 sounds (597 variants), 29 seamless textures, 17 instruments, 25 compositions. 288 register lines, 0 missing, 0 measurement flags.
+161 sounds (597 variants), 29 seamless textures, 17 instruments, 25 compositions. 300 register lines, 0 missing, 0 measurement flags.
 
 ## Actions
 
 | Element | Role | Audio | Status | Validation | Note |
 |---|---|---|---|---|---|
-| level | called from 08-state.js, 09-game.js | level | in game | measured |  |
+| level | called from 08-state.js, 09-game.js, 09b-powers.js | level | in game | measured |  |
 | no | called from 08-state.js, 09-game.js | no | in game | measured |  |
 | coin | called from 08-state.js | coin | in game | measured |  |
 | boss | called from 09-game.js | boss | in game | measured |  |
 | clank | called from 09-game.js | clank | in game | measured |  |
-| harvest | called from 09-game.js | harvest | in game | measured |  |
-| plant | called from 09-game.js | plant | in game | measured |  |
+| harvest | called from 09-game.js, 09b-powers.js | harvest | in game | measured |  |
+| plant | called from 09-game.js, 09b-powers.js | plant | in game | measured |  |
 | snap | called from 09-game.js | snap | in game | measured |  |
-| cut | called from 09-game.js | cut | in game | measured |  |
+| cut | called from 09-game.js, 09b-powers.js | cut | in game | measured |  |
 | chop | called from 09-game.js | chop | in game | measured |  |
 | fall | called from 09-game.js | fall | in game | measured |  |
-| mine | called from 09-game.js | mine | in game | measured |  |
-| break | called from 09-game.js | break | in game | measured |  |
-| dig | called from 09-game.js | dig | in game | measured |  |
-| secret | called from 09-game.js | secret | in game | measured |  |
-| splash | called from 09-game.js, 10b-life.js | splash | in game | measured |  |
-| water | called from 09-game.js | water | in game | measured |  |
+| mine | called from 09-game.js, 09b-powers.js | mine | in game | measured |  |
+| break | called from 09-game.js, 09b-powers.js | break | in game | measured |  |
+| dig | called from 09-game.js, 09b-powers.js | dig | in game | measured |  |
+| secret | called from 09-game.js, 09b-powers.js | secret | in game | measured |  |
+| splash | called from 09-game.js, 09b-powers.js, 10b-life.js | splash | in game | measured |  |
+| water | called from 09-game.js, 09b-powers.js | water | in game | measured |  |
 | swish | called from 09-game.js | swish | in game | measured |  |
 | engine_tool | called from 09-game.js | engine_tool | in game | measured |  |
-| place | called from 09-game.js | place | in game | measured |  |
+| place | called from 09-game.js, 09b-powers.js | place | in game | measured |  |
 | pet | called from 09-game.js | pet | in game | measured |  |
 | pop | called from 09-game.js | pop | in game | measured |  |
 | door | called from 09-game.js | door | in game | measured |  |
 | chest | called from 09-game.js | chest | in game | measured |  |
 | bell | called from 09-game.js | bell | in game | measured |  |
-| cast | called from 09-game.js | cast | in game | measured |  |
+| cast | called from 09-game.js, 09b-powers.js | cast | in game | measured |  |
 | catch | called from 09-game.js | catch | in game | measured |  |
 | kill | called from 09-game.js | kill | in game | measured |  |
 | hurt | called from 09-game.js | hurt | in game | measured |  |
@@ -43,12 +43,20 @@ Written by `node tools/audio-check.js`. "Measured" means the signal passed the a
 | step (chooses by ground) | called from 09-game.js | step_grass, step_sand, step_dirt, step_stone, step_wood, step_water, step_mud, step_ash, step_road, ride | in game | measured |  |
 | bite | called from 09-game.js | bite | in game | measured |  |
 | quest | called from 09-game.js | quest | in game | measured |  |
-| sleep | called from 09-game.js | sleep | in game | measured |  |
-| thunder | called from 10-render.js | thunder | in game | measured |  |
+| sleep | called from 09-game.js, 09b-powers.js | sleep | in game | measured |  |
+| anvil | called from 09b-powers.js | anvil | in game | measured |  |
+| gong | called from 09b-powers.js | gong | in game | measured |  |
+| crit | called from 09b-powers.js | crit | in game | measured |  |
+| place_soft | called from 09b-powers.js | place_soft | in game | measured |  |
+| type | called from 09b-powers.js | type | in game | measured |  |
+| page | called from 09b-powers.js, 12-ui-core.js | page | in game | measured |  |
+| load | called from 09b-powers.js | load | in game | measured |  |
+| ready | called from 09b-powers.js | ready | in game | measured |  |
+| thunder | called from 09b-powers.js, 10-render.js | thunder | in game | measured |  |
+| wild_hornbill | called from 09b-powers.js | wild_hornbill | in game | measured |  |
 | bounce | called from 10b-life.js | bounce | in game | measured |  |
 | flap | called from 10b-life.js | flap | in game | measured |  |
 | ui | called from 12-ui-core.js | ui | in game | measured |  |
-| page | called from 12-ui-core.js | page | in game | measured |  |
 | Weapon swing | chosen while playing | swing, shot | in game | measured |  |
 | Weapon lands | chosen while playing | hit, crit | in game | measured |  |
 | Machine finished | chosen while playing | ready | in game | measured |  |
@@ -261,7 +269,7 @@ Written by `node tools/audio-check.js`. "Measured" means the signal passed the a
 | fish (136) | pick up, place, eat | flop, eat, drink | in game | measured |  |
 | bug (50) | pick up, place, eat | pop | in game | measured |  |
 | forage (50) | pick up, place, eat | pop, eat, drink | in game | measured |  |
-| material (56) | pick up, place, eat | pop, orepick | in game | measured |  |
+| material (57) | pick up, place, eat | pop, orepick | in game | measured |  |
 | gem (44) | pick up, place, eat | gempick | in game | measured |  |
 | artifact (66) | pick up, place, eat | gempick | in game | measured |  |
 | drop (30) | pick up, place, eat | pop | in game | measured |  |
@@ -269,17 +277,18 @@ Written by `node tools/audio-check.js`. "Measured" means the signal passed the a
 | trash (5) | pick up, place, eat | bin | in game | measured |  |
 | dish (135) | pick up, place, eat | load, drink, eat | in game | measured |  |
 | tool (77) | pick up, place, eat | place_metal | in game | measured |  |
-| weapon (45) | pick up, place, eat | place_metal | in game | measured |  |
-| hat (40) | pick up, place, eat | pop | in game | measured |  |
-| charm (41) | pick up, place, eat | pop, orepick | in game | measured |  |
-| boots (15) | pick up, place, eat | pop | in game | measured |  |
-| furniture (96) | pick up, place, eat | place, place_soft | in game | measured |  |
-| book (18) | pick up, place, eat | page | in game | measured |  |
+| weapon (29) | pick up, place, eat | place_metal | in game | measured |  |
+| hat (20) | pick up, place, eat | pop | in game | measured |  |
+| charm (25) | pick up, place, eat | pop, orepick | in game | measured |  |
+| boots (7) | pick up, place, eat | pop | in game | measured |  |
+| furniture/home (11) | pick up, place, eat | place, place_soft | in game | measured |  |
+| furniture/chest (1) | pick up, place, eat | place | in game | measured |  |
+| book (13) | pick up, place, eat | page | in game | measured |  |
 | craft/chest (1) | pick up, place, eat | pop, place | in game | measured |  |
 | craft/machine (38) | pick up, place, eat | pop, orepick, place | in game | measured |  |
 | craft/sprinkler (4) | pick up, place, eat | pop, place_metal | in game | measured |  |
-| craft/deco (7) | pick up, place, eat | pop, orepick, place | in game | measured |  |
-| craft/path (5) | pick up, place, eat | pop, orepick, place_stone | in game | measured |  |
+| craft/deco (5) | pick up, place, eat | pop, orepick, place | in game | measured |  |
+| craft/path (2) | pick up, place, eat | pop, place_stone | in game | measured |  |
 | craft/fert (6) | pick up, place, eat | pop | in game | measured |  |
 | craft/bait (3) | pick up, place, eat | pop | in game | measured |  |
 | craft/tackle (4) | pick up, place, eat | pop | in game | measured |  |
@@ -289,6 +298,9 @@ Written by `node tools/audio-check.js`. "Measured" means the signal passed the a
 | craft/kitchen (1) | pick up, place, eat | pop, place_metal | in game | measured |  |
 | craft/ship (1) | pick up, place, eat | pop, place | in game | measured |  |
 | treasure (13) | pick up, place, eat | gempick | in game | measured |  |
+| craft/device (8) | pick up, place, eat | pop, place | in game | measured |  |
+| craft/gadget (5) | pick up, place, eat | pop | in game | measured |  |
+| craft/decoy (1) | pick up, place, eat | pop | in game | measured |  |
 
 ## Obstacles
 
@@ -349,7 +361,7 @@ Written by `node tools/audio-check.js`. "Measured" means the signal passed the a
 
 ## Composed but not reached by a rule yet
 
-reel, net, snapline, coins_big, type, craft, buy, chest_shut, ship, knock, trishaw, sail, ladder, heart, gift, giftbad, win, gong, stomp, explosive_fuse, mon_dragon, wild_tractor, kompang, anvil
+reel, net, snapline, coins_big, craft, buy, chest_shut, ship, knock, trishaw, sail, ladder, heart, gift, giftbad, win, stomp, explosive_fuse, mon_dragon, wild_tractor, kompang
 
 ## Measurement flags
 

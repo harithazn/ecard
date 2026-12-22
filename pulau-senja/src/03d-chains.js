@@ -167,30 +167,22 @@ function cutGems() { for (const g of Object.keys(GEMS)) { const it = ITEMS[g]; i
 pendingBench.forEach(defCraft);
 // jewellery and clothing worth wearing: metal + stone, or cloth + dye, with real effects
 rows(`
-charm|Copper Miners Band|ring|d84|6ac|min:2,mag:1|jewellers_bench|bronze_bar*2,@cutlow*1|8
-charm|Silver Tide Ring|ring|e8f0ff|4ad|fsh:3,lck:1|jewellers_bench|silver_bar*3,@cutlow*2|12
-charm|Garnet War Ring|ring|b84|d24|atk:8,crit:3|jewellers_bench|steel_bar*2,cut_garnet*2|16
-charm|Jade Growers Seal|ring|3b7|fd6|far:4|jewellers_bench|gold_bar*2,cut_jade*2|20
-charm|Sapphire Diver Amulet|necklace|25d|dff|fsh:5,reg:1|jewellers_bench|moonsilver_bar*1,cut_sapphire*2|30
-charm|Emerald Ranger Clasp|necklace|1a4|fe8|for:4,spd:6|jewellers_bench|rose_gold_bar*3,cut_emerald*2|30
-charm|Ruby Champion Collar|necklace|d13|fc4|atk:16,hp:30|jewellers_bench|naga_steel_bar*2,cut_ruby*2|40
-charm|Diamond Merchants Chain|necklace|def|fc4|gold:6,lck:2|jewellers_bench|rose_gold_bar*4,cut_diamond*3|48
-charm|Dragon Tear Crownstone|necklace|e42|fd6|atk:20,def:12,crit:6|jewellers_bench|skymetal_bar*2,cut_dragon_tear*1|72
-charm|Star of Senja Locket|necklace|fd6|fff|far:6,lck:4,xp:10|jewellers_bench|skymetal_bar*3,cut_star_of_senja*1,@essence*4|96
-charm|Eye of the Naga|necklace|2b5|fe4|hp:80,reg:3,atk:14|jewellers_bench|skymetal_bar*3,cut_naga_eye*1,naga_steel_bar*2|96
-hat|Rattan Field Hat|hat_cone|d8b070|a63|nrg:20,far:1|tailors_table|rattan_weave*4,dyed_cloth*1|6
-hat|Songket Headwrap|hat_turban|a01a4a|f8d850|frn:12,gold:3|tailors_table|songket*2,gold_pendant*1|24
-hat|Engineers Goggles|hat_band|c8a040|9ef|min:4,light:20|tailors_table|bronze_bar*2,glass_pane*2,work_gloves*1|12
-hat|Skymetal Helm|hat_helm|b8f0ff|a070f0|def:18,hp:60|tailors_table|skymetal_bar*3,steel_bar*8,wool_shawl*1|48
-boots|Waxed Field Boots|boots|8a5a34|d8b050|spd:5,def:2|tailors_table|crawler_wax*2,wool_felt*2,spider_cord*2|10
-boots|Steel Toe Boots|boots|667|b8c4d4|def:8,min:2|tailors_table|steel_bar*3,crawler_wax*3,spider_cord*3|16
-boots|Naga Steel Greaves|boots|3ab890|f0c040|def:16,spd:8|tailors_table|naga_steel_bar*3,spider_cord*6,songket*1|40
-`).forEach(([cat, n, sh, a, b, e, m, needs, h]) => { const eff = parseEff(e), need = needs.split(',').map(s => { const [x, y] = s.split('*'); return [x, +y || 1]; }), cost = need.reduce((t, [i, q]) => t + priceOf(i) * q, 0), it = item(n, cat, cost * .8, [sh, a, b], `Made by hand. ${effText(eff)}.`, { eff, made: 1, src: `${ITEMS[m].n}: ${need.map(([i, q]) => (q > 1 ? q + ' ' : '') + ingName(i)).join(', ')}` }); addChain(m, it.id, need, 1, +h); });
-// furniture from the Cabinet Bench: planks plus whatever gives the style its name
-{
-  const S1 = { Bamboo: ['bamboo_board', 2, 'thread_spool', 1], Rattan: ['rattan_weave', 2, 'plank', 2], Teak: ['hardwood_beam', 2, 'plank', 2], Seashell: ['plank', 4, 'shell_powder', 2], Batik: ['hardwood_beam', 2, 'dyed_cloth', 1], Coral: ['hardwood_beam', 3, 'coral_grit', 4], Volcanic: ['steel_bar', 2, 'volcanic_glass', 1], 'Royal Senja': ['hardwood_beam', 5, 'songket', 1] };
-  for (const [s] of STYLES) for (const [t, , com] of FTYPES) { const it = ITEMS[slug(`${s} ${t}`)], [a, x, b, y] = S1[s], k = Math.max(1, Math.round(com / 3)), need = [[a, x * k], [b, Math.max(1, Math.round(y * k / 2))]]; if (t === 'Floor Lamp' || t === 'Aquarium') need.push(['glass_pane', 1]); if (t === 'Cabinet' || t === 'Bookshelf') need.push(['plank', 4]); addChain('cabinet_bench', it.id, need, 1, 2 + com); it.p = Math.min(it.p, Math.round(need.reduce((t, [i, q]) => t + priceOf(i) * q, 0) * 1.3)); it.src += '. Or make it on a Cabinet Bench'; }
-}
+charm|Copper Miners Band|ring|d84|6ac|vein:1|jewellers_bench|bronze_bar*2,@cutlow*1|8|Break one ore rock and the same ore touching it breaks too.
+charm|Garnet War Ring|ring|b84|d24|combo:1|jewellers_bench|steel_bar*2,cut_garnet*2|16|Each hit in a row is 5% stronger, up to half as much again. Being hurt starts you over.
+charm|Jade Growers Seal|ring|3b7|fd6|far:4|jewellers_bench|gold_bar*2,cut_jade*2|20|Your crops come up as if you were four levels wiser.
+charm|Sapphire Diver Amulet|necklace|25d|dff|twinfish:25|jewellers_bench|moonsilver_bar*1,cut_sapphire*2|30|One catch in four brings a friend along.
+charm|Emerald Ranger Clasp|necklace|1a4|fe8|evergreen:1|jewellers_bench|rose_gold_bar*3,cut_emerald*2|30|One wild plant in three grows straight back where you picked it.
+charm|Ruby Champion Collar|necklace|d13|fc4|duel:35|jewellers_bench|naga_steel_bar*2,cut_ruby*2|40|You hit bosses 35% harder.
+charm|Diamond Merchants Chain|necklace|def|fc4|haggle:1|jewellers_bench|rose_gold_bar*4,cut_diamond*3|48|Notice board requests pay a quarter more.
+charm|Dragon Tear Crownstone|necklace|e42|fd6|berserk:1|jewellers_bench|skymetal_bar*2,cut_dragon_tear*1|72|The closer you are to falling, the harder you hit, up to double.
+charm|Star of Senja Locket|necklace|fd6|fff|dawnripe:5|jewellers_bench|skymetal_bar*3,cut_star_of_senja*1,@essence*4|96|Every morning, five of your plants wake three days older.
+charm|Eye of the Naga|necklace|2b5|fe4|gaze:1|jewellers_bench|skymetal_bar*3,cut_naga_eye*1,naga_steel_bar*2|96|Foes that look at you move a third slower.
+hat|Engineers Goggles|hat_band|c8a040|9ef|gauge:1|tailors_table|bronze_bar*2,glass_pane*2,work_gloves*1|12|Shows how long every machine in sight still needs.
+boots|Steel Toe Boots|boots|667|b8c4d4|kick:1,def:8|tailors_table|steel_bar*3,crawler_wax*3,spider_cord*3|16|Walk into weeds, twigs and small stones to kick them apart.
+boots|Naga Steel Greaves|boots|3ab890|f0c040|steady:1,def:16|tailors_table|naga_steel_bar*3,spider_cord*6,songket*1|40|The heaviest armour there is. Nothing knocks you back.
+`).forEach(([cat, n, sh, a, b, e, m, needs, h, d]) => { const eff = parseEff(e), need = needs.split(',').map(s => { const [x, y] = s.split('*'); return [x, +y || 1]; }), cost = need.reduce((t, [i, q]) => t + priceOf(i) * q, 0), it = item(n, cat, cost * .8, [sh, a, b], d, { eff, made: 1, src: `${ITEMS[m].n}: ${need.map(([i, q]) => (q > 1 ? q + ' ' : '') + ingName(i)).join(', ')}` }); addChain(m, it.id, need, 1, +h); });
+// furniture from the Cabinet Bench. Each piece is made from what its job needs
+for (const it of Object.values(FURN)) { const need = it.mats.split(',').map(m => [m.split('*')[0], +m.split('*')[1]]); addChain('cabinet_bench', it.id, need, 1, 2 + (it.comfort >> 1)); it.p = Math.min(it.p, Math.round(need.reduce((t, [i, q]) => t + priceOf(i) * q, 0) * 1.3)); }
 // dishes that begin in a workshop
 rows(`
 Cheese Toast|country_loaf,@cheese|plate|f0c050|c84|nrg30

@@ -139,175 +139,127 @@ const MACHNAMES = { hoe: ['Rotary Tiller', 'Tractor Plough', 'Field Titan', 'Dew
 const TOOLMATS = { 1: ['copper_bar*5', 'plank*4'], 2: ['iron_bar*6', 'bronze_bar*3', 'plank*6'], 3: ['gold_bar*6', 'silver_bar*3', 'hardwood_beam*3'], 4: ['cobalt_bar*8', 'steel_bar*5', 'spider_cord*2'], 5: ['orichalcum_bar*8', 'moonsilver_bar*2', 'cut_amethyst*2'], 6: ['starmetal_bar*8', 'naga_steel_bar*2', 'cut_topaz*2'], 7: ['engine*1', 'steel_frame*3', 'orichalcum_bar*10'], 8: ['engine*4', 'steel_frame*10', 'starmetal_bar*12'], 9: ['golem_motor*3', 'naga_steel_bar*8', 'molten_heart*1'], 10: ['sky_engine*1', 'skymetal_bar*10', 'naga_gold_horn*1'] }, MACHYEAR = { 7: 5, 8: 20, 9: 50, 10: 90 };
 const TOOLS = { hoe: ['Hoe', 'Tills soil and digs up buried things.'], can: ['Watering Can', 'Waters crops. Refill at any water.'], axe: ['Axe', 'Fells trees and splits stumps.'], pick: ['Pickaxe', 'Breaks rocks and ore.'], sickle: ['Sickle', 'Clears weeds and grass at no energy cost.'], rod: ['Fishing Rod', 'Cast into any water and hold on.'], net: ['Bug Net', 'Catches butterflies, beetles and crabs.'] };
 for (const t in TOOLS) TIERS.forEach((tr, i) => item(i > 6 ? MACHNAMES[t][i - 7] : `${tr[0]} ${TOOLS[t][0]}`, 'tool', 1, ['tool_' + t, tr[1], tr[2], i], TOOLS[t][1] + (i > 6 ? ' ' + { axe: 'Fells everything in a wide path.', pick: 'Breaks every rock in a wide path.', hoe: 'Ploughs a whole field at once.', can: 'Waters a whole field at once.', sickle: 'Harvests and clears a wide path.', rod: 'Bites come fast and nothing slips off.', net: 'Pulls in every wing nearby.' }[t] : i ? ` Level ${i}: ${t === 'can' || t === 'hoe' || t === 'sickle' ? 'hold to cover more tiles.' : 'stronger and less tiring.'}` : ''), { id: t + '_' + i, tool: t, tier: i, noSell: 1, src: i > 6 ? `Heavy Works garage in Port Merbau, New Senja year ${MACHYEAR[i]}` : i ? 'Mei Lin\'s forge upgrade' : 'Starting kit' }));
-// ---------- weapons: Name|type|tier|c1|c2|source ----------
+// ---------- weapons: Name|type|tier|c1|c2|source|power|what it does. Every weapon has a power no other weapon has. Raw damage is not a reason to exist: any of them can be tempered at the forge ----------
 rows(`
-Bamboo Stick|spear|0|bc6|7a4|s
-Kitchen Cleaver|dagger|0|bbb|853|s
-Farm Parang|sword|0|aab|853|s
-Palm Slingshot|sling|0|a74|532|s
-Coconut Mallet|hammer|0|864|a86|s
-Fishbone Dagger|dagger|1|edc|a74|s
-Village Golok|sword|1|bbc|743|s
-Bamboo Blowpipe|sling|1|9b5|684|s
-Iron Tipped Spear|spear|1|ccd|964|s
-Stone Maul|hammer|1|887|853|s
-Kerambit|dagger|2|cde|422|s
-Copper Kris|sword|2|d84|532|s
-Hunters Blowpipe|sling|2|754|cb8|s
-Boar Spear|spear|2|bbc|743|d
-Bronze Gong Hammer|hammer|2|c94|532|d
-Moonlit Sickleblade|dagger|3|adf|446|s
-Pirate Cutlass|sword|3|ddd|c93|s
-Coral Trident|spear|3|f87|c56|s
-Shellshot Launcher|sling|3|fcb|a75|d
-Crab Claw Crusher|hammer|3|e64|853|d
-Temple Kris|sword|4|fc4|532|s
-Viper Fang|dagger|4|6b4|243|d
-Naga Tongue Spear|spear|4|3a6|fd4|d
-Priest Blowpipe|sling|4|4a7|fd4|s
-Guardian Maul|hammer|4|788|5be|d
-Cobalt Golok|sword|5|57e|324|s
-Shadow Kerambit|dagger|5|437|a6f|d
-Tidebreaker Trident|spear|5|3bc|dff|s
-Monsoon Bow|sling|5|48b|cef|d
-Thunder Drum Hammer|hammer|5|a73|fe5|d
-Orichalcum Kris|sword|6|e6a|422|s
-Toyol Tooth|dagger|6|7a7|fff|d
-Phoenix Spear|spear|6|f62|fd4|d
-Ember Blowpipe|sling|6|c42|fb3|s
-Volcano Pestle|hammer|6|433|f62|d
-Starmetal Parang|sword|7|bff|446|s
-Mist Needle|dagger|7|cef|78a|d
-Skyfall Spear|spear|7|9cf|fff|s
-Star Slinger|sling|7|fd6|bff|d
-Meteor Maul|hammer|7|557|f84|d
-Keris Taming Sari|sword|8|fd6|b33|b
-Whisper of the Naga|dagger|8|2a8|fd4|b
-Spear of First Dawn|spear|8|fff|fb4|b
-Heavens Blowpipe|sling|8|fef|fc6|b
-Hammer of the Mountain|hammer|8|a33|fd4|b
-`).forEach(([n, type, tier, c1, c2, s]) => {
-  const D = [7, 12, 19, 30, 46, 68, 96, 132, 185], mult = { sword: 1, dagger: .62, spear: .95, sling: .72, hammer: 1.7 }[type];
-  const dmg = Math.round(D[+tier] * mult), cost = [250, 900, 2800, 7500, 18000, 40000, 85000, 180000, 0][+tier];
-  const info = { sword: 'Wide, reliable swing.', dagger: 'Very fast, short reach, high critical chance.', spear: 'Long reach in a straight line.', sling: 'Shoots from a safe distance.', hammer: 'Slow, heavy, and knocks foes flying.' }[type];
-  const it = item(n, 'weapon', Math.max(60, cost * .3 || 40000), ['weapon_' + type, c1, c2], `${info} Damage ${dmg}.`, { wtype: type, dmg, tier: +tier, cost, src: s === 's' ? 'Adventurers\' Lodge' : s === 'd' ? 'Dungeon chests' : 'Final floor bosses' });
-  WEAPONS[it.id] = { id: it.id, type, tier: +tier, dmg, s };
+Bamboo Stick|spear|0|bc6|7a4|s|poke|Long reach. Also knocks coconuts and ripe fruit out of a tree without hurting it.
+Farm Parang|sword|0|aab|853|s|reap|A wide swing that clears weeds and twigs three tiles across.
+Palm Slingshot|sling|0|a74|532|s|snipe|Shots break pots and weeds from across the room.
+Coconut Mallet|hammer|0|864|a86|s|daze|Slow, heavy, and one hit in three leaves a foe seeing stars.
+Fishbone Dagger|dagger|1|edc|a74|s|bleed|Quick little cuts that keep hurting for four seconds.
+Bamboo Blowpipe|sling|1|9b5|684|s|sleepdart|Weak darts. A foe that has not noticed you falls asleep.
+Stone Maul|hammer|1|887|853|s|quarry|Breaks rock as it swings, so you can mine and fight at once.
+Kerambit|dagger|2|cde|422|s|backstab|Triple damage to a foe that is asleep, stunned or unaware.
+Boar Spear|spear|2|bbc|743|d|lunge|Each thrust carries you forward, out of harm for a moment.
+Bronze Gong Hammer|hammer|2|c94|532|d|gong|Every third swing rings out and stuns everything close by.
+Moonlit Sickleblade|dagger|3|adf|446|s|moonedge|Half as strong again after dark.
+Pirate Cutlass|sword|3|ddd|c93|s|plunder|Shakes loose coins, once from each foe.
+Coral Trident|spear|3|f87|c56|s|recall|Thrown, passes through foes, and comes back to your hand.
+Shellshot Launcher|sling|3|fcb|a75|d|spread|Three shells in a fan. Best with your back to a wall.
+Crab Claw Crusher|hammer|3|e64|853|d|grab|Drags foes toward you instead of knocking them away.
+Temple Kris|sword|4|fc4|532|s|parry|A well-timed swing sends enemy shots back where they came from.
+Viper Fang|dagger|4|6b4|243|d|plague|Poison that jumps to everything nearby when the foe falls.
+Shadow Kerambit|dagger|5|437|a6f|d|shadowstep|You arrive behind the foe before the blade does.
+Tidebreaker Trident|spear|5|3bc|dff|s|wave|Every thrust sends a wave rolling through a whole line of foes.
+Monsoon Bow|sling|5|48b|cef|d|storm|Lightning leaps from the target to three more.
+Phoenix Spear|spear|6|f62|fd4|d|scorch|Leaves fire on the ground that foes must walk through.
+Volcano Pestle|hammer|6|433|f62|d|erupt|Each landing blow bursts, hurting a crowd and cracking rock.
+Mist Needle|dagger|7|cef|78a|d|vanish|After a kill, nothing can see you for three seconds.
+Star Slinger|sling|7|fd6|bff|d|seek|Its shots turn in the air and find somebody.
+Keris Taming Sari|sword|8|fd6|b33|b|loyal|Fights on its own from inside your bag, whatever you are holding.
+Whisper of the Naga|dagger|8|2a8|fd4|b|drain|Gives you back a little of the life it takes.
+Spear of First Dawn|spear|8|fff|fb4|b|dawn|Double damage to ghosts, mummies and shadows, and it lights the dark.
+Heavens Blowpipe|sling|8|fef|fc6|b|rain|One breath, and darts fall on every foe you can see.
+Hammer of the Mountain|hammer|8|a33|fd4|b|quake|The ground answers: rocks shatter and foes lose their footing.
+`).forEach(([n, type, tier, c1, c2, s, pw, d]) => {
+  const cost = [250, 900, 2800, 7500, 18000, 40000, 85000, 180000, 0][+tier];
+  const it = item(n, 'weapon', Math.max(60, cost * .3 || 40000), ['weapon_' + type, c1, c2], d, { wtype: type, dmg: weaponDamage(type, +tier), tier: +tier, pw, cost, src: s === 's' ? 'Adventurers\' Lodge' : s === 'd' ? 'Dungeon chests' : 'Final floor bosses' });
+  WEAPONS[it.id] = { id: it.id, type, tier: +tier, dmg: it.dmg, s };
 });
+function weaponDamage(type, tier) { return Math.round([7, 12, 19, 30, 46, 68, 96, 132, 185][tier] * { sword: 1, dagger: .62, spear: .95, sling: .72, hammer: 1.7 }[type]); }
 // ---------- wearables. effect codes shared with charms ----------
-const EFFNAMES = { hp: 'max health', nrg: 'max energy', def: 'defense', atk: 'attack %', spd: 'move speed %', lck: 'luck', fsh: 'fishing', far: 'crop quality', min: 'mining', for: 'foraging', crit: 'critical %', gold: 'sale price %', mag: 'pickup range', xp: 'skill XP %', reg: 'regeneration', frn: 'friendship %', light: 'light radius' };
-const effText = e => Object.entries(e).map(([k, v]) => `+${v} ${EFFNAMES[k]}`).join(', ');
 const parseEff = s => Object.fromEntries(s.split(',').map(x => x.split(':')).map(([a, b]) => [a, +b]));
-// Name|shape|c1|c2|effects|cost
+// Name|shape|c1|c2|power|cost|what it does. One power each, and no power appears twice. Plain numbers are kept to a single item per number.
 rows(`
-Straw Farmer Hat|hat_cone|ec7|b84|far:1|300
-Woven Pandan Cap|hat_cap|9b5|684|for:1|400
-Songkok|hat_fez|223|435|xp:3|600
-Red Bandana|hat_band|d33|fff|atk:3|650
-Batik Headwrap|hat_band|37a|fc5|gold:2|900
-Fishers Bucket Hat|hat_bucket|7ab|cde|fsh:1|900
-Flower Crown|hat_flowers|f8b|5b4|frn:10|1100
-Coconut Helmet|hat_helm|853|532|def:2|1200
-Miners Headlamp|hat_helm|fc3|fff|min:1,light:3|1500
-Turban of Trade|hat_turban|e92|fd6|gold:3|2000
-Surf Cap|hat_cap|3bc|fff|spd:3|2200
-Leaf Umbrella Hat|hat_cone|4a4|7c5|reg:1|2500
-Explorers Pith Hat|hat_bucket|dc9|975|lck:1|3000
-Feather Headdress|hat_feather|d43|fc4|atk:5|3600
-Rattan War Cap|hat_helm|b85|743|def:4|4200
-Orchid Tiara|hat_flowers|a5d|fde|frn:15,lck:1|5000
-Cat Ears|hat_ears|332|f9a|spd:4|5500
-Mousedeer Ears|hat_ears|a63|fdb|spd:3,lck:1|5500
-Tiger Hood|hat_ears|e83|222|atk:6,crit:2|7000
-Crocodile Cap|hat_cap|5a4|dd8|def:5|7500
-Hornbill Crest|hat_feather|222|fb3|for:2,xp:4|8000
-Pirate Tricorn|hat_tri|222|fd4|gold:4,atk:3|9000
-Chefs Toque|hat_chef|fff|dde|nrg:30|9500
-Royal Tengkolok|hat_turban|fc4|b33|gold:5,frn:10|12000
-Pearl Diver Hood|hat_helm|adf|eff|fsh:2,hp:15|13000
-Moon Rabbit Ears|hat_ears|fff|fcd|lck:2|14000
-Shadow Hood|hat_hood|324|85c|crit:6,spd:3|16000
-Beekeepers Veil|hat_bucket|ffd|999|def:4,far:2|16000
-Coral Crown|hat_crown|f87|fcb|fsh:3|20000
-Jade Circlet|hat_crown|3b7|bfd|reg:2,hp:20|24000
-Lava Helm|hat_helm|433|f62|def:9|30000
-Storm Turban|hat_turban|346|fe5|atk:9,spd:4|34000
-Golden Farmer Hat|hat_cone|fd4|c92|far:4,nrg:30|45000
-Star Hood|hat_hood|236|ffc|lck:3,xp:8|60000
-Naga Crown|hat_crown|2a8|fd4|atk:12,def:8,hp:30|120000
-Crown of the Island|hat_crown|fd6|f57|gold:8,lck:3,frn:20|250000
-`).forEach(([n, shape, c1, c2, e, cost]) => { const eff = parseEff(e), it = item(n, 'hat', +cost * .3, [shape, c1, c2], `Hat. ${effText(eff)}.`, { eff, cost: +cost, src: 'Dewi\'s weaving house' }); HATS[it.id] = it; });
+Straw Farmer Hat|hat_cone|ec7|b84|shade:1|300|Hoeing and watering under the sun tires you a third less.
+Songkok|hat_fez|223|435|greet:1|600|The first kind thing you do for each villager in a day counts double.
+Fishers Bucket Hat|hat_bucket|7ab|cde|seebite:1|900|Shows what is on the hook before you decide to pull.
+Flower Crown|hat_flowers|f8b|5b4|bugcalm:1|1100|Bugs stop being afraid of you, and more of them come.
+Coconut Helmet|hat_helm|853|532|shell:1|1200|Takes one whole hit for you, then needs half a minute to mend.
+Miners Headlamp|hat_helm|fc3|fff|light:5|1500|A bright circle wherever you look.
+Turban of Trade|hat_turban|e92|fd6|bulk:1|6000|You can ship twice as much of one thing before its price drops.
+Leaf Umbrella Hat|hat_cone|4a4|7c5|rainwalk:1|2500|Rain makes you quicker and slowly gives back energy.
+Explorers Pith Hat|hat_bucket|dc9|975|dowse:1|3000|Small sparks fly toward buried things and open treasure hunts.
+Cat Ears|hat_ears|332|f9a|petlove:1|5500|Animals grow fond of you twice as fast.
+Mousedeer Ears|hat_ears|a63|fdb|dodge:18|5500|You sidestep about one blow in six.
+Tiger Hood|hat_ears|e83|222|execute:18|7000|Anything below a fifth of its health falls at your next hit. Not bosses.
+Chefs Toque|hat_chef|fff|dde|leftover:25|9500|One meal in four turns out to be two.
+Beekeepers Veil|hat_bucket|ffd|999|hive:1|9000|Every hive you empty gives twice the honey.
+Moon Rabbit Ears|hat_ears|fff|fcd|longnight:1|14000|After six in the evening, time walks more slowly.
+Shadow Hood|hat_hood|324|85c|sneak:1|16000|Foes notice you at half the distance. Striking first hurts far more.
+Jade Circlet|hat_crown|3b7|bfd|safe:1|12000|If you are knocked out, your purse is left alone.
+Golden Farmer Hat|hat_cone|fd4|c92|glean:1|45000|Picking one ripe crop picks the ripe ones touching it too.
+Crown of the Island|hat_crown|fd6|f57|beloved:1|250000|People are pleased with whatever you bring them.
+`).forEach(([n, shape, c1, c2, e, cost, d]) => { const it = item(n, 'hat', +cost * .3, [shape, c1, c2], d, { eff: parseEff(e), cost: +cost, src: 'Dewi\'s weaving house' }); HATS[it.id] = it; });
 rows(`
-Shell Necklace|necklace|fdb|f9a|hp:10|0
-Copper Ring|ring|d84|5c8|atk:2|0
-Seed Pouch|pouch|a74|6b4|far:1|0
-Lucky Coin|coin|fc4|c93|lck:1|0
-Rattan Bracelet|ring|b85|e64|def:1|0
-Magnet Stone|gem3|c33|ddd|mag:2|1
-Firefly Lantern|lamp|7a4|ef6|light:4|1
-Fish Hook Earring|hook|ccd|5bd|fsh:1|1
-Miners Tooth|tooth|dca|764|min:1|1
-Swift Anklet|ring|5cd|fff|spd:4|1
-Garnet Ring|ring|ca5|c24|atk:5|2
-Tortoise Amulet|necklace|5a5|ca5|def:4|2
-Friendship Beads|beads|f7a|7cf|frn:15|2
-Merchants Scale|compass|da4|fff|gold:3|2
-Spider Brooch|necklace|324|e3a|crit:4|2
-Healing Locket|necklace|e56|fff|reg:2|3
-Moon Ring|ring|ccd|adf|nrg:25|3
-Tiger Eye Ring|ring|b83|fb3|atk:7,crit:2|3
-Four Leaf Pin|necklace|4b4|bfa|lck:2|3
-Scholars Ring|ring|a84|57c|xp:8|3
-Naga Bangle|ring|3a6|fd4|def:6,hp:20|4
-Phantom Ring|ring|537|dbf|spd:7,crit:3|4
-Emperor Ring|ring|fc4|d23|gold:6|4
-Storm Pendant|necklace|46c|fe5|atk:11|4
-Tidal Heart|necklace|3bc|fff|fsh:3,reg:2|4
-Sunfire Amulet|necklace|f83|fe6|atk:14,light:3|5
-Heart of Jade|necklace|3b7|cfe|hp:60,reg:2|5
-Star Compass|compass|236|ffc|lck:4|5
-Ring of the Three Isles|ring|5dc|f8a|atk:8,def:8,spd:5|5
-First Queens Locket|necklace|fd6|f7a|gold:8,lck:3,xp:10|5
-`).forEach(([n, shape, c1, c2, e, t]) => { const eff = parseEff(e), it = item(n, 'charm', 150 * Math.pow(2.6, +t), [shape, c1, c2], `Charm. ${effText(eff)}.`, { eff, tier: +t, cost: Math.round(900 * Math.pow(2.7, +t)), src: 'Dungeon chests, or Tok Rimba\'s rotating shelf' }); CHARMS[it.id] = it; });
+Lucky Coin|coin|fc4|c93|lck:2|0|Luck +2. It always lands the way you hoped.
+Seed Pouch|pouch|a74|6b4|sow:1|0|Sowing one seed also sows the tilled tiles to its left and right.
+Swift Anklet|ring|5cd|fff|spd:9|1|You move 9% faster.
+Magnet Stone|gem3|c33|ddd|mag:3|1|Things on the ground come to you from much further away.
+Tortoise Amulet|necklace|5a5|ca5|thorns:1|2|Whatever touches you gets most of the hurt back.
+Friendship Beads|beads|f7a|7cf|gossip:1|2|Word gets round: please one villager and another thinks better of you too.
+Spider Brooch|necklace|324|e3a|web:1|2|Foes you hit are tangled and slow for two seconds.
+Healing Locket|necklace|e56|fff|reg:3|3|Health comes back by itself.
+Moon Ring|ring|ccd|adf|nap:1|3|Stand still a moment and energy returns, up to two fifths of full.
+Scholars Ring|ring|a84|57c|xp:12|3|You learn 12% faster.
+Phantom Ring|ring|537|dbf|blink:1|4|After being hurt, nothing can touch you for much longer.
+Naga Bangle|ring|3a6|fd4|def:9|4|Defense +9.
+Emperor Ring|ring|fc4|d23|gold:6|4|Everything sells for 6% more.
+Heart of Jade|necklace|3b7|cfe|hp:70|5|Health +70.
+Star Compass|compass|236|ffc|ladder:1|5|In a dungeon, the rock that hides the ladder glows.
+`).forEach(([n, shape, c1, c2, e, t, d]) => { const it = item(n, 'charm', 150 * Math.pow(2.6, +t), [shape, c1, c2], d, { eff: parseEff(e), tier: +t, cost: Math.round(900 * Math.pow(2.7, +t)), src: 'Dungeon chests, or Tok Rimba\'s rotating shelf' }); CHARMS[it.id] = it; });
 rows(`
-Rubber Slippers|5bd|f7a|spd:2|0
-Woven Sandals|b85|864|def:1|0
-Rubber Boots|3a5|fc4|def:2|1
-Trail Boots|864|543|def:3,spd:2|1
-Reef Shoes|37c|fd4|def:3,fsh:1|2
-Miners Boots|654|ca5|def:5,min:1|2
-Snakeskin Boots|695|dd8|def:5,spd:4|3
-Temple Greaves|da4|4a7|def:8|3
-Cobalt Greaves|57e|cde|def:10,hp:10|4
-Shadow Steps|324|96d|def:8,spd:8|4
-Magma Boots|433|f62|def:14|5
-Cloud Walkers|def|9cf|def:12,spd:10|5
-`).forEach(([n, c1, c2, e, t]) => { const eff = parseEff(e), it = item(n, 'boots', 120 * Math.pow(2.6, +t), ['boots', c1, c2], `Footwear. ${effText(eff)}.`, { eff, tier: +t, cost: Math.round(600 * Math.pow(2.7, +t)), src: 'Adventurers\' Lodge and dungeon chests' }); BOOTS[it.id] = it; });
-// ---------- furniture ----------
-const STYLES = [['Bamboo', 'cb6', '8a4', 1], ['Rattan', 'c95', '853', 1.4], ['Teak', '953', '632', 2], ['Seashell', 'fdc', 'f9a', 2.8], ['Batik', '37a', 'fc5', 4], ['Coral', 'f87', 'fdb', 6], ['Volcanic', '445', 'f73', 9], ['Royal Senja', 'c33', 'fd5', 16]];
-const FTYPES = [['Chair', 'chair', 2], ['Table', 'table', 3], ['Floor Lamp', 'floorlamp', 4], ['Daybed', 'bed', 6], ['Rug', 'rug', 4], ['Bookshelf', 'shelf', 5], ['Folding Screen', 'screen', 5], ['Planter', 'planter', 3], ['Drum Stool', 'stool', 2], ['Cabinet', 'cabinet', 5], ['Aquarium', 'aquarium', 8], ['Wall Shrine', 'shrine', 7]];
-for (const [s, c1, c2, m] of STYLES) for (const [t, sh, com] of FTYPES) { const cost = Math.round(com * 130 * m / 10) * 10, it = item(`${s} ${t}`, 'furniture', cost * .25, ['f_' + sh, c1, c2], `Decoration. Comfort +${Math.ceil(com * Math.sqrt(m) / 2)}. A cosy home gives more energy each morning.`, { place: 1, cost, comfort: Math.ceil(com * Math.sqrt(m) / 2), light: sh === 'floorlamp' || sh === 'aquarium' ? 1 : 0, src: 'Jaya\'s carpentry catalogue' }); FURN[it.id] = it; }
-// ---------- skill books ----------
+Trail Boots|864|543|trail:1,def:2|0|Rough ground feels like a path.
+Reef Shoes|37c|fd4|wade:1,def:3|1|Wade up to two tiles out from any seashore. Now and then your toes find a shell.
+Miners Boots|654|ca5|plunge:25,def:5|2|One ladder in four drops you two floors instead of one.
+Cloud Walkers|def|9cf|lightstep:1,def:8|4|Swinging and charging a tool no longer slow you down.
+Magma Boots|433|f62|lavawalk:1,def:12|5|Walk on lava. Whole corners of the volcano open up.
+`).forEach(([n, c1, c2, e, t, d]) => { const it = item(n, 'boots', 120 * Math.pow(2.6, +t), ['boots', c1, c2], d, { eff: parseEff(e), tier: +t, cost: Math.round(600 * Math.pow(2.7, +t)), src: 'Adventurers\' Lodge and dungeon chests' }); BOOTS[it.id] = it; });
+// ---------- furniture: twelve pieces that each do something. The look is a finish you paint on, not another item ----------
+const STYLES = [['Bamboo', 'cb6', '8a4', 'bamboo_board'], ['Rattan', 'c95', '853', 'rattan_weave'], ['Teak', '953', '632', 'hardwood_beam'], ['Seashell', 'fdc', 'f9a', 'shell_powder'], ['Batik', '37a', 'fc5', 'dyed_cloth'], ['Coral', 'f87', 'fdb', 'coral_grit'], ['Volcanic', '445', 'f73', 'volcanic_glass'], ['Royal Senja', 'c33', 'fd5', 'songket']];
+// finishes for things laid outdoors: [name, colour, colour, material that applies it]
+const FINISHES = { path: [['Wood', 'b85', '964', 'wood'], ['Stone', 'aaa', '887', 'stone'], ['Shell', 'fed', 'dcb', 'cowrie_shell'], ['Terracotta', 'c75', 'a54', 'clay']], fence: [['Bamboo', 'bc6', '8a4', 'bamboo_board'], ['Stone', 'aaa', '887', 'stone'], ['Hardwood', '853', '532', 'hardwood']] };
+rows(`
+Chair|chair|4|2400|rattan_weave*2,plank*2|Sit for an hour and get some energy back.
+Table|table|6|3600|hardwood_beam*2,plank*2|Leave a cooked meal on it at night and wake with what it gives.
+Floor Lamp|floorlamp|7|4200|bronze_bar*1,glass_pane*1,coal*2|While it is lit, a late night no longer costs you the next morning.
+Daybed|bed|10|9000|hardwood_beam*3,wool_felt*2|One nap a day: two hours for a good rest.
+Rug|rug|6|5200|dyed_cloth*2,thread_spool*2|Your pet sleeps here, and brings home presents far more often.
+Bookshelf|shelf|8|7500|plank*8,paper*6|Read a chapter a day in whatever you know least about.
+Folding Screen|screen|7|6000|bamboo_board*4,paper*4|Change your hair and clothes at home, free.
+Planter|planter|5|4800|brick*4,clay*6|Grows a single crop indoors, in any season.
+Drum Stool|stool|5|4400|plank*3,lizard_scale*2|Play any song you have in your head, as often as you like.
+Cabinet|cabinet|7|8200|plank*8,hardwood_beam*2|Holds 36 stacks, and one press puts away everything that already has a place inside.
+Aquarium|aquarium|12|16000|glass_pane*4,steel_bar*1,coral_grit*3|Keep one ordinary fish and it raises more of its kind.
+Wall Shrine|shrine|11|14000|mosaic_tile*3,gold_bar*1|Offer a flower each day for a luckier one.
+`).forEach(([n, sh, com, cost, mats, d]) => { const it = item(n, 'furniture', cost * .2, ['f_' + sh, '953', '632'], d, { place: 1, cost: +cost, comfort: +com, light: sh === 'floorlamp' || sh === 'aquarium' ? 1 : 0, kind: sh === 'cabinet' ? 'chest' : 'home', fin: 'home', mats, src: 'The carpenter, or a Cabinet Bench' }); FURN[it.id] = it; });
+FINISHES.home = STYLES;
+// ---------- skill books: each teaches one trick you keep for good ----------
 const SKILLS = { farming: 'Farming', foraging: 'Foraging', mining: 'Mining', fishing: 'Fishing', combat: 'Combat', cooking: 'Cooking' };
 rows(`
-Soil and Patience|farming|1
-A Year of Rice|farming|2
-The Whispering Orchard|farming|3
-Leaves You Can Eat|foraging|1
-Mushrooms, Mostly Safe|foraging|2
-Walking With Hornbills|foraging|3
-Rocks for Beginners|mining|1
-The Singing Seam|mining|2
-What the Mountain Keeps|mining|3
-Knots, Hooks and Lies|fishing|1
-Reading the Tide|fishing|2
-Letters to a Marlin|fishing|3
-Silat Basics|combat|1
-Thirteen Waves of Steel|combat|2
-How to Greet a Naga|combat|3
-Sambal in Ten Lessons|cooking|1
-Grandmothers Do Not Measure|cooking|2
-The Royal Kitchen of Senja|cooking|3
-`).forEach(([n, sk, t]) => { const it = item(n, 'book', 200 * +t, ['book', { farming: '6a4', foraging: '3a6', mining: '877', fishing: '38b', combat: 'b33', cooking: 'e92' }[sk], 'fd6'], `Read it for ${SKILLS[sk]} experience.`, { skill: sk, xp: [0, 400, 1500, 5000][+t], tier: +t, src: 'Treasure chests, bottle finds and the night market' }); BOOKS[it.id] = it; });
+Soil and Patience|farming|1|keeps|Tilled soil never goes back to grass.
+A Year of Rice|farming|2|seep|Crops beside open water water themselves.
+The Whispering Orchard|farming|3|orchard|A fruit tree can hold five fruit instead of three.
+Leaves You Can Eat|foraging|1|herbs|Weeds sometimes hide wild plants.
+Walking With Hornbills|foraging|2|regrow|Saplings in the wild grow up twice as fast.
+Rocks for Beginners|mining|1|thrift|Smelting needs four ore instead of five.
+What the Mountain Keeps|mining|3|blast|Bombs shake twice the ore out of a rock.
+Knots, Hooks and Lies|fishing|1|baitsave|Half the time, your bait is still on the hook.
+Reading the Tide|fishing|2|bubbles|Bubbling fishing spots come more often and last longer.
+Silat Basics|combat|1|counter|Your first strike after being hurt lands twice as hard.
+How to Greet a Naga|combat|3|peace|Foes far weaker than you leave you alone unless you start it.
+Sambal in Ten Lessons|cooking|1|feast|Meals can fill you up to 50 energy past full.
+Grandmothers Do Not Measure|cooking|3|keepbuff|What a meal gives you lasts through the night.
+`).forEach(([n, sk, t, k, d]) => { const it = item(n, 'book', 200 * +t, ['book', { farming: '6a4', foraging: '3a6', mining: '877', fishing: '38b', combat: 'b33', cooking: 'e92' }[sk], 'fd6'], `${d} Reading it again gives ${SKILLS[sk]} experience.`, { skill: sk, know: k, xp: [0, 400, 1500, 5000][+t], tier: +t, src: 'Treasure chests, bottle finds and the night market' }); BOOKS[it.id] = it; });
 // ---------- machines and craftables: Name|shape|c1|c2|materials|skill:level|kind|desc ----------
 rows(`
 Storage Chest|chest|a63|fc4|wood*40|start|chest|Holds 36 stacks.
@@ -342,22 +294,17 @@ Good Sprinkler|sprk|fc4|9cf|iron_bar*1,gold_bar*1,river_quartz*1|farming:6|sprin
 Great Sprinkler|sprk|57e|cff|gold_bar*1,cobalt_bar*1,aquamarine*1|farming:9|sprinkler|Waters 24 tiles every morning.
 Monsoon Sprinkler|sprk|bff|fff|starmetal_bar*1,orichalcum_bar*1,sapphire*1|farming:13|sprinkler|Waters 48 tiles every morning.
 Scarecrow|scare|c95|d43|wood*30,plant_fiber*20|start|deco|Keeps birds off crops within 8 tiles.
-Bamboo Torch|torch_item|b85|fb3|wood*3,damar_resin*1|start|deco|A warm circle of light.
-Stone Lantern|lantern|aaa|fe8|stone*40,coal*2|mining:3|deco|Steady light for paths and gardens.
-Paper Lantern|paperlamp|e43|fd6|plant_fiber*10,coal*1|start|deco|Red glow for festive evenings.
-Bamboo Fence|fence|bc6|8a4|wood*2|start|deco|Keeps things tidy.
-Stone Fence|fence|aaa|887|stone*3|mining:2|deco|Sturdier and quieter than bamboo.
-Hardwood Fence|fence|853|532|hardwood*1|foraging:5|deco|A fence with ambitions.
-Wood Path|path|b85|964|wood*1|start|path|Walk a little faster on paths.
-Stone Path|path|aaa|887|stone*1|start|path|Walk a little faster on paths.
-Shell Path|path|fed|dcb|cowrie_shell*1|foraging:3|path|Crunchy underfoot.
-Terracotta Path|path|c75|a54|clay*1|mining:2|path|Warm red tiles.
-Crystal Path|path|bdf|8ad|river_quartz*1|mining:6|path|Faintly lit at night.
+Bamboo Torch|torch_item|b85|fb3|wood*3,damar_resin*1|start|deco|The only light that will stand in a cave.
+Stone Lantern|lantern|aaa|fe8|stone*40,coal*2|mining:3|deco|Night bugs gather around its light.
+Fence|fence|bc6|8a4|wood*2|start|deco|Keeps animals where you want them. Use bamboo board, stone or hardwood on it to change its look.
+Garden Gate|gate|853|532|hardwood*1,copper_bar*1|foraging:5|deco|You can walk through it. Buffalo cannot.
+Garden Path|path|b85|964|wood*1|start|path|Walk a little faster. Use stone, clay or a cowrie on it to change its look.
+Crystal Path|path|bdf|8ad|river_quartz*1|mining:6|path|Hums underfoot. You walk a quarter faster, and it glows at night.
 Basic Fertilizer|fert|864|6a4|plant_fiber*5,shrimp_shells*0|farming:1|fert|Better chance of good crops.
 Rich Fertilizer|fert|543|9c5|bone_shard*2,plant_fiber*5|farming:6|fert|Much better chance of fine crops.
-Star Fertilizer|fert|325|ff9|fire_essence*1,ghost_wisp*1,clay*1|farming:11|fert|Fine crops nearly every time.
-Growth Tonic|fert|3b7|cfa|clay*1,slime_jelly*2|farming:4|fert|Crops grow 20% faster.
-Swift Tonic|fert|2bc|cff|temple_bandage*1,slime_jelly*3|farming:9|fert|Crops grow 35% faster.
+Star Fertilizer|fert|325|ff9|fire_essence*1,ghost_wisp*1,clay*1|farming:11|fert|Fine crops nearly every time. Its strength is spent carrying the plant through one change of season.
+Growth Tonic|fert|3b7|cfa|clay*1,slime_jelly*2|farming:4|fert|Crops grow a quarter faster.
+Twin Tonic|fert|2bc|cff|temple_bandage*1,slime_jelly*3|farming:9|fert|The next harvest from this soil gives one extra.
 Moisture Moss|fert|5a6|9cf|cave_moss*3|farming:5|fert|Soil often stays wet overnight.
 Worm Bait|bait|c76|964|slime_jelly*1|fishing:1|bait|Fish bite twice as fast.
 Shrimp Bait|bait|f98|fcb|river_prawn*1|fishing:4|bait|Fish bite three times as fast.
@@ -382,13 +329,13 @@ Mini Shipping Box|shipbox|853|5bd|hardwood*20,gold_bar*2|farming:8|ship|A second
 function defCraft([n, shape, c1, c2, mats, unlock, kind, d]) {
   const list = mats.split(',').map(s => { const [a, b] = s.split('*'); return [a, +b]; }).filter(m => m[1] > 0);
   let cost = 0; for (const [i, q] of list) { if (!ITEMS[i]) console.error('craft', n, 'missing', i); else cost += ITEMS[i].p * q; }
-  const placeable = ['chest', 'machine', 'sprinkler', 'deco', 'path', 'kitchen', 'ship'].includes(kind);
-  const yieldN = { fert: 4, bait: 6, path: 2, bomb: 1 }[kind] || 1;
+  const placeable = ['chest', 'machine', 'sprinkler', 'deco', 'path', 'kitchen', 'ship', 'device'].includes(kind);
+  const yieldN = { fert: 4, bait: 6, path: 2, decoy: 3 }[kind] || 1;
   const it = item(n, 'craft', Math.min(cost * .4 + 2, cost / yieldN * ECON.craftResale), [shape, c1, c2], d, { place: placeable ? 1 : 0, kind, light: /torch|lamp|lantern|campfire/.test(shape) ? 1 : 0, src: 'Crafting' + (unlock === 'start' ? '' : `, ${SKILLS[unlock.split(':')[0]]} level ${unlock.split(':')[1]}`) });
   CRAFTS[it.id] = { id: it.id, mats: list, unlock, kind, n: yieldN };
   if (kind === 'machine') MACHINES[it.id] = 1;
 }
-ITEMS.jungle_antidote.heal = 60; ITEMS.jamu_tonic.heal = 120; ITEMS.royal_jamu.heal = 9999;
+ITEMS.garden_path.fin = 'path'; ITEMS.fence.fin = 'fence'; ITEMS.crystal_path.light = 1; ITEMS.jungle_antidote.heal = 60; ITEMS.jamu_tonic.heal = 120; ITEMS.royal_jamu.heal = 9999;
 Object.assign(ITEMS.simple_sprinkler, { rad: 0 }); ITEMS.good_sprinkler.rad = 1; ITEMS.great_sprinkler.rad = 2; ITEMS.monsoon_sprinkler.rad = 3;
 // ---------- treasure hunt, keys and special ----------
 [['Scrap Map', 'dc9', 'a75', 'A torn corner of coastline. Something is buried there.'], ['Sailors Map', 'cb7', '37a', 'Salt-stained, with a neat red cross.'], ['Smugglers Map', 'b96', 'b33', 'Whoever drew this did not want it found.'], ['Royal Map', 'fd8', '735', 'Gold ink. The palace buried this one itself.'], ['Naga Map', '9d8', '2a6', 'The ink moves when you look away.']].forEach(([n, c1, c2, d], i) =>
@@ -415,7 +362,7 @@ function process(m, id) {
     case 'drying_rack': return o(it.chips, D);
     case 'essence_still': return o(it.oil, 3 * D);
     case 'garland_frame': return o(it.garland, 10 * H);
-    case 'clay_furnace': { const i = ORES.indexOf(id); return i < 0 ? null : o(BARS[i], [1, 2, 4, 6, 9, 14][i] * H, 1, 5, 'coal'); }
+    case 'clay_furnace': { const i = ORES.indexOf(id); return i < 0 ? null : o(BARS[i], [1, 2, 4, 6, 9, 14][i] * H, 1, S && ef('thrift') ? 4 : 5, 'coal'); }
     case 'charcoal_kiln': return id === 'wood' ? o('coal', H, 1, 10) : id === 'hardwood' ? o('charcoal_block', H, 4, 2) : null;
     case 'kaya_pot': return id === 'duck_egg' ? o('fine_kaya', 4 * H) : isWild('@egg', id) ? o('kaya_spread', 3 * H) : null;
     case 'cheese_churn': return o({ cow_milk: 'fresh_cheese', goat_milk: 'goat_cheese', buffalo_milk: 'buffalo_curd' }[id], 4 * H);

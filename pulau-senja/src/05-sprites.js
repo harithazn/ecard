@@ -45,7 +45,7 @@ const pSprCache = {};
 function placedSprite(it) { if (!PLACED[it.art[0]]) return null; const k = it.id; if (pSprCache[k]) return pSprCache[k]; const p = new Px(18, 25), q = new Px(16, 23); PLACED[it.art[0]](q, it.art[1], it.art[2]); p.blit(q, 1, 1); if (it.art[0] !== 'path') p.out(); return pSprCache[k] = p; }
 const sprCache = {};
 const spr = (key, fn) => sprCache[key] || (sprCache[key] = fn());
-const placedCanvas = id => spr('pl_' + id, () => placedSprite(ITEMS[id]).canvas());
+const placedCanvas = (id, st) => { const it = ITEMS[id], f = st !== undefined && it.fin && FINISHES[it.fin][st]; return spr('pl_' + id + (f ? '#' + st : ''), () => placedSprite(f ? { ...it, id: id + '#' + st, art: [it.art[0], f[1], f[2]] } : it).canvas()); };
 const saplingSprite = s => spr('sap' + s, () => { const p = new Px(20, 28); p.line(10, 27, 10, 20 - s * 5, '965', 1 + (s > 1)); for (let i = 0; i < 2 + s * 2; i++) leafAt(p, 10, 22 - i * 3, i % 2 ? .85 : -.85, -.5, 4 + s, '5b4', 1.6); return p.out().canvas(); });
 const stumpSprite = () => spr('stump', () => { const p = new Px(18, 14); p.ell(8.5, 8, 7, 5, '965').ell(8.5, 5.5, 5.6, 3, 'db8').ell(8.5, 5.5, 3, 1.5, 'b85', 1); return p.out().canvas(); });
 const rockSprite = (c, v, ore) => spr('rock' + c + v + (ore || ''), () => {
