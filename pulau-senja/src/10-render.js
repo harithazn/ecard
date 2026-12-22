@@ -68,7 +68,7 @@ function render(dt) {
   camX = tx; camY = ty; camSnap = 0; const keepX = camX, keepY = camY; camX = Math.floor(tx + 1e-6); camY = Math.floor(ty + 1e-6); g.setTransform(RS, 0, 0, RS, -Math.round((tx - camX) * RS), -Math.round((ty - camY) * RS)); g.globalAlpha = 1; if (shake > 0 && OPT.flash) { camX += ri(-1, 1); camY += ri(-1, 1); }
   g.globalAlpha = 1; g.fillStyle = MAP.indoor || MAP.dun ? '#1a1020' : MAP.exits.length && MAP.id !== 'coral' ? '#2a5a4a' : '#22619c'; g.fillRect(0, 0, VW, VH); const gc = groundCanvas(MAP); g.drawImage(gc, -camX, -camY); lights = [];
   const O = objs(), So = soil(), x0 = Math.max(0, Math.floor(camX / T) - 3), x1 = Math.min(MAP.w - 1, Math.ceil((camX + VW) / T) + 3), y0 = Math.max(0, Math.floor(camY / T) - 1), y1 = Math.min(MAP.h - 1, Math.ceil((camY + VH) / T) + 6), list = [], put = (y, fn) => list.push([y, fn]), night = isDark(), season = S.season;
-  const pb = { x: P.x, y: P.y }; if (MAP.id === 'farm' && S.move) drawPegs(put, g);
+  const pb = { x: P.x, y: P.y }; if (MAP.id === 'farm' && S.move) drawPegs(put, g); if (typeof drawRoads === 'function') drawRoads(put, g);
   // ---- floor layer
   for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
     const t = MAP.at(x, y), k = K(x, y), px = x * T - camX, py = y * T - camY, h = hash2(x, y, 11);
@@ -144,7 +144,7 @@ const bubbleBg = () => spr('bubbg', () => { const p = new Px(20, 22); p.rect(1, 
 function bubbleIcon(x, y, id) { cx2.drawImage(bubbleBg(), Math.round(x - 10 - camX), Math.round(y - 20 - camY)); cx2.drawImage(icon(id, 1), Math.round(x - 7 - camX), Math.round(y - 18 - camY), 14, 14); }
 function bubbleText(x, y, s) { const c = textSprite(s, s === '♥' ? '#ff6a8a' : '#ffd75a', 12); cx2.drawImage(c, Math.round(x - c.width / 2 - camX), Math.round(y - c.height - camY)); }
 function drawTales(put, g) { for (const r of livingTales()) { const p = r.sp; if (!p || p[0] !== MAP.id || MAP.dun) continue; const x = p[1] * T + 8, y = p[2] * T + 8, s = stepOf(r), now = !s.when || NOWT[s.when](); if (now) addLight(x, y, 26, 'ffe27a', .6); put(y + 6, () => { g.globalAlpha = now ? 1 : .45; g.fillStyle = '#5a3320'; g.fillRect(Math.round(x - 3 - camX), Math.round(y - 1 - camY), 6, 2); if (now && clock % 1.2 < .6) sparkle(x, y - 3, 3); bubbleText(x, y - 8 + Math.round(Math.sin(clock * 3) * 2), '!'); g.globalAlpha = 1; }); } }
-function npcMark(id) { if (!playing) return ''; const n = S.npc[id]; const tm = taleMark(id); if (tm) return tm; if (S.bdayToday === id && !n.bg) return '♥'; if (!n.met) return '?'; const h = hearts(id); if (h >= 4 && !(n.sc & 1) || h >= 8 && !(n.sc & 2)) return '!'; if (S.board.some(b => b.who === id && b.on && countInv(b.id) >= b.n)) return '!'; return ''; }
+function npcMark(id) { if (!playing) return ''; const n = S.npc[id]; const tm = taleMark(id); if (tm) return tm; if (S.bdayToday === id && !n.bg) return '♥'; if (!n.met) return '?'; const h = hearts(id); if (h >= 4 && !(n.sc & 1) || h >= 8 && !(n.sc & 2)) return '!'; if (S.board.some(b => b.who === id && b.on && countInv(b.id) >= b.n)) return '!'; if (askReady(id) || askFrom(id)) return '!'; return ''; }
 // ---------- the player, tools and weapons ----------
 let lookN = 0; const lookKey = () => { lookN++; for (const k in sprCache) if (k.startsWith('perme')) delete sprCache[k]; };
 const playerLook = () => Object.assign({}, S.look, { hat: S.equip.hat });

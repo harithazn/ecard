@@ -170,9 +170,10 @@ Whisper of the Naga|dagger|8|2a8|fd4|b|drain|Gives you back a little of the life
 Spear of First Dawn|spear|8|fff|fb4|b|dawn|Double damage to ghosts, mummies and shadows, and it lights the dark.
 Heavens Blowpipe|sling|8|fef|fc6|b|rain|One breath, and darts fall on every foe you can see.
 Hammer of the Mountain|hammer|8|a33|fd4|b|quake|The ground answers: rocks shatter and foes lose their footing.
+Moonglass Keris|sword|4|bff|eef|g|brittle|Cuts three times as deep as steel. It is glass, so it breaks after thirty good blows.
 `).forEach(([n, type, tier, c1, c2, s, pw, d]) => {
   const cost = [250, 900, 2800, 7500, 18000, 40000, 85000, 180000, 0][+tier];
-  const it = item(n, 'weapon', Math.max(60, cost * .3 || 40000), ['weapon_' + type, c1, c2], d, { wtype: type, dmg: weaponDamage(type, +tier), tier: +tier, pw, cost, src: s === 's' ? 'Adventurers\' Lodge' : s === 'd' ? 'Dungeon chests' : 'Final floor bosses' });
+  const it = item(n, 'weapon', Math.max(60, cost * .3 || 40000), ['weapon_' + type, c1, c2], d, { wtype: type, dmg: weaponDamage(type, +tier), tier: +tier, pw, cost, src: s === 's' ? 'Adventurers\' Lodge' : s === 'd' ? 'Dungeon chests' : s === 'g' ? 'Now and then, on a very lucky day, somebody gives you one' : 'Final floor bosses' });
   WEAPONS[it.id] = { id: it.id, type, tier: +tier, dmg: it.dmg, s };
 });
 function weaponDamage(type, tier) { return Math.round([7, 12, 19, 30, 46, 68, 96, 132, 185][tier] * { sword: 1, dagger: .62, spear: .95, sling: .72, hammer: 1.7 }[type]); }

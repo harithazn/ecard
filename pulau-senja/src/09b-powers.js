@@ -9,12 +9,13 @@ const temperNext = w => { const t = weaponTier(w) + 1; return t > 8 ? null : { t
 function temper(id) { const q = temperNext(ITEMS[id]); if (!q || !q.mats.every(([i, n]) => countAll(i) >= n) || !pay(q.cost)) return false; q.mats.forEach(([i, n]) => takeAll(i, n)); (S.temper = S.temper || {})[id] = q.t; sfx('anvil'); return true; }
 // ---- combat
 function hitPower(m, w) { // multiplier before the blow lands
-  let k = 1; const pw = w.pw, off = m.stun > 0 || !m.awake; if (pw === 'moonedge' && night()) k *= 1.5; if (pw === 'backstab' && off) k *= 3; if (pw === 'dawn' && ['ghost', 'mummy'].includes(m.type)) k *= 2; if (ef('sneak') && !m.awake) k *= 2.5;
+  let k = 1; const pw = w.pw, off = m.stun > 0 || !m.awake; if (pw === 'brittle') k *= 3; if (pw === 'moonedge' && night()) k *= 1.5; if (pw === 'backstab' && off) k *= 3; if (pw === 'dawn' && ['ghost', 'mummy'].includes(m.type)) k *= 2; if (ef('sneak') && !m.awake) k *= 2.5;
   if (ef('combo')) { P.combo = Math.min(10, (P.combo || 0) + 1); k *= 1 + P.combo * .05; } if (ef('berserk')) k *= 1 + clamp(1 - S.hp / maxHP(), 0, 1); if (m.boss) k *= 1 + ef('duel') / 100; if (P.counter) { P.counter = 0; k *= 2; } return k;
 }
 function afterHit(m, w, d) { // what the blow leaves behind
   const pw = w.pw, lv = m.boss ? .3 : 1; if (ef('web')) m.slow = Math.max(m.slow || 0, 2); if (ef('execute') && !m.boss && m.hp > 0 && m.hp < m.max * ef('execute') / 100) { m.hp = 0; fx.text(m.x, m.y - 28, 'Finished!', '#ffb03a'); }
   switch (pw) {
+    case 'brittle': S.glassy = (S.glassy || 0) + 1; if (S.glassy >= 30) { S.glassy = 0; takeFrom(S.inv, w.id, 1); sfx('ko' in SOUND ? 'break' in SOUND ? 'break' : 'crit' : 'crit'); fx.burst(P.x + DV[P.dir][0] * 14, P.y - 10, ['#bff4ff', '#fff', '#8ad8f0'], 30, 3); toast('The Moonglass Keris rings once and falls to pieces.', w.id); hudDirty = 1; } else if (S.glassy === 24) toast('A crack runs down the glass blade.', w.id); break;
     case 'daze': if (chance(.34 * lv)) m.stun = 1.3; break;
     case 'bleed': m.dot = { d: d * .22, t: 4, c: '#d8434a' }; break;
     case 'plague': m.dot = { d: d * .3, t: 5, c: '#7ad84a', plague: 1 }; break;
