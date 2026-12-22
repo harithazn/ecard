@@ -1,0 +1,36 @@
+// Plays every odd thing from first look to the end, with wrong tries on the way, and checks that the island really changes.
+const { open } = require('./lab'), path = require('path'), fs = require('fs');
+(async () => {
+  const phone = process.argv[2] === 'phone', dir = process.argv[3]; if (dir) fs.mkdirSync(dir, { recursive: true });
+  const g = await open({ seed: 11, ruins: 1, ...(phone ? { w: 844, h: 390, touch: 1 } : { w: 1280, h: 720 }) }); await g.fresh(); const { E, p } = g; let bad = 0; const ok = (n, v, t) => { if (!v) bad++; console.log((v ? 'ok   ' : 'FAIL ') + n + ' ' + (t === undefined ? '' : t)); };
+  await E(`OPT.hands=0;for(const i in NPCS)S.npc[i].met=1;S.maxInv=60;while(S.inv.length<60)S.inv.push(null);0`);
+  const ids = await E(`Object.keys(MYST)`);
+  ok('every map place, item, helper and gift is real', (await E(`Object.values(MYST).flatMap(m=>[MAPDEFS[m.map]?0:m.map,...[m.gift,m.more].filter(Boolean).map(q=>ITEMS[q[0]]?0:q[0]),...m.steps.flatMap(s=>[...(Array.isArray(s.ok)?s.ok.map(i=>ITEMS[i]?0:i):[]),...(s.who||[]).map(i=>NPCS[i]?0:i)])]).filter(Boolean)`)).length === 0);
+  for (const id of ids) {
+    const map = await E(`MYST['${id}'].map`); await E(`closeUI(1);(()=>{const M=getMap('${map}'),e=M.exits[0],s='${map}'==='farm'?homeStep(1,1):null;enterMap('${map}',s?s[0]:clamp(e.x+(e.x<3?2:e.x>M.w-4?-2:1),2,M.w-3),s?s[1]:clamp(e.y+(e.y<3?2:e.y>M.h-4?-2:1),2,M.h-3),0)})();0`); await p.waitForTimeout(120);
+    const at = await E(`S.myst['${id}'].at`); if (!at) { ok(id + ' stands somewhere', 0); continue; }
+    await E(`S.time=720;S.weather='sun';P.x=${at[0] * 16 + 12};P.y=${(at[1] + 1) * 16 + 10};P.dir=3;for(let i=-1;i<3;i++)for(let j=1;j<3;j++)delete objs()[K(${at[0]}+i,${at[1]}+j)];camSnap=1;closeUI(1);0`); await p.waitForTimeout(260);
+    const lab = await E(`(interactInfo()||{}).label`); ok(id + ' can be walked up to', lab === 'Look' && await E(`!solid(${at[0]},${at[1] + 1})&&solid(${at[0]},${at[1]})`), at);
+    if (dir) { await E(`P.x-=26;P.dir=0;$('#toasts').replaceChildren();0`); await p.waitForTimeout(120); await p.screenshot({ path: path.join(dir, id + '-a.png') }); await E(`openMyst('${id}');0`); await p.waitForTimeout(200); await p.screenshot({ path: path.join(dir, id + '-b.png') }); await E(`closeUI(1);0`); }
+    if (id === 'gate') ok('gate waits for the other thirteen', await E(`Object.keys(MYST).filter(mystDone).length===13`));
+    let n = 0; while (n++ < 14 && !await E(`mystDone('${id}')`)) {
+      const s = await E(`(()=>{const s=mystStep('${id}');return {do:s.do,right:s.right,names:s.names,ok:Array.isArray(s.ok)?s.ok[0]:s.ok?Object.keys(ITEMS).find(i=>s.ok(i)):0,n:s.n,who:s.who}})()`), st = await E(`S.myst['${id}'].st`), click = t => p.locator('#panel button', { hasText: t }).first().click(); await E(`closeUI(1);openMyst('${id}');0`); await p.waitForTimeout(90);
+      if (s.do === 'item') { await E(`S.inv.fill(null);give('scrap_map',1);give('${s.ok}',${s.n});0`); await click('Try something'); await p.waitForTimeout(80); await p.locator('#panel [data-k=m0]').click(); await p.waitForTimeout(80); if (await E(`S.myst['${id}'].st`) !== st) ok(id + ' refuses the wrong thing', 0); await click('Try something'); await p.waitForTimeout(80); await p.locator('#panel [data-k=m1]').click(); }
+      else if (s.do === 'help') { await click('Ask somebody'); await p.waitForTimeout(80); await p.locator('#panel .folk button', { hasText: await E(`NPCS['${s.who[0]}'].role`) }).first().click(); await p.waitForTimeout(80); if (await E(`S.myst['${id}'].who`) !== s.who[0]) ok(id + ' takes the helper', 0); await E(`closeUI(1);for(let i=0;i<mystStep('${id}').days;i++)if(S.myst['${id}'].who)newDay(1);0`); }
+      else if (s.do === 'days') { await E(`closeUI(1);for(let i=0;i<8&&S.myst['${id}'].st===${st};i++)newDay(1);0`); }
+      else if (s.do === 'wait') { await E(`S.time=600;S.weather='sun';0`); if (!await E(`mystStep('${id}').when()`)) { await click('Wait here'); await p.waitForTimeout(60); if (await E(`S.myst['${id}'].st`) !== st) ok(id + ' waits for the right moment', 0); } const w = await E(`(()=>{for(const w of ['sun','rain','wind','storm'])for(const t of [720,1170,1260]){S.weather=w;S.time=t;if(mystStep('${id}').when())return w+' '+t}return 0})()`); if (!w) { ok(id + ' has a right moment', 0); break; } await E(`openMyst('${id}');0`); await p.waitForTimeout(60); await click('Wait here'); }
+      else if (s.do === 'order') { for (const i of [3, 2, 1, 0]) { await click(s.names[i]); await p.waitForTimeout(50); } if (await E(`S.myst['${id}'].st`) !== st) ok(id + ' refuses the wrong order', 0); for (const i of s.right) { await click(s.names[i]); await p.waitForTimeout(50); } }
+      await p.waitForTimeout(90);
+    }
+    ok(id + ' can be finished', await E(`mystDone('${id}')`), n - 1 + ' steps'); await E(`closeUI(1);S.time=720;S.weather='sun';enterMap('${map}',${at[0] - 1},${at[1] + 1},0);camSnap=1;$('#toasts').replaceChildren();0`); await p.waitForTimeout(260);
+    if (dir) await p.screenshot({ path: path.join(dir, id + '-c.png') });
+    if (await E(`!!MYST['${id}'].use&&!MYST['${id}'].use.keep`)) { await E(`openMyst('${id}');0`); await p.waitForTimeout(80); const t = await E(`MYST['${id}'].use.t`); await p.locator('#panel button', { hasText: t }).click(); await p.waitForTimeout(80); ok(id + ' can be used, then rests', await p.locator('#panel button', { hasText: t }).count() === 0); }
+  }
+  ok('fishing, mining, foraging, defence', await E(`ef('fsh')>=3&&ef('min')>=2&&ef('for')>=2&&ef('def')>=4`)); ok('faster only after dark', await E(`(()=>{S.time=1200;const a=ef('spd');S.time=700;return a-ef('spd')})()`) === 8);
+  ok('spring waters 14 crops', await E(`(()=>{const F=S.maps.farm,a=S.myst.spring.at,c=Object.keys(CROPS).find(i=>inSeason(CROPS[i],'farm'));for(let i=0;i<20;i++)F.soil[K(a[0]-10+i,a[1]+4)]={c,g:1};S.tomorrow='sun';newDay(1);let n=0;for(let i=0;i<20;i++){const s=F.soil[K(a[0]-10+i,a[1]+4)];if(s&&s.w)n++}return S.weather==='sun'?n:14})()`) >= 14);
+  await E(`closeUI(1);openMyst('gate');0`); await p.waitForTimeout(80); await p.locator('#panel button', { hasText: 'Step through' }).click(); await p.waitForTimeout(80); if (dir) await p.screenshot({ path: path.join(dir, 'zgate.png') }); const from = await E(`MAP.id`); await p.locator('#panel .chips button').first().click(); await p.waitForTimeout(1500); ok('the gate takes you somewhere you can stand', await E(`MAP.id!=='${from}'&&!solid(P.x/16|0,(P.y-4)/16|0)`), await E(`MAP.id`));
+  await E(`openMenu('journal');0`); await p.waitForTimeout(200); ok('the journal lists them', await p.getByText('14 of 14 understood').count() === 1); if (dir) await p.screenshot({ path: path.join(dir, 'zjournal.png') });
+  if (dir) for (const w of [0, 1]) { await E(`closeUI(1);UI.world=${w};openMenu('map');0`); await p.waitForTimeout(400); await p.screenshot({ path: path.join(dir, 'zmap' + w + '.png') }); }
+  ok('it survives saving', await E(`(()=>{const a=JSON.stringify(S.myst);return JSON.stringify(upgradeSave(JSON.parse(JSON.stringify(S))).myst)===a})()`)); ok('an old save opens', await E(`(()=>{const s=JSON.parse(JSON.stringify(S));delete s.myst;const k=S;S=upgradeSave(s);enterMap('beach',40,20,0);const r=!!S.myst.bell.at;S=k;return r})()`));
+  ok('no errors', !g.errs.length, g.errs.slice(0, 4)); console.log(bad ? 'FAIL ' + bad : 'PASS'); await g.close();
+})();

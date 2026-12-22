@@ -78,6 +78,12 @@ Run heavy checks two or three at a time. More than that can cause false failures
 - Water is only heard near water. Leaves and wind no longer hiss all day on land.
 - The owner reported a blank screen when sailing. It could not be reproduced (724 random trips). `fade` now always lifts the dark, and `unstick` does so after four seconds whatever happens. If it returns, ask which island and device.
 
+- Making by hand: `14h-by-hand.js` (steps, no timer) and `14h-pixel-props.js` (every prop). The first of each recipe, craft, machine load or tool is made by hand; `OPT.hands` 0 turns it off. City projects are not included. Scenes are drawn on squares of 2 art pixels.
+- Pixel rule from the owner: no smooth or perfectly round shapes anywhere. No `arc` or `ellipse` in art; step edges, make them a little uneven, dither light. Finished items get pixel sparkles as well as rays (`sparkBurst`, `madeSpark`).
+- Whole game map: `13d-worldmap.js`, a button on the map page. Unvisited places sit under clouds.
+- Developer room: `14i-devroom.js`. Options, Developer mode, then tap the Developer tab ten times. Map ids start with `dev:`.
+- Odd things (puzzles like Virtual Villagers): `14j-mysteries.js`. `MYST` holds 14, each a list of steps (`item`, `help`, `wait`, `days`, `order`, `all`), state in `S.myst`. Clues open one a day or after a wrong try. Places are picked on first visit; on the farm they keep 7 tiles from anything the player made. `mystery-check.js` plays all of them.
+
 ## The great wind (a new farm starts in ruins; `S.town.old` marks a farm from before, where everything stands and is open)
 - Rule for money: materials are gathered, money pays people. No dead ends: whatever a broken place asks for can be had without it.
 - `08e-town.js`: `SITES` for the village, wages, `STORY` changes, lessons (`LESSONFEE`, `TABLEDAYS`). `08h-far.js`: the four far villages, `REGIONS` (a crew each, so four can work at once; a whole village sells 15% cheaper for good). `06h-ruins.js` cuts each ruin out of the finished house; `tentRuin` does the tents of Padang. `09f-town.js` puts people beside their tents, `09g-tent-talk.js` is what they say. Screens in `14c`.

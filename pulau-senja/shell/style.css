@@ -136,3 +136,7 @@ body:has(#panel.cutting) :is(#hud,#toasts,#banner){visibility:hidden}@layout sho
 .indev #goal{display:none}
 @layout short{.showpic{min-height:0;padding:6px}.shown p{margin:4px 0}}
 .madespark{position:absolute;pointer-events:none;z-index:3}.detail{position:relative}
+.showpic.myst{padding:8px;min-height:0}.mystsay{font-weight:600}.mystp .acts{display:flex;flex-wrap:wrap;gap:8px}
+
+.wodd{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;background:#7ac8ff;border:2px solid var(--dark);pointer-events:none}.wodd.ok,.key .od.ok{background:#7ad050}.key .od{background:#7ac8ff}
+.quest.odd{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:start}.quest.odd canvas{max-width:60px}@layout short{.wodd{width:8px;height:8px;margin:-4px 0 0 -4px;border-width:1px}}

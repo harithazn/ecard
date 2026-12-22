@@ -24,6 +24,15 @@ Gather the materials, pay the crew, and bring everybody home. The far
 villages need you too. Tap "Full sheet" on any item to see how to get it and
 what it is for. Every cut scene can be skipped, and watched again in Options.
 
+MAKING THINGS
+The first time you make anything, you make it by hand: cut, tap, drag and
+stir. There is no clock. After that it is one press. Options can turn it off.
+
+ODD THINGS
+Fourteen old puzzles lie about the island. Nobody sends you to them. Walk up,
+look, try things, ask the right person, wait for the right weather. The
+Journal keeps what you have noticed. A new clue comes if you sleep on it.
+
 CONTROLS
                  Computer                     Phone
 Walk             W A S D or arrow keys        stick on the left
@@ -43,7 +52,9 @@ There are three places, so three people can share one device.
 
 CHEATS (DEVELOPER MODE)
 Menu, Options, and turn on Developer mode. A new page appears in the menu. Free shopping, no tiredness, travel anywhere, any item, and
-more. They change only the farm you are playing. Nobody will judge you.
+more. They change only the farm you are playing.
+For the developer room, with every item, animal, building and prop in it, tap
+the Developer tab ten times. Nobody will judge you.
 
 MODS
 Turn on Developer mode (see above), then "Add a mod file". Three examples are in "mods":
