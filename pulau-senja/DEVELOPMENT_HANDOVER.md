@@ -47,6 +47,9 @@ Run heavy checks two or three at a time. More than that can cause false failures
 ## Not done
 Nothing on the original plan is open. **Next:** what the owner and family report after playing, and the owner's verdict on the sound.
 
+## Ideas the owner wants kept for later (do not build until asked)
+- A horse to ride: earn Altan's friendship, win a race, then get and name your own horse. Faster than the buffalo. Riding today is only the water buffalo, through the Buffalo Bell from Budi at 6 hearts (`P.ride` in `09-game.js`).
+
 ## Known gaps
 - `play-check.js phone` failed once while other checks were running, and the failing step was not captured. It then passed 13 times in a row, busy machine included. Keep the output if it happens again.
 - No human play-test. Real phones and Safari untested.
