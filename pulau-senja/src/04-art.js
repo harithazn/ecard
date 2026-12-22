@@ -287,7 +287,7 @@ function icon(id, small) {
   const key = small ? id + '/s' : id; if (iconCache[key]) return iconCache[key];
   const it = ITEMS[id], p = new Px(16, 16), art = it ? it.art : ['rock', '888', 'aaa'];
   if (Array.isArray(art.rows)) { art.rows.forEach((r, y) => [...r].forEach((ch, x) => { const c = art.palette[ch]; if (c) p.set(x, y, c.replace('#', '')); })); return iconCache[key] = p.canvas(); }
-  const pic = it && picOf(it);
+  const pic = it && (picOf(it) || !small && !art.rows && bagPic(it));
   if (pic) { const N = small ? 16 : 26, q = new Px(N, N); pic(new Pen(q, small ? .6 : 1, small ? .6 : 1, small ? .62 : 1), q); return iconCache[key] = q.out(-2.8).canvas(); }
   const big = it && it.place && typeof placedSprite === 'function' ? placedSprite(it) : null;
   if (big) { const c = document.createElement('canvas'); c.width = c.height = 32; const g = c.getContext('2d'); g.imageSmoothingEnabled = false; const s = Math.min(1, 32 / Math.max(big.w, big.h)); g.drawImage(big.canvas(), (32 - big.w * s) / 2, (32 - big.h * s) / 2, big.w * s, big.h * s); return iconCache[key] = c; }

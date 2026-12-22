@@ -4,7 +4,7 @@ Written by `node tools/audio-check.js`. "Measured" means the signal passed the a
 
 **Status: technically validated, waiting for the owner to listen.** Sound effects live in `src/11b-sounds.js`, ambience in `src/11c-ambience.js` and music in `src/11c-music.js`. The game only asks for them by name, so any one of the three can be rewritten without touching the other two or the game.
 
-162 sounds (600 variants), 29 seamless textures, 73 instruments, 25 compositions. 321 register lines, 0 missing, 0 measurement flags.
+162 sounds (600 variants), 29 seamless textures, 73 instruments, 25 compositions. 322 register lines, 0 missing, 0 measurement flags.
 
 ## Actions
 
@@ -362,6 +362,7 @@ Written by `node tools/audio-check.js`. "Measured" means the signal passed the a
 | cart |  | none | silent on purpose | n/a | stands still |
 | log |  | none | silent on purpose | n/a | stands still |
 | boulder |  | none | silent on purpose | n/a | stands still |
+| lavarock |  | none | silent on purpose | n/a | stands still |
 | lantern |  | none | silent on purpose | n/a | stands still |
 | planter |  | none | silent on purpose | n/a | stands still |
 | post | nearby or touched | none | silent on purpose | n/a | stands still |

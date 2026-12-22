@@ -59,20 +59,6 @@ const ANIMALS = {
   buffalo: { n: 'Buffalo', cost: 9500, home: 'barn', give: 'buffalo_milk', every: 2, c: ['556', '334', 'dcb'], t: 'quad' }, sheep: { n: 'Sheep', cost: 8000, home: 'barn', give: 'wool_bundle', every: 3, c: ['fff', '432', '432'], t: 'wool' },
 };
 const PETS = { cat: ['e94', 'fdb'], blackcat: ['334', '556'], greycat: ['99a', 'eef'], dog: ['c84', 'fdb'], spotdog: ['eee', '643'], monkey: ['853', 'eca'] };
-function animalSprite(kind, fr) {
-  return spr('an' + kind + fr, () => {
-    const a = ANIMALS[kind], [c, d, e] = a ? a.c : [PETS[kind][0], PETS[kind][1], PETS[kind][0]], t = a ? a.t : kind === 'monkey' ? 'monkey' : 'pet', f = fr % 2;
-    if (t === 'bird') { const p = new Px(20, 20); if (kind === 'peafowl') for (let i = 0; i < 6; i++) { const an = -2.5 - i * .22; p.line(6, 12, 6 + Math.cos(an) * 8, 13 + Math.sin(an) * 9, d, 2).set(6 + Math.cos(an) * 7, 13 + Math.sin(an) * 8, 'fd4'); } p.ell(9, 12, 5, 4, c).poly([[2, 7], [6, 10], [4, 13]], c).ell(13, 7, 3, 3, c).rect(16, 7, 2, 1, e).set(14, 6, '112'); if (kind === 'chicken') p.rect(12, 3, 3, 1, d).set(12, 2, d).set(14, 2, d).set(15, 9, d); else if (kind !== 'duck') p.line(13, 4, 14, 1, d); p.ell(8, 12, 2.6, 2, tone(c, -1)); p.rect(7 + f, 16, 1, 2, e).rect(11 - f, 16, 1, 2, e); return p.out().canvas(); }
-    if (t === 'rabbit') { const p = new Px(20, 20); p.ell(8, 13, 5, 4 + f * .5, c).ell(13, 9, 3.4, 3, c).rect(11, 2, 2, 6, c).rect(14, 2, 2, 6, c).rect(12, 3, 1, 4, d).set(14, 8, '112').set(16, 10, d).ell(3, 12, 1.6, 1.6, 'fff').rect(5, 17, 3, 1, c).rect(11, 17, 3, 1, c); return p.out().canvas(); }
-    if (t === 'worm') { const p = new Px(20, 20); for (let i = 0; i < 6; i++) p.ell(4 + i * 2.2, 14 - (i > 3 ? (i - 3) * 1.6 : 0) - (f && i === 2 ? 2 : 0), 2.4, 2.4, i % 2 ? c : e); p.set(16, 8, '112'); return p.out().canvas(); }
-    if (t === 'pet' || t === 'monkey') { const p = new Px(22, 20); p.ell(9, 13, 5.4, 3.2, c).ell(15, 9, 4, 3.6, c); p.poly([[12, 7], [12, 2], [15, 5]], c).poly([[15, 5], [18, 2], [18.5, 7]], c); p.ell(16.5, 11, 1.8, 1.4, d, 1).set(14, 9, '112').set(17, 9, '112').set(16, 10, '532'); p.line(4, 12, 1, 7 + f * 2, c, 2); p.rect(5 + f, 15, 2, 3, c).rect(8, 15, 2, 3, tone(c, -1)).rect(12 - f, 15, 2, 3, c).ell(9, 15, 3, 1, d, 1); return p.out().canvas(); }
-    const p = new Px(30, 28); if (t === 'wool') { for (let i = 0; i < 9; i++) p.ell(7 + (i % 3) * 5, 10 + (i / 3 | 0) * 3.4, 4, 3.6, c); } else p.ell(12, 14, 9, 6, c);
-    p.rect(5 + f, 19, 3, 6, tone(c === 'fff' ? '432' : c, -1)).rect(9, 19, 3, 6, c === 'fff' ? '432' : c).rect(15 - f, 19, 3, 6, tone(c === 'fff' ? '432' : c, -1)).rect(18, 19, 3, 6, c === 'fff' ? '432' : c);
-    p.ell(23, 10, 4.4, 4, t === 'wool' ? d : c).ell(26, 12, 2.4, 2, t === 'wool' ? d : kind === 'cow' ? d : tone(c, 1)).set(23, 9, '112').set(24, 9, 'fff'); p.line(3, 12, 1, 18, c);
-    if (kind === 'cow') { p.ell(9, 12, 3, 2.4, d, 1).ell(16, 15, 2, 2, d, 1); p.line(21, 6, 20, 3, e).line(25, 6, 26, 3, e); } if (kind === 'buffalo') p.line(21, 6, 15, 3, e, 2).line(25, 6, 28, 2, e, 2); if (kind === 'goat') p.line(22, 6, 20, 1, e, 2).line(26, 14, 26, 17, 'fff'); 
-    return p.out().canvas();
-  });
-}
 // ---------- monsters ----------
 function monsterSprite(type, c1, c2, fr, sz = 1) {
   return spr('mon' + type + c1 + c2 + fr, () => {

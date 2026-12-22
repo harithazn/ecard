@@ -1,22 +1,9 @@
 // ---------- foliage built from hundreds of small overlapping leaves ----------
-function leafMass(p, blobs, cols, seed, bounds) {
-  const R = mulberry(seed), [bx, by, brx, bry] = bounds, st = [];
-  for (const [x, y, r] of blobs) p.ell(x, y, r, r * .92, tone(cols[0], -3), 1);
-  for (const [x, y, r] of blobs) { const n = Math.round(r * r * .62); for (let i = 0; i < n; i++) { const a = R() * TAU, q = Math.sqrt(R()) * r, lx = x + Math.cos(a) * q, ly = y + Math.sin(a) * q * .92; const gl = -((lx - bx) / brx * .42 + (ly - by) / bry * .8), ll = -(Math.cos(a) * .45 + Math.sin(a) * .9) * q / r; st.push([lx, ly, gl * .9 + ll * .75 + (R() - .5) * .4, R()]); } }
-  st.sort((a, b) => a[1] - b[1]);
-  for (const [x, y, l, r] of st) { const c = cols[Math.floor(r * cols.length)], t = l > .95 ? 1.7 : l > .55 ? .95 : l > .15 ? .1 : l > -.25 ? -.95 : l > -.7 ? -2 : -3, X = Math.round(x), Y = Math.round(y);
-    p.set(X, Y - 1, tone(c, t + .7)).set(X + 1, Y - 1, tone(c, t + .5)).set(X - 1, Y, tone(c, t + .3)).set(X, Y, tone(c, t)).set(X + 1, Y, tone(c, t)).set(X + 2, Y, tone(c, t - .5)); p.set(X - 1, Y + 1, tone(c, t - 1.1)); if (r > .35) p.set(X + 2, Y + 1, tone(c, t - 1.4)); }
-}
-function trunk(p, cx, by, h, w0, w1, c, seed, bend = 0) {
-  for (let i = 0; i < h; i++) { const t = i / h, w = lerp(w0, w1, t) + (i < 6 ? (6 - i) ** 1.5 * .22 : 0), x0 = cx + bend * t * t; for (let k = -Math.round(w); k <= Math.round(w); k++) { const u = k / w, g = hash2(Math.round(k * 1.3 + 40), (i + k * 2) / 5 | 0, seed); p.set(x0 + k, by - i, tone(c, (u < -.55 ? 1 : u < -.1 ? .3 : u < .45 ? -.6 : -1.7) + (g > .74 ? -1.1 : g < .16 ? .7 : 0))); } }
-  for (const d of [-1, 1]) p.line(cx + d * (w0 + 1), by, cx + d * (w0 + 4), by + 1, tone(c, d < 0 ? 0 : -1.6), 2);
-}
 function palmFrond(p, x, y, ang, len, c, shadeT, droop) {
   let px = x, py = y, vx = Math.cos(ang), vy = Math.sin(ang); const pts = []; for (let i = 0; i < len; i++) { px += vx; py += vy; vy += droop; const m = Math.hypot(vx, vy); vx /= m; vy /= m; pts.push([px, py, vx, vy]); }
   pts.forEach(([a, b, ux, uy], i) => { const t = i / len, L = (Math.sin(Math.min(1, t * 1.25 + .16) * Math.PI) * 7 + 1.4) * (len / 24); if (i % 2 === 0 || i > len - 4) for (const s of [-1, 1]) { const nx = -uy * s * .72 + ux * .62, ny = ux * s * .72 + uy * .62 + .28; for (let k = 0; k <= L; k++) { const dr = k * k * .028; p.set(a + nx * k, b + ny * k + dr, tone(c, shadeT + (s * (ux > 0 ? 1 : -1) < 0 ? .7 : -.7) - k / L * .8 + (i % 4 === 0 ? .35 : 0))); } } });
   pts.forEach(([a, b], i) => p.set(a, b, tone(c, shadeT + 1.6 - i / len)));
 }
-const TREECOL = { jungle: ['1c8a2a', '27a12a', '0f7434', '36b226'], fruit: ['2f9c1e', '43b01c', '1d8626'], bloom: ['e868a8', 'f48cc0', 'd84f94', 'fba8cc'], ember: ['d04a1c', 'ec7422', 'a82e28'], mist: ['56b4d0', '78d0e0', '4694c8'], pine: ['157a44', '1f8e44', '0e683e'], mangrove: ['3a9038', '52a636', '237a44'] };
 function treeSprite(kind, v, fruit) {
   return spr('tree_' + kind + v + (fruit || ''), () => {
     const p = new Px(72, 92), cx = 36, by = 88, R = mulberry(v * 77 + strSeed(kind));
@@ -27,21 +14,12 @@ function treeSprite(kind, v, fruit) {
       [[-3, 3], [3, 4], [0, 5.5]].forEach(([a, b], i) => p.ell(tx + a, ty + b, 2.8, 2.8, ['8a5a34', '9c6a3c', '7a4c30'][i]));
       for (const [a, l, s, d] of [[-2.62, 25, 0, .046], [-.52, 25, -.2, .046], [-1.98, 21, .6, .052], [-1.15, 21, .4, .052], [2.95, 18, -.4, .05], [.2, 18, -.6, .05]]) palmFrond(p, tx, ty, a, l, g, s, d);
     } else if (kind === 'banana') {
-      trunk(p, cx, by, 30, 3.6, 2.6, '9cbc58', v); const L = (a, len, s) => { let x = cx, y = by - 28, vx = Math.cos(a), vy = Math.sin(a); for (let i = 0; i < len; i++) { x += vx; y += vy; vy += .03; const w = Math.sin(Math.min(1, i / len * 1.05 + .06) * Math.PI) * 5.6; for (let k = -w; k <= w; k++) { if ((i + 1) % 6 === 0 && Math.abs(k) > w * .55) continue; p.set(x - vy * k, y + vx * k, tone('5dba3e', s + (Math.abs(k) < .6 ? 1.8 : k * (vx > 0 ? 1 : -1) < 0 ? .7 : -.6) + (i % 3 === 0 ? -.35 : 0))); } } };
+      limb(p, [[cx, by], [cx + 1, by - 16], [cx, by - 30]], 4.4, 2.6, '9cbc58', v, { knob: .1 }); for (const [y, d] of [[7, -1], [13, 1], [20, -1]]) for (let k = 0; k < 7; k++) p.set(cx + d * (3 - k * .3), by - y - k, tone('7a5a34', k * .2)).set(cx + d * (2 - k * .5), by - y - k, tone('b8c878', 0)); const L = (a, len, s) => { let x = cx, y = by - 28, vx = Math.cos(a), vy = Math.sin(a); for (let i = 0; i < len; i++) { x += vx; y += vy; vy += .03; const w = Math.sin(Math.min(1, i / len * 1.05 + .06) * Math.PI) * 5.6; for (let k = -w; k <= w; k++) { if ((i + 1) % 6 === 0 && Math.abs(k) > w * .55) continue; p.set(x - vy * k, y + vx * k, tone('5dba3e', s + (Math.abs(k) < .6 ? 1.8 : k * (vx > 0 ? 1 : -1) < 0 ? .7 : -.6) + (i % 3 === 0 ? -.35 : 0))); } } };
       L(-2.2, 27, -1.3); L(-.94, 27, -1.4); L(-1.6, 30, -.8); L(-2.75, 25, .1); L(-.4, 25, -.1); [[4, 6], [5, 9], [3, 11], [6, 7]].forEach(([a, b]) => p.ell(cx + a, by - 28 + b, 1.6, 2.4, 'f6d23c'));
     } else if (kind === 'mangrove') {
       for (const [d, m] of [[-15, -.5], [-9, .1], [13, -1.2], [8, -.6], [2, 0]]) for (let i = 0; i <= 24; i++) { const t = i / 24, x = cx + d * Math.pow(1 - t, .6), y = by - t * 24; p.set(x, y, tone('8a6a54', m + .6)).set(x + 1, y, tone('8a6a54', m)).set(x + 2, y, tone('8a6a54', m - 1.2)); }
-      trunk(p, cx, by - 22, 18, 3, 2.4, '8a6a54', v); const b = []; for (let i = 0; i < 11; i++) { const a = R() * TAU, r = 5 + R() * 14; b.push([cx + Math.cos(a) * r * 1.2, by - 50 + Math.sin(a) * r * .55, 7 + R() * 3]); } leafMass(p, b, TREECOL.mangrove, v + 3, [cx, by - 50, 26, 17]);
-    } else if (kind === 'pine') {
-      trunk(p, cx, by, 18, 3.4, 3, '8a5e42', v); for (let l = 5; l >= 0; l--) { const y = by - 76 + (5 - l) * 0 + l * 11.5, w = 6 + l * 3.6, b = []; }
-      const st = []; for (let i = 0; i < 1100; i++) { const q = Math.pow(R(), .62), y = by - 82 + q * 70, tier = (q * 6) % 1, w = 1.5 + q * 17 + tier * 6.5, u = (R() * 2 - 1); st.push([cx + u * w, y + Math.abs(u) * 3.4, u, tier, R()]); } st.sort((a, b) => a[1] - b[1]);
-      for (const [x, y, u, tier, r] of st) { const c = TREECOL.pine[Math.floor(r * 3)], t = -u * .9 + (tier > .72 ? .9 : tier < .22 ? -1.7 : -.2) + (r - .5) * .5; p.set(x, y, tone(c, t + .5)).set(x + Math.sign(u || 1), y + 1, tone(c, t)).set(x, y + 1, tone(c, t - .7)).set(x + Math.sign(u || 1) * 2, y + 2, tone(c, t - .5)); }
-    } else {
-      const big = kind === 'jungle' && v % 2, h = big ? 34 : 28, cy = by - h - (big ? 20 : 17), rx = big ? 27 : 23, ry = big ? 22 : 19; trunk(p, cx, by, h, big ? 4.6 : 3.6, big ? 3.4 : 2.7, kind === 'bloom' ? '8a5a50' : kind === 'ember' ? '5e4444' : '96684a', v); p.line(cx - 1, by - h + 6, cx - 9, by - h - 4, tone('96684a', -.6), 3).line(cx + 1, by - h + 8, cx + 10, by - h - 3, tone('96684a', -1.6), 3);
-      const b = [[cx, cy, 13]]; for (let i = 0; i < 9; i++) { const a = i / 9 * TAU + R() * .4; b.push([cx + Math.cos(a) * (rx - 9), cy + Math.sin(a) * (ry - 8), 8.5 + R() * 2.4]); } leafMass(p, b, TREECOL[kind] || TREECOL.fruit, v * 13 + 5, [cx, cy, rx, ry]);
-      if (kind === 'jungle') for (let i = 0; i < 4; i++) { const x = cx - 18 + i * 11 + R() * 5, y = cy + 10 + R() * 5; for (let k = 0; k < 9 + R() * 8; k++) p.set(x + Math.sin(k * .5) * .7, y + k, tone('5cae48', -k * .12)); }
-      if (fruit) { const t = TREES[fruit]; [[-12, -7], [2, -11], [13, -4], [-15, 5], [-3, 1], [8, 7], [-7, 12], [16, 7]].forEach(([a, c]) => { p.ell(cx + a, cy + c, 4.2, 4.2, '0a060c', 1).ell(cx + a, cy + c, 3.1, 3.1, t.c1).set(cx + a - 1, cy + c - 1, 'fff').set(cx + a, cy + c - 3, '5a3a24'); }); }
-    }
+      const f = v % 2 ? -1 : 1, b = [[1, -11, 8.5], [-13, -7, 8], [14, -5, 8], [-22, 2, 6.5], [-5, 2, 8], [9, 5, 7.5], [22, 5, 6], [-13, 9, 6]].map(([x, y, r]) => [cx + x * f * 1.08, by - 52 + y * 1.1, r * .86]); for (const [x, y, r] of b) p.ell(lerp(cx, x, .66), lerp(by - 52, y, .6), r * .8, r * .6, tone('237a44', -3.5), 1); for (const [x, y] of b.slice(3)) limb(p, [[cx, by - 26], [(cx + x) / 2, by - 36], [x, y + 1]], 1.7, .8, '8a6a54', v + x, { t: x < cx ? 0 : -.7 }); limb(p, [[cx, by - 20], [cx, by - 44]], 3, 1.8, '8a6a54', v); leafMass(p, b, TREECOL.mangrove, v + 3, [cx, by - 52, 26, 18]);
+    } else if (kind === 'pine') pineTree(p, v, cx, by); else broadTree(p, kind, v, fruit, cx, by);
     return p.out(-2.6).canvas();
   });
 }

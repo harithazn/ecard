@@ -59,6 +59,13 @@ Run heavy checks two or three at a time. More than that can cause false failures
 
 - Rocks: `rockMass` in `05h-ground-art.js` carves every rock from one body with knobs of unequal size (`MASSES` large, `PEBBLEMASS` small). `mossOn` tints it. Never build a rock from separate balls: the owner rejected that. Wood: `05o-wood-art.js` (`limb`, `stumpArt`, `logArt`, `TWIGS`).
 
+- Houses and farm buildings: `06d-houses.js`. `HOUSESTYLE` gives each building a plan (ell, hall, tower, barn and so on) and a roof material. Roofs are seen from slightly above: front gables show both slopes running back (`gable`). The owner asked for that, so no flat fronts.
+- Trees and bushes: `05p-foliage.js` (`leafMass` clumps, `trunk` with visible arms, `CROWNS`). Trees, fruit trees and buildings go see-through when the player is behind them.
+- Animals and pets: `05q-animals.js`, one drawing each in `BEASTS`, sized by kind. Buffalo riding offsets are in `drawPlayer`.
+- Crop stages: `plantSprite` changes shape as well as size. Poles stand from the start and the vine climbs; bushes start as one stem, palms without a trunk.
+- Fish `05r-fish-art.js`: `FISHES` is one line per fish (length, depth, tail, fin, marking, extras); `SEAFOLK` draws everything that is not fish shaped. Gems `05s-gem-art.js`: `ROUGH` and `PEARLS` as found, `CUTFOR` picks the cut of each polished stone. These are the bag pictures; the world keeps the small `ICON` drawing, and mod fish fall back to it.
+- The Stardew art archive the owner linked is only for comparison. It must never enter the game or this repository.
+
 ## Not done
 Nothing on the original plan is open. **Next:** what the owner and family report after playing, and the owner's second listen in the sound room.
 
