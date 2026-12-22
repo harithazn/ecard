@@ -40,7 +40,7 @@ function treeSprite(kind, v, fruit) {
       const big = kind === 'jungle' && v % 2, h = big ? 34 : 28, cy = by - h - (big ? 20 : 17), rx = big ? 27 : 23, ry = big ? 22 : 19; trunk(p, cx, by, h, big ? 4.6 : 3.6, big ? 3.4 : 2.7, kind === 'bloom' ? '8a5a50' : kind === 'ember' ? '5e4444' : '96684a', v); p.line(cx - 1, by - h + 6, cx - 9, by - h - 4, tone('96684a', -.6), 3).line(cx + 1, by - h + 8, cx + 10, by - h - 3, tone('96684a', -1.6), 3);
       const b = [[cx, cy, 13]]; for (let i = 0; i < 9; i++) { const a = i / 9 * TAU + R() * .4; b.push([cx + Math.cos(a) * (rx - 9), cy + Math.sin(a) * (ry - 8), 8.5 + R() * 2.4]); } leafMass(p, b, TREECOL[kind] || TREECOL.fruit, v * 13 + 5, [cx, cy, rx, ry]);
       if (kind === 'jungle') for (let i = 0; i < 4; i++) { const x = cx - 18 + i * 11 + R() * 5, y = cy + 10 + R() * 5; for (let k = 0; k < 9 + R() * 8; k++) p.set(x + Math.sin(k * .5) * .7, y + k, tone('5cae48', -k * .12)); }
-      if (fruit) { const t = TREES[fruit]; [[-12, -7], [2, -11], [13, -4], [-15, 5], [-3, 1], [8, 7], [-7, 12], [16, 7]].forEach(([a, c]) => { p.ell(cx + a, cy + c + 1, 3.3, 3.3, tone(t.c1, -3), 1).ell(cx + a, cy + c, 2.7, 2.7, t.c1).set(cx + a - 1, cy + c - 1, 'fff').set(cx + a, cy + c - 3, '5a3a24'); }); }
+      if (fruit) { const t = TREES[fruit]; [[-12, -7], [2, -11], [13, -4], [-15, 5], [-3, 1], [8, 7], [-7, 12], [16, 7]].forEach(([a, c]) => { p.ell(cx + a, cy + c, 4.2, 4.2, '0a060c', 1).ell(cx + a, cy + c, 3.1, 3.1, t.c1).set(cx + a - 1, cy + c - 1, 'fff').set(cx + a, cy + c - 3, '5a3a24'); }); }
     }
     return p.out(-2.6).canvas();
   });

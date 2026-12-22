@@ -50,32 +50,6 @@ const saplingSprite = s => spr('sap' + s, () => { const p = new Px(20, 28); p.li
 const stumpSprite = () => spr('stump', () => { const p = new Px(18, 14); p.ell(8.5, 8, 7, 5, '965').ell(8.5, 5.5, 5.6, 3, 'db8').ell(8.5, 5.5, 3, 1.5, 'b85', 1); return p.out().canvas(); });
 const weedSprite = v => spr('weed' + v, () => { const p = new Px(18, 20), c = ['3aa01c', '2a8a2a', '5ab41c'][v % 3], R = mulberry(v + 11); for (let i = 0; i < 13; i++) { const x = 3 + i * .95, h = 8 + R() * 9, l = (i - 6) * .55 + R() - .5; for (let k = 0; k < h; k++) { const t = k / h; p.set(x + l * t * t, 18 - k, tone(c, -1.9 + t * 3.2 + (i % 3 - 1) * .3)); if (t < .6) p.set(x + 1 + l * t * t, 18 - k, tone(c, -2.4 + t * 2.2)); } } if (v % 3 === 1) for (const [x, y] of [[5, 6], [9, 3], [13, 7]]) p.set(x, y, 'ffe060').set(x + 1, y, 'ff9ac0').set(x - 1, y, 'ff9ac0').set(x, y - 1, 'ffc0d8').set(x, y + 1, 'e87aa8'); return p.out(-2.6).canvas(); });
 const bushSprite = v => spr('bush' + v, () => { const q = leafy(28, 23, [[8, 14, 7], [19, 14, 7], [13, 9, 8], [13, 15, 7]], TREECOL.fruit, v * 5 + 1, ['ff4a80', 'ffb81a', 'ffffff', 'd86af0'][v % 4]); return q.canvas(); });
-// ---------- crops in the ground ----------
-function cropSprite(id, stage, max) {
-  return spr('crop' + id + stage + '/' + max, () => {
-    const c = CROPS[id], p = new Px(18, 32), by = 27, t = stage / max, ripe = stage >= max, G = ['4a4', '5b4', '6b5'][strSeed(id) % 3];
-    if (stage === 0) { [[5, 24], [8, 22], [12, 24], [8, 26]].forEach(([x, y]) => p.set(x, y, 'dc8').set(x + 1, y, 'b96')); return p.out(-2).canvas(); }
-    const fruit = pts => ripe && pts.forEach(([x, y, r = 1.9]) => c.kind === 'L' ? (flowerRing(p, x, y, 5, 1.6, 1.3, c.c1), p.set(x, y, c.c2)) : ['long', 'chili', 'bean', 'pod'].includes(c.shape) ? p.line(x, y, x, y + 4, c.c1, 2).set(x, y, tone(c.c1, 1)) : p.ell(x, y, r, r, c.c1).set(x - 1, y - 1, tone(c.c1, 2)));
-    if (t < .34) { leafAt(p, 9, by, -.7, -.7, 4, G, 1.2); leafAt(p, 9, by, .7, -.7, 4, G, 1.2); return p.out().canvas(); }
-    const h = Math.round(6 + t * 10);
-    // every plant keeps clear of its neighbours: drawn full size, then drawn in towards the middle of its square
-    const [kx, ky] = { leafy: [.74, .86], bush: [.74, .84], vine: [.82, .95], stalk: [.8, .92], grass: [.68, .88], spiky: [.68, .9], lotus: [.72, .95], cactus: [.84, .95], banana: [.76, .95], palm: [.76, .95] }[c.form], S0 = p.set, G0 = p.get;
-    p.set = (x, y, k) => S0.call(p, 9 + (x - 9) * kx, by - (by - y) * ky, k); p.get = (x, y) => G0.call(p, Math.round(9 + (x - 9) * kx), Math.round(by - (by - y) * ky));
-    switch (c.form) {
-      case 'leafy': { const S1 = p.set, col = c.shape === 'leaf' || c.shape === 'cabbage' ? c.c1 : G; p.set = S0; [[-2, 9.5, 0], [-1.14, 9.5, 0], [-1.57, 11.5, .5], [-2.62, 6, -.3], [-.52, 6, -.3], [-2.2, 6.5, .3], [-.94, 6.5, .3]].slice(t < .6 ? 2 : 0).forEach(([a, l, k]) => { const q = new Px(18, 32); leafAt(q, 9, by, Math.cos(a), Math.sin(a), l * (.55 + t * .45), tone(col, k + .4), 1.9); p.blit(q.out(-1.5), 0, 0); }); p.set = S1; } if (ripe) { if (['root', 'tuber', 'bulb', 'ginger'].includes(c.shape)) p.ell(9, by - 1, 4, 2.6, c.c1); else if (c.shape === 'cabbage') p.ell(9, by - 5, 5, 4.4, c.c2); else if (c.shape !== 'leaf') fruit([[9, by - h, 2.4], [4, by - h + 5], [14, by - h + 5]]); } break;
-      case 'bush': p.ell(9, by - h * .45, 4 + t * 3.4, h * .5, G); for (let i = 0; i < 12; i++) { const x = 3 + hash2(i, 1) * 12, y = by - h + hash2(i, 2) * h; if (p.get(x | 0, y | 0) !== -1) p.set(x, y, tone(G, 1.5)); } p.rect(8, by - 2, 2, 3, '753'); fruit([[5, by - h * .7], [12, by - h * .8], [9, by - h * .35], [14, by - h * .3], [4, by - 3]]); break;
-      case 'vine': p.rect(3, by - h - 3, 1, h + 4, 'b85').rect(14, by - h - 3, 1, h + 4, 'b85').rect(3, by - h - 2, 12, 1, 'c96'); for (let i = 0; i < h + 2; i++) { p.set(9 + Math.sin(i * .7) * 4, by - i, G); if (i % 3 === 0) p.ell(9 + Math.sin(i * .7) * 4, by - i, 2, 1.6, G); } if (['melon', 'pumpkin', 'round', 'gourd'].includes(c.shape) && c.sell > 100) { if (ripe) p.ell(9, by - 4, 6, 4.6, c.c1).line(6, by - 7, 6, by - 1, tone(c.c1, -1)).line(12, by - 7, 12, by - 1, tone(c.c1, -1)); } else fruit([[5, by - h + 3], [12, by - h + 5], [7, by - 5], [13, by - 3]]); break;
-      case 'stalk': for (const x of [6, 11]) { p.line(x, by, x, by - h - 6, c.shape === 'stalk' ? c.c1 : '6a4', 2); for (let i = 3; i < h + 4; i += 4) leafAt(p, x, by - i, i % 8 < 4 ? .85 : -.85, -.45, 5, G, 1.1); } fruit([[6, by - h - 4, 2.4], [12, by - h, 2.4]]); break;
-      case 'grass': for (let i = 0; i < 9; i++) p.line(3 + i * 1.4, by, 2 + i * 1.7, by - h - (i % 3) * 2, i % 2 ? G : tone(G, 1)); if (ripe) for (let i = 0; i < 9; i++) p.line(2 + i * 1.7, by - h - (i % 3) * 2, 2 + i * 1.7 + 1, by - h + 4 - (i % 3) * 2, c.c1); break;
-      case 'spiky': for (const a of [-2.8, -.34, -2.3, -.84, -1.9, -1.25]) leafAt(p, 9, by, Math.cos(a), Math.sin(a), h * .75, G, 1.4); if (ripe) { if (c.shape === 'pineapple') { p.ell(9, by - 11, 3.4, 4.4, c.c1); for (let y = by - 15; y < by - 6; y += 2) p.set(8, y, tone(c.c1, -2)).set(11, y, tone(c.c1, -2)); leafAt(p, 9, by - 15, -.4, -.9, 5, c.c2, 1); leafAt(p, 9, by - 15, .4, -.9, 5, c.c2, 1); } else fruit([[9, by - 7], [5, by - 5], [13, by - 5]]); } break;
-      case 'cactus': p.line(9, by, 9, by - h, '4a5', 4).line(9, by - 6, 4, by - h, '4a5', 2).line(9, by - 8, 14, by - h - 1, '4a5', 2); fruit([[4, by - h - 1, 2.4], [14, by - h - 2, 2.4], [9, by - h - 2, 2.6]]); break;
-      case 'lotus': p.ell(9, by - 2, 7.5, 2.8, G); if (t > .6) p.ell(5, by - 5, 3.4, 1.6, tone(G, 1)); if (ripe) { if (c.kind === 'L') [[-.9, -.5], [.9, -.5], [-.5, -.85], [.5, -.85], [0, -1]].forEach(([x, y]) => leafAt(p, 9, by - 4, x, y, 8, c.c1, 1.8)); else p.ell(9, by - 5, 4, 3, c.c1); } break;
-      case 'banana': case 'palm': p.rect(8, by - h, 3, h + 1, c.form === 'palm' ? 'ba7' : '9b5'); for (const a of [-2.8, -.34, -2.1, -1]) leafAt(p, 9, by - h, Math.cos(a), Math.sin(a), 8, G, 2); fruit([[7, by - h + 4, 2.2], [12, by - h + 4, 2.2], [9, by - h + 7, 2]]); break;
-    }
-    p.set = S0; p.get = G0;
-    return p.out().canvas();
-  });
-}
 // ---------- farm animals and pets, two frames, facing right ----------
 const ANIMALS = {
   chicken: { n: 'Chicken', cost: 800, home: 'coop', give: 'egg', alt: 'brown_egg', every: 1, c: ['fff', 'e43', 'fb3'], t: 'bird' }, duck: { n: 'Duck', cost: 1500, home: 'coop', give: 'duck_egg', every: 2, c: ['fe9', 'f93', 'f93'], t: 'bird' },

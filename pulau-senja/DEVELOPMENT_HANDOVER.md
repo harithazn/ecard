@@ -18,6 +18,7 @@ Read this first when picking the work up again. Update it at every checkpoint.
 | `node tools/tales-check.js parts`, `year 1`, `year 2`, `year 3` | every tale, and a simulated year | PASS |
 | `node tools/oil-check.js` | builds and runs the well under all three pacts | PASS |
 | `node tools/look-check.js` | no object on the ground is invisible (New Senja's dead trees and scrap once were) | PASS |
+| `node tools/plant-check.js` | every crop and dish has its own picture, unlike the others in shape and not only colour; every plant's foot leaves soil showing | PASS |
 | `node tools/turn-check.js` | upright phone plays sideways: stick, taps, sliders, scrolling | PASS |
 | `node tools/purpose-audit.js`, `powers-play-test.js` | every item has a use, and it works | PASS, 91 of 91 |
 | `node tools/chain-audit.js`, `economy-model.js` | recipes and money | PASS |
@@ -58,3 +59,10 @@ Nothing on the original plan is open. **Next:** what the owner and family report
 - `play-check.js phone` failed once while other checks were running, and the failing step was not captured. It then passed 13 times in a row, busy machine included. Keep the output if it happens again.
 - No human play-test. Real phones and Safari untested.
 - Balance after day 28 is modelled only.
+
+## Crop and dish pictures
+- `src/05i-plant-art.js`: `CROPART`, one 24 by 24 drawing of what each crop gives. `a.cut(...)` marks parts shown only in the bag (cut halves).
+- `src/05j-plants.js`: `PLANTS`, one line per crop saying how it grows (habit, height, leaf, fruit size, where it sits). `plantSprite` draws it on a 52 by 72 canvas with the ground at row 66. Climbers use tied bamboo sticks. The last step trims the foot to at most 15 of the square's 16 pixels.
+- What is ready to pick gets a black line (`inkOut`): the fruit, or the whole plant for leaf crops. Unripe plants keep the soft coloured line. Fruit trees do the same.
+- `src/05k-dish-art.js`: `DISHART`, one drawing per dish, made from its ingredients.
+- `icon(id)` gives the bag picture; `icon(id, 1)` gives a small one drawn for the world. A new crop or dish needs its own line in these files, or `plant-check` fails. Mod crops borrow the look of the crop they name.

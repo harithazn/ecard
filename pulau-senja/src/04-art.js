@@ -275,14 +275,24 @@ ICON.bug = function (p, a, b, art) {
 };
 // furniture icons are half-size views of the placed sprite; machines reuse world sprites too
 const iconCache = {};
-function icon(id) {
-  if (iconCache[id]) return iconCache[id];
+// crops, seed packets and dishes have their own 24 by 24 picture; the world shows a smaller drawing of it, not a shrunk copy
+function picOf(it) {
+  if (it.art && it.art.rows) return null;
+  if (DISHART[it.id]) return DISHART[it.id];
+  const of = id => { const c = CROPS[id], f = c && CROPART[CROPART[id] ? id : c.like]; return f && (a => f(a, hx(c.c1), hx(c.c2))); };
+  if (it.grows && it.art && it.art[0] === 'seed') { const f = of(it.grows); return f && ((a, q) => { const k = a.k; a.p([3, 2, 21, 2, 22, 23, 2, 23], 'f0d8a0').p([3, 1, 21, 1, 21, 5, 3, 5], CROPS[it.grows].kind === 'W' ? '4a6ac8' : 'b8643a').l(3, 6, 21, 6, 'fff4d4', 1); const p2 = new Px(q.w, q.h); f(new Pen(p2, a.x + 4.6 * k, a.y + 6.8 * k, k * .62)); q.blit(p2.out(-2.4), 0, 0); }); }
+  return it.cat !== 'dish' && !it.place ? of(it.id) : null;
+}
+function icon(id, small) {
+  const key = small ? id + '/s' : id; if (iconCache[key]) return iconCache[key];
   const it = ITEMS[id], p = new Px(16, 16), art = it ? it.art : ['rock', '888', 'aaa'];
-  if (Array.isArray(art.rows)) { art.rows.forEach((r, y) => [...r].forEach((ch, x) => { const c = art.palette[ch]; if (c) p.set(x, y, c.replace('#', '')); })); return iconCache[id] = p.canvas(); }
+  if (Array.isArray(art.rows)) { art.rows.forEach((r, y) => [...r].forEach((ch, x) => { const c = art.palette[ch]; if (c) p.set(x, y, c.replace('#', '')); })); return iconCache[key] = p.canvas(); }
+  const pic = it && picOf(it);
+  if (pic) { const N = small ? 16 : 26, q = new Px(N, N); pic(new Pen(q, small ? .6 : 1, small ? .6 : 1, small ? .62 : 1), q); return iconCache[key] = q.out(-2.8).canvas(); }
   const big = it && it.place && typeof placedSprite === 'function' ? placedSprite(it) : null;
-  if (big) { const c = document.createElement('canvas'); c.width = c.height = 32; const g = c.getContext('2d'); g.imageSmoothingEnabled = false; const s = Math.min(1, 32 / Math.max(big.w, big.h)); g.drawImage(big.canvas(), (32 - big.w * s) / 2, (32 - big.h * s) / 2, big.w * s, big.h * s); return iconCache[id] = c; }
+  if (big) { const c = document.createElement('canvas'); c.width = c.height = 32; const g = c.getContext('2d'); g.imageSmoothingEnabled = false; const s = Math.min(1, 32 / Math.max(big.w, big.h)); g.drawImage(big.canvas(), (32 - big.w * s) / 2, (32 - big.h * s) / 2, big.w * s, big.h * s); return iconCache[key] = c; }
   (ICON[art[0]] || ICON.rock)(p, art[1], art[2], art, id); p.out();
   if (it && it.id && it.cat === 'tool' && it.tier >= 4) p.set(12, 1, 'fff');
-  return iconCache[id] = p.canvas();
+  return iconCache[key] = p.canvas();
 }
 const iconURLs = {};
