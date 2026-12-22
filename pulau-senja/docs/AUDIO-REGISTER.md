@@ -11,17 +11,17 @@ Written by `node tools/audio-check.js`. "Measured" means the signal passed the a
 | Element | Role | Audio | Status | Validation | Note |
 |---|---|---|---|---|---|
 | level | called from 08-state.js, 09-game.js, 09b-powers.js, 13-screens.js | level | in game | measured |  |
-| no | called from 08-state.js, 09-game.js, 09c-rooms.js, 09d-decor.js, 09e-moving.js, 13-screens.js, 14-shops.js, 15-input-title.js | no | in game | measured |  |
+| no | called from 08-state.js, 09-game.js, 09c-rooms.js, 09d-decor.js, 09e-moving.js, 09h-roads.js, 13-screens.js, 14-shops.js, 14c-town-screens.js, 15-input-title.js | no | in game | measured |  |
 | coin | called from 08-state.js | coin | in game | measured |  |
-| quest | called from 08b-tales.js, 09-game.js, 14-shops.js | quest | in game | measured |  |
+| quest | called from 08b-tales.js, 09-game.js, 14-shops.js, 14c-town-screens.js, 14d-favour-screens.js | quest | in game | measured |  |
 | ui | called from 08b-tales.js, 09c-rooms.js, 09d-decor.js, 12-ui-core.js, 13-screens.js, 14-shops.js, 15-input-title.js | ui | in game | measured |  |
 | secret | called from 08b-tales.js, 09-game.js, 09b-powers.js, 14-shops.js | secret | in game | measured |  |
 | gift | called from 08b-tales.js, 14-shops.js, 15-input-title.js | gift | in game | measured |  |
 | heart | called from 08c-courtship.js, 14-shops.js | heart | in game | measured |  |
-| win | called from 08c-courtship.js, 13-screens.js, 14-shops.js, 14b-oil-screens.js | win | in game | measured |  |
+| win | called from 08c-courtship.js, 13-screens.js, 14-shops.js, 14b-oil-screens.js, 14c-town-screens.js, 14g-scenes.js | win | in game | measured |  |
 | clank | called from 08d-oil.js, 09-game.js, 14b-oil-screens.js | clank | in game | measured |  |
 | water | called from 08d-oil.js, 09-game.js, 09b-powers.js, 14b-oil-screens.js | water | in game | measured |  |
-| splash | called from 08d-oil.js, 09-game.js, 09b-powers.js, 10b-life.js, 15-input-title.js | splash | in game | measured |  |
+| splash | called from 08d-oil.js, 09-game.js, 09b-powers.js, 10b-life.js, 10c-motion.js, 15-input-title.js | splash | in game | measured |  |
 | place_soft | called from 08d-oil.js, 09b-powers.js, 09d-decor.js, 13-screens.js, 13b-moments.js | place_soft | in game | measured |  |
 | boss | called from 09-game.js | boss | in game | measured |  |
 | harvest | called from 09-game.js, 09b-powers.js | harvest | in game | measured |  |
@@ -35,40 +35,40 @@ Written by `node tools/audio-check.js`. "Measured" means the signal passed the a
 | dig | called from 09-game.js, 09b-powers.js | dig | in game | measured |  |
 | swish | called from 09-game.js, 15-input-title.js | swish | in game | measured |  |
 | engine_tool | called from 09-game.js | engine_tool | in game | measured |  |
-| place | called from 09-game.js, 09b-powers.js, 09d-decor.js, 09e-moving.js, 13-screens.js | place | in game | measured |  |
+| place | called from 09-game.js, 09b-powers.js, 09d-decor.js, 09e-moving.js, 13-screens.js, 14c-town-screens.js | place | in game | measured |  |
 | pet | called from 09-game.js | pet | in game | measured |  |
-| pop | called from 09-game.js, 13-screens.js | pop | in game | measured |  |
+| pop | called from 09-game.js, 13-screens.js, 14-shops.js, 14e-road-screens.js | pop | in game | measured |  |
 | door | called from 09-game.js, 14-shops.js | door | in game | measured |  |
 | chest | called from 09-game.js, 13-screens.js, 14-shops.js | chest | in game | measured |  |
 | bell | called from 09-game.js | bell | in game | measured |  |
 | cast | called from 09-game.js, 09b-powers.js | cast | in game | measured |  |
 | kill | called from 09-game.js | kill | in game | measured |  |
 | hurt | called from 09-game.js | hurt | in game | measured |  |
-| ko | called from 09-game.js | ko | in game | measured |  |
+| ko | called from 09-game.js, 09b-powers.js | ko | in game | measured |  |
 | boom | called from 09-game.js, 14b-oil-screens.js | boom | in game | measured |  |
 | shot | called from 09-game.js | shot | in game | measured |  |
 | step (chooses by ground) | called from 09-game.js | step_grass, step_sand, step_dirt, step_stone, step_wood, step_water, step_mud, step_ash, step_road, ride | in game | measured |  |
 | bite | called from 09-game.js | bite | in game | measured |  |
 | sleep | called from 09-game.js, 09b-powers.js | sleep | in game | measured |  |
-| anvil | called from 09b-powers.js, 14-shops.js | anvil | in game | measured |  |
+| anvil | called from 09b-powers.js, 14-shops.js, 14c-town-screens.js | anvil | in game | measured |  |
 | gong | called from 09b-powers.js | gong | in game | measured |  |
 | crit | called from 09b-powers.js | crit | in game | measured |  |
 | type | called from 09b-powers.js, 09d-decor.js, 14b-oil-screens.js | type | in game | measured |  |
-| page | called from 09b-powers.js, 09d-decor.js, 12-ui-core.js, 13-screens.js, 14-shops.js | page | in game | measured |  |
+| page | called from 09b-powers.js, 09d-decor.js, 12-ui-core.js, 13-screens.js, 13c-sheets.js, 14-shops.js, 14c-town-screens.js, 14e-road-screens.js | page | in game | measured |  |
 | load | called from 09b-powers.js, 14b-oil-screens.js | load | in game | measured |  |
 | ready | called from 09b-powers.js | ready | in game | measured |  |
-| thunder | called from 09b-powers.js, 10-render.js | thunder | in game | measured |  |
+| thunder | called from 09b-powers.js, 10-render.js, 14g-scenes.js | thunder | in game | measured |  |
 | wild_hornbill | called from 09b-powers.js | wild_hornbill | in game | measured |  |
 | buy | called from 09d-decor.js, 14-shops.js | buy | in game | measured |  |
 | bounce | called from 10b-life.js | bounce | in game | measured |  |
 | plip | called from 10b-life.js | plip | in game | measured |  |
 | flap | called from 10b-life.js | flap | in game | measured |  |
-| craft | called from 13-screens.js, 14-shops.js, 14b-oil-screens.js | craft | in game | measured |  |
-| coins_big | called from 13-screens.js, 14-shops.js | coins_big | in game | measured |  |
+| craft | called from 13-screens.js, 14-shops.js, 14b-oil-screens.js, 14g-scenes.js | craft | in game | measured |  |
+| coins_big | called from 13-screens.js, 14-shops.js, 14d-favour-screens.js | coins_big | in game | measured |  |
 | chest_shut | called from 13-screens.js | chest_shut | in game | measured |  |
 | ship | called from 13-screens.js | ship | in game | measured |  |
 | cook | called from 13-screens.js | cook | in game | measured |  |
-| knock | called from 13-screens.js | knock | in game | measured |  |
+| knock | called from 13-screens.js, 14g-scenes.js | knock | in game | measured |  |
 | eat | called from 14-shops.js, 14b-oil-screens.js | eat | in game | measured |  |
 | door_heavy | called from 14-shops.js | door_heavy | in game | measured |  |
 | ladder | called from 14-shops.js | ladder | in game | measured |  |
@@ -300,7 +300,7 @@ Written by `node tools/audio-check.js`. "Measured" means the signal passed the a
 | trash (5) | pick up, place, eat | bin | in game | measured |  |
 | dish (135) | pick up, place, eat | load, drink, eat | in game | measured |  |
 | tool (77) | pick up, place, eat | place_metal | in game | measured |  |
-| weapon (29) | pick up, place, eat | place_metal | in game | measured |  |
+| weapon (30) | pick up, place, eat | place_metal | in game | measured |  |
 | hat (20) | pick up, place, eat | pop | in game | measured |  |
 | charm (25) | pick up, place, eat | pop, orepick | in game | measured |  |
 | boots (7) | pick up, place, eat | pop | in game | measured |  |
@@ -321,7 +321,7 @@ Written by `node tools/audio-check.js`. "Measured" means the signal passed the a
 | craft/kitchen (1) | pick up, place, eat | pop, place_metal | in game | measured |  |
 | craft/ship (1) | pick up, place, eat | pop, place | in game | measured |  |
 | treasure (13) | pick up, place, eat | gempick | in game | measured |  |
-| craft/device (8) | pick up, place, eat | pop, place | in game | measured |  |
+| craft/device (9) | pick up, place, eat | pop, place | in game | measured |  |
 | craft/gadget (8) | pick up, place, eat | pop | in game | measured |  |
 | craft/decoy (1) | pick up, place, eat | pop | in game | measured |  |
 | fixture (9) | pick up, place, eat | pop, place | in game | measured |  |
