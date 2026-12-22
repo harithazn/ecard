@@ -1,5 +1,5 @@
 // ---------- stones, tilled soil, and what the old town left behind ----------
-// A stone is cut from flat planes, so it has faces and corners. Each shape below is a list of blocks: x, y, width, height, seed, how flat the top is.
+// A stone is cut from flat planes, so it has faces and corners. Ruins still use these blocks: x, y, width, height, seed, how flat the top is.
 function stoneBlock(W, H, [bx, by, w, h, seed, top = .42], c, crisp) {
   const p = new Px(W, H), R = mulberry(seed * 97 + 13), n = 6 + (seed % 3), a = w / 2, b = h / 2, off = R() * 6.28, P = [];
   for (let i = 0; i < n; i++) { const t = off + (i + (R() - .5) * .75) / n * 6.28; P.push([Math.cos(t), Math.sin(t), .74 + R() * .24, .8 + R() * .9]); } P.push([0, 1, .8, 1.5]);
@@ -8,23 +8,47 @@ function stoneBlock(W, H, [bx, by, w, h, seed, top = .42], c, crisp) {
   return p;
 }
 function stoneArt(W, H, blocks, c) { const p = new Px(W, H); for (const b of blocks) p.blit(stoneBlock(W, H, b, c, W > 20).out(-2.8), 0, 0); return p; }
-function crack(p, c, x, y, seed, len) { const R = mulberry(seed); let d = R() < .5 ? 1 : -1; for (let i = 0; i < len; i++) { if (p.get(x, y) === -1) break; p.set(x, y, tone(c, -2.4)); if (p.get(x + 1, y) !== -1) p.set(x + 1, y, tone(c, 1.2)); y++; if (R() < .6) x += d; if (R() < .2) d = -d; } }
-const PEBBLES = [
-  [[1, 5, 16, 12, 4]], [[3, 1, 12, 16, 11, .3]], [[6, 3, 11, 13, 6], [1, 9, 9, 8, 15]], [[1, 7, 11, 10, 21], [8, 4, 9, 13, 8, .3]],
-  [[4, 2, 10, 10, 17], [1, 9, 8, 8, 5], [9, 8, 8, 9, 23]], [[2, 3, 14, 14, 14, .6]],
+// A rock is one heavy body. Knobs of unequal size grow out of it, half sunk, and share its light; dark seams run where they meet, and the face is pitted.
+// Each shape: knobs as x, y, half width, half height (parts of the whole), how far it stands out.
+const MASSES = [
+  [[.44, .66, .41, .33, .3], [.72, .42, .25, .24, .52], [.31, .4, .25, .22, .5], [.52, .2, .19, .16, .6], [.22, .74, .19, .18, .62], [.8, .76, .17, .19, .55], [.55, .62, .16, .14, .78], [.74, .2, .1, .09, .5]],
+  [[.5, .7, .45, .29, .3], [.34, .42, .3, .31, .46], [.7, .5, .26, .25, .56], [.6, .26, .16, .17, .5], [.16, .64, .13, .15, .6], [.45, .79, .22, .15, .66], [.27, .22, .13, .12, .66], [.86, .74, .12, .15, .56]],
+  [[.52, .62, .43, .36, .3], [.6, .3, .27, .25, .48], [.27, .54, .24, .25, .55], [.78, .62, .18, .23, .62], [.4, .19, .13, .12, .58], [.52, .74, .19, .19, .64], [.19, .82, .14, .13, .62], [.66, .48, .11, .1, .82]],
+  [[.47, .68, .43, .31, .3], [.27, .5, .23, .3, .5], [.62, .46, .3, .27, .46], [.5, .24, .14, .13, .6], [.8, .7, .17, .22, .62], [.36, .8, .2, .16, .66], [.73, .3, .14, .13, .7], [.59, .7, .12, .12, .78]],
+  [[.5, .66, .46, .32, .3], [.5, .34, .31, .28, .44], [.2, .6, .18, .24, .56], [.75, .55, .22, .22, .58], [.64, .18, .13, .12, .62], [.62, .8, .21, .15, .66], [.33, .72, .15, .14, .7], [.3, .27, .12, .11, .66]],
 ];
-const CRAGS = [
-  [[3, 6, 36, 33, 4, .4]], [[8, 1, 22, 33, 11, .3], [21, 16, 19, 23, 8], [2, 21, 17, 18, 15]], [[2, 11, 25, 27, 14, .55], [18, 6, 22, 32, 6, .34]],
-  [[2, 14, 38, 24, 26, .5], [11, 5, 19, 19, 17]], [[4, 3, 19, 35, 23, .28], [16, 9, 23, 30, 5, .45], [1, 27, 13, 12, 9]],
+const PEBBLEMASS = [
+  [[.5, .62, .46, .36, .3], [.36, .4, .28, .26, .5], [.7, .62, .22, .24, .58]], [[.48, .6, .42, .38, .3], [.6, .34, .28, .28, .48], [.28, .7, .22, .22, .58]],
+  [[.5, .66, .47, .32, .3], [.3, .5, .26, .28, .52], [.66, .44, .26, .26, .5]], [[.52, .58, .42, .4, .3], [.44, .3, .26, .24, .52], [.7, .72, .24, .22, .58]],
+  [[.5, .64, .46, .34, .3], [.62, .42, .3, .3, .46], [.24, .68, .2, .22, .6], [.42, .28, .15, .14, .6]], [[.48, .62, .45, .36, .3], [.32, .42, .26, .28, .5], [.72, .52, .2, .24, .56], [.54, .76, .2, .16, .66]],
 ];
+function rockMass(W, H, knobs, seed, c, small) {
+  const p = new Px(W, H), w = W - 4, h = H - 4, id = new Int8Array(W * H).fill(-1), Z = new Float32Array(W * H), T_ = new Float32Array(W * H);
+  for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) { const wob = small ? .05 : .035, X = (x - 1.5) / w + (vnoise(x * .3, y * .3, seed) - .5) * wob * 2, Y = (y - 1.5) / h + (vnoise(x * .3 + 40, y * .3, seed) - .5) * wob * 2; let z = 0;
+    knobs.forEach(([a, b, rx, ry, up], i) => { const u = (X - a) / rx, v = (Y - b) / ry, d = Math.pow(Math.abs(u), 2.5) + Math.pow(Math.abs(v), 2.5); if (d >= 1) return; const q = up + (i ? .3 : .42) * Math.pow(1 - d, .55); if (q > z) { z = q; id[y * W + x] = i; const n = Math.pow(d, .75), l = -(u * .5 + v * .86), body = -((X - .5) * .7 + (Y - .5) * 1.25); T_[y * W + x] = l * n * 1.55 + body * 1.15 + .12; } });
+    Z[y * W + x] = z; }
+  const at = (x, y) => id[y * W + x], out_ = [];
+  for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) { const k = at(x, y); if (k < 0) continue; let t = T_[y * W + x] + (vnoise(x * .38, y * .5, seed + 5) - .5) * .8, z = Z[y * W + x];
+    const over = (a, b) => at(x + a, y + b) >= 0 && at(x + a, y + b) !== k && Z[(y + b) * W + x + a] > z; // tucked in beside something that stands out
+    if (over(0, -1) || over(-1, 0)) t = -2.7; else if (over(1, 0) || over(0, 1)) t -= 1; else if (y > 2 && over(0, -2) || over(-1, -1)) t -= .9; else if (at(x, y - 1) !== k || at(x - 1, y) !== k) t += .5;
+    t = t > 1.05 ? 1.5 : t > .5 ? .8 : t > -.08 ? 0 : t > -.62 ? -.75 : t > -1.25 ? -1.4 : t > -2.2 ? -2 : -2.7; out_.push([x, y, t]); }
+  for (const [x, y, t] of out_) p.set(x, y, tone(c, t));
+  const R = mulberry(seed * 13 + 1); for (let i = 0; i < W * H / (small ? 70 : 48); i++) { const x = 3 + R() * (W - 7) | 0, y = 4 + R() * (H - 8) | 0, k = at(x, y); if (k < 0 || [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [2, 0]].some(([a, b]) => at(x + a, y + b) !== k)) continue; p.set(x, y, tone(c, -1.9)); if (R() < .5) p.set(x + 1, y, tone(c, -1.3)); p.set(x + (R() < .5 ? 1 : 0), y + 1, tone(p.get(x, y + 1), .45)); }
+  return p;
+}
+// moss settles on a few upper ledges and thins out; it never lies over the whole rock like a cloth
+function mossOn(p, seed, amount = .4, c = '6f9a38') { // it takes the light and the seams of what it grows on
+  const lum = q => (q >> 16) * .3 + (q >> 8 & 255) * .6 + (q & 255) * .1, L = [...p.d].filter(q => q !== -1).map(lum).sort((a, b) => a - b), mid = L[L.length * .6 | 0], top = []; for (let x = 0; x < p.w; x++) { let y = 0; while (y < p.h && p.get(x, y) === -1) y++; top[x] = y; }
+  const cover = (x, y) => p.get(x, y) !== -1 && vnoise(x * .17, y * .22, seed + 70) * .8 + hash2(x, y >> 1, seed) * .12 + .2 - (y - top[x]) / p.h * .75 > 1 - amount, Q = []; for (let x = 1; x < p.w - 1; x++) for (let y = 1; y < p.h - 1; y++) if (cover(x, y)) { const l = lum(p.get(x, y)) / mid, t = l > 1.2 ? 1 : l > 1.03 ? .5 : l > .82 ? 0 : l > .6 ? -.9 : -2.2; Q.push([x, y, cover(x, y + 1) ? t : Math.min(t, -1.2)]); }
+  for (const [x, y, t] of Q) p.set(x, y, tone(c, t)); return p; }
 const rockSprite = (c, v, ore) => spr('rock' + c + v + (ore || ''), () => {
-  const p = stoneArt(18, 18, PEBBLES[v % 6], c), R = mulberry(v + 5); if (ore) for (let i = 0, k = 0; k < 4 && i < 60; i++) { const x = 3 + R() * 11 | 0, y = 5 + R() * 9 | 0; if ([[0, 0], [2, 0], [0, 2], [2, 1]].some(([a, b]) => p.get(x + a, y + b) === -1)) continue; k++; p.rect(x, y, 3, 2, ore).set(x + 1, y - 1, tone(ore, 1.6)).set(x, y, 'ffffff').rect(x + 1, y + 2, 2, 1, tone(ore, -1.8)); }
+  const p = rockMass(18, 18, PEBBLEMASS[v % 6], v * 5 + 3, c, 1).out(-2.9), R = mulberry(v + 5); if (ore) for (let i = 0, k = 0; k < 4 && i < 60; i++) { const x = 3 + R() * 11 | 0, y = 5 + R() * 9 | 0; if ([[0, 0], [2, 0], [0, 2], [2, 1]].some(([a, b]) => p.get(x + a, y + b) === -1)) continue; k++; p.rect(x, y, 3, 2, ore).set(x + 1, y - 1, tone(ore, 1.6)).set(x, y, 'ffffff').rect(x + 1, y + 2, 2, 1, tone(ore, -1.8)); }
   return p.canvas();
 });
 function cragArt(k, c, v) {
-  const p = k === 'basalt' ? new Px(42, 40) : stoneArt(42, 40, CRAGS[v % 5], c), R = mulberry(v * 7 + 3);
+  const p = k === 'basalt' ? new Px(42, 40) : rockMass(42, 40, MASSES[v % 5], v * 11 + 2, c), R = mulberry(v * 7 + 3);
   if (k === 'basalt') { for (let i = 0; i < 6; i++) { const x = 3 + i * 6, h = 14 + Math.round([[6, 13, 18, 15, 9, 1], [1, 8, 5, 16, 19, 11], [15, 19, 9, 3, 12, 7], [9, 3, 14, 18, 7, 13], [18, 12, 15, 5, 9, 2]][v % 5][i]), b = 38 - (i % 2); for (let y = b - h; y < b; y++) for (let q = 0; q < 6; q++) p.set(x + q, y, tone(c, (q < 2 ? .8 : q > 3 ? -1.2 : 0) + ((y + i * 5 + v) % 11 === 0 ? -1.2 : 0))); p.poly([[x, b - h], [x + 2, b - h - 2], [x + 5, b - h - 2], [x + 6, b - h], [x + 5, b - h + 2], [x + 1, b - h + 2]], tone(c, 1.7)); } return p.out(); }
-  for (let i = 0; i < 2 + v % 2; i++) crack(p, c, 9 + R() * 22 | 0, 12 + R() * 10 | 0, v * 9 + i, 5 + R() * 6 | 0); return p;
+  return p;
 }
 // ---- tilled soil: one soft patch of turned earth, however many squares it covers. mask: up 1, right 2, down 4, left 8, then the four corners
 // Drawn 3 pixels larger all round: the earth thins out and crumbles over the ground beside it, with no hard rim.

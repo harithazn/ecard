@@ -48,7 +48,7 @@ Run heavy checks two or three at a time. More than that can cause false failures
 - The well and the Cahaya Platform: words and steps `07i-oil.js`, rules `08d-oil.js`, map and art `06f-rig.js`, screens `14b-oil-screens.js`, goods `03g-oil-goods.js`. State is `S.oil`. The three pacts change speed, share, wear and price.
 - Touch screens are always wide. `01b-view.js` measures the window and turns the page when the phone is upright. Never read `innerWidth` or `clientX` elsewhere: use `VIEW` and `viewXY`. In the style sheet use `--vw`, `--vh`, `--sl` and so on, and `@layout short|slim|slimtall|mid|tallwide{}` instead of size media queries.
 - Example mods, `README.txt`, and the zip.
-- `05h-ground-art.js`: angular stones (`PEBBLES`, `CRAGS` hold the shapes), tilled soil, dead trees and ruins. A new object kind needs a `case` in `10-render.js`; `look-check.js` catches a missing one.
+- `05h-ground-art.js`: tilled soil, dead trees and ruins. A new object kind needs a `case` in `10-render.js`; `look-check.js` catches a missing one.
 - Crops are squeezed towards the middle of their square in `cropSprite` (13 to 15 pixels wide) so there is always a gap. Fences join through `fenceLinks`.
 - Picked up items show over the player's head (`pickupPop`). Choosing a slot shows its name above it (`nameTip`).
 
@@ -56,6 +56,8 @@ Run heavy checks two or three at a time. More than that can cause false failures
 - Furniture: `PIECE` in `05l`, `05m`, `05n` holds every shape as `[tiles wide, tiles deep, height, draw]`. The home catalogue is `WARE` (shapes) times `RANGES` (14 colour ranges, 4 at first and one more each season), plus `PAPERS` and `FLOORS`. The owner asked for three times Stardew's count and accepts recolours; most pieces are only for looks. Stardew's exact count could not be confirmed.
 - Decorating: `09d-decor.js`. `S.fur` is the store room, `S.mats` the rugs, `S.papers`, `S.wallp`, `S.floorp` the rolls. Wide pieces fill the tiles beside them with `t: 'px'`. `fitHouse` makes room in older saves.
 - Map edges: `06g-fringe.js`. `openRim` carries water to the rim and closes bare sides with woods; `planFringe` plants trees and bushes over the seam.
+
+- Rocks: `rockMass` in `05h-ground-art.js` carves every rock from one body with knobs of unequal size (`MASSES` large, `PEBBLEMASS` small). `mossOn` tints it. Never build a rock from separate balls: the owner rejected that. Wood: `05o-wood-art.js` (`limb`, `stumpArt`, `logArt`, `TWIGS`).
 
 ## Not done
 Nothing on the original plan is open. **Next:** what the owner and family report after playing, and the owner's second listen in the sound room.
