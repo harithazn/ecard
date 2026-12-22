@@ -76,7 +76,7 @@ const MAPDEFS = {
   coral() { const m = isle('coral', G.SAND, G.GRASS); m.bld({ k: 'cshop', x: 34, y: 24, w: 6, d: 3, door: 2, act: 'cshop', name: 'Coral Isle Trader', wall: 'f9a', roof: '3bc', icon: 'sunset_coral' }); m.fish = 's'; return m; },
   ember() { const m = isle('ember', G.ASH, G.ASH); m.rect(16, 6, 26, 6, G.CLIFF); m.blob(14, 22, 3, 2, G.LAVA).blob(42, 20, 3, 2, G.LAVA); m.bld({ k: 'volcano', x: 27, y: 12, w: 5, d: 3, door: 2, act: 'volcano', name: 'Gunung Api', big: 1 }); m.bld({ k: 'eshop', x: 36, y: 29, w: 6, d: 3, door: 2, act: 'eshop', name: 'Ember Isle Trader', wall: '544', roof: 'c42', icon: 'emberfruit' }); m.fish = 'o'; return m; },
   mist() { const m = isle('mist', G.MIST, G.MIST); m.blob(20, 18, 4, 3, G.WATER); m.bld({ k: 'altar', x: 27, y: 16, w: 5, d: 2, act: 'altar', name: 'Altar of the First Tide' }); m.fish = 'd'; return m; },
-  house() { const L = S ? S.houseLv : 0, w = 12 + L * 4, h = 10 + L * 2; const m = new GMap('house', w, h, G.VOID); m.rect(1, 1, w - 2, 3, G.HWALL).rect(1, 4, w - 2, h - 5, G.FLOOR); const d = w >> 1; m.set(d, h - 1, G.FLOOR); m.indoor = 1; m.door = [d, h - 2]; m.exit(d, h - 1, 1, 1, 'farm', 12, 12); m.bld({ k: 'bed', x: 2, y: 6, w: 2, d: 3, act: 'bed' }); m.bld({ k: 'kitchen', x: w - 6, y: 4, w: 4, d: 1, act: 'kitchen' }); m.bld({ k: 'calendar', x: 6, y: 3, w: 1, d: 1, act: 'calendar' }); return m; },
+  house() { const L = S ? S.houseLv : 0, w = 12 + L * 4, h = 10 + L * 2; const m = new GMap('house', w, h, G.VOID); m.rect(1, 1, w - 2, 3, G.HWALL).rect(1, 4, w - 2, h - 5, G.FLOOR); const d = w >> 1; m.set(d, h - 1, G.FLOOR); m.indoor = 1; m.door = [d, h - 2]; m.decor = houseLook(L, [['paper', 'f4dca8', 'd8783a'], ['plank', 'e8bc78', '9a6a3a'], ['paper', 'e4ecd0', '5a8a5a'], ['dado', 'f4e8d0', '7a3a4a'], ['batik', '2f7a8a', 'f0c860']][L], [['plank', 'c8874c'], ['plank', 'd09a58'], ['plank', 'b0683a'], ['plank', '9a5430'], ['plank', 'b87a48']][L]); m.exit(d, h - 1, 1, 1, 'farm', 12, 12); m.bld({ k: 'bed', x: 2, y: 6, w: 2, d: 3, act: 'bed' }); m.bld({ k: 'kitchen', x: w - 6, y: 4, w: 4, d: 1, act: 'kitchen' }); m.bld({ k: 'calendar', x: 6, y: 3, w: 1, d: 1, act: 'calendar' }); m.bld({ k: 'album', x: 4, y: 3, w: 1, d: 1, act: 'album', lab: 'Decorate' }); return m; },
   greenhouse() { const m = new GMap('greenhouse', 20, 18, G.VOID); m.rect(1, 1, 18, 2, G.HWALL).rect(1, 3, 18, 14, G.FLOOR).rect(3, 4, 14, 11, G.SOIL); m.set(10, 17, G.FLOOR); m.rect(1, 3, 1, 3, G.WATER); m.indoor = 1; m.farm = 1; m.exit(10, 17, 1, 1, 'farm', 27, 12); m.fish = 'r'; return m; },
 };
 function isle(id, rim, inner) {
@@ -84,7 +84,7 @@ function isle(id, rim, inner) {
   m.path([[30, 36], [30, 18]], 2, id === 'coral' ? G.DIRT : id === 'ember' ? G.STONE : G.STONE); m.bld({ k: 'boat', x: 35, y: 44, w: 4, d: 2, act: 'boat', name: 'Boat home' }); m.lights = [[27, 40], [33, 40]]; return m;
 }
 let MAP = null;
-function getMap(id) { if (!MAPS[id]) MAPS[id] = dressMap(MAPDEFS[id]()); return MAPS[id]; }
+function getMap(id) { if (!MAPS[id]) MAPS[id] = id.startsWith('in:') ? buildRoom(id) : dressMap(MAPDEFS[id]()); return MAPS[id]; }
 // ---------- dungeons ----------
 const DUN = {
   caves: { floors: 100, lv: f => 1 + f * .5, themes: [[0, 'Mossy Halls', '6a6a58', '4a5248', 'cave'], [25, 'Crystal Galleries', '5d6480', '3f4468', 'cave'], [50, 'Bone Gardens', '85765f', '55483c', 'cave'], [75, 'Shadow Deep', '4a4260', '2a2440', 'cave']], rock: ['8a8878', '8088a0', 'a09080', '6a6288'], home: ['mountain', 18, 11], fish: 'c',
@@ -146,6 +146,7 @@ const GCOL = { Bloom: { grass: '44a81c', jungle: '1f8a30' }, Sun: { grass: '6cb4
 };
 // ---------- buildings ----------
 function houseSprite(o) {
+  if (o.k === 'fit') return pieceSprite(o.pk, o.o); if (o.k === 'folk') return personSprite(o.id, o.lk, 0, 0); if (o.k === 'bed') return pieceSprite('bigbed', { v: S.houseLv, a: ['a8622e', '9a5228', '8a4426', '7a3a2a', 'b87a30'][S.houseLv], b: ['4a8f9a', '3a6ab0', 'c8483a', '7a4aa0', 'd8942a'][S.houseLv] }); if (o.k === 'kitchen') return pieceSprite('range', { a: ['a8622e', '9a5228', '8a4426', '7a3a2a', 'b87a30'][S.houseLv] }); if (o.k === 'calendar' || o.k === 'album') return pieceSprite(o.k);
   const wide = worldSprite(o); if (wide) return wide;
   return spr('bld' + o.k + o.x + (o.k === 'glass' ? S.flags.greenhouse : '') + (o.k === 'lighthouse' ? restoreCount() : '') + (o.k === 'home' ? S.houseLv : ''), () => {
     const W = o.w * 16 + 8, H = 104, p = new Px(W, H), x0 = 4, x1 = W - 5, by = H - 2, cx = W >> 1;

@@ -19,7 +19,7 @@ function newState(o) {
   return s;
 }
 const objsOf = id => id === 'dun' ? MAP.objs : (S.maps[id] || (S.maps[id] = { objs: {}, soil: {} })).objs;
-const objs = () => MAP.dun ? MAP.objs : objsOf(MAP.id), soil = () => MAP.dun ? MAP.soil : S.maps[MAP.id].soil;
+const objs = () => MAP.dun || MAP.room ? MAP.objs : objsOf(MAP.id), soil = () => MAP.dun || MAP.room ? MAP.soil : S.maps[MAP.id].soil;
 const abs = () => S.days * 1440 + S.time;
 // ---------- saving ----------
 function saveGame(quiet) {

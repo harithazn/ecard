@@ -18,6 +18,7 @@ Read this first when picking the work up again. Update it at every checkpoint.
 | `node tools/tales-check.js parts`, `year 1`, `year 2`, `year 3` | every tale, and a simulated year | PASS |
 | `node tools/oil-check.js` | builds and runs the well under all three pacts | PASS |
 | `node tools/look-check.js` | no object on the ground is invisible (New Senja's dead trees and scrap once were) | PASS |
+| `node tools/rooms-check.js` | walks into every house and shop (New Senja at year 30, 60 and 100 too), uses the counter, checks the way out; puts down and picks up every furniture piece | PASS |
 | `node tools/plant-check.js` | every crop and dish has its own picture, unlike the others in shape and not only colour; every plant's foot leaves soil showing | PASS |
 | `node tools/turn-check.js` | upright phone plays sideways: stick, taps, sliders, scrolling | PASS |
 | `node tools/purpose-audit.js`, `powers-play-test.js` | every item has a use, and it works | PASS, 91 of 91 |
@@ -51,6 +52,11 @@ Run heavy checks two or three at a time. More than that can cause false failures
 - Crops are squeezed towards the middle of their square in `cropSprite` (13 to 15 pixels wide) so there is always a gap. Fences join through `fenceLinks`.
 - Picked up items show over the player's head (`pickupPop`). Choosing a slot shows its name above it (`nameTip`).
 
+- Rooms: `09c-rooms.js` builds a room from its building each time you walk in (`in:<map>:<building>`, never saved). `PLANS` lays out the shops, `planHome` the homes. `useDoor` opens doors and counters; `buildingAct` still does the business. `npcPlan` puts keepers behind counters and residents at home. A helper stands in when the keeper is out. `06d-room-ground.js` draws floors, wallpaper and the frame that fades to black.
+- Furniture: `PIECE` in `05l`, `05m`, `05n` holds every shape as `[tiles wide, tiles deep, height, draw]`. The home catalogue is `WARE` (shapes) times `RANGES` (14 colour ranges, 4 at first and one more each season), plus `PAPERS` and `FLOORS`. The owner asked for three times Stardew's count and accepts recolours; most pieces are only for looks. Stardew's exact count could not be confirmed.
+- Decorating: `09d-decor.js`. `S.fur` is the store room, `S.mats` the rugs, `S.papers`, `S.wallp`, `S.floorp` the rolls. Wide pieces fill the tiles beside them with `t: 'px'`. `fitHouse` makes room in older saves.
+- Map edges: `06g-fringe.js`. `openRim` carries water to the rim and closes bare sides with woods; `planFringe` plants trees and bushes over the seam.
+
 ## Not done
 Nothing on the original plan is open. **Next:** what the owner and family report after playing, and the owner's second listen in the sound room.
 
@@ -60,7 +66,8 @@ Nothing on the original plan is open. **Next:** what the owner and family report
 ## Known gaps
 - `play-check.js phone` failed once while other checks were running, and the failing step was not captured. It then passed 13 times in a row, busy machine included. Keep the output if it happens again.
 - No human play-test. Real phones and Safari untested.
-- Balance after day 28 is modelled only.
+- Balance after day 28 is modelled only. Catalogue prices are a guess and are not in the money model.
+- The coop, barn and shed on the farm still open a list instead of a room. The night seed stall in Kampung Air is an open stall.
 
 ## Crop and dish pictures
 - `src/05i-plant-art.js`: `CROPART`, one 24 by 24 drawing of what each crop gives. `a.cut(...)` marks parts shown only in the bag (cut halves).
