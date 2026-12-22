@@ -1,7 +1,7 @@
 // Builds the standalone files in dist/. Run: node build.js
 const fs = require('fs'), path = require('path'), R = f => fs.readFileSync(path.join(__dirname, f), 'utf8'), src = fs.readdirSync(path.join(__dirname, 'src')).filter(f => f.endsWith('.js')).sort();
 const safe = s => s.replace(/<\/script/gi, '<\\/script'), font = f => fs.readFileSync(path.join(__dirname, 'font', f)).toString('base64'), put = (h, o) => Object.entries(o).reduce((a, [k, v]) => { if (!a.includes(k)) throw Error('missing slot ' + k); return a.split(k).join(v); }, h);
-const LIB = ['01-core.js', '11a-dsp.js', '11b-sounds.js', '11c-music.js'], lib = safe(LIB.map(f => R('src/' + f)).join('\n')); fs.mkdirSync(path.join(__dirname, 'dist'), { recursive: true });
+const LIB = ['01-core.js', '11a-dsp.js', '11b-sounds.js', '11c-ambience.js', '11c-music.js'], lib = safe(LIB.map(f => R('src/' + f)).join('\n')); fs.mkdirSync(path.join(__dirname, 'dist'), { recursive: true });
 const write = (f, s) => { fs.writeFileSync(path.join(__dirname, 'dist', f), s); console.log(f, Math.round(s.length / 1024) + ' KB'); };
 write('sound-room.html', put(R('room/room.html'), { '/*FONT*/': font('pixelify-sans-latin-400-normal.woff2'), '/*LIB*/': lib, '/*ROOM*/': safe(R('room/room.js')) }));
 if (fs.existsSync(path.join(__dirname, 'shell/index.html'))) write('index.html', put(R('shell/index.html'), { '/*FONT4*/': font('pixelify-sans-latin-400-normal.woff2'), '/*FONT6*/': font('pixelify-sans-latin-600-normal.woff2'), '/*CSS*/': R('shell/style.css'), '/*LIB*/': lib, '/*GAME*/': safe('(() => {\n' + src.filter(f => !LIB.includes(f)).map(f => R('src/' + f)).join('\n') + '\n})();') }));
