@@ -134,9 +134,9 @@ Nothing on the original plan is open. **Next:** what the owner and family report
 - `src/05k-dish-art.js`: `DISHART`, one drawing per dish, made from its ingredients.
 - `icon(id)` gives the bag picture; `icon(id, 1)` gives a small one drawn for the world. A new crop or dish needs its own line in these files, or `plant-check` fails. Mod crops borrow the look of the crop they name.
 
-## NPC art made outside the game (8 of 100 in)
+## NPC art made outside the game (100 faces, 8 bodies)
 
-A separate art worker draws portraits, sprite sheets and animation data from a brief. In the game now: `siti`, `mei`, `zara`, `lim`, `salmah`, `wan`, `aiman`, `kai`. Everybody else, and the player, is drawn by code. Keep all the code-drawn people: they are the fallback.
+A separate art worker draws portraits, sprite sheets and animation data from a brief. All 100 faces are in the game. The new map bodies are used for `siti`, `mei`, `zara`, `lim`, `salmah`, `wan`, `aiman` and `kai` only. The other 92 are listed in `art/npc/faces-only.txt`: new face, code-drawn body, because their delivered bodies were flatter than ours (a redraw has been asked for). Take an ID out of that list to use its new body. The player is drawn by code. Keep all the code-drawn people: they are the fallback.
 
 - **Adding a person:** put `ID.json`, `ID_portrait.png`, `ID_sprite.png` and `ID_wide.png` in `art/npc/ID/`, then run `node build.js` and `node tools/npc-art-check.js` (add `p` for the phone size). No code change is needed.
 - **Going back:** remove the folder and build. That person is drawn by code again.

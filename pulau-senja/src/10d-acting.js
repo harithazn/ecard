@@ -6,7 +6,7 @@ function doAct(n, name, long = 0) { const A = artOf(n.id), a = A && A.a[name]; i
 const lanternNight = () => { const f = festToday(); return f && f.t === 'lantern' && S.time >= 1020 && MAP.id === 'village'; };
 // the frame somebody is in, or null for plain standing and walking
 function poseOf(n) {
-  const A = artOf(n.id); if (!A) return null; if (n.path && n.path.length && !n.stop) { n.act = null; return null; } const q = n.act;
+  const A = artOf(n.id); if (!hasBody(n.id)) return null; if (n.path && n.path.length && !n.stop) { n.act = null; return null; } const q = n.act;
   if (q) { const t = clock - q.t, i = stillLife() ? t < 1.4 ? q.a[4] : -1 : q.a[3] && t > q.long ? -1 : artFrame(q.a, t); if (i >= 0) return { c: artCell(n.id, q.a[0], i) }; n.act = null; }
   const at = seatOf(n); if (at && A.a[at[2]]) return { c: artCell(n.id, A.a[at[2]][0], A.a[at[2]][1][0]), x: at[0] * T + 8, y: at[1] * T + T + 1 };
   if (S.spouse === n.id && love().day === S.days && MAP.id === 'village') { const w = A.a['wed_' + ['down', 'left', 'right', 'up'][n.dir]]; if (w) return { c: artCell(n.id, w[0], w[1][0]) }; }
@@ -18,4 +18,4 @@ function habits(n) {
   for (const k in A.a) { const at = (ONLYAT[n.id] || {})[k], when = A.a[k][6]; if (at && at !== MAP.id) continue; const p = when === 'idle' && !k.startsWith('walk') ? k === 'fidget' ? 2 : 3 : when === 'working' ? here || at ? 5 : 0 : when === 'scene_4' ? sc & 1 : when === 'scene_8' ? sc & 2 ? 1 : 0 : 0; for (let i = 0; i < p; i++) out.push(k); }
   return out;
 }
-{ const plain = updateNPCs; updateNPCs = dt => { plain(dt); if (stillLife()) return; for (const n of npcs) { if (!artOf(n.id)) continue; if (n.next) { doAct(n, n.next); n.next = 0; continue; } if (n.act) { n.w = Math.max(n.w, .6); continue; } if (n.path && n.path.length || n.stop > 0 || n.seatAt || lanternNight()) continue; n.idle = (n.idle === undefined ? rnd(1, 5) : n.idle) - dt; if (n.idle > 0) continue; n.idle = rnd(3, 8); const h = habits(n); if (h.length) doAct(n, pick(h), rnd(2.4, 4.6)); } }; }
+{ const plain = updateNPCs; updateNPCs = dt => { plain(dt); if (stillLife()) return; for (const n of npcs) { if (!hasBody(n.id)) continue; if (n.next) { doAct(n, n.next); n.next = 0; continue; } if (n.act) { n.w = Math.max(n.w, .6); continue; } if (n.path && n.path.length || n.stop > 0 || n.seatAt || lanternNight()) continue; n.idle = (n.idle === undefined ? rnd(1, 5) : n.idle) - dt; if (n.idle > 0) continue; n.idle = rnd(3, 8); const h = habits(n); if (h.length) doAct(n, pick(h), rnd(2.4, 4.6)); } }; }
