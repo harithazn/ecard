@@ -1,0 +1,19 @@
+// The drawn pictures of things: every name in the pack belongs to something in the game, every picture draws, every stage of the odd things
+// has one, monsters find theirs, and with the pack taken away the code drawings still work. node tools/world-art-check.js [p]
+const { open } = require('./lab');
+(async () => {
+  const g = await open(process.argv[2] === 'p' ? { w: 844, h: 390, touch: 1, seed: 3 } : { seed: 3 }); await g.fresh(); const { E } = g, bad = [];
+  if (!await E('wartOn')) bad.push('the pictures never opened');
+  const r = await E(`(() => { const bad = [], n = {}, blank = c => { const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; for (let i = 3; i < d.length; i += 4) if (d[i]) return 0; return 1; }, soft = c => { const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; for (let i = 3; i < d.length; i += 4) if (d[i] && d[i] < 255) return 1; return 0; };
+    const ok = { i: q => ITEMS[q[1]], s: q => ITEMS[q[1]], m: q => ITEMS[q[1]] && ITEMS[q[1]].place, t: q => TREES[q[1]] && 'flb'.includes(q[2]), w: q => +q[2] < 3, a: q => (ANIMALS[q[1]] || PETS[q[1]]) && +q[2] < 7, M: q => +q[2] < 6, c: q => PROJECTS[+q[1].slice(1) - 1] && PROJECTS[+q[1].slice(1) - 1].k !== 'g', L: () => 1, o: () => 1, y: q => MYST[q[1]] };
+    for (const k in WART.m) { const q = k.split('/'), c = wart(k); n[q[0]] = (n[q[0]] || 0) + 1; if (!ok[q[0]] || !ok[q[0]](q)) bad.push('belongs to nothing: ' + k); if (blank(c)) bad.push('empty: ' + k); if (soft(c)) bad.push('soft edge: ' + k); }
+    for (const k in WART.m) { const [a, id] = k.split('/'); if (a === 'i' && icon(id) !== wart(k)) bad.push('bag shows something else: ' + id); if (a === 'i' && !hasPic('s/' + id)) bad.push('no small picture: ' + id); if (a === 'm' && placedCanvas(id) !== wart(k)) bad.push('stands as something else: ' + id); }
+    for (const d in DUN) for (const q of [...DUN[d].mons, ...Object.values(DUN[d].boss).map(b => [0, ...b.slice(1)])]) { const k = foeArt(q[1], q[2], q[3]); if (!k) bad.push('no picture: ' + d + ' ' + q[1] + ' ' + q[2]); else for (let i = 0; i < 6; i++) if (!hasPic(k + '/' + i)) bad.push('missing frame ' + k + '/' + i); }
+    for (const id in MYST) { const m = mystOf(id), was = { ...m }; for (let s = 0; s < MYST[id].steps.length; s++) { m.st = s; m.done = 0; if (!mystSprite(id).art) bad.push('odd thing ' + id + ' stage ' + s); } m.done = 1; if (!mystSprite(id).art) bad.push('odd thing ' + id + ' done'); Object.assign(m, was); if (!was.done) delete m.done; }
+    const keep = S.oil; for (let v = 0; v < 16; v++) { S.oil = { ...(keep || {}), rate: 3, st: { berm: v & 1, derrick: v & 2, pump: v & 4, stills: v & 8 } }; if (!oilSprite({ k: 'oilwell' }).width) bad.push('oil ' + v); } S.oil = keep;
+    wartOn = false; for (const C of [sprCache, iconCache, url_, wartCut]) for (const k in C) delete C[k]; // the old drawings, still there underneath
+    const old = []; for (const k in WART.m) { const [a, id, x] = k.split('/'); try { const c = a === 'i' ? icon(id) : a === 's' ? icon(id, 1) : a === 'm' ? placedCanvas(id) : a === 't' ? treeSprite('fruit', 0, id, x) : a === 'w' ? treeSprite(id, +x) : a === 'a' ? animalSprite(id, +x) : a === 'y' ? mystSprite(id) : null; if (c && (c.art || blank(c))) old.push(k); } catch (e) { old.push(k + ' ' + e.message); } }
+    wartReady(); return { n, bad, old }; })()`);
+  bad.push(...r.bad, ...r.old.map(k => 'no code drawing underneath: ' + k)); console.log(Object.entries(r.n).map(([k, v]) => k + ' ' + v).join(', '));
+  bad.slice(0, 40).forEach(b => console.log('BAD', b)); g.errs.forEach(e => console.log('ERROR', e)); g.net.forEach(e => console.log('NET', e)); await g.close(); const ok = !bad.length && !g.errs.length && !g.net.length; console.log(ok ? 'PASS' : 'FAIL'); process.exit(ok ? 0 : 1);
+})().catch(e => { console.error(String(e).slice(0, 600)); process.exit(1); });

@@ -4,7 +4,8 @@ function palmFrond(p, x, y, ang, len, c, shadeT, droop) {
   pts.forEach(([a, b, ux, uy], i) => { const t = i / len, L = (Math.sin(Math.min(1, t * 1.25 + .16) * Math.PI) * 7 + 1.4) * (len / 24); if (i % 2 === 0 || i > len - 4) for (const s of [-1, 1]) { const nx = -uy * s * .72 + ux * .62, ny = ux * s * .72 + uy * .62 + .28; for (let k = 0; k <= L; k++) { const dr = k * k * .028; p.set(a + nx * k, b + ny * k + dr, tone(c, shadeT + (s * (ux > 0 ? 1 : -1) < 0 ? .7 : -.7) - k / L * .8 + (i % 4 === 0 ? .35 : 0))); } } });
   pts.forEach(([a, b], i) => p.set(a, b, tone(c, shadeT + 1.6 - i / len)));
 }
-function treeSprite(kind, v, fruit) {
+function treeSprite(kind, v, fruit, st) { // fruit: whose tree; st: f in fruit, b in flower, l leaves only
+  const w = fruit && wart(`t/${fruit}/${st || 'f'}`) || wart(`w/${kind}/${v % 3}`); if (w) return w; if (st && st !== 'f') fruit = '';
   return spr('tree_' + kind + v + (fruit || ''), () => {
     const p = new Px(72, 92), cx = 36, by = 88, R = mulberry(v * 77 + strSeed(kind));
     if (kind === 'palm') {
