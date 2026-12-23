@@ -134,8 +134,13 @@ Nothing on the original plan is open. **Next:** what the owner and family report
 - `src/05k-dish-art.js`: `DISHART`, one drawing per dish, made from its ingredients.
 - `icon(id)` gives the bag picture; `icon(id, 1)` gives a small one drawn for the world. A new crop or dish needs its own line in these files, or `plant-check` fails. Mod crops borrow the look of the crop they name.
 
-## NPC art made outside the game (waiting)
+## NPC art made outside the game (8 of 100 in)
 
-A brief for a separate art worker covers portraits, sprite sheets and animation data for all 100 townspeople. The worker makes images and JSON only, in its own folder.
-Nothing in the renderer has changed. When the files come back: check them, show them next to the code-drawn people, and let the owner choose. Keep the code-drawn people as the fallback.
-Formats in the brief: portraits 80 x 80 (columns rest, talk, blink), sprites 24 x 40 with the anchor at (12, 37), wide actions 48 x 48 at (24, 45), and 32 x 48 at (16, 45) for `bongsu` and `panjang` only.
+A separate art worker draws portraits, sprite sheets and animation data from a brief. In the game now: `siti`, `mei`, `zara`, `lim`, `salmah`, `wan`, `aiman`, `kai`. Everybody else, and the player, is drawn by code. Keep all the code-drawn people: they are the fallback.
+
+- **Adding a person:** put `ID.json`, `ID_portrait.png`, `ID_sprite.png` and `ID_wide.png` in `art/npc/ID/`, then run `node build.js` and `node tools/npc-art-check.js` (add `p` for the phone size). No code change is needed.
+- **Going back:** remove the folder and build. That person is drawn by code again.
+- **How it works:** `build.js` packs the folders into `NPC_ART`. `05t-npc-art.js` opens the pictures; `personSprite` and `portrait` use them when open. The harness pages have no `NPC_ART` and always use the code-drawn people.
+- **What bodies do:** `10d-acting.js` (small habits, work at the work place, chairs, lanterns at Lantern Drift, wedding clothes) and `14n-acting-hooks.js` (a gesture when they talk, joy or upset after a gift). `suggest.when` in the JSON decides when an animation is used. `ONLYAT` keeps beach actions on the beach. With reduced motion they stand still.
+- **Not used yet:** `embrace`, and the `favour`, `story`, `date` and `rig` animations. Story pictures use the new standing and walking drawings only.
+- **Formats:** portraits 80 x 80 (columns rest, talk, blink), sprites 24 x 40 with the anchor at (12, 37), wide actions 48 x 48 at (24, 45), and 32 x 48 at (16, 45) for `bongsu` and `panjang` only. A `tall` sheet is read like the others, but walking still draws at (12, 37), so check those two when they arrive.

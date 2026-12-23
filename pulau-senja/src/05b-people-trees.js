@@ -62,4 +62,4 @@ function personPx(L, dir, fr) {
   return p.out(-2.4);
 }
 const PW = 24, PH = 40;
-const personSprite = (key, L, dir, fr) => spr('per' + key + dir + fr, () => personPx(L, dir, fr).canvas());
+const personSprite = (key, L, dir, fr) => artBody(key, dir, fr) || spr('per' + key + dir + fr, () => personPx(L, dir, fr).canvas());

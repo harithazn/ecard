@@ -181,7 +181,7 @@ function portraitCanvas(L0, mood) {
   // outline in a dark cousin of whatever it borders. Some people look the other way
   const flip = hash2(strSeed(JSON.stringify(L0)) & 65535, 7, 3) < .42 && !L.x.has('patch'), out = document.createElement('canvas'); out.width = out.height = PS; const g = out.getContext('2d'), im = g.createImageData(PS, PS), D = im.data; for (let y = 0; y < PS; y++) for (let x = 0; x < PS; x++) { const o = (y * PS + (flip ? PS - 1 - x : x)) * 4; let c = p.d[y * PS + x]; if (c < 0) { for (const [a, b] of [[0, 1], [1, 0], [-1, 0], [0, -1]]) { const v = p.get(x + a, y + b); if (v >= 0) { c = v; break; } } if (c < 0) continue; c = mix(T(c, -3.4), '5a0c3a', .42); } D[o] = c >> 16; D[o + 1] = c >> 8 & 255; D[o + 2] = c & 255; D[o + 3] = 255; } g.putImageData(im, 0, 0); return out;
 }
-const portrait = (key, L, mood) => spr('port' + key + (mood || ''), () => portraitCanvas(L, mood));
+const portrait = (key, L, mood, col = 0) => artFace(key, mood === 'talk' || mood === 'blink' ? '' : mood, mood === 'talk' ? 1 : mood === 'blink' ? 2 : col) || spr('port' + key + (mood === 'fond' ? 'happy' : mood || ''), () => portraitCanvas(L, mood === 'fond' ? 'happy' : mood));
 // ---------- where they are standing: a quiet backdrop for the talking window, by place and by hour ----------
 const BACKS = { village: ['bfe4ea', 'e6f2d8', '9ccb8a', '7db472'], bandar: ['bcdff0', 'f2e8d4', 'b8b4c4', '94a0b4'], stilt: ['b4e2ee', 'dff4ee', '7cc8d0', '5aaebc'], highland: ['cfe0ee', 'eef0e6', 'a8c8a4', '86b08c'], padang: ['c4e2f0', 'f6eecc', 'd8cf84', 'bfb868'], jungle: ['a8d8b4', 'cfeac0', '6cb07a', '4c9266'], beach: ['b0e2f2', 'f0f4dc', '78c8dc', 'ecd8a0'] };
 function backdrop(map, hour) { // hour: 0 day, 1 sunset, 2 night

@@ -63,7 +63,7 @@ const MENU = {
   },
 };
 const unlocked = c => { if (S.cheat.free) return true; const [k, l] = c.unlock.split(':'); return k === 'start' || lvl(k) >= +l; };
-const miniURL = id => canvasURL('m' + id, personSprite(id, NPCS[id].look, 0, 0));
+const miniURL = id => canvasURL((artOf(id) ? 'M' : 'm') + id, personSprite(id, NPCS[id].look, 0, 0));
 // ---------- mods ----------
 const modList = () => { try { return JSON.parse(lsGet('senja_mods') || '[]'); } catch (e) { return []; } };
 function applyMod(m) { // {name, about, rules:{...}, crops:[...], items:[...], letters:[...]}
