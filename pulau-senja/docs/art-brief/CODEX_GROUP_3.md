@@ -2,7 +2,7 @@
 
 All 304 active files passed our own check for size, transparency, frames and foot lines. The bosses are excellent. The hen, cow, jams, garlands, saplings and crystal slime are fixed. Do not change them.
 
-## Redo these eight monsters first (all five states)
+## Redo these ten monsters first (all five states)
 
 | File | Problem | Do |
 |---|---|---|
@@ -13,6 +13,7 @@ All 304 active files passed our own check for size, transparency, frames and foo
 | `caves_38_bat`, `volcano_08_bat` | Exactly the same outline in two colours | Ice bat: small, jagged icicle wings. Ember bat: wide, burnt paper wings with holes |
 | `temple_40_ghost` | Hair, ribbons and body mix. No clear figure | One calm shape first: a dancer with a long sleeve. Hair floats up in one mass |
 | `caves_10_crab` | Dark thin legs and a small face get lost | Wide stone shell, thicker legs, eyes above the shell |
+| `volcano_15_fire`, `volcano_70_fire` | Thin and small, like candles. The old ones had more charm | A full, round living flame with a big clear face. The blue one is colder and sharper, with its own outline |
 
 Test each one at 1x on a dark cave floor.
 
