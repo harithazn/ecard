@@ -2,15 +2,18 @@
 let S = null;
 const DIFF = { easy: { n: 'Relaxed', hp: .7, dmg: .55, sell: 1.1, en: .7, d: 'Work tires you less, monsters are gentler, goods sell for a little more.' }, normal: { n: 'Classic', hp: 1, dmg: 1, sell: 1, en: 1, d: 'The way the island was meant to be.' }, hard: { n: 'Seasoned', hp: 1.35, dmg: 1.4, sell: .92, en: 1.2, d: 'Tougher monsters, tired arms and thinner profits. For people who plan.' } };
 const memStore = {}; // fallback when the browser blocks storage for local files
-const OPT = Object.assign({ smart: 1, zoom: 0, dayLen: 1, stick: 1, flash: 1, scenes: 1, fxFull: 1, seenHelp: 0 }, JSON.parse(lsGet('senja_opts') || '{}'));
+const OPT = Object.assign({ zoom: 0, dayLen: 1, stick: 1, flash: 1, scenes: 1, fxFull: 1, seenHelp: 0 }, JSON.parse(lsGet('senja_opts') || '{}'));
 const saveOpts = () => lsSet('senja_opts', JSON.stringify(OPT));
 function lsGet(k) { try { const v = localStorage.getItem(k); return v === null ? (memStoreGet(k)) : v; } catch (e) { return memStoreGet(k); } }
 function memStoreGet(k) { return memStore[k] || null; }
 function lsSet(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { memStore[k] = v; return false; } }
 function lsDel(k) { try { localStorage.removeItem(k); } catch (e) { /* storage unavailable */ } delete memStore[k]; }
+// the new mayor is always a boy: older saves with a dress, a tudung or a long style get the closest thing he can wear
+const BOYHAIR = { bob: 'bowl', fringe: 'bowl', waves: 'curly', long: 'mullet2', flow: 'mullet2', halfup: 'topknot2', pony: 'topknot2', longpony: 'topknot2', bun: 'topknot2', lowbun: 'topknot2', buns: 'topknot2', twin: 'messy', braids: 'dreads', sidebraid: 'dreads' };
+function boyLook(L) { if (!L) return L; if (BOYHAIR[L.hs]) L.hs = BOYHAIR[L.hs]; if (L.out === 'kebaya') L.out = 'batik'; L.f = 0; L.dress = 0; L.scarf = ''; L.flower = ''; return L; }
 function newState(o) {
   const s = {
-    v: 1, slot: o.slot, name: o.name || 'Mayor', farm: o.farm || 'Old Creek Farm', look: o.look, diff: o.diff || 'normal', day: 1, season: 0, year: 1, days: 1, time: 360, weather: 'sun', tomorrow: 'sun', gold: 500, inv: Array(24).fill(null), sel: 0, energy: 100, hp: 100, water: 40,
+    v: 1, slot: o.slot, name: o.name || 'Mayor', farm: o.farm || 'Old Creek Farm', look: boyLook(o.look), diff: o.diff || 'normal', day: 1, season: 0, year: 1, days: 1, time: 360, weather: 'sun', tomorrow: 'sun', gold: 500, inv: Array(24).fill(null), sel: 0, energy: 100, hp: 100, water: 40,
     map: 'farm', x: 13 * T, y: 13 * T, dir: 0, houseLv: 0, maps: {}, blds: [], npc: {}, skills: {}, prof: {}, stats: {}, found: {}, museum: [], cooked: [], crafted: [], recipes: [], shipped: {}, restore: {}, deep: { caves: 0, temple: 0, volcano: 0 }, bosses: {}, seen: { farm: 1 }, flags: {}, city: { y: 0, q: null }, favs: {}, made: {}, mkt: {}, story: 0, ship: [], mail: [],
     pearls: 0, perks: {}, buffs: [], equip: { hat: null, charm1: null, charm2: null, boots: null }, tide: { n: 0, last: '', done: 0 }, hunt: null, board: [], ach: {}, cheat: {}, cheated: 0, spouse: null, love: null, pet: o.pet || 'cat', petName: o.petName || 'Kopi', petLove: 0, petDay: 0, feed: 0, animalId: 1, playSec: 0, town: newTown(), asks: [], helped: {}, storyV: 2,
   };

@@ -10,10 +10,19 @@ Android phone or tablet
   1. Copy the zip to the phone and unzip it with the Files app.
   2. Tap "Banana Creek.html" and choose Chrome.
 iPhone or iPad
-  Apple's Files app only shows a preview of a page like this, and the
-  preview may not run the game or keep your save. Play on a computer or an
-  Android phone if you can. If you know how to put the file on a private
-  web page, Safari can open it from there.
+  An iPhone cannot open the file by itself, so a Windows PC at home hands
+  it over. The PC may use wifi or a cable, as long as it is plugged into
+  the same router as the phone's wifi.
+  1. On the PC, open the "phone" folder and double-click
+     "Play on my phone". If Windows warns you, choose More info, Run anyway.
+     If it asks about the network, tick PRIVATE networks only.
+  2. On the phone, open Safari and type the green address from the PC.
+  3. For the full screen: Share, then Add to Home Screen.
+  Keep the PC window open while you play. Only your home network can reach
+  it. Now and then use Options, Copy a save code, and keep the code in your
+  Notes: Safari may clear a page that was not opened for a week, and the
+  save belongs to that one address.
+  No sound? Check the silent switch on the side of the phone.
 
 The game is always played wide. If your phone is upright, or its screen
 rotation is locked, just turn the phone on its side.
@@ -51,7 +60,7 @@ Walk             W A S D or arrow keys        stick on the left
 Do things        Space or click               red button on the right
 Choose a tool    1 to 0, wheel, Q and R       tap it in the bar
 Menu             E or Escape                  Menu button, top right
-Fishing          hold to reel, let go when the fish runs
+Fishing          hold to cast further, then keep the ring snug on the circle
 Moving things    whack a lamp or fence with an axe, or hold the button on a bed
                  or crate. Miles the carpenter moves whole buildings overnight
 

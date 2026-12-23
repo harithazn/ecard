@@ -4,7 +4,7 @@ const powReset = () => { hazards = []; decoy = null; scout = null; P.hide = 0; i
 const night = () => S.time >= 1110, onStorm = () => S.weather === 'rain' || S.weather === 'storm';
 // ---- tempering: any weapon can be brought up to a better tier, so you choose by power and not by number
 const TEMPER = [null, ['copper_bar', 5], ['iron_bar', 5], ['gold_bar', 5], ['cobalt_bar', 5], ['orichalcum_bar', 5], ['starmetal_bar', 5], ['naga_steel_bar', 4], ['skymetal_bar', 4]];
-const weaponTier = w => Math.max(w.tier, (S.temper || {})[w.id] || 0), weaponDmg = w => w.wtype && w.id ? weaponDamage(w.wtype, weaponTier(w)) : w.dmg;
+const weaponTier = w => Math.max(w.tier, (S.temper || {})[w.id] || 0), weaponDmg = w => (w.wtype && w.id ? weaponDamage(w.wtype, weaponTier(w)) : w.dmg) * (w.pull || 1);
 const temperNext = w => { const t = weaponTier(w) + 1; return t > 8 ? null : { t, cost: [0, 450, 1400, 3700, 9000, 20000, 42000, 90000, 160000][t], mats: [TEMPER[t]] }; };
 function temper(id) { const q = temperNext(ITEMS[id]); if (!q || !q.mats.every(([i, n]) => countAll(i) >= n) || !pay(q.cost)) return false; q.mats.forEach(([i, n]) => takeAll(i, n)); (S.temper = S.temper || {})[id] = q.t; sfx('anvil'); return true; }
 // ---- combat
@@ -41,8 +41,8 @@ function swingPower(w, foe) { // things a swing does besides hitting. returns tr
     case 'gong': if (++gongN % 3 === 0) { sfx('gong'); shake = 5; fx.burst(P.x, P.y - 8, ['#fc8', '#fff'], 26, 3); for (const m of monsters) if (dist(m.x, m.y, P.x, P.y) < 80) m.stun = m.boss ? .5 : 1.8; } break;
     case 'recall': shot({ vx: dx * 4.4, vy: dy * 4.4, back: 1, pierce: [], c: '#ff9a7a' }); return true;
     case 'wave': shot({ vx: dx * 2.6, vy: dy * 2.6, pierce: [], wide: 14, life: .9, w: { dmg: weaponDmg(w) * .55, wtype: 'bolt' }, c: '#8ae0ff' }); break;
-    case 'spread': { const a0 = foe ? Math.atan2(foe.y - 6 - P.y + 8, foe.x - P.x) : Math.atan2(dy, dx); for (const s of [-.26, 0, .26]) shot({ vx: Math.cos(a0 + s) * 4, vy: Math.sin(a0 + s) * 4, w: { ...w, id: 0, dmg: weaponDmg(w) * .5 } }); return true; }
-    case 'rain': { const seen = monsters.filter(m => dist(m.x, m.y, P.x, P.y) < 170); for (const m of seen) { fx.burst(m.x, m.y - 14, ['#fef', '#fc6'], 5); hurtFoe(m, { dmg: weaponDmg(w) * .55, wtype: 'bolt' }); } return seen.length > 0; }
+    case 'spread': { const a0 = foe ? Math.atan2(foe.y - 6 - P.y + 8, foe.x - P.x) : Math.atan2(dy, dx); for (const s of [-.26, 0, .26]) { const f = flight(w, a0 + s); shot({ ...f, w: { ...f.w, id: 0, dmg: weaponDmg(w) * .5 } }); }; return true; }
+    case 'rain': { const seen = monsters.filter(m => dist(m.x, m.y, P.x, P.y) < 120 + shotPull * 110); for (const m of seen) { fx.burst(m.x, m.y - 14, ['#fef', '#fc6'], 5); hurtFoe(m, { dmg: weaponDmg(w) * .55, wtype: 'bolt' }); } return seen.length > 0; }
     case 'shadowstep': if (foe) { const a = Math.atan2(foe.y - P.y, foe.x - P.x), x = foe.x + Math.cos(a) * 15, y = foe.y + Math.sin(a) * 15; if (canStand(x, y)) { fx.burst(P.x, P.y - 8, ['#437', '#a6f'], 10); P.x = x; P.y = y; P.dir = Math.abs(foe.x - x) > Math.abs(foe.y - y) ? (foe.x > x ? 2 : 1) : (foe.y > y ? 0 : 3); P.inv = Math.max(P.inv, .25); } } break;
     case 'parry': for (const s of shots) if (s.foe && dist(s.x, s.y, P.x, P.y - 8) < 38) { s.foe = 0; s.vx *= -2; s.vy *= -2; s.t = 0; s.w = { dmg: weaponDmg(w), wtype: 'bolt' }; s.c = '#ffe08a'; sfx('crit'); } break;
     case 'quake': shake = 9; crackRocks(P.x / T | 0, (P.y - 2) / T | 0, 2); for (const m of monsters) if (dist(m.x, m.y, P.x, P.y) < 60) m.stun = m.boss ? .3 : .9; break;
@@ -54,7 +54,7 @@ function steerShot(s, f) { // returns true while a special shot needs its own co
   if (s.back && s.t > .32) { const a = Math.atan2(P.y - 8 - s.y, P.x - s.x); if (!s.turned) { s.turned = 1; s.pierce = []; } s.vx = Math.cos(a) * 5; s.vy = Math.sin(a) * 5; if (dist(s.x, s.y, P.x, P.y - 8) < 10) s.t = 99; }
   if (s.w && s.w.pw === 'seek') { let b = null, bd = 130; for (const m of monsters) { const d = dist(m.x, m.y - 8, s.x, s.y); if (d < bd) { bd = d; b = m; } } if (b) { const a = Math.atan2(b.y - 8 - s.y, b.x - s.x); s.vx = lerp(s.vx, Math.cos(a) * 4, .2 * f); s.vy = lerp(s.vy, Math.sin(a) * 4, .2 * f); } }
   if (s.w && s.w.pw === 'snipe') { const x = s.x / T | 0, y = (s.y + 6) / T | 0, o = objs()[K(x, y)]; if (o && ['pot', 'weed'].includes(o.t)) { hitObj(x, y, 'weapon', 9); s.t = 99; } }
-  if (s.life && s.t > s.life) s.t = 99;
+  if (s.life && s.t > s.life && s.t < 90) { s.t = 99; if (s.w && s.w.wtype === 'sling') fx.burst(s.x, s.y + 6, ['#fff2c0', '#b8a888'], 3, .5); }
 }
 function foeStatus(m, dt) { // how fast this foe may move right now; 0 means not at all
   m.fresh = !m.awake; if (m.dot) { m.dot.t -= dt; m.dot.n = (m.dot.n || 0) + dt; if (m.dot.n > .5) { m.dot.n = 0; const d = Math.max(1, Math.round(m.dot.d * .5)); m.hp -= d; fx.text(m.x, m.y - 14, String(d), m.dot.c); if (m.hp <= 0) { afterHit(m, {}, 0); killFoe(m); return 0; } } if (m.dot.t <= 0) m.dot = null; }

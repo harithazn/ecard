@@ -138,6 +138,7 @@ function breakRock(x, y, o) {
   if (MAP.dun) { if (chance(.006)) dropItem(cx, cy, digArtifact(MAP.dun)); if (!MAP.found && (k === MAP.ladderRock || chance((prof('ladder') ? .07 : .035) + luck() * .002))) { MAP.found = 1; O[k] = { t: 'ladder' }; toast('A ladder down!', 'miners_lamp'); sfx('secret'); } }
   if (o.ore && ef('vein') && !blasting) for (const [a, b] of DV) { const q = O[K(x + a, y + b)]; if (q && q.t === 'rock' && q.ore === o.ore) breakRock(x + a, y + b, q); }
 }
+const flight = (w, a) => ({ vx: Math.cos(a) * (4 + shotPull * 1.4), vy: Math.sin(a) * (4 + shotPull * 1.4), life: .5 + shotPull * .55, w: { ...w, pull: 1 + shotPull * .5 } });
 const digArtifact = z0 => { const z = bioOf(z0), a = Object.values(ARTIFACTS).filter(a => a.zone === z); if (!a.length) return 'clay'; a.sort((p, q) => (S.found[p.id] || 0) - (S.found[q.id] || 0)); return chance(.6) ? a[Math.floor(Math.random() * Math.ceil(a.length / 2))].id : pick(a).id; };
 function digLoot(cx, cy) { const r = Math.random(), z = MAP.dun || MAP.id; gainXP('foraging', 8); if (r < .5) dropItem(cx, cy, digArtifact(z)); else if (r < .62) dropItem(cx, cy, 'scrap_map'); else if (r < .66) dropItem(cx, cy, 'sailors_map'); else if (r < .7) dropItem(cx, cy, pick(Object.keys(BOOKS).filter(b => BOOKS[b].tier === 1))); else if (r < .85) dropItem(cx, cy, 'clay', ri(3, 7)); else dropItem(cx, cy, pick(['worm_bait', 'river_quartz', 'beach_glass', 'cowrie_shell']), ri(1, 5)); }
 function doHoe(it, tiles) {
@@ -156,27 +157,38 @@ function target() { // tile being aimed at
   if (mouse.on && mouse.aim) { const mx = Math.floor(mouse.wx / T), my = Math.floor(mouse.wy / T), [px, py] = tileP(); if (Math.max(Math.abs(mx - px), Math.abs(my - py)) <= 1) return [mx, my]; }
   const [px, py] = tileP(), [dx, dy] = DV[P.dir]; return [px + dx, py + dy];
 }
+// a hand only does what the thing in it can do. Returns the tool this square wants when the held one will not do, or null
+const TOOLWORD = { axe: 'axe', pick: 'pickaxe', sickle: 'sickle', hoe: 'hoe', can: 'watering can' }, HANDUSE = ['hat', 'boots', 'charm', 'book'];
+const usable = it => HANDUSE.includes(it.cat) || it.map !== undefined && it.cat === 'treasure' || it.bottle || it.kind === 'totem' || it.ride || it.id === 'shell_pendant' || it.geode !== undefined || it.e || it.heal;
+function wrongTool(x, y) {
+  const it = heldItem(), nt = needTool(x, y), t = it && it.tool; if (!nt || t === nt || t === 'rod' || t === 'net') return null; if (it && !t && it.cat !== 'weapon' && (usable(it) || it.place || it.grows || it.sapling || it.kind)) return null;
+  if (nt === 'can') return t || it && it.cat === 'weapon' ? null : nt; if ((t === 'hoe' || t === 'can') && it.tier > 0 || (t === 'axe' || t === 'pick') && it.tier > 6) return null;
+  const o = objs()[K(x, y)] || {}, arm = it && it.cat === 'weapon'; if (natAt(x, y)) return nt; if (o.t === 'weed' && (arm || t === 'axe' || t === 'pick')) return null; if (o.t === 'twig' && arm) return null; if (o.t === 'pot' && (arm || t === 'axe')) return null; if (o.t === 'scrap' && t === 'axe') return null; return nt;
+}
+let hintAt = -9, foeHintAt = -99; function wantTool(nt) { const b = bestTool(nt); actCd = .35; if (clock - hintAt < 2.5 && clock >= hintAt) return; hintAt = clock; sfx('no'); const n = b ? S.inv.findIndex(s => s && s.id === b.id) : -1; toast(b ? `Take your ${TOOLWORD[nt]} in your hand first${n >= 0 && n < 12 && !smallScreen() ? `. It is number ${n + 1} in the bar` : n > 11 ? '. It is in your bag' : ''}.` : `This needs ${/^a/.test(TOOLWORD[nt]) ? 'an' : 'a'} ${TOOLWORD[nt]}.`, b ? b.id : undefined); }
+function pullBack(it) { P.charge = 0; P.chTool = it; }
+const pullPower = () => clamp((P.charge - .12) / .8, 0, 1), isPull = it => it.tool === 'rod' || it.wtype === 'sling';
 function primary(first) { // main action button
-  if (uiOpen || warping || P.swing > 0 || actCd > 0) return; if (fishing) { if (first) fishPress(); return; }
+  if (uiOpen || warping || P.swing > 0 || actCd > 0 || P.charge >= 0) return; if (fishing) { if (first) fishPress(); return; }
   if (mouse.on && mouse.aim) { const dx = mouse.wx - P.x, dy = mouse.wy - (P.y - 8); if (Math.hypot(dx, dy) > 10) P.dir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 2 : 1) : (dy > 0 ? 0 : 3); }
   const it = heldItem(), foe = nearestFoe(!it || it.cat !== 'weapon' ? 40 : it.wtype === 'sling' || it.pw === 'recall' || it.pw === 'wave' ? 110 : it.pw === 'shadowstep' ? 85 : 40);
-  if (foe && (OPT.smart || it && it.cat === 'weapon')) { const w = bestWeapon(); if (w) return attack(w, foe); }
-  if (it && it.cat === 'weapon' && (MAP.dun || !OPT.smart)) { const [tx, ty] = target(), nt = needTool(tx, ty); if (!(OPT.smart && nt)) return attack(it, null); }
+  if (foe && first && !(it && it.cat === 'weapon') && (clock - foeHintAt > 20 || clock < foeHintAt)) { const w = bestWeapon(); if (w) { foeHintAt = clock; toast('Take your weapon in your hand to fight.', w.id); } }
+  if (foe && it && it.cat === 'weapon') { if (isPull(it)) { if (first) pullBack(it); return; } return attack(it, foe); }
   const inf = interactInfo(); if (first && inf && inf.p) { inf.fn(); actCd = .22; return; } if (!first && inf && inf.rep) { inf.fn(); actCd = .16; return; }
-  const [tx, ty] = target(); let tool = it && it.tool ? it : null;
+  const [tx, ty] = target(), tool = it && it.tool ? it : null, nt = wrongTool(tx, ty); if (nt) { if (first) wantTool(nt); return; }
+  if (it && it.cat === 'weapon') { if (isPull(it)) { if (first) pullBack(it); return; } return attack(it, null); }
   if (it && it.kind === 'gadget') { if (first) { useGadget(it); actCd = .3; } return; } if (it && it.kind === 'decoy') { if (first) { throwDecoy(); actCd = .4; } return; }
   if (it && it.kind === 'fert') { if (applyFert(tx, ty)) actCd = .15; return; }
   if (it && (it.grows || it.sapling)) { const s = soil()[K(tx, ty)]; if ((it.sapling && first) || (s && !s.c)) { if (plant(tx, ty)) actCd = .12; else actCd = .5; return; } const [px, py] = tileP(), s2 = soil()[K(px, py)]; if (s2 && !s2.c && it.grows) { if (!objs()[K(px, py)] && plant(px, py)) actCd = .12; return; } }
   if (it && it.place) { if (first || it.kind === 'path' || it.id === 'fence') { placeItem(tx, ty); actCd = .15; } return; }
   if (it && it.kind === 'bomb' && first) { useHeld(); shots.push({ bomb: 1, x: tx * T + 8, y: ty * T + 8, t: 0, r: { palm_bomb: 2, durian_bomb: 3.2, volcano_bomb: 5 }[it.id] * (prof('bomb') ? 1.6 : 1) }); actCd = .4; return; }
-  if (OPT.smart) { const nt = needTool(tx, ty); if (nt && !(tool && tool.tool === nt)) { const b = bestTool(nt); if (b && !(tool && ['hoe', 'can'].includes(tool.tool) && nt === 'can')) tool = b; if (nt === 'sickle' && !b) tool = null; } else if (!nt && tool && tool.tool !== 'rod' && tool.tool !== 'net' && !['hoe', 'can'].includes(tool.tool) && MAP.at(tx, ty) === G.WATER) { /* keep the chosen tool */ } }
   if (!tool) { if (first && it) useFromBag(S.sel); return; }
   useTool(tool, tx, ty, first);
 }
 function useTool(tool, tx, ty, first) {
   hitTier = tool.tier || 0;
   const t = tool.tool;
-  if (t === 'rod') { if (first) castRod(tool); return; }
+  if (t === 'rod') { if (!first) return; if (castSpot(tool, 1)) pullBack(tool); else { toast('Face some water to cast.', tool.id); actCd = .3; } return; }
   if (t === 'net') { swing(tool, .34); swingNet(tool); return; }
   if (S.energy <= -20 && !S.cheat.energy) return;
   if ((t === 'hoe' || t === 'can') && tool.tier > 0 && first && !needHit(t, tx, ty)) { P.charge = 0; P.chTool = tool; return; }
@@ -188,7 +200,7 @@ function useTool(tool, tx, ty, first) {
   if (hitObj(tx, ty, t, S.cheat.onehit ? 999 : pow)) useEnergy(toolCost(t, tool.tier, sk)); else { sfx('swish'); if (t === 'pick' && soil()[K(tx, ty)] && !soil()[K(tx, ty)].c) delete soil()[K(tx, ty)]; }
 }
 const needHit = (t, x, y) => t === 'can' ? MAP.at(x, y) === G.WATER : (objs()[K(x, y)] || {}).t === 'dig';
-function releasePrimary() { if (P.charge < 0) return; const tool = P.chTool, lv = Math.min(tool.tier, Math.floor(P.charge / .28)); P.charge = -1; const [tx, ty] = target(), tl = areaTiles(lv, P.dir, tx, ty); swing(tool, .34); tool.tool === 'hoe' ? doHoe(tool, tl) : doCan(tool, tl); }
+function releasePrimary() { if (P.charge < 0) return; const tool = P.chTool; if (isPull(tool)) { const p = pullPower(); P.charge = -1; if (tool.tool === 'rod') castRod(tool, p); else attack(tool, nearestFoe(110 + p * 130), p); return; } const lv = Math.min(tool.tier, Math.floor(P.charge / .28)); P.charge = -1; const [tx, ty] = target(), tl = areaTiles(lv, P.dir, tx, ty); swing(tool, .34); tool.tool === 'hoe' ? doHoe(tool, tl) : doCan(tool, tl); }
 function applyFert(x, y) { const s = soil()[K(x, y)]; if (!s) { toast('Use fertilizer on tilled soil.', held().id); return false; } if (s.f) return false; s.f = held().id; useHeld(); sfx('plant'); return true; }
 function placeItem(x, y) {
   const it = heldItem(), k = K(x, y); if (MAP.dun && !/torch|campfire/.test(it.id)) { toast('Not in here. The cave shifts overnight.', it.id); return; } const [px, py] = tileP(), path = it.kind === 'path';
@@ -281,16 +293,20 @@ function take1(i) { S.inv[i].n--; if (!S.inv[i].n) S.inv[i] = null; hudDirty = 1
 function equip(i, slot) { if (slot === 'boots' && afloat()) { toast('Get back on dry land first.'); return; } const s = S.inv[i], old = S.equip[slot]; S.equip[slot] = s.id; S.inv[i] = old ? { id: old, n: 1, q: 0 } : null; dirtyEff(); sfx('place'); hudDirty = 1; lookKey(); }
 function unequip(slot) { const id = S.equip[slot]; if (!id) return; if (slot === 'boots' && afloat()) { toast('Get back on dry land first.'); return; } if (addTo(S.inv, id, 1) === 0) { S.equip[slot] = null; dirtyEff(); lookKey(); hudDirty = 1; } else toast('Your bag is full.'); }
 // ---------- fishing ----------
-function castRod(tool) {
-  const [dx, dy] = DV[P.dir], [px, py] = tileP(); let spot = null; for (let i = 1; i <= 5; i++) { const t = MAP.at(px + dx * i, py + dy * i); if (t === G.WATER || (t === G.LAVA && MAP.dun)) { spot = [px + dx * i, py + dy * i]; if (i >= 2 + Math.min(2, tool.tier >> 1)) break; } }
+const castWet = (x, y) => { const t = MAP.at(x, y); return t === G.WATER || t === G.LAVA && !!MAP.dun; }, castMax = tool => 5 + Math.min(4, tool.tier >> 1);
+function castSpot(tool, pull) { // [x, y, how many squares of water out from the bank]. A tap drops it close by, a full pull sends it as far as the rod can
+  const [dx, dy] = DV[P.dir], [px, py] = tileP(), want = 1 + Math.round(pull * (castMax(tool) - 1)); let spot = null, far = 0; for (let i = 1; i <= castMax(tool) && (i <= want || !spot && i <= 5); i++) if (castWet(px + dx * i, py + dy * i)) spot = [px + dx * i, py + dy * i, ++far]; return spot;
+}
+function castRod(tool, pull = 0) {
+  const spot = castSpot(tool, pull);
   if (!spot) { toast('Face some water to cast.', tool.id); return; } if (!useEnergy(toolCost('rod', tool.tier, 'fishing'))) return;
   const bait = S.inv.find(s => s && ITEMS[s.id].kind === 'bait'), tackle = S.inv.find(s => s && ITEMS[s.id].kind === 'tackle'); let bt = 1; if (bait) { bt = { worm_bait: 2, shrimp_bait: 3, glow_bait: 2.5 }[bait.id] || 1; fishing_bait = bait.id; if (!ef('baitsave') || chance(.5)) bait.n--; if (!bait.n) S.inv[S.inv.indexOf(bait)] = null; } else fishing_bait = null;
-  const bub = bubble && dist(spot[0] * T + 8, spot[1] * T + 8, bubble.x, bubble.y) < 28; swing(tool, .4); sfx('cast'); fishing = { st: 'wait', x: spot[0] * T + 8, y: spot[1] * T + 8, t: rnd(2.5, 9) / bt / (1 + Math.max(0, tool.tier - 6) * .5) * (prof('bite') ? .7 : 1) * (bub ? .4 : 1) * (1 - Math.min(.4, skb('fishing') * .015)), tool, tackle: tackle && tackle.id, bub }; hudDirty = 1;
+  const bub = bubble && dist(spot[0] * T + 8, spot[1] * T + 8, bubble.x, bubble.y) < 28; swing(tool, .4); sfx('cast'); fishing = { st: 'wait', x: spot[0] * T + 8, y: spot[1] * T + 8, t: rnd(2.5, 9) / bt / (1 + Math.max(0, tool.tier - 6) * .5) * (prof('bite') ? .7 : 1) * (bub ? .4 : 1) * (1 - Math.min(.4, skb('fishing') * .015)), tool, tackle: tackle && tackle.id, bub, far: spot[2] }; hudDirty = 1;
 }
 let fishing_bait = null;
 function pickFish(bub) {
   const loc = MAP.id === 'farm' ? 'r' : MAP.fish, night = S.time >= 1110, sc = SCODE[S.season], sk = skb('fishing'), pool = Object.values(FISH).filter(f => inWater(f, loc) && f.seas.includes(sc) && (f.time === 'a' || (f.time === 'n') === night) && f.diff <= 4 + sk * .9 + (f.legend ? 4 : 1));
-  if (chance(.1 - sk * .005) && !bub) return pick(TRASH); if (!pool.length) return pick(TRASH); const rare = 1 + sk * .05 + luck() * .05 + (fishing_bait === 'glow_bait' ? .8 : 0) + (prof('rarefish') ? .5 : 0);
+  if (chance(.1 - sk * .005) && !bub) return pick(TRASH); if (!pool.length) return pick(TRASH); const rare = 1 + (fishing && fishing.far ? (fishing.far - 1) * .05 : 0) + sk * .05 + luck() * .05 + (fishing_bait === 'glow_bait' ? .8 : 0) + (prof('rarefish') ? .5 : 0);
   const w = pool.map(f => f.legend ? (S.found[f.id] ? .004 : .025 * rare) : Math.pow(1 / (f.diff + .5), 1.15 / rare)); let r = Math.random() * w.reduce((a, b) => a + b, 0); for (let i = 0; i < pool.length; i++) if ((r -= w[i]) <= 0) return pool[i].id; return pool[0].id;
 }
 function fishPress() { if (fishing.st === 'bite') { const id = fishing.id || pickFish(fishing.bub); if (ITEMS[id].cat === 'trash') { give(id); gainXP('fishing', 3); fishing = null; sfx('splash'); return; } if (S.cheat.fish) { caughtFish(id, true); return; } const f = fishing; startReel(id, f); } else if (fishing.st === 'wait') { fishing = null; sfx('swish'); } }
@@ -301,10 +317,11 @@ function spawnBug(x, y) { const night = S.time >= 1110, sc = SCODE[S.season], po
 function swingNet(tool) { const [dx, dy] = DV[P.dir], cx = P.x + dx * 16, cy = P.y - 6 + dy * 16; let n = 0; bugs = bugs.filter(b => { if (dist(b.x, b.y - b.z, cx, cy) < 17 + tool.tier * 2.5 + Math.max(0, tool.tier - 6) * 22) { n++; give(b.b.id); gainXP('foraging', 10 + ITEMS[b.b.id].p * .08); S.stats.bugs = (S.stats.bugs || 0) + 1; return false; } return true; }); sfx(n ? 'catch' : 'swish'); useEnergy(n ? 1 : .5); }
 // ---------- combat ----------
 function nearestFoe(r) { let b = null, bd = r; for (const m of monsters) { if (m.type === 'mimic' && !m.awake) continue; const d = dist(m.x, m.y, P.x, P.y) - (m.boss ? 14 : 0); if (d < bd) { bd = d; b = m; } } return b; }
-function attack(w, foe) {
-  const it = w, ty = it.wtype; if (foe) { const dx = foe.x - P.x, dy = foe.y - P.y; P.dir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 2 : 1) : (dy > 0 ? 0 : 3); }
+let shotPull = 0; // how far a shot was pulled back, 0 to 1: it flies further, faster and hits harder
+function attack(w, foe, pull = 0) {
+  shotPull = pull; const it = w, ty = it.wtype; if (foe) { const dx = foe.x - P.x, dy = foe.y - P.y; P.dir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 2 : 1) : (dy > 0 ? 0 : 3); }
   const dur = { sword: .36, dagger: .2, spear: .38, sling: .42, hammer: .68 }[ty] / (1 + ef('spd') * .004); swing(it, dur); sfx(ty === 'sling' ? 'shot' : 'swing'); if (swingPower(it, foe)) return; const [dx, dy] = DV[P.dir];
-  if (ty === 'sling') { const a = foe ? Math.atan2(foe.y - 6 - P.y + 8, foe.x - P.x) : Math.atan2(dy, dx); shots.push({ x: P.x, y: P.y - 8, vx: Math.cos(a) * 4, vy: Math.sin(a) * 4, t: 0, w: it, c: '#fff2c0' }); return; }
+  if (ty === 'sling') { const a = foe ? Math.atan2(foe.y - 6 - P.y + 8, foe.x - P.x) : Math.atan2(dy, dx); shots.push({ x: P.x, y: P.y - 8, t: 0, ...flight(it, a), c: '#fff2c0' }); return; }
   const reach = { sword: 24, dagger: 18, spear: 34, hammer: 26 }[ty], wid = { sword: 20, dagger: 13, spear: 11, hammer: 22 }[ty]; const [tx, tyy] = target(); if ((objs()[K(tx, tyy)] || {}).t === 'pot' || (objs()[K(tx, tyy)] || {}).t === 'weed') hitObj(tx, tyy, 'weapon', 9);
   for (const m of monsters.slice()) { const rx = m.x - P.x, ry = m.y - P.y, f = rx * dx + ry * dy, s = Math.abs(rx * dy - ry * dx), b = m.boss ? 16 : 5; if (f > -8 && f < reach + b && s < wid + b) hurtFoe(m, it); }
 }
@@ -369,7 +386,7 @@ function update(dt) {
   if (S.buffs.length) { for (const b of S.buffs) b.t -= dt; const n = S.buffs.length; S.buffs = S.buffs.filter(b => b.t > 0); if (S.buffs.length !== n) { dirtyEff(); hudDirty = 1; } } if (ef('reg') && S.hp < maxHP()) { S.hp = Math.min(maxHP(), S.hp + ef('reg') * .5 * dt); hudDirty = 1; }
   if (actCd > 0) actCd -= dt; if (P.inv > 0) P.inv -= dt; if (P.swing > 0) P.swing -= dt; if (P.charge >= 0) { P.charge += dt; if (!input.a) releasePrimary(); } moveTick();
   // movement
-  let mx = input.mx, my = input.my; const l = Math.hypot(mx, my); if (l > 1) { mx /= l; my /= l; } if (fishing || P.swing > 0 && P.swTool && !ITEMS[P.swTool].wtype) { mx = my = 0; } if (P.charge >= 0 && !ef('lightstep')) { mx *= .3; my *= .3; }
+  let mx = input.mx, my = input.my; const l = Math.hypot(mx, my); if (l > 1) { mx /= l; my /= l; } if (fishing || P.swing > 0 && P.swTool && !ITEMS[P.swTool].wtype) { mx = my = 0; } if (P.charge >= 0 && !ef('lightstep')) { const k = P.chTool.wtype ? .65 : .3; mx *= k; my *= k; }
   if (Math.abs(P.kx) + Math.abs(P.ky) > .1) { moveBody(P, P.kx * f, P.ky * f, 4.5); P.kx *= Math.pow(.8, f); P.ky *= Math.pow(.8, f); }
   if (mx || my) {
     const [ux, uy] = tileP(), on = objs()[K(ux, uy)], pth = MAP.at(ux, uy) === G.DIRT || MAP.at(ux, uy) === G.STONE || on && on.t === 'p' && ITEMS[on.id].kind === 'path' || ef('trail'); const sp = 1.32 * (1 + ef('spd') / 100 + (on && on.id === 'crystal_path' ? .25 : pth ? .08 : 0) + (ef('rainwalk') && onStorm() && outdoor() ? .15 : 0) + (prof('pathf') && outdoor() ? .06 : 0) + (P.ride ? .55 : 0) + (S.cheat.speed ? .9 : 0)) * (P.swing > 0 && !ef('lightstep') ? .45 : 1) * (TWEAK.moveSpeed || 1) * (S.energy < 0 ? .7 : 1);

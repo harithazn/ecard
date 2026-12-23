@@ -161,3 +161,17 @@ The owner compared old, Codex and new drawings and picked one for each of 850 th
 - **Drawing again:** the Python scripts are in `docs/art-brief/style-drafts/`; `export.py` packs the sheets. The scripts read each other by name, so run them from one folder.
 - **Check:** `node tools/world-art-check.js` (add `p` for the phone size).
 - **Harness pages** have no `WORLD_ART` and always use the code drawings.
+
+## Hands, casting, the fishing ring, zoom, and the boy mayor
+- **Only the held tool works.** The old "Smart hands" option is gone. `wrongTool(x, y)` in `09-game.js` says which tool a square wants when the held one will not do; `wantTool` shows the hint and the red button reads "Need axe". Any new thing that is chopped or mined must be in `needTool`.
+- **Hold to go further.** `P.charge` also runs for the rod and for slings (`isPull`). `pullPower()` is 0 to 1. `castSpot(tool, pull)` finds the square, `fishing.far` is how far out it landed and raises the odds of rarer fish a little. `flight()` sets the speed, life and strength of a shot.
+- **The fishing ring:** `14o-fish-ring.js`. `ringSetup` holds all the numbers: difficulty is the ring's speed. It is drawn on the game itself over the player's head; `ringPlace` moves it beside the player when the top of the screen, a panel or a message is in the way. It never shows which fish it is.
+- **Zoom:** `setZoom(z)` takes whole steps only, so pixels stay square. `OPT.zoom` counts steps from the size that suits the screen. Slider in Options for a mouse, `bindPinch` in `15-input-title.js` for two fingers.
+- **The mayor is a boy:** `boyLook` in `08-state.js` changes old saves, `HAIRS`, `WEAR`, `LOWER` and `EXTRAS` hold only what he can wear.
+- **Marriage is with women only:** `suits(id)` and `MEN` in `08c-courtship.js`. The men keep their stories and stay friends. A save already married to a man keeps that marriage.
+- **Check:** `node tools/controls-check.js` (add `p` for the phone size, which also tests the pinch).
+
+## Playing on a phone from a PC, and sound on an iPhone
+- **Same wifi:** `phone/Play on my phone.bat` runs `phone/phone-server.ps1` (plain Windows PowerShell, nothing to install). It hands out the game page only, answers only home addresses, and shows the address to type. It goes into the zip. Tested with PowerShell 7 on Linux, not yet on a real Windows PC.
+- **Sound helper:** some pages stop the background sound worker without an error. `startWorker` now gives it five seconds to say anything, then `dropWorker` and the game renders its own sounds. `wakeAudio` also wakes the sound from the iPhone's 'interrupted' state.
+- **Check:** `node tools/iphone-sound-check.js`. Nobody has confirmed the cure on a real iPhone yet.

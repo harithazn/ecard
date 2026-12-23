@@ -237,10 +237,10 @@ Written by `tools/purpose-audit.js`. Each functional item, what it does for the 
 | Worm Bait | Fish bite twice as fast. | speed, or rarity |
 | Shrimp Bait | Fish bite three times as fast. | speed, or rarity |
 | Glow Bait | Rare fish find it irresistible. | speed, or rarity |
-| Cork Bobber | The line can take a harder pull before it is in danger. | which part of the fight it helps |
-| Lead Sinker | The line strains more slowly while you reel. | which part of the fight it helps |
+| Cork Bobber | The ring does not have to fit the circle so exactly. | which part of the fight it helps |
+| Lead Sinker | The ring changes size more slowly, so it is easier to hold steady. | which part of the fight it helps |
 | Treasure Lure | Something shiny drifts by twice as often while you reel. | which part of the fight it helps |
-| Naga Hook | A naga is a great sea dragon. A hooked fish can hardly take any line back. | which part of the fight it helps |
+| Naga Hook | A naga is a great sea dragon. When the ring slips, a hooked fish hardly gets away from you. | which part of the fight it helps |
 | Palm Bomb | Clears a small circle of rock. | size of the blast |
 | Durian Bomb | Clears a large circle. Smells terrible. | size of the blast |
 | Volcano Bomb | Clears almost the whole screen. | size of the blast |

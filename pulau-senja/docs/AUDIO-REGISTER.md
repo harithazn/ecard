@@ -16,12 +16,12 @@ Written by `node tools/audio-check.js`. "Measured" means the signal passed the a
 | quest | called from 08b-tales.js, 09-game.js, 14-shops.js, 14c-town-screens.js, 14d-favour-screens.js | quest | in game | measured |  |
 | ui | called from 08b-tales.js, 09c-rooms.js, 09d-decor.js, 12-ui-core.js, 13-screens.js, 13d-worldmap.js, 14-shops.js, 14g-night.js, 14i-devroom.js, 14k-walking.js, 14l-questions.js, 15-input-title.js | ui | in game | measured |  |
 | secret | called from 08b-tales.js, 09-game.js, 09b-powers.js, 14-shops.js, 14i-devroom.js, 14j-mysteries.js, 14l-questions.js | secret | in game | measured |  |
-| gift | called from 08b-tales.js, 14-shops.js, 14j-mysteries.js, 15-input-title.js | gift | in game | measured |  |
+| gift | called from 08b-tales.js, 14-shops.js, 14j-mysteries.js, 14o-fish-ring.js | gift | in game | measured |  |
 | heart | called from 08c-courtship.js, 14-shops.js | heart | in game | measured |  |
 | win | called from 08c-courtship.js, 13-screens.js, 14-shops.js, 14b-oil-screens.js, 14c-town-screens.js, 14g-scenes.js, 14h-by-hand.js, 14j-mysteries.js | win | in game | measured |  |
 | clank | called from 08d-oil.js, 09-game.js, 14b-oil-screens.js | clank | in game | measured |  |
 | water | called from 08d-oil.js, 09-game.js, 09b-powers.js, 14b-oil-screens.js | water | in game | measured |  |
-| splash | called from 08d-oil.js, 09-game.js, 09b-powers.js, 09k-voyage.js, 10b-life.js, 10c-motion.js, 15-input-title.js | splash | in game | measured |  |
+| splash | called from 08d-oil.js, 09-game.js, 09b-powers.js, 09k-voyage.js, 10b-life.js, 10c-motion.js | splash | in game | measured |  |
 | place_soft | called from 08d-oil.js, 09b-powers.js, 09d-decor.js, 13-screens.js, 13b-moments.js | place_soft | in game | measured |  |
 | boss | called from 09-game.js | boss | in game | measured |  |
 | harvest | called from 09-game.js, 09b-powers.js | harvest | in game | measured |  |
@@ -33,7 +33,7 @@ Written by `node tools/audio-check.js`. "Measured" means the signal passed the a
 | mine | called from 09-game.js, 09b-powers.js, 14b-oil-screens.js | mine | in game | measured |  |
 | break | called from 09-game.js, 09b-powers.js, 09e-moving.js | break | in game | measured |  |
 | dig | called from 09-game.js, 09b-powers.js | dig | in game | measured |  |
-| swish | called from 09-game.js, 15-input-title.js | swish | in game | measured |  |
+| swish | called from 09-game.js | swish | in game | measured |  |
 | engine_tool | called from 09-game.js | engine_tool | in game | measured |  |
 | place | called from 09-game.js, 09b-powers.js, 09d-decor.js, 09e-moving.js, 13-screens.js, 14c-town-screens.js | place | in game | measured |  |
 | pet | called from 09-game.js | pet | in game | measured |  |
@@ -77,8 +77,8 @@ Written by `node tools/audio-check.js`. "Measured" means the signal passed the a
 | m_grind | called from 14-shops.js | m_grind | in game | measured |  |
 | m_engine | called from 14b-oil-screens.js | m_engine | in game | measured |  |
 | creak | called from 14l-questions.js | creak | in game | measured |  |
-| reel | called from 15-input-title.js | reel | in game | measured |  |
-| snapline | called from 15-input-title.js | snapline | in game | measured |  |
+| reel | called from 14o-fish-ring.js | reel | in game | measured |  |
+| snapline | called from 14o-fish-ring.js | snapline | in game | measured |  |
 | Weapon swing | chosen while playing | swing, shot | in game | measured |  |
 | Weapon lands | chosen while playing | hit, crit | in game | measured |  |
 | Machine finished | chosen while playing | ready | in game | measured |  |

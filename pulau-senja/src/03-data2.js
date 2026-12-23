@@ -310,10 +310,10 @@ Moisture Moss|fert|5a6|9cf|cave_moss*3|farming:5|fert|Soil often stays wet overn
 Worm Bait|bait|c76|964|slime_jelly*1|fishing:1|bait|Fish bite twice as fast.
 Shrimp Bait|bait|f98|fcb|river_prawn*1|fishing:4|bait|Fish bite three times as fast.
 Glow Bait|bait|6ec|dff|glowshrimp*1|fishing:8|bait|Rare fish find it irresistible.
-Cork Bobber|tackle|e54|fff|wood*5,copper_bar*1|fishing:3|tackle|The line can take a harder pull before it is in danger.
-Lead Sinker|tackle|889|bbb|iron_bar*1|fishing:5|tackle|The line strains more slowly while you reel.
+Cork Bobber|tackle|e54|fff|wood*5,copper_bar*1|fishing:3|tackle|The ring does not have to fit the circle so exactly.
+Lead Sinker|tackle|889|bbb|iron_bar*1|fishing:5|tackle|The ring changes size more slowly, so it is easier to hold steady.
 Treasure Lure|tackle|fd4|e63|gold_bar*1,cowrie_shell*5|fishing:6|tackle|Something shiny drifts by twice as often while you reel.
-Naga Hook|tackle|2a8|fd4|orichalcum_bar*1,snake_fang*5|fishing:12|tackle|A hooked fish can hardly take any line back.
+Naga Hook|tackle|2a8|fd4|orichalcum_bar*1,snake_fang*5|fishing:12|tackle|When the ring slips, a hooked fish hardly gets away from you.
 Palm Bomb|bomb|854|f73|copper_ore*4,coal*1|mining:3|bomb|Clears a small circle of rock.
 Durian Bomb|bomb|9a4|f73|iron_ore*4,coal*1,clay*1|mining:6|bomb|Clears a large circle. Smells terrible.
 Volcano Bomb|bomb|c33|fe5|gold_ore*4,fire_essence*1|mining:10|bomb|Clears almost the whole screen.
