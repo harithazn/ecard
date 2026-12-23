@@ -137,7 +137,7 @@ function reload(o, O, x, y) { // the foreman repeats the last job from the neare
 }
 function dawnWork(was) { // runs once each morning, after the crops have grown
   const wet = was === 'storm' || was === 'rain' && chance(.3); let struck = 0;
-  for (const id of Object.keys(S.maps)) { const M = S.maps[id], O = M.objs, inside = id === 'house' || id === 'greenhouse', all = Object.keys(O).filter(k => O[k].t === 'p');
+  for (const id of Object.keys(S.maps)) { const M = S.maps[id], O = M.objs, inside = underRoof(id), all = Object.keys(O).filter(k => O[k].t === 'p');
     for (const k of all) { const o = O[k], [x, y] = unK(k);
       if (o.id === 'storm_mast' && wet && !struck && !inside && !o.job) { struck = 1; o.job = { out: 'storm_cell', n: 1, end: 0 }; }
       if (o.id === 'cloud_jar' && !inside && (was === 'rain' || was === 'storm')) o.full = 3;

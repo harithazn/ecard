@@ -107,6 +107,13 @@ Run heavy checks two or three at a time. More than that can cause false failures
 - What each place is for: `PLACEFOR` in `13d-worldmap.js`, shown on the world map once visited.
 - Checks: `ways-check.js pc|phone [fog|square|night|sail|tap|drag|menu]` and `whys-check.js pc|phone`.
 
+## Where things stand, and the faces
+- `src/09l-places.js`: `STANDS` holds one rule per kind (zones, words for the description, words for the refusal) and `SPOTOF` says which rule each item uses. Fire outdoors, casks and vats in a basement, benches anywhere, furniture in the house. A new placeable without a line counts as a bench. The rule is asked only when something is set down, so things in old saves keep working where they are.
+- The basement `in:house:base` lies under every house from day one, down the hatch (`PIECE.hatch`), and grows with `S.houseLv`. It and Grandfather's cellar carry `MAP.base`, are saved in `S.maps`, and run at dawn (`underRoof(id)` in `08-state.js`).
+- `wareNote(id)` writes each catalogue piece's text: where it goes, and what it does or "Decoration only."
+- Faces: `05d-faces.js` (hair ramps, locks, eyes, moods, backdrops) paints over the clothes from `05c-portraits.js`. `portraitCanvas(look, mood)`. Hair of the small people is in `05q-minihair.js`. In talk windows `liveFace` blinks, breathes and moves the mouth, and holds still under reduced motion. Only Rosie (`siti`) wears a hijab; the player may.
+- Check: `spots-check.js` and `spots-check.js p`.
+
 ## Not done
 Nothing on the original plan is open. **Next:** what the owner and family report after playing, and the owner's second listen in the sound room.
 

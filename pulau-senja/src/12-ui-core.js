@@ -7,6 +7,13 @@ const url_ = {}; const canvasURL = (key, c) => url_[key] || (url_[key] = c.toDat
 function iconURL(id) { if (!ITEMS[id]) id = ALIAS[id] || (/^book_/.test(id) ? (Object.values(BOOKS).find(b => ITEMS[b.id].skill === id.slice(5)) || { id: 'soil_and_patience' }).id : 'white_pearl'); return canvasURL('i' + id, icon(id)); }
 const ico = (id, s = 32) => h('img', { class: 'px', src: iconURL(id), alt: '', width: s, height: s, draggable: false });
 const face = (id, s = 128) => h('img', { class: 'px face', src: canvasURL('p' + id, portrait(id, NPCS[id].look)), alt: '', width: s, height: s });
+// the face you talk to: it blinks, breathes, moves its mouth while the words are new, and looks the way it feels
+const stillLife = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
+function liveFace(id, text = '', mood = '') {
+  const c = h('canvas', { class: 'px face live', width: PS, height: PS, 'aria-hidden': 'true' }), g = c.getContext('2d'), L = NPCS[id].look, B = backdrop(MAP && MAP.id, S.time < 1080 ? 0 : S.time < 1170 ? 1 : 2); let n = 0, blink = 14 + Math.random() * 22, say = Math.min(22, String(text).length / 5), was = '';
+  const draw = (m, y) => { const k = m + y; if (k === was) return; was = k; g.drawImage(B, 0, 0); g.drawImage(portrait(id, L, m), 0, y); }; draw(mood, 0); if (stillLife()) return c;
+  const t = setInterval(() => { if (!c.isConnected) { clearInterval(t); return; } n++; let m = mood; if (n < say && !L.beard && mood !== 'sad') m = n % 3 === 1 ? 'talk' : mood; if (--blink < 1) { m = 'blink'; if (blink < 0) blink = 18 + Math.random() * 30; } draw(m, n % 24 > 13 ? 1 : 0); }, 110); return c;
+}
 const coin = n => h('span', { class: 'coin' }, ico('lucky_coin', 20), fmt(Math.round(n)));
 const btn = (t, fn, cls = '', dis) => h('button', { class: 'btn ' + cls, type: 'button', disabled: !!dis, onclick: e => { sfx('ui'); fn(e); } }, t);
 const qstar = q => q ? h('i', { class: 'q q' + q, title: QN[q] }) : null;
@@ -34,7 +41,7 @@ const infoBox = (title, text, fn) => later(() => panel({ title, cls: 'small', bo
 function confirmBox(text, label, fn, no) { panel({ title: 'Just checking', cls: 'small', body: paras(text), foot: [btn(label, () => { closeUI(1); fn(); }, 'main'), btn('Not now', () => { closeUI(1); no && no(); })] }); }
 // a spoken or written moment: a face, a few sentences, and either a choice or a way out. Closing it never chooses for you
 function scene(o) { later(() => { const opts = o.opts && o.opts.length ? o.opts : [{ t: 'Go on', fn: () => { } }]; let done = 0; const go = fn => { if (done) return; done = 1; closeUI(1); fn(); if (o.next) o.next(); nextPanel(); };
-  panel({ title: o.title, cls: 'scene' + (o.who ? '' : ' noface'), body: h('div', { class: 'say' }, o.who ? h('figure', null, face(o.who, 128), h('figcaption', null, NPCS[o.who].n)) : null, h('div', { class: 'words' }, paras(o.text), o.got && o.got.length ? h('div', { class: 'got' }, 'You receive' + (o.got.length > 1 ? '' : ` ${o.got[0]}.`), o.got.length > 1 ? bullets(o.got) : null) : null)), foot: h('div', { class: 'opts' }, opts.map((q, i) => btn(q.t, () => go(q.fn), i || opts.length > 2 ? '' : 'main'))), onclose: () => { if (!done) { done = 1; if (o.next) o.next(); } } }); }); }
+  panel({ title: o.title, cls: 'scene' + (o.who ? '' : ' noface'), body: h('div', { class: 'say' }, o.who ? h('figure', null, liveFace(o.who, o.text, o.mood), h('figcaption', null, NPCS[o.who].n)) : null, h('div', { class: 'words' }, paras(o.text), o.got && o.got.length ? h('div', { class: 'got' }, 'You receive' + (o.got.length > 1 ? '' : ` ${o.got[0]}.`), o.got.length > 1 ? bullets(o.got) : null) : null)), foot: h('div', { class: 'opts' }, opts.map((q, i) => btn(q.t, () => go(q.fn), i || opts.length > 2 ? '' : 'main'))), onclose: () => { if (!done) { done = 1; if (o.next) o.next(); } } }); }); }
 // ---------- items ----------
 function slotBtn(s, o = {}) { const it = s && ITEMS[s.id]; return h('button', { class: 'slot' + (o.sel ? ' sel' : '') + (o.dim ? ' dim' : '') + (o.cls ? ' ' + o.cls : ''), type: 'button', 'data-k': o.k, 'aria-label': it ? `${it.n}${s.q ? ', ' + QN[s.q] : ''}${s.n > 1 ? ', ' + s.n : ''}` : 'Empty slot', title: it ? it.n : null, onclick: o.on || null }, it ? ico(s.id, 36) : null, s && s.n > 1 ? h('b', null, s.n > 9999 ? fmt(s.n) : s.n) : null, s ? qstar(s.q) : null, o.key ? h('em', null, o.key) : null, o.tip ? h('span', { class: 'tip', 'aria-hidden': 'true' }, it.n) : null); }
 let USES = null; function usesOf(id) { // every way a good can be put to work

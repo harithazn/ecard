@@ -100,7 +100,7 @@ raju|Raju|Self-declared best barber in the world|1,9|coconut_oil,frangipani,roti
 4 Raju trims a scarecrow for practice, steps back and says, "He has a date tonight." The scarecrow does look better.
 8 Raju's father sits in the chair at last and says nothing for the whole cut. Then he looks in the mirror, straightens his collar, and says, "Doctor."
 ? coconut_oil*3 ~ Three bottles of coconut oil. The moustache drinks more than I do. ~ Observe the shine! You can see your future in it.
-melati|Marisol|Street sweeper who knows everything|3,13|teh_tarik,marigold,trade_bead_string|dish,flower|trash|5 plaza,11 market,16 pier,20 home|skin:a56a44 scarf:c8a03a face:pear eyes:droop nose:potato mouth:buck brow:bushy shirt:7a5a3a trim:e8d8a0 out:shirt ex:unibrow+mole+warts+jowls lip:a85a4a body:big pat:1 dress:1
+melati|Marisol|Street sweeper who knows everything|3,13|teh_tarik,marigold,trade_bead_string|dish,flower|trash|5 plaza,11 market,16 pier,20 home|skin:a56a44 hair:4a3a38 hs:lowbun face:pear eyes:droop nose:potato mouth:buck brow:bushy shirt:7a5a3a trim:e8d8a0 out:shirt ex:unibrow+mole+warts+jowls lip:a85a4a body:big pat:1 dress:1
 > People say anything in front of a broom.|The baker loves the florist. The florist loves the baker. I sweep between them and scream inside.|Your boots! I just did that bit. Fine. Walk. Make it count.
 + I have found eleven wedding rings. I returned ten. One fellow asked me to sweep it back.|Ugly face, clean streets. I made peace with that at sixteen. The streets are lucky.
 * Nobody ever swept for me. So I started with everybody else.
@@ -128,7 +128,7 @@ ujang|Barney|Port guard who has never caught anybody|1,23|curry_puffs,firefly,ti
 4 Barney asks you to pretend to steal his lunch. You run. He runs. He trips over a goose. "You are free to go," he pants.
 8 A small child falls off the pier at midnight. Barney is already in the water. He cannot swim, it turns out. He does it anyway. Nobody laughs at the whistle after that.
 ? iron_bar*3 ~ My badge fell in the harbour. Three iron bars and I can make another. Do not tell the Lady. ~ It is heavier than the old one! I feel fourteen per cent braver.
-rosnah|Bonnie|Baker of enormous cakes|0,22|vanilla_pod,durian_cheesecake,fine_kaya|artisan,animal,fruit|drop|5 bakery,18 plaza,21 home|skin:e0ac80 scarf:e87a9a face:round eyes:kind mouth:laugh shirt:f8e8d0 apron:e8587a trim:fff4e0 out:shirt ex:brooch pat:1 body:big dress:1
+rosnah|Bonnie|Baker of enormous cakes|0,22|vanilla_pod,durian_cheesecake,fine_kaya|artisan,animal,fruit|drop|5 bakery,18 plaza,21 home|skin:e0ac80 hair:a8542c hs:updo face:round eyes:kind mouth:laugh shirt:f8e8d0 apron:e8587a trim:fff4e0 out:shirt ex:brooch pat:1 body:big dress:1
 > Stressed spelled backwards is a very good afternoon.|That is not a cake, that is a small building. We needed planning permission.|Lick the spoon. Quickly. The apprentice is watching.
 + I bake one cake every day for nobody. Somebody always turns up needing it.|The sweeper asked me about the florist again. That woman is terrible at subtle.
 * Jasmine and I were best friends. I burned her wedding cake, she never married him, and we have not spoken since. I am still not sure which of us I saved.
@@ -163,7 +163,7 @@ wira|Rocky|Boxer with a soft heart and hard fists|1,6|hunters_jerky,tiger_eye,ti
 4 Rocky teaches you to fall. "Anybody can hit," he says from the floor beside you. "Falling is the skill."
 8 The sixtieth man walks into the gym, older, smiling, with his son. "He wants the best teacher," he says. Rocky needs a minute. He pretends that it is dust.
 ? hunters_jerky*2 ~ Two packs of jerky. The kids ate mine. Tiny jaws, no mercy. ~ Good chew. Come by at seven. Bring your knees.
-anis|Violet|Perfume maker with no sense of smell|2,6|jasmine,agarwood_chip,hibiscus_essence|flower,spice|fish,trash|10 perfume,17 plaza,21 home|marry:1 skin:d9a074 scarf:a8c8b8 face:heart eyes:soft eye:6a8a5a lip:c8586a shirt:a8c8b8 trim:d8a8c8 ex:brooch+shadow shadow:b88ab0 gem:f4a8c8 mouth:smile dress:1
+anis|Violet|Perfume maker with no sense of smell|2,6|jasmine,agarwood_chip,hibiscus_essence|flower,spice|fish,trash|10 perfume,17 plaza,21 home|marry:1 skin:d9a074 hair:5a3040 hs:wavy face:heart eyes:soft eye:6a8a5a lip:c8586a shirt:a8c8b8 trim:d8a8c8 ex:brooch+shadow shadow:b88ab0 gem:f4a8c8 mouth:smile dress:1
 > Tell me what it smells like. No, not nice. What does it remind you of?|Jasmine, two drops. Rain, if I could catch any.|This one is called Wednesday Afternoon. People cry. I have never understood why.
 + I lost it when I was twelve. A fever. I remember exactly nine smells. I am building a tenth.|You described it as my grandmother's cupboard. That is the nicest review I have ever had.
 * I dream in smells. Then I wake up, and it is only colours.
@@ -191,7 +191,7 @@ halim|Byron|Toll collector, amateur poet|2,16|bark_cloth_scroll,pink_lotus,ginge
 4 Byron recites the long one. It is forty minutes. In the thirty-first minute there is one line about rain that you will never forget.
 8 Written on the harbour wall in chalk, in a stranger's hand: The rain does not ask if the roof is ready. Byron stands in front of it until dark.
 ? writing_ink*2 ~ I have run out of ink at the best line I have ever written. Two bottles, or it dies with me. ~ Hear it! 'The toll is ten, the heart is free.' You cried. I saw you.
-sofea|Sophia|Young mayor with old problems|1,12|kampung_coffee,royal_seal,sunflower|artisan,dish,flower|trash,drop|8 office,13 market,17 office,22 home|marry:1 skin:d9a074 scarf:d8d0c0 face:oval eyes:calm eye:7a5a3a lip:c0586a shirt:3a5a7a trim:e8c05a out:coat ex:brooch+bags gem:e8c05a mouth:soft dress:1
+sofea|Sophia|Young mayor with old problems|1,12|kampung_coffee,royal_seal,sunflower|artisan,dish,flower|trash,drop|8 office,13 market,17 office,22 home|marry:1 skin:d9a074 hair:2a1c22 hs:bob face:oval eyes:calm eye:7a5a3a lip:c0586a shirt:3a5a7a trim:e8c05a out:coat ex:brooch+bags gem:e8c05a mouth:soft dress:1
 > I promised a bridge. I now know a great deal about bridges.|Vote for whoever you like. I counted your eyebrows, not your ballot.|There are two hundred letters on my desk, and one hundred and ninety are about parking.
 + I won by one vote. I still do not know whose. I act as though it was everybody's.|Coffee is not a meal? Then what have I been doing?
 * The land in the west was a city's worth of people once. It died in one bad summer. I look at that map every night.
@@ -261,7 +261,7 @@ sotong|Uncle Inky|Squid enthusiast|1,20|grilled_squid,cuttlefish,vampire_squid|f
 4 Uncle Inky introduces you to a cuttlefish called Margaret. Margaret turns exactly the colour of your shirt. "She never does that," he says, moved.
 8 A professor arrives by boat, holding all of the letters. "We were wrong about the dreams," she says. Uncle Inky combs his four hairs and offers her the good chair.
 ? squid*3 ~ Three squid, alive and polite. For company. ~ Welcome, welcome! This is Gerald, this is Gerald, and this is Susan.
-cempaka|Magnolia|Midwife and tide healer|2,8|aloe_vera,ginger_tea,sea_sponge|spice,forage|drop|8 deck,16 floatshop,20 home|skin:c98d5e scarf:e8b87a face:oval eyes:soft eye:6a4a2a lip:b85a5a shirt:c8885a trim:fff4e0 ex:beads pat:1 mouth:smile dress:1
+cempaka|Magnolia|Midwife and tide healer|2,8|aloe_vera,ginger_tea,sea_sponge|spice,forage|drop|8 deck,16 floatshop,20 home|skin:c98d5e hair:6a3c22 hs:sidebraid face:oval eyes:soft eye:6a4a2a lip:b85a5a shirt:c8885a trim:fff4e0 ex:beads pat:1 mouth:smile dress:1
 > Sit. Breathe. Now tell me what is really wrong.|I have caught every baby in this village. Slippery work.|Salt water fixes nearly everything: sweat, tears or the sea.
 + I am awake when it matters and asleep standing up when it does not.|They all call me Mother. I have none of my own. I have a hundred and twelve.
 * I lost one, once. I plant a mangrove for her every year. It is a forest now.
@@ -282,7 +282,7 @@ kumbang|Dash|Smuggler of forbidden seeds|3,15|ghost_pepper_lantern,rafflesia,bla
 4 Dash opens the lining of his coat. A hundred tiny paper packets, each with a name in careful handwriting. "My whole family," he says.
 8 Dash plants the last packet in your soil and burns the coat. "No more running," he says. "They live here now. Guard them loudly."
 ? red_rice*8 ~ Eight measures of red rice. The old kind. Somebody told me that it was extinct. ~ Look at that. Extinct things taste wonderful.
-intan|Gemma|Schoolteacher on a boat|1,3|sunflower,pumpkin_porridge,shadow_puppet|book,flower,dish|drop|8 deck,14 jetty,19 home|marry:1 skin:e0ac80 scarf:4a7ab0 face:oval eyes:bright eye:5a7a9a lip:d8687a shirt:f4e4c8 trim:4a7ab0 glasses:1 gc:8a5a3a mouth:grin out:shirt dress:1
+intan|Gemma|Schoolteacher on a boat|1,3|sunflower,pumpkin_porridge,shadow_puppet|book,flower,dish|drop|8 deck,14 jetty,19 home|marry:1 skin:e0ac80 hair:7a4424 hs:longpony face:oval eyes:bright eye:5a7a9a lip:d8687a shirt:f4e4c8 trim:4a7ab0 glasses:1 gc:8a5a3a mouth:grin out:shirt dress:1
 > The school floats. Attendance is excellent. Where would they go?|Today we learned that seven is a bully and eight is afraid of it.|You are never too old for a gold star. Stand up straight.
 + One girl asked me what is past the horizon. I said, homework. Then I felt awful and we sailed there.|I have thirty-one pupils and one pencil sharpener. It is a government.
 * They all leave. That is the job. If I do it properly, every one of them leaves.
@@ -436,7 +436,7 @@ temuri|Temuri|Bone collector|2,21|megalodon_tooth,giants_finger_bone,bone_shard|
 4 Temuri lets you fit the last piece into a wing. It is a creature nobody has a name for. "You do it," he says. You say the first thing that comes into your head. He writes it down in ink.
 8 Under the ruins Temuri finds two skeletons, curled up, holding hands. He covers them over again, gently, and tells the museum there was nothing there.
 ? bone_shard*6 ~ Six bones. I do not need to know whose. ~ Ooh, a wrist! I will be up all night.
-odval|Grandmother Odval|Keeper of the milk tea|0,25|buffalo_milk,dried_tea,wool_cloth|animal,artisan,grain|trash|7 camp,20 home|skin:b5784e scarf:a8483a face:wide eyes:kind nose:button mouth:gap shirt:7a3a4a trim:e8c05a out:robe ex:beads+brooch+wrinkles age:1 pat:1 dress:1
+odval|Grandmother Odval|Keeper of the milk tea|0,25|buffalo_milk,dried_tea,wool_cloth|animal,artisan,grain|trash|7 camp,20 home|skin:b5784e hair:c4c0c8 hs:braids face:wide eyes:kind nose:button mouth:gap shirt:7a3a4a trim:e8c05a out:robe ex:beads+brooch+wrinkles age:1 pat:1 dress:1
 > In, in! Shoes off, worries off, eat.|Salt in the tea. Yes. Stop that face. Drink.|My tent has never been locked. It has no door. But also in spirit.
 + I have fed bandits. They wash up better than princes.|Every stitch in this blanket is a guest. That bump is you.
 * My sister lives two valleys away. We quarrelled over a kettle in 1961. I have the kettle.
@@ -541,12 +541,12 @@ bongsu|Tiny|Shy giant of the jungle|2,15|wild_honeycomb,purple_yam_cake,forest_m
 4 Tiny gives you a crown he has woven from vines. His hands are the size of spades, and there is not one broken petal.
 8 The village comes up the path with torches again. Tiny shuts his eyes. When he opens them there is a table, a cake, and a very small girl offering him a chair. The chair breaks. Everyone cheers.
 ? wild_honeycomb*2 ~ Two honeycombs. I would ask the bees, but they know I am shy and take advantage. ~ Sweet. Thank you. You can keep the leaf.
-lampu|Wick|Lamplighter afraid of the dark|1,8|storm_lantern,firefly,honey|gem,dish|drop|17 v:plaza,20 v:hill,22 home|marry:1 skin:c98d5e hair:3a2a4a hs:under face:oval eyes:doe eye:c8902a lip:b85a5a f:1 shirt:e8a83a trim:5a3a2a out:vest beauty:1 ex:hoop+freckles
+lampu|Wick|Lamplighter afraid of the dark|1,8|storm_lantern,firefly,honey|gem,dish|drop|17 v:plaza,20 v:hill,22 home|marry:1 skin:c98d5e hair:3a2a4a hs:under face:oval eyes:doe eye:c8902a f:0 shirt:e8a83a trim:5a3a2a out:vest beauty:1 ex:hoop+freckles
 > I light forty-one lamps a night. I run between the last six.|Look, you can see the ferry lamps from here. They look like slow stars.|I am not scared of the dark. I am scared of what it is hiding politely.
 + My little brother was the brave one. He used to hold the ladder.|You have a good lantern voice. Warm. It carries.
 * When the lighthouse went out I was nine. I decided somebody had to be next.
 4 Wick asks you to hold the ladder. At the forty-first lamp the match goes out. You both stand there in the dark, and nothing happens at all. "Oh," she whispers. "It is only night."
-8 Wick brings you to the hill with no lantern. You lie back in the grass until the sky fills up. "Somebody lights those too," she says, and does not reach for a match once.
+8 Wick brings you to the hill with no lantern. You lie back in the grass until the sky fills up. "Somebody lights those too," he says, and does not reach for a match once.
 ? storm_lantern ~ One lantern that rain cannot kill. For the last post, by the cliff. ~ It has not flickered once. I walked the last six tonight. Walked!
 tukang|Old Cog|Inventor of things that nearly work|2,20|engine,clockwork_buffalo,kampung_coffee|material,artisan|flower|8 v:pond,15 v:plaza,21 home|skin:d8a478 hair:e8e8f0 hs:wild face:long eyes:round nose:long mouth:grin brow:bushy glasses:1 beard:e8e8f0 bs:goatee age:1 shirt:6a5a4a apron:8a6a4a trim:c8a040 out:coat ex:soot+bigears+wrinkles ph:goggles
 > It is a self-stirring kettle. Stand back. Further.|I have burned down four sheds. The fifth is stone. I learn!|A machine is a question with screws in it.

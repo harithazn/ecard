@@ -77,3 +77,13 @@ function piecePx(k, o) { const D = PIECE[k], w = o.w || D[0], p = new Px(w * 16 
 // One thin soft line. Where a piece already ends in its own dark line it gets no second one.
 function edge1(p) { const s = p.d.slice(), W = p.w, H = p.h, f = hx(FO); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (s[y * W + x] === -1) for (const [a, b] of [[0, 1], [1, 0], [-1, 0], [0, -1]]) { const X = x + a, Y = y + b, c = X >= 0 && Y >= 0 && X < W && Y < H ? s[Y * W + X] : -1; if (c !== -1 && c !== f) { p.d[y * W + x] = tone(c, -2.3); break; } } return p; }
 const pieceOf = it => it && it.cat === 'furniture' && it.art[0].slice(0, 2) === 'f_' && PIECE[it.art[0].slice(2)] ? it.art[0].slice(2) : null, footOf = it => { const k = pieceOf(it); return k && k !== 'rug' ? PIECE[k][0] : it && it.wide || 1; };
+// the way down to the basement: an open hatch in the floor, and the ladder at the bottom of it
+PIECE.hatch = [2, 1, 20, (p, L, R, B) => {
+  const w = R - L + 1, y = B - 15; p.rect(L, y, w, 16, FO).rect(L + 1, y + 1, w - 2, 14, '9a6236').rect(L + 1, y + 1, w - 2, 1, 'c88a50').rect(L + 1, y + 14, w - 2, 1, '6a3e22').rect(L + 3, y + 3, w - 6, 10, '1a1018').rect(L + 3, y + 3, w - 6, 2, '3a2630');
+  for (let i = 0; i < 3; i++) p.rect(L + 9, y + 4 + i * 3, 14, 1, ['e0a860', 'b87a42', '7a4c2c'][i]); p.rect(L + 8, y + 3, 2, 10, 'c88a50').rect(L + 22, y + 3, 2, 10, 'a86c3a').rect(L + 8, y + 10, 2, 3, '7a4c2c').rect(L + 22, y + 10, 2, 3, '6a3e22');
+  p.rect(L + 8, y - 3, 2, 6, 'e0a860').rect(L + 22, y - 3, 2, 6, 'c88a50').rect(L + 9, y - 1, 14, 1, 'e0a860'); for (const x of [L + 2, R - 3]) p.rect(x, y + 1, 2, 2, 'd8b04a').rect(x, y + 13, 2, 2, '8a6a2a');
+}];
+PIECE.ladder = [1, 1, 46, (p, L, R, B) => {
+  p.rect(L, B - 45, R - L + 1, 10, '140c14').rect(L + 1, B - 44, R - L - 1, 7, 'f0c878').rect(L + 1, B - 44, R - L - 1, 2, 'fff0c0'); for (let y = B - 42; y < B - 1; y += 5) p.rect(L + 3, y, R - L - 5, 3, FO).rect(L + 3, y, R - L - 5, 2, 'd8964e').rect(L + 3, y, R - L - 5, 1, 'f0b870');
+  for (const x of [L + 1, R - 4]) p.rect(x, B - 45, 4, 46, FO).rect(x + 1, B - 45, 2, 45, 'a86c3a').rect(x + 1, B - 45, 1, 45, 'd8964e');
+}];

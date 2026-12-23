@@ -11,7 +11,7 @@ Written by `node tools/audio-check.js`. "Measured" means the signal passed the a
 | Element | Role | Audio | Status | Validation | Note |
 |---|---|---|---|---|---|
 | level | called from 08-state.js, 09-game.js, 09b-powers.js, 13-screens.js | level | in game | measured |  |
-| no | called from 08-state.js, 09-game.js, 09c-rooms.js, 09d-decor.js, 09e-moving.js, 09h-roads.js, 13-screens.js, 14-shops.js, 14c-town-screens.js, 14h-by-hand.js, 14i-devroom.js, 14j-mysteries.js, 15-input-title.js | no | in game | measured |  |
+| no | called from 08-state.js, 09-game.js, 09c-rooms.js, 09d-decor.js, 09e-moving.js, 09h-roads.js, 09l-places.js, 13-screens.js, 14-shops.js, 14c-town-screens.js, 14h-by-hand.js, 14i-devroom.js, 14j-mysteries.js, 15-input-title.js | no | in game | measured |  |
 | coin | called from 08-state.js | coin | in game | measured |  |
 | quest | called from 08b-tales.js, 09-game.js, 14-shops.js, 14c-town-screens.js, 14d-favour-screens.js | quest | in game | measured |  |
 | ui | called from 08b-tales.js, 09c-rooms.js, 09d-decor.js, 12-ui-core.js, 13-screens.js, 13d-worldmap.js, 14-shops.js, 14g-night.js, 14i-devroom.js, 14k-walking.js, 14l-questions.js, 15-input-title.js | ui | in game | measured |  |
@@ -38,7 +38,7 @@ Written by `node tools/audio-check.js`. "Measured" means the signal passed the a
 | place | called from 09-game.js, 09b-powers.js, 09d-decor.js, 09e-moving.js, 13-screens.js, 14c-town-screens.js | place | in game | measured |  |
 | pet | called from 09-game.js | pet | in game | measured |  |
 | pop | called from 09-game.js, 13-screens.js, 14-shops.js, 14e-road-screens.js, 14h-by-hand.js, 14i-devroom.js | pop | in game | measured |  |
-| door | called from 09-game.js, 14-shops.js | door | in game | measured |  |
+| door | called from 09-game.js, 09l-places.js, 14-shops.js | door | in game | measured |  |
 | chest | called from 09-game.js, 13-screens.js, 14-shops.js, 14i-devroom.js | chest | in game | measured |  |
 | bell | called from 09-game.js | bell | in game | measured |  |
 | cast | called from 09-game.js, 09b-powers.js | cast | in game | measured |  |
@@ -61,6 +61,7 @@ Written by `node tools/audio-check.js`. "Measured" means the signal passed the a
 | wild_hornbill | called from 09b-powers.js | wild_hornbill | in game | measured |  |
 | buy | called from 09d-decor.js, 14-shops.js | buy | in game | measured |  |
 | sail | called from 09k-voyage.js | sail | in game | measured |  |
+| door_heavy | called from 09l-places.js, 14-shops.js, 14l-questions.js | door_heavy | in game | measured |  |
 | bounce | called from 10b-life.js | bounce | in game | measured |  |
 | plip | called from 10b-life.js | plip | in game | measured |  |
 | flap | called from 10b-life.js | flap | in game | measured |  |
@@ -71,7 +72,6 @@ Written by `node tools/audio-check.js`. "Measured" means the signal passed the a
 | cook | called from 13-screens.js | cook | in game | measured |  |
 | knock | called from 13-screens.js, 14g-scenes.js, 14j-mysteries.js | knock | in game | measured |  |
 | eat | called from 14-shops.js, 14b-oil-screens.js | eat | in game | measured |  |
-| door_heavy | called from 14-shops.js, 14l-questions.js | door_heavy | in game | measured |  |
 | ladder | called from 14-shops.js | ladder | in game | measured |  |
 | hit | called from 14-shops.js | hit | in game | measured |  |
 | m_grind | called from 14-shops.js | m_grind | in game | measured |  |
