@@ -144,3 +144,7 @@ A separate art worker draws portraits, sprite sheets and animation data from a b
 - **What bodies do:** `10d-acting.js` (small habits, work at the work place, chairs, lanterns at Lantern Drift, wedding clothes) and `14n-acting-hooks.js` (a gesture when they talk, joy or upset after a gift). `suggest.when` in the JSON decides when an animation is used. `ONLYAT` keeps beach actions on the beach. With reduced motion they stand still.
 - **Not used yet:** `embrace`, and the `favour`, `story`, `date` and `rig` animations. Story pictures use the new standing and walking drawings only.
 - **Formats:** portraits 80 x 80 (columns rest, talk, blink), sprites 24 x 40 with the anchor at (12, 37), wide actions 48 x 48 at (24, 45), and 32 x 48 at (16, 45) for `bongsu` and `panjang` only. A `tall` sheet is read like the others, but walking still draws at (12, 37), so check those two when they arrive.
+
+## Art brief for pre-rendered pictures
+
+`docs/art-brief/` holds the master prompt for a separate artist (Codex) and the list of 6,511 PNG files to make. It is a brief only. No renderer change has been made, and the code-drawn art stays as the fallback. Work comes back as `banana-creek-art/`: a trial batch first, then batches 1 to 9 after the owner approves it. The player (batch 10) needs a separate yes. Townspeople are a separate job.
