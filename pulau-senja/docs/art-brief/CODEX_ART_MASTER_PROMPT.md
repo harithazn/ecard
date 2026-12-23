@@ -14,7 +14,7 @@ This brief is complete. You can work from it alone. When something is not covere
 
 | File | Use |
 |---|---|
-| `assets-needed.csv` | The exact list of every PNG: file name, size, frame size, anchor, timing, footprint, what the game draws now. 6,511 rows. If it is there, it is the final word on names and sizes |
+| `assets-needed.csv` | The exact list of every PNG: file name, size, frame size, anchor, timing, footprint, what the game draws now. 6,511 rows. The `trial` column marks the 245 files of the trial batch. **When this document and the CSV disagree, the CSV wins** |
 | `reference/scene_*.png` | Twelve pictures of the real game, for mood and scale |
 | `reference/*.png` (the others) | Every current drawing with its ID beside it, enlarged 2 or 3 times. Use them to see what a thing **is**, not as the quality to copy |
 | `reference/approved_people.png` | Eight townspeople whose art is already approved. Your work must look as if the same hand made it |
@@ -49,6 +49,7 @@ These facts were read from the running game. Build to them.
 | Subject | Fact |
 |---|---|
 | Canvas | 2D canvas, whole-number zoom from 1x to 12x, smoothing always off |
+| Screen | About 480 x 270 game pixels on a PC. About 507 x 234 on a phone held sideways, where a person is only some 6 mm tall. Judge everything at that size too |
 | Tile | 16 x 16 pixels. One art pixel is one game pixel everywhere in the world |
 | People | 24 x 40 pixels, about 33 rows tall. This is the ruler for every door, chair and counter |
 | Depth | Things are sorted by where they touch the ground. Lower on the screen means in front |
@@ -145,7 +146,7 @@ An honest review of the current pictures. Fix these. Do not repeat them.
 - Inside lines use a darker cousin of the colour beside them. No pure black.
 
 ### Colour
-Build one master palette before anything else and save it as `data/palette.json`, `.png` and `.gpl`. Use **no more than 128 colours** for the whole world, in named ramps of 4 to 6 steps. Interface and skies may add up to 24 more. These colours are already in the game and in the approved people. Keep them recognisable.
+Build one master palette before anything else and save it as `data/palette.json`, `.png` and `.gpl`. Aim for **128 colours** for the whole world, in named ramps of 4 to 6 steps. Interface and skies may add up to 24 more. If caves, deep jungle, metal or the city really need their own ramps, you may go up to 192. Add whole ramps, not single colours, and write down why. Plan the ramps for **every** region before you draw the trial, not only for the farm. The owner approves the palette with the trial. After that it is locked: a new ramp needs a written reason in the next report, and approved art is never recoloured. These colours are already in the game and in the approved people. Keep them recognisable.
 
 | Thing | Anchor colours |
 |---|---|
@@ -236,7 +237,11 @@ Cell 47, the last one, stays empty. For ground edges the tile holds the upper ma
 - Write `atlas/<name>.png` and `atlas/<name>.json`.
 
 ### Size budget
-All atlases together should stay under **6 MB** as PNG. Indexed colour gets you most of the way. Report the size of every family after each batch. Quality first: when a family is too big, say so and suggest a cut. Do not quietly simplify the art.
+The target is **6 MB** for all atlases together, as PNG. It is a target, not a promise. The upper limit is 10 MB.
+
+For scale: the full list is about 20 million pixels, most of them clear. At the compression that today's art gets, that is roughly 3 MB. Richer drawings will need more.
+
+In the trial report, measure the real bytes per pixel of each family, multiply by the pixels in the CSV, and give a projected total. Update it after each batch. Use indexed PNG. If the projection passes 6 MB, say which families cause it and suggest a cut. Do not quietly simplify the art.
 
 ---
 
@@ -421,7 +426,7 @@ Counts are files. "New" means a state that the game does not have today. New sta
 ### 8.3 Buildings (batch 3)
 
 - The door, the footprint and the canvas width are fixed. The height is free up to the canvas. Pixels outside the footprint, left and right, are roof edges and clutter only.
-- **States:** `whole`, `ruin` (broken by the tornado), `work` (half mended with bamboo scaffolding), `lit` (only the window light). All three show **the same building**: same door, same wall colour, same window positions where they survive.
+- **States:** `whole`, `ruin` (broken by the tornado), `work` (half mended with bamboo scaffolding), `lit` (only the window light). Only 36 buildings can be broken, so only those have `ruin` and `work`. Follow the states in the list. All states show **the same building**: same door, same wall colour, same window positions where they survive.
 - `ruin` has the owner's camp beside it: a ridge tent for a family, a board shack with a counter for a shop. It is sad but not hopeless. There is always a lamp or a kettle.
 - Your own house grows from a thatched hut to a two-tier home with a blue roof. Something stays from level to level: the woodpile, the same crooked flower box.
 - The **lighthouse** changes with the number of restored wings: 0, 2, 4, 6 and 8. From stained and boarded up to white, red and shining.
@@ -526,23 +531,35 @@ Write `tools/check` and run it on every batch. It must stop with an error for:
 - a missing or unexpected file, a wrong name, a wrong canvas or frame size
 - alpha other than 0 or 255, coloured clear pixels, a colour outside the palette
 - art touching the canvas edge where it should not, or any ground family with a seam
-- an anchor in an empty place, or a foot line that moves between frames
+- an anchor that breaks the rule of its family (see below), or a foot line that moves between frames
 - two files with the same pixels, or the same pixels after swapping colours, inside one family. Allowed exceptions are listed in the file with a reason
 - repeated frames in an animation that should move
 - mixed pixel size: every pixel doubled in both directions
 - metadata without a file, a file without metadata, an ID that is not in the lists
 - an atlas that does not rebuild every original picture exactly
 
+**The anchor rule depends on the family.** An anchor on a clear pixel is normal and is not an error by itself.
+
+| Family | Check |
+|---|---|
+| crop, trees, rocks, wild, big, machines, props, fences | Drawn pixels within 4 rows above or below the anchor row, and within 6 columns of the anchor. Table legs, stilts and tripods may leave the exact pixel clear |
+| building, farm building, city, oil, furniture | The anchor is the lower left corner of the footprint, so it is often clear. Check that the lowest drawn pixel is within 3 rows of the anchor row, and that the drawing covers the footprint. Things that hang on a wall or lie flat are free of this |
+| animal, monster, boss, ambient | The anchor is between the feet. Check that the lowest drawn pixel of standing frames is within 2 rows of the anchor row. Frames that jump or fly are listed as exceptions |
+| `lit`, `move`, `sails` and other overlay states | Same anchor and canvas as their base picture. Nothing else |
+| ground, soil, paths, edges, icons, interface | No anchor check |
+
+
 ### Checks by eye
 Tools cannot see ugly. Open the pictures and look. For every batch:
 1. **Contact sheet** of the family at 1x, 2x and 4x, on grass, sand, stone, a wooden floor and dark cave.
 2. **Black shapes only.** Can you tell them apart?
 3. **Grey only.** Does each one still read, and stand out from the ground?
-4. **In the scene.** Build a mock screen of 480 x 270 game pixels with old and new families together, a person for scale, by day and with a night tint.
+4. **In the scene.** Build mock screens of 480 x 270 (PC) and 507 x 234 (phone) game pixels with old and new families together, a person for scale, by day and with a night tint. Look at the phone one at real phone size, about 15 cm wide. What cannot be read there must be simplified.
 5. **Beside the approved people and the approved trial.** Same hand?
 6. **Animations playing** at real speed, forwards and mirrored, with the anchor marked.
 7. **States on top of each other:** whole, ruin and work. All crop stages. All levels.
 8. **Names covered.** Guess ten at random. If you miss two, redraw the group.
+9. **Neighbours.** Put the 40 most alike things of the family in one picture and hunt for the same outline, the same leaf stamp, the same face. The tool only finds exact copies. Your eye has to find the rest, and the report lists the closest pairs and what you changed.
 
 Write what you found and what you redrew in `docs/reports/batch_NN.md`. A report with nothing redrawn means that nobody looked.
 
@@ -575,7 +592,7 @@ Start it with every file from the list as `pending`. Print the totals for each f
 
 ## 11. The trial batch
 
-Make these, finish them completely, deliver, then stop. They are chosen to show one full corner of the farm and one example of every hard problem.
+These are the 245 files marked `yes` in the `trial` column of the CSV. Make them, finish them completely, deliver, then stop. They are chosen to show one full corner of the farm and one example of every hard problem.
 
 | Family | Make |
 |---|---|
@@ -585,16 +602,16 @@ Make these, finish them completely, deliver, then stop. They are chosen to show 
 | Crops, all 5 stages | `tomato`, `pumpkin`, `rice`, `pineapple`, `long_bean`, `singing_bellflower` |
 | Trees | `palm` v0 and v1, `fruit` v0 in four seasons with its stump, `mango` and `durian` with all states |
 | Wild | weed, twig and bush, two of each. Farm rock shapes, copper and gold seams, one Great Stump, one Mossy Boulder |
-| Buildings | `home_1`, `store`, `smith` as whole, ruin, work and lit. `lighthouse` at 0 and 8 wings |
+| Buildings | `home_1` (your farmhouse) and `store`, whole and lit. They are never broken. `home1` (the long house in the village) and `smith`, whole, ruin, work and lit. `lighthouse` at 0 and 8 wings |
 | City | `y040` and `y059`, whole and lit |
 | Props and machines | market stall, lamp post with lit, bench, fence in bamboo, `preserves_crock`, `clay_furnace`, `loom`, `simple_sprinkler`, all states |
-| Furniture | `table`, `bigbed`, `hearth` with colour maps shown in Kampung, Coconut, Midnight and Royal. One wallpaper and one floor |
+| Furniture | `table`, `bigbed`, `hearth` with colour maps shown in Kampung, Coconut, Midnight and Royal. Wallpaper `wall_paper` and floor `floor_plank` |
 | Creatures | `chicken`, `cow`, `blackcat` with every animation. `caves_00_slime`, `caves_25_slime`, `volcano_30_golem`. The boss `caves_boss_25` |
 | Items, both sizes | `tomato`, `mango`, `durian`, `rice`, `long_bean`, `tomato_seeds`, `mango_sapling`, `mango_jam`, `papaya_jam`, `strawberry_jam`, `mango_cordial`, `pickled_cucumber`, `rose_garland`, `jasmine_garland`, `tilapia`, `red_snapper`, `diamond`, `ruby`, `copper_ore`, `gold_bar`, `hoe_0`, `hoe_3`, `hoe_7`, `hoe_10`, `temple_kris`, `straw_farmer_hat`, `soil_and_patience`, `a_year_of_rice`, `nasi_lemak` |
 | Interface and effects | panel, button with its states, slot and slot_on, coin, health, sun, rain. Dust, small splash, sparkle |
 | Scene | `day` sky, one cloud, village backdrop by day |
 
-**With it, deliver:** palette, style page, colour maps, metadata, atlases, all tools, the gallery, the register, one report, and **three mock scenes**: the farm by day, the same farm at night, and the village square with a ruined and a mended house. If something in this brief turned out to be wrong or impossible, say so now.
+**With it, deliver:** palette, style page, colour maps, metadata, atlases, all tools, the gallery, the register, one report, and **three mock scenes**: the farm by day, the same farm at night, and the village square with `home1` in ruins, `smith` under scaffolding and `store` whole. Show each at PC size and at phone size. If something in this brief turned out to be wrong or impossible, say so now.
 
 The trial passes when the three mock scenes look like one finished game, and when the owner would rather play that game than the one they have.
 
@@ -616,6 +633,7 @@ The trial passes when the three mock scenes look like one finished game, and whe
 | 10 | The player. Plan only, until the owner says yes | |
 
 - Start each batch by reading the owner's notes. Fix the rejected ones first.
+- Items are more than half of all files. Draw them in groups that belong together: all jams, all pickles, all reef fish, all hoes. Settle the shared style of the group first (jar size, label place, light), then give every member its own outline or its own clear feature. Compare the whole group before you move on.
 - Split big batches into groups of 40 to 80 things. Finish a group completely before you open the next.
 - After each batch send one zip that holds the full folder so far, the updated register, the report and the gallery. Nobody should have to merge anything.
 - Do not wait for approval between batches 1 to 9, unless the owner rejects something that changes the style.
