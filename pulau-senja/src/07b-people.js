@@ -545,7 +545,7 @@ lampu|Wick|Lamplighter afraid of the dark|1,8|storm_lantern,firefly,honey|gem,di
 > I light forty-one lamps a night. I run between the last six.|Look, you can see the ferry lamps from here. They look like slow stars.|I am not scared of the dark. I am scared of what it is hiding politely.
 + My little brother was the brave one. He used to hold the ladder.|You have a good lantern voice. Warm. It carries.
 * When the lighthouse went out I was nine. I decided somebody had to be next.
-4 Wick asks you to hold the ladder. At the forty-first lamp the match goes out. You both stand there in the dark, and nothing happens at all. "Oh," she whispers. "It is only night."
+4 Wick asks you to hold the ladder. At the forty-first lamp the match goes out. You both stand there in the dark, and nothing happens at all. "Oh," he whispers. "It is only night."
 8 Wick brings you to the hill with no lantern. You lie back in the grass until the sky fills up. "Somebody lights those too," he says, and does not reach for a match once.
 ? storm_lantern ~ One lantern that rain cannot kill. For the last post, by the cliff. ~ It has not flickered once. I walked the last six tonight. Walked!
 tukang|Old Cog|Inventor of things that nearly work|2,20|engine,clockwork_buffalo,kampung_coffee|material,artisan|flower|8 v:pond,15 v:plaza,21 home|skin:d8a478 hair:e8e8f0 hs:wild face:long eyes:round nose:long mouth:grin brow:bushy glasses:1 beard:e8e8f0 bs:goatee age:1 shirt:6a5a4a apron:8a6a4a trim:c8a040 out:coat ex:soot+bigears+wrinkles ph:goggles

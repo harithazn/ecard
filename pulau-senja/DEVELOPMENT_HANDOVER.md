@@ -133,3 +133,9 @@ Nothing on the original plan is open. **Next:** what the owner and family report
 - What is ready to pick gets a black line (`inkOut`): the fruit, or the whole plant for leaf crops. Unripe plants keep the soft coloured line. Fruit trees do the same.
 - `src/05k-dish-art.js`: `DISHART`, one drawing per dish, made from its ingredients.
 - `icon(id)` gives the bag picture; `icon(id, 1)` gives a small one drawn for the world. A new crop or dish needs its own line in these files, or `plant-check` fails. Mod crops borrow the look of the crop they name.
+
+## NPC art made outside the game (waiting)
+
+A brief for a separate art worker covers portraits, sprite sheets and animation data for all 100 townspeople. The worker makes images and JSON only, in its own folder.
+Nothing in the renderer has changed. When the files come back: check them, show them next to the code-drawn people, and let the owner choose. Keep the code-drawn people as the fallback.
+Formats in the brief: portraits 80 x 80 (columns rest, talk, blink), sprites 24 x 40 with the anchor at (12, 37), wide actions 48 x 48 at (24, 45), and 32 x 48 at (16, 45) for `bongsu` and `panjang` only.
