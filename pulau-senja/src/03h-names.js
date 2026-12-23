@@ -42,7 +42,7 @@ coconut_water|Straight from the shell, a little sweet and a little salty.
 dragon_smoothie|Dragon fruit in a glass, brighter than any paint.
 sugarcane_juice|Pressed cane over ice, with a squeeze of calamansi.
 hot_chocolate|Island cacao, melted slowly. For high places and bad days.
-nasi_lemak|Coconut rice with egg, peanuts and small crisp fish, wrapped in a leaf.
+nasi_lemak|Coconut rice with small crisp fish, peanuts and an egg, wrapped in a leaf.
 nasi_goreng|Fried rice, dark and smoky, with an egg on top.
 nasi_kerabu|Rice turned blue by flowers, with fish and torch ginger.
 nasi_ulam|Rice tossed with a garden of finely cut herbs.
@@ -180,3 +180,134 @@ TASTE.trim().split('\n').forEach(l => { const k = l.indexOf('|'); ITEMS[l.slice(
 const MEANS = { Kangkung: 'Kangkung is water spinach.', 'Bok Choy': 'Bok choy is a crunchy Chinese cabbage.', Daikon: 'Daikon is a big white radish.', Jicama: 'Jicama is a crisp, sweet root.', Moringa: 'Moringa is a tree with leaves that you can eat.', Pandan: 'Pandan is a green leaf that smells of vanilla.', Cempedak: 'Cempedak is a smaller, sweeter jackfruit.', Calamansi: 'Calamansi is a tiny sour lime.', Langsat: 'Langsat is a small fruit, like a sweet grape in a skin.', Nipah: 'Nipah is a palm that grows in salt water.', Pegaga: 'Pegaga is pennywort, a round healing leaf.', Damar: 'Damar is a clear tree gum.', Batik: 'Batik is cloth patterned with hot wax and dye.', Songket: 'Songket is cloth woven with gold thread.', Songkok: 'A songkok is a black velvet cap.', Keris: 'A keris is a dagger with a wavy blade.', Kris: 'A kris is a dagger with a wavy blade.', Kerambit: 'A kerambit is a small knife, curved like a claw.', Parang: 'A parang is a long jungle knife.', Naga: 'A naga is a great sea dragon.', Toyol: 'A toyol is a small, thieving spirit.', Dewa: 'Dewa means god.', Kendi: 'A kendi is an old water jug with a spout.', Kaya: 'Kaya is coconut egg jam.', Kampung: 'Kampung means village.', Wayang: 'Wayang is a shadow puppet show.', Silat: 'Silat is an old island way of fighting.', Jamu: 'Jamu is a drink of roots and herbs.', Rattan: 'Rattan is a climbing palm, used like rope.', Koi: 'A koi is a coloured pond carp.', Arowana: 'An arowana is a long fish with scales like coins.' };
 const meansOf = n => Object.keys(MEANS).filter(w => new RegExp(`\\b${w}\\b`).test(n)).map(w => MEANS[w]).join(' ');
 for (const i of Object.values(ITEMS)) if (!TASTE.includes('\n' + i.id + '|')) { const m = meansOf(i.n); if (m && !/^(Water spinach|A spouted|A shadow puppet)/.test(i.d)) i.d = `${m} ${i.d}`; }
+// what a real cook uses. It is only a note beside the dish: the game's own recipe is shorter, and is listed where you cook
+const ONEARTH = `
+steamed_rice|rice and water
+fried_egg|an egg and a little oil
+grilled_fish|a whole fish, salt, oil and lime
+garden_salad|lettuce, tomato, cucumber and a dressing
+fruit_rojak|pineapple, cucumber, jicama, shrimp paste, tamarind, chili and crushed peanuts
+coconut_rice|rice, coconut milk, pandan leaf and salt
+kangkung_belacan|water spinach, shrimp paste, chili, garlic and shallots
+ulam_platter|raw herbs and vegetables, with a chili and shrimp paste dip
+roasted_corn|corn, butter and salt
+banana_fritters|banana, flour, rice flour and oil
+sweet_potato_balls|sweet potato, tapioca flour, sugar and oil
+cassava_cake|cassava, coconut milk, egg and sugar
+tomato_omelette|eggs, tomato, onion and salt
+garlic_greens|leafy greens, garlic, oil and salt
+okra_sambal|okra, chili, shallots, garlic and shrimp paste
+eggplant_sambal|eggplant, chili, shallots, garlic and shrimp paste
+pickle_relish|cucumber, carrot, vinegar, sugar and salt
+papaya_salad|green papaya, lime, chili, fish sauce, palm sugar, tomato and peanuts
+pumpkin_porridge|pumpkin, coconut milk, sugar and a pinch of salt
+mung_bean_porridge|mung beans, coconut milk, palm sugar and pandan leaf
+taro_pudding|taro, coconut milk, sugar and starch
+ondeh_ondeh|glutinous rice flour, pandan, palm sugar and grated coconut
+pandan_cake|eggs, flour, sugar, coconut milk and pandan juice
+kaya_toast|bread, butter and a jam of coconut milk, egg and sugar
+teh_tarik|black tea and condensed milk
+kampung_coffee|dark roasted coffee and sugar
+iced_coffee|coffee, milk, sugar and ice
+bandung_rose|rose syrup, evaporated or condensed milk and ice
+roselle_tea|dried roselle, water and sugar
+blue_pea_tea|butterfly pea flowers, hot water, lime and honey
+ginger_tea|fresh ginger, hot water and sugar
+lemongrass_cooler|lemongrass, water, sugar and lime
+mint_lime_soda|mint, lime, sugar and soda water
+avocado_shake|avocado, condensed milk, ice and chocolate syrup
+mango_lassi|mango, yoghurt, sugar and sometimes cardamom
+coconut_water|nothing but a young coconut
+dragon_smoothie|dragon fruit, banana, and milk or yoghurt
+sugarcane_juice|pressed sugarcane, often with lime
+hot_chocolate|cocoa or chocolate, milk and sugar
+nasi_lemak|rice cooked in coconut milk and pandan, with sambal, fried anchovies, peanuts, egg and cucumber
+nasi_goreng|cooked rice, sweet soy sauce, garlic, shallots, chili and a fried egg
+nasi_kerabu|rice, butterfly pea flowers, raw herbs, toasted coconut, fish and a fish sauce called budu
+nasi_ulam|rice, many finely cut herbs, toasted coconut and dried fish
+yellow_rice|rice, coconut milk, turmeric and lemongrass
+black_rice_pudding|black glutinous rice, palm sugar, pandan and coconut milk
+lontong|pressed rice cakes, coconut milk, long beans, cabbage, tofu and tempeh
+ketupat|rice and a woven pouch of young palm leaves
+claypot_rice|rice, chicken, Chinese sausage, mushrooms and soy sauce
+mushroom_risotto|short-grain rice, mushrooms, stock, onion, butter and parmesan
+laksa|rice noodles, coconut milk, a spice paste with dried shrimp, prawns and tofu puffs
+asam_laksa|rice noodles, mackerel, tamarind, chili, mint, pineapple and torch ginger
+curry_noodles|yellow noodles, curry paste, coconut milk, tofu puffs and prawns or chicken
+fried_noodles|wheat noodles, soy sauce, garlic, cabbage and egg
+char_kway_teow|flat rice noodles, soy sauce, prawns, cockles, bean sprouts, chives and egg
+pad_thai|rice noodles, tamarind, fish sauce, palm sugar, prawns or tofu, egg and peanuts
+pho|rice noodles, beef or chicken broth, star anise, cinnamon, charred ginger and herbs
+mee_rebus|yellow noodles, a sweet potato gravy, boiled egg, bean sprouts and lime
+satay|marinated chicken or beef, turmeric, lemongrass and a peanut sauce
+tofu_satay|tofu, soy sauce, turmeric and a peanut sauce
+gado_gado|boiled vegetables, tofu, tempeh, egg and a peanut sauce
+pecel_greens|water spinach, long beans, bean sprouts, and a sauce of peanuts and kaffir lime leaf
+tempeh_crisps|tempeh, rice flour, coriander seed, garlic and oil
+tofu_puffs|tofu and a lot of hot oil
+popiah|a wheat flour wrapper, jicama, carrot, egg and a sweet sauce
+spring_rolls|a thin wheat wrapper, cabbage, carrot, mushrooms and often pork
+curry_puffs|wheat pastry, potato, curry powder, onion and often chicken
+murtabak|wheat dough, egg, onion and spiced minced meat
+roti_canai|wheat flour, water, salt and plenty of ghee or oil
+rendang_jackfruit|young jackfruit, coconut milk, chili, galangal, lemongrass and toasted coconut
+tempoyak_curry|fermented durian, river catfish, turmeric and chili
+green_curry|green chili paste, coconut milk, chicken, Thai eggplant and basil
+fish_head_curry|a fish head, curry spices, tamarind, okra, eggplant and tomato
+tom_yum|prawns, lemongrass, galangal, kaffir lime leaf, chili, mushrooms and lime
+tom_kha|coconut milk, chicken, galangal, lemongrass, mushrooms and lime
+bitter_gourd_soup|bitter gourd, minced pork or egg, garlic and stock
+lotus_root_soup|lotus root, pork ribs, peanuts and red dates
+bamboo_shoot_curry|bamboo shoots, coconut milk, turmeric and chili
+seaweed_soup|dried seaweed, stock, tofu or egg and sesame oil
+fish_ball_soup|fish paste, starch, clear stock and spring onion
+crab_bisque|crab, stock, cream, butter, onion and tomato
+chili_crab|mud crab, chili, tomato sauce, garlic, egg and vinegar
+black_pepper_crab|crab, crushed black pepper, butter, garlic and soy sauce
+butter_prawns|prawns, butter, egg yolk, curry leaves and chili
+sambal_prawns|prawns, chili, shallots, garlic, tamarind and shrimp paste
+grilled_squid|squid, salt, oil, chili and lime
+banana_leaf_fish|fish, a chili and turmeric paste, and a banana leaf
+steamed_pomfret|pomfret, ginger, spring onion and soy sauce
+sweet_sour_fish|fried fish, vinegar, sugar, tomato sauce, pineapple and peppers
+salted_fish_crisps|dried salted fish and hot oil
+oyster_omelette|small oysters, egg, sweet potato or tapioca starch and chili sauce
+seafood_platter|lobster, crab, prawns, squid and lemon
+sushi_boat|vinegared rice, raw fish, seaweed, wasabi and soy sauce
+poke_bowl|raw tuna, soy sauce, sesame oil, onion and seaweed over rice
+fish_amok|freshwater fish, coconut milk, egg, and a paste of lemongrass and turmeric
+cendol|rice flour jelly coloured with pandan, coconut milk, palm sugar and shaved ice
+ais_kacang|shaved ice, red beans, sweet corn, grass jelly, syrup and evaporated milk
+mango_sticky_rice|glutinous rice, coconut milk, sugar and ripe mango
+bubur_cha_cha|coconut milk, sweet potato, taro, sago and pandan
+durian_crepe|durian, whipped cream and thin pancakes of flour, egg and milk
+pineapple_tarts|flour, butter, egg yolk, pineapple, sugar and cinnamon
+coconut_candy|grated coconut, sugar and condensed milk
+peanut_brittle|peanuts, sugar, butter and syrup
+layer_cake|many egg yolks, butter, sugar, flour and warm spices
+purple_yam_cake|purple yam, flour, egg, sugar and coconut milk
+durian_cheesecake|cream cheese, durian, egg, sugar and a biscuit base
+passion_pavlova|egg whites, sugar, cream and passion fruit
+fruit_sago|sago pearls, coconut milk, mango and melon
+lychee_jelly|lychees, sugar, and gelatine or agar
+honey_tea_eggs|eggs, black tea, soy sauce, star anise and cinnamon
+vanilla_custard|milk, egg yolks, sugar and vanilla
+explorers_ration|hard biscuit, nuts and dried fruit
+miners_stew|potato, carrot, onion and whatever meat there is
+farmers_lunchbox|rice, vegetables, and egg or fish
+hunters_jerky|thin strips of lean meat, salt and pepper
+lucky_dumplings|a wheat wrapper, minced pork, cabbage, ginger and spring onion
+cheese_toast|bread, cheese and butter
+roti_with_dhal|flatbread, lentils, turmeric, onion and cumin
+sambal_bread_bowl|a round loaf, chili, shallots, garlic and shrimp paste
+mushroom_cream_soup|mushrooms, butter, onion, flour, stock and cream
+black_vinegar_pork_style_tofu|pork trotters, black vinegar, ginger and sugar. This one uses tofu instead
+potato_butter_mash|potatoes, butter, milk and salt
+blueberry_roti|flatbread dough, blueberries and sugar
+artichoke_fritters|artichokes, flour, egg and oil
+truffle_noodles|egg noodles, butter, parmesan and shaved truffle
+wasabi_sashimi|very fresh raw fish, wasabi and soy sauce
+saffron_rice|rice, saffron, butter and stock
+reaper_hot_wings|chicken wings, hot chili sauce, butter and vinegar
+island_high_tea|tea, small sandwiches, scones, jam and cakes`;
+ONEARTH.trim().split('\n').forEach(l => { const k = l.indexOf('|'); ITEMS[l.slice(0, k)].earth = `On planet Earth, it is normally made with ${l.slice(k + 1)}.`; });
