@@ -49,7 +49,7 @@ These facts were read from the running game. Build to them.
 | Subject | Fact |
 |---|---|
 | Canvas | 2D canvas, whole-number zoom from 1x to 12x, smoothing always off |
-| Screen | About 480 x 270 game pixels on a PC. About 507 x 234 on a phone held sideways, where a person is only some 6 mm tall. Judge everything at that size too |
+| Screen | About 480 x 270 game pixels on a PC. About 507 x 234 on a phone held sideways, where a person is only about 1 cm tall. Judge everything at that size too |
 | Tile | 16 x 16 pixels. One art pixel is one game pixel everywhere in the world |
 | People | 24 x 40 pixels, about 33 rows tall. This is the ruler for every door, chair and counter |
 | Depth | Things are sorted by where they touch the ground. Lower on the screen means in front |
