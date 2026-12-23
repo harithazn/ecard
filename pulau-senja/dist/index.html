@@ -1781,7 +1781,7 @@ Object.assign(ITEMS.simple_sprinkler, { rad: 0 }); ITEMS.good_sprinkler.rad = 1;
 item('Message in a Bottle', 'treasure', 20, ['bottle', '9dc', 'fed'], 'Open it. Somebody walked a long beach to throw this.', { bottle: 1, src: 'Washes up on Sundown Beach' });
 item('Sealed Chest', 'treasure', 300, ['chest', '976', 'cc5'], 'Rusted shut. Mei Lin can crack it open at the forge.', { geode: 1, src: 'Dungeons and deep fishing' });
 item('Mossy Geode', 'treasure', 60, ['rock', '697', 'bfa'], 'Rattles. Mei Lin will open it for 50 coins.', { geode: 0, src: 'Breaking rocks' });
-item('Shell Pendant', 'treasure', 5000, ['necklace', 'fdc', '6cf'], 'Offer it to someone who loves you. Needs 10 hearts.', { src: 'Captain Bala, once somebody reaches 10 hearts' });
+item('Shell Pendant', 'treasure', 5000, ['necklace', 'fdc', '6cf'], 'Offer it to your sweetheart. Needs 9 hearts.', { src: 'Captain Bala, once your sweetheart reaches 9 hearts' });
 item('Sea Pearl Shard', 'treasure', 500, ['pearl', '9ef', 'fff'], 'Four of these become one Sea Pearl for Old Moss.', { shard: 1, src: 'Hidden sparkles, bosses and deep chests' });
 item('Golden Coconut', 'treasure', 10000, ['coconut', 'fc3', 'ffb'], 'Palm trees drop one in a very, very long while.', { src: 'Rarely falls from coconut palms' });
 item('Buffalo Bell', 'treasure', 100, ['bell', 'da4', 'a72'], 'Ring it outdoors to ride your water buffalo.', { ride: 1, noSell: 1, src: 'Raise Benny\'s friendship to 6 hearts' });
@@ -6744,7 +6744,7 @@ const DATES = {
   bandar: ['Merbau Port', 'bandar.trishaw', 'The city is loud and golden. You get lost twice, on purpose the second time, and end up on a rooftop with somebody\'s very friendly cat.'],
   stilt: ['Driftwood Village', 'stilt.floatshop', 'You borrow a canoe and let it drift between the houses. Every window has a different song in it.'],
   highland: ['Dewfall Hills', 'highland.teahouse', 'The mist comes over the tea hills like milk into a cup. The two of you share one blanket and one very small pot of tea.'],
-  padang: ['Padang', 'padang.camp', 'There is nothing on the grass for miles but the two of you and the sky. You lie down in it. The stars are doing their best work tonight.'],
+  padang: ['Windgrass Plains', 'padang.camp', 'There is nothing on the grass for miles but the two of you and the sky. You lie down in it. The stars are doing their best work tonight.'],
 };
 const DATESAY = { // what you say, and which tempers it reaches
   quiet: [['Say nothing, and move a little closer', 'You do not say anything. {n} does not either. It is the best conversation you have had all week.'], ['Ask what they are thinking about', '{n} starts with "nothing" and then talks for an hour. You hear about a lost dog, a bad winter and a plan nobody else knows.']],
@@ -7178,7 +7178,7 @@ Object.assign(STORY.find(q => q[0] === 'Better Metal'), { 1: 'Smelt 5 copper bar
 Object.assign(STORY.find(q => q[0] === 'A Roof for Feathers'), { 1: 'Ask Miles to build a coop. Benny sells hens from the steps of the village hall.' });
 Object.assign(STORY.find(q => q[0] === 'A Dark Lighthouse'), { 1: 'Elder Henry wants to show you the Old Lighthouse at the east end of the beach. The wind did not touch it. It was dark long before that.' });
 putAfter('Meet the Kampung', ['The First Roof', 'Pick a broken house in the village. Give it the materials, then pay Miles\'s crew. They build at night.', 'Rebuild 1 place', () => rebuiltCount() >= 1, { g: 150, i: [['jamu_tonic', 3]] }]);
-putAfter('X Marks the Spot', ['Somewhere to Eat', 'Nobody can sell you a meal until there is a kitchen. Ravi has the recipes, the spoon and no roof.', 'Rebuild Ravi\'s Kitchen', () => built('cafe'), { g: 250, i: [['chili_seeds', 10]] }]);
+putAfter('X Marks the Spot', ['Somewhere to Eat', 'Nobody can sell you a meal until there is a kitchen. Ravi has the recipes, the spoon and no roof.', 'Rebuild Ravi\'s Kitchen', () => built('cafe'), { g: 250, i: [['red_chili_seeds', 10]] }]);
 putAfter('The First Lamp Wing', ['Fire in the Forge', 'Your table at home is slow. With a real forge, Mei Lin can do the same work while you wait.', 'Rebuild Mei Lin\'s Forge', () => built('smith'), { g: 600, i: [['coal', 20]] }]);
 putAfter('Floor Twenty Five', ['Half a Village', 'There are more roofs than tents now. People have started to complain about small things again. It is a good sign.', 'Rebuild 6 places', () => rebuiltCount() >= 6, { g: 1500, p: 1 }]);
 putAfter('Half the Light', ['Everybody Home', 'The last tent comes down when the last door is hung.', `Rebuild all ${SITEN} places`, () => rebuiltCount() >= SITEN, { g: 6000, p: 3 }]);
@@ -9089,7 +9089,7 @@ const ODDWAY = {
   honey: ['Make it', 'Put a Beehive Box outside and leave it alone. The bees do the rest.', ['beehive_box']], jungle_honey: ['Make it', 'A Beehive Box with a flower planted close by.', ['beehive_box']],
   mossy_geode: ['Break rocks', 'About one plain rock in fifty has one inside. Basalt Blocks often do.', ['w:rock', 'w:basalt']], sea_pearl_shard: ['Reach in', 'A shimmer on the ground, dungeon bosses and deep chests.'],
   scrap_map: ['Dig and fish', 'Wriggling ground, chests that come up on a fishing line, and bottles on the beach.', ['message_in_a_bottle']], naga_map: ['Go deep', 'Chests in Mount Ember, and presents from nagas.'], golden_coconut: ['Shake a palm', 'Very rarely, a palm drops one while you chop it.', ['w:tree']],
-  shell_pendant: ['Earn it', 'Captain Bala keeps one for you, once somebody on the island has given you all ten hearts.'], buffalo_bell: ['Earn it', 'Reach six hearts with Benny.'],
+  shell_pendant: ['Earn it', 'Captain Bala keeps one for you, once you and your sweetheart have reached nine hearts. He writes to tell you.'], buffalo_bell: ['Earn it', 'Reach six hearts with Benny.'],
   ...Object.fromEntries(['fuel_drum', 'plastic_pellets', 'asphalt', 'paraffin_wax'].map(k => [k, ['Refine it', 'The stills beside the New Sundown well make it, once the well is running.']])), ...Object.fromEntries(['broken_flipflop', 'soggy_newspaper', 'tin_can', 'plastic_bottle', 'tangled_net'].map(k => [k, ['Fish it up', 'Sometimes the sea gives back what people threw in. Bins have it too.']])),
 };
 const RAWIN = { wood: ['w:stump', 'w:tree', 'w:log'], hardwood: ['w:hardtree', 'w:stump', 'w:log', 'w:ironwood'], stone: ['w:rock', 'w:boulder', 'w:basalt', 'w:goldrock'], coal: ['w:rock', 'w:boulder', 'w:ironwood'], starmetal_ore: ['w:meteor'], gold_ore: ['w:goldrock'], iron_ore: ['w:basalt'] };

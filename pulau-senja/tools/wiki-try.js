@@ -1,0 +1,12 @@
+// Runs the wiki writer inside the game and says what went wrong, without making the page: node tools/wiki-try.js [page-id ...]
+const fs = require('fs'), path = require('path'), { open } = require('./lab'), D = path.join(__dirname, 'wiki');
+(async () => {
+  const g = await open({ seed: 5, ruins: 1 }); g.p.setDefaultTimeout(180000); await g.fresh();
+  const src = fs.readdirSync(D).filter(f => /^\d.*\.js$/.test(f) && (!process.env.TO || f < process.env.TO)).sort().map(f => fs.readFileSync(path.join(D, f), 'utf8')).join('\n');
+  try { console.log(await g.E(`(() => { ${src}\n window.__PG = PG; window.__BY = BY; window.__PICS = PICS; return [PG.length + ' pages', Object.keys(PICS).length + ' pictures', JSON.stringify(PG).length + ' letters']; })()`)); }
+  catch (e) { console.log('STOPPED', String(e.stack || e).slice(0, 900)); await g.close(); return; }
+  const r = await g.p.evaluate(() => { const bad = {}, odd = [], use = (k, w) => { (bad[k] = bad[k] || []).push(w); }; for (const p of window.__PG) { const s = JSON.stringify(p); for (const m of s.matchAll(/\[\[([a-z0-9-]+)(?:\||\]\])/g)) if (!window.__BY[m[1]]) use(m[1], p.i); for (const m of s.matchAll(/\{\{([^}]+)\}\}/g)) if (!window.__PICS[m[1]]) use('picture ' + m[1], p.i); const w = /undefined|NaN|\[object|\bnull,\s*"|—|–/.exec(s.replace(/null/g, 'nul')); if (w) odd.push(p.i + ': ' + s.slice(Math.max(0, w.index - 60), w.index + 60)); const walk = b => { if (typeof b === 'string') return; if (b[0] === 'c' || b[0] === 'go') b[1].forEach(q => window.__BY[q[0]] || use(q[0], p.i)); if (b[0] === 'pics') b[1].forEach(q => { window.__PICS[q[0]] || use('picture ' + q[0], p.i); q[2] && !window.__BY[q[2]] && use(q[2], p.i); }); if (b[0] === 'faces') b[1].forEach(q => window.__BY[q[0]] || use(q[0], p.i)); if (b[0] === 'sp') b[2].forEach(walk); }; p.b.forEach(walk); if (!p.p || !window.__PICS[p.p[0]]) use('main picture', p.i); } return { bad: Object.entries(bad).map(([k, v]) => `${k} (${v.length}) from ${v[0]}`), odd }; });
+  console.log('missing', r.bad.length, r.bad.slice(0, +process.env.N || 60).join('\n')); console.log('odd text', r.odd.length, r.odd.slice(0, 15).join('\n'));
+  for (const id of process.argv.slice(2)) console.log('##', id, String(await g.p.evaluate(i => JSON.stringify(window.__BY[i]), id)).slice(0, +process.env.LEN || 2500));
+  console.log('page errors', g.errs.length, g.errs.slice(0, 5)); await g.close();
+})();

@@ -9,7 +9,7 @@ const DATES = {
   bandar: ['Merbau Port', 'bandar.trishaw', 'The city is loud and golden. You get lost twice, on purpose the second time, and end up on a rooftop with somebody\'s very friendly cat.'],
   stilt: ['Driftwood Village', 'stilt.floatshop', 'You borrow a canoe and let it drift between the houses. Every window has a different song in it.'],
   highland: ['Dewfall Hills', 'highland.teahouse', 'The mist comes over the tea hills like milk into a cup. The two of you share one blanket and one very small pot of tea.'],
-  padang: ['Padang', 'padang.camp', 'There is nothing on the grass for miles but the two of you and the sky. You lie down in it. The stars are doing their best work tonight.'],
+  padang: ['Windgrass Plains', 'padang.camp', 'There is nothing on the grass for miles but the two of you and the sky. You lie down in it. The stars are doing their best work tonight.'],
 };
 const DATESAY = { // what you say, and which tempers it reaches
   quiet: [['Say nothing, and move a little closer', 'You do not say anything. {n} does not either. It is the best conversation you have had all week.'], ['Ask what they are thinking about', '{n} starts with "nothing" and then talks for an hour. You hear about a lost dog, a bad winter and a plan nobody else knows.']],

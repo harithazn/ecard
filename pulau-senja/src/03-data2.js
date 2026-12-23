@@ -344,7 +344,7 @@ Object.assign(ITEMS.simple_sprinkler, { rad: 0 }); ITEMS.good_sprinkler.rad = 1;
 item('Message in a Bottle', 'treasure', 20, ['bottle', '9dc', 'fed'], 'Open it. Somebody walked a long beach to throw this.', { bottle: 1, src: 'Washes up on Sundown Beach' });
 item('Sealed Chest', 'treasure', 300, ['chest', '976', 'cc5'], 'Rusted shut. Mei Lin can crack it open at the forge.', { geode: 1, src: 'Dungeons and deep fishing' });
 item('Mossy Geode', 'treasure', 60, ['rock', '697', 'bfa'], 'Rattles. Mei Lin will open it for 50 coins.', { geode: 0, src: 'Breaking rocks' });
-item('Shell Pendant', 'treasure', 5000, ['necklace', 'fdc', '6cf'], 'Offer it to someone who loves you. Needs 10 hearts.', { src: 'Captain Bala, once somebody reaches 10 hearts' });
+item('Shell Pendant', 'treasure', 5000, ['necklace', 'fdc', '6cf'], 'Offer it to your sweetheart. Needs 9 hearts.', { src: 'Captain Bala, once your sweetheart reaches 9 hearts' });
 item('Sea Pearl Shard', 'treasure', 500, ['pearl', '9ef', 'fff'], 'Four of these become one Sea Pearl for Old Moss.', { shard: 1, src: 'Hidden sparkles, bosses and deep chests' });
 item('Golden Coconut', 'treasure', 10000, ['coconut', 'fc3', 'ffb'], 'Palm trees drop one in a very, very long while.', { src: 'Rarely falls from coconut palms' });
 item('Buffalo Bell', 'treasure', 100, ['bell', 'da4', 'a72'], 'Ring it outdoors to ride your water buffalo.', { ride: 1, noSell: 1, src: 'Raise Benny\'s friendship to 6 hearts' });
