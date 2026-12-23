@@ -28,14 +28,26 @@ MAKING THINGS
 The first time you make anything, you make it by hand: cut, tap, drag and
 stir. There is no clock. After that it is one press. Options can turn it off.
 
+THE BIG QUESTIONS
+On your second morning there is a page from your grandfather: things that he
+never finished. Who put out the lighthouse? What is behind the iron door on
+your own farm? What burns blue under the sea at night? Open the Journal, look
+at the Big Questions, and follow one. Its next step stays in your to do list.
+
+THE MAP IS DARK
+Every map is black until you walk there, and only the ground near your path
+clears. Walk everywhere. The Map page shows how much of each place you know.
+
 ODD THINGS
-Fourteen old puzzles lie about the island. Nobody sends you to them. Walk up,
+Fifteen old puzzles lie about the island. Nobody sends you to them. Walk up,
 look, try things, ask the right person, wait for the right weather. The
 Journal keeps what you have noticed. A new clue comes if you sleep on it.
 
 CONTROLS
                  Computer                     Phone
 Walk             W A S D or arrow keys        stick on the left
+  There are two more ways to walk, on both. Choose in Menu, Controls:
+  tap a spot and you go there, or press on yourself and pull.
 Do things        Space or click               red button on the right
 Choose a tool    1 to 0, wheel, Q and R       tap it in the bar
 Menu             E or Escape                  Menu button, top right
@@ -44,7 +56,7 @@ Moving things    whack a lamp or fence with an axe, or hold the button on a bed
                  or crate. Jaya the carpenter moves whole buildings overnight
 
 SAVES
-Sleeping saves the game. Saves live in the browser, on that one device.
+Sleeping saves the game. You see what you did, then the news of the new day. Saves live in the browser, on that one device.
 Clearing browser data erases them, and so can moving the game file.
 To keep a copy or move to another device: Menu, Options, and copy the save
 code. On the other device choose "Load a save code" on the first screen.

@@ -82,7 +82,7 @@ Run heavy checks two or three at a time. More than that can cause false failures
 - Pixel rule from the owner: no smooth or perfectly round shapes anywhere. No `arc` or `ellipse` in art; step edges, make them a little uneven, dither light. Finished items get pixel sparkles as well as rays (`sparkBurst`, `madeSpark`).
 - Whole game map: `13d-worldmap.js`, a button on the map page. The places are boxes, so `wbend` bends the plan and `far`, `own` and `body` round it into one island; always place things with `wat`. Unvisited places sit under clouds.
 - Developer room: `14i-devroom.js`. Options, Developer mode, then tap the Developer tab ten times. Map ids start with `dev:`.
-- Odd things (puzzles like Virtual Villagers): `14j-mysteries.js`. `MYST` holds 14, each a list of steps (`item`, `help`, `wait`, `days`, `order`, `all`), state in `S.myst`. Clues open one a day or after a wrong try. Places are picked on first visit; on the farm they keep 7 tiles from anything the player made. `mystery-check.js` plays all of them.
+- Odd things (puzzles like Virtual Villagers): `14j-mysteries.js`. `MYST` holds 15 (the last is the cellar door in `14l`), each a list of steps (`item`, `help`, `wait`, `days`, `order`, `all`), state in `S.myst`. Clues open one a day or after a wrong try. Places are picked on first visit; on the farm they keep 7 tiles from anything the player made. `mystery-check.js` plays all of them.
 
 ## The great wind (a new farm starts in ruins; `S.town.old` marks a farm from before, where everything stands and is open)
 - Rule for money: materials are gathered, money pays people. No dead ends: whatever a broken place asks for can be had without it.
@@ -92,6 +92,18 @@ Run heavy checks two or three at a time. More than that can cause false failures
 - Cut scenes: `14f-cutscenes.js` is the engine (`playCut`, always skippable, `OPT.scenes`), `14g-scenes.js` the scenes and the list for watching again. `tools/lab.js open({scenes:1})` turns them on.
 - Motion: `10c-motion.js`. It thins itself out on slow devices (`fxq`) and has a switch in Options.
 - Item sheets: `13c-sheets.js` reads every sentence from the rules themselves (`waysIn`, `waysOut`), and shop shelves by letting a copy of the save look at every shop in all seasons (`shopDex`). `WILD` holds boulders, trees and rocks with swings for each tool.
+
+## Maps, nights, walking and questions
+- Black maps: `09i-fog.js`. `S.fog[id]` is a bit string of 2 by 2 tile cells, cleared `FOGR` tiles round the player. `walked(id, x, y)` is the test to use; `S.seen` only means visited. No red cross on the world map, as the owner asked. Clouds only over places never visited.
+- The night: `09j-day.js` counts the day (`dayStart`, `dayRecap`), `14g-night.js` shows it. The owner's order: about one second asleep (`NAP`), dark screen, recap card, news card, then the light comes back. Scenes for a season or a new building (`dawnCuts`) play after waking.
+- Painting ahead: `14m-warm.js`. `groundSteps` in `06c-ground.js` is a generator, so `warmTick` paints neighbouring places in slices during the night, a sail, an open menu, or 2 ms a frame while walking. A first visit went from about 1.7 s to under 0.1 s at phone speed. If the game ever goes online, the same moments are where to send and fetch.
+- Sailing: `09k-voyage.js`. Hop in, push off, off the screen, hard cut, hop out. `OPT.scenes` 0 gives a plain fade.
+- Walking: `14k-walking.js`. `OPT.move` is `stick`, `tap` or `drag`. The red button is the same in all three. The Controls page is `MENU.controls`.
+- Squares: `GMap.square` makes uneven ground and `crowdSpots` gives a hundred people a place each on festival days. The owner dislikes any perfectly straight square of ground.
+- Lists: use `bullets()` for more than two things, never one long line with commas.
+- Big questions: `14l-questions.js`. `WHYS` holds twelve, each with `seen`, `now` (the next step), `how` (progress), `done`. `whyNow()` is the one followed and goes in the to do list. The page arrives on the second morning (`S.flags.page`). The cellar is a room, `in:farm:cellar`. The blue light off the pier shows after dark until the ship is found.
+- What each place is for: `PLACEFOR` in `13d-worldmap.js`, shown on the world map once visited.
+- Checks: `ways-check.js pc|phone [fog|square|night|sail|tap|drag|menu]` and `whys-check.js pc|phone`.
 
 ## Not done
 Nothing on the original plan is open. **Next:** what the owner and family report after playing, and the owner's second listen in the sound room.

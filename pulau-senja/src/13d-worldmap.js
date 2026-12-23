@@ -50,10 +50,25 @@ const mainPlace = () => { let id = MAP.dun ? DUN[MAP.dun].home[0] : MAP.id; for 
 // what stands in a place, as far as you have seen it
 const placesOn = id => { const m = getMap(id), L = m.blds.filter(b => b.name && b.act && !['board', 'sign'].includes(b.k) && (!b.cond || b.cond())), got = b => walked(id, b.x + (b.w >> 1), b.y + 1), nm = b => b.name + (ruined(b.k) ? ' (broken)' : ''), a = [...new Set(L.filter(got).map(nm))]; return [a, [...new Set(L.map(nm))].filter(n => !a.includes(n)).length]; };
 const placeList = (names, more) => names.length || more ? [h('b', null, 'What is there'), names.length ? bullets(names) : null, more ? h('p', { class: 'mut' }, `${more} ${names.length ? 'more ' : ''}place${more > 1 ? 's' : ''} still in the dark. Walk there to see.`) : null] : null;
+const PLACEFOR = {
+  farm: 'Where everything begins. Your grandfather left it with a broken glasshouse, a dry spring and a door that nobody can open.',
+  village: 'Your village, and your job. Every roof that you mend brings a family home, a shop back and a road open.',
+  beach: 'Where the light went out. The Old Lighthouse is the heart of the island, and each wing that you mend changes something.',
+  mountain: 'Ore, coal and gems. Somebody is singing at the bottom of Echo Caves.',
+  jungle: 'Rare wood and old ruins. A king shut himself in the Sunken Temple, and Tok Rimba knows why.',
+  mangrove: 'The nursery of the sea. When something goes wrong under the island, the crabs here know it first.',
+  stilt: 'The water people. They keep to themselves, and they have a reason that goes back forty years.',
+  highland: 'Tea, mist and patience. A hermit lives up here because of something that he once signed.',
+  bandar: 'The harbour town, with its records, papers and good shops. The books here say how many ships came in, and how many went out.',
+  padang: 'Riders and red tents on open grass. They hear a beat in the ground that nobody else believes in.',
+  city: 'Dead land, given to you to heal. It starts as nothing. Each project takes one night, and in New Senja one night is one year. After a hundred of them it is a city that pays you rent.',
+  coral: 'Warm sand where any crop grows in any season.', ember: 'An island that smokes. Something very large lives under Gunung Api, and she is lonely.',
+  mist: 'The island that no chart shows. The oldest seeds in the world still grow here.', rig: 'Built by the whole island, over a ship that never came home.',
+};
 function worldAbout(id) {
   const m = getMap(id), seen = S.seen[id] || id === 'farm', open = mapOpen(id) && (!WISLES.includes(id) || mapOpen('boat')), R = ROADS[WISLES.includes(id) ? 'boat' : id], sites = Object.values(SITES).filter(s => s.map === id), here = id === mainPlace(), way = here ? 'You are here.' : id === 'farm' ? 'Home.' : WISLES.includes(id) ? id === 'rig' ? 'Out at sea. Kapitan Bala sails there when the oil company does.' : 'By boat from Senja Beach.' : `On foot from ${placeName(WROAD[id] || 'farm')}.`;
   const [names, more] = placesOn(id), tales_ = livingTales().filter(r => r.sp && r.sp[0] === id).length, home = Object.keys(DUN).filter(d => DUN[d].home[0] === id && !DUN[d].hidden);
-  return h('div', { class: 'wabout' }, h('h3', null, placeName(id)), h('p', null, way, ' ', !open && R ? `${R.name.replace(/^The /, 'The ')} is closed. ${R.want ? R.want + '.' : 'It needs materials.'}` : seen ? '' : 'You have not been there yet.'), seen ? h('p', null, h('b', null, 'Walked: '), `${fogShare(id)}% of it.`) : null, seen ? placeList(names, more) : null, seen && home.length ? [h('b', null, 'Underground'), bullets(home.map(d => `${DUN[d].name || DUN[d].n || cap(d)}, ${DUN[d].floors} floors`))] : null, sites.length && !S.town.old ? h('p', null, h('b', null, 'Rebuilt: '), `${builtIn(id)} of ${sites.length}.`) : null, tales_ ? h('p', null, h('b', null, 'Your stories: '), `${tales_} place${tales_ > 1 ? 's' : ''} to look at.`) : null);
+  return h('div', { class: 'wabout' }, h('h3', null, placeName(id)), h('p', null, way, ' ', !open && R ? `${R.name.replace(/^The /, 'The ')} is closed. ${R.want ? R.want + '.' : 'It needs materials.'}` : seen ? '' : 'You have not been there yet.'), seen && PLACEFOR[id] ? h('p', null, PLACEFOR[id]) : null, seen ? h('p', null, h('b', null, 'Walked: '), `${fogShare(id)}% of it.`) : null, seen ? placeList(names, more) : null, seen && home.length ? [h('b', null, 'Underground'), bullets(home.map(d => `${DUN[d].name || DUN[d].n || cap(d)}, ${DUN[d].floors} floors`))] : null, sites.length && !S.town.old ? h('p', null, h('b', null, 'Rebuilt: '), `${builtIn(id)} of ${sites.length}.`) : null, tales_ ? h('p', null, h('b', null, 'Your stories: '), `${tales_} place${tales_ > 1 ? 's' : ''} to look at.`) : null);
 }
 function worldMap() {
   const c = worldCanvas(), at = (x, y) => `left:${x / WW * 100}%;top:${y / WH * 100}%`, here = mainPlace(), M = getMap(here), px = MAP.id === here ? P.x / T : M.w / 2, py = MAP.id === here ? P.y / T : M.h / 2, sel = worldSel || here;

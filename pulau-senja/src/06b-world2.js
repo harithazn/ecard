@@ -84,3 +84,4 @@ function citySprite(sp, id) {
     } return p.out().canvas();
   });
 }
+{ const plain = MAPDEFS.bandar; MAPDEFS.bandar = () => { const m = plain(); for (const b of m.blds) if (b.door !== undefined) for (let y = b.y - b.d + 1; y <= b.y; y++) for (let x = b.x; x < b.x + b.w; x++) if (m.at(x, y) === G.STONE) m.set(x, y, G.GRASS); return m; }; } // the square stops at the walls, it does not run under the shops
