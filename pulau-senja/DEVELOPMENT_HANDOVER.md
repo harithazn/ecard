@@ -100,6 +100,7 @@ Run heavy checks two or three at a time. More than that can cause false failures
 - Sailing: `09k-voyage.js`. Hop in, push off, off the screen, hard cut, hop out. `OPT.scenes` 0 gives a plain fade.
 - Walking: `14k-walking.js`. `OPT.move` is `stick`, `tap` or `drag`. The red button is the same in all three. The Controls page is `MENU.controls`.
 - Squares: `GMap.square` makes uneven ground and `crowdSpots` gives a hundred people a place each on festival days. The owner dislikes any perfectly straight square of ground.
+- Windows and type: every word is in `Pix`. `tools/make-digits.js` draws the letters that were hard to tell apart (it prints the `unicode-range` for `style.css` and `room.html`). Round corners are whole pixel steps, never `border-radius` curves: `build.js` turns each `border:2px|3px solid colour` into a stepped nine-slice (`corners`, `edge`), and windows use `--steps` with `--u` as the pixel size.
 - Lists: use `bullets()` for more than two things, never one long line with commas.
 - Big questions: `14l-questions.js`. `WHYS` holds twelve, each with `seen`, `now` (the next step), `how` (progress), `done`. `whyNow()` is the one followed and goes in the to do list. The page arrives on the second morning (`S.flags.page`). The cellar is a room, `in:farm:cellar`. The blue light off the pier shows after dark until the ship is found.
 - What each place is for: `PLACEFOR` in `13d-worldmap.js`, shown on the world map once visited.
