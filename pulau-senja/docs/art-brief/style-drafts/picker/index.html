@@ -1,0 +1,131 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Banana Creek art picker</title>
+<meta name="claude:search" content="A picker for the pixel art of a tropical farming game. Each row shows the same thing drawn in up to three ways, old, Codex and new, and you tap the one you like. Covers animals, monsters, bosses, machines, trees, landmarks, city buildings, jars, gems, tools, weapons and books. Side by side art comparison, sprite chooser.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@600&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff8e4,#12211f);--ink:light-dark(#2a1420,#f7efd9);--soft:light-dark(#5e4a45,#c3cdbb);--head:#0d5a52;--sun:#ffda34;--card:light-dark(#ffffff,#1c332f);--line:light-dark(#d9c49a,#3a5a53)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--head);color:#fff8e4;padding:20px max(4vw,16px) 18px}
+h1,h2{font-variant-ligatures:none!important}
+h1{font:600 clamp(30px,6vw,46px)/1.05 "Pixelify Sans",Nunito,sans-serif;margin:0 0 6px}
+header p{margin:0;max-width:62ch}
+nav{position:sticky;top:0;z-index:2;background:var(--head);color:#fff8e4;padding:8px max(4vw,16px);display:flex;gap:8px;border-top:4px solid var(--sun)}
+select,button,textarea{font:700 16px/1.2 Nunito,system-ui,sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:6px}
+select,button{min-height:44px;padding:6px 12px;cursor:pointer}
+button:disabled{opacity:.55;cursor:default}nav select{flex:1}nav button{flex:none}
+:focus-visible{outline:4px solid #ff633b;outline-offset:2px}
+main{max-width:1100px;margin:auto;padding:16px max(4vw,16px) 40px}
+h2{font:600 28px/1.1 "Pixelify Sans",Nunito,sans-serif;margin:8px 0 4px}
+.mine{margin:0 0 12px;color:var(--soft);max-width:65ch}
+.all{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+#st{margin:0 0 14px;font-weight:700}
+#list{display:grid;gap:20px 28px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
+#list>div{border-top:2px solid var(--line);padding-top:8px}
+.n{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.n b{font-weight:800;line-height:1.25}
+.n button{border:0;background:none;text-decoration:underline;color:var(--soft);font-weight:700;padding:6px 0;flex:none}
+.o{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.o button{padding:0;overflow:hidden;display:grid;grid-template-rows:1fr auto;border-width:3px;text-align:center}
+.p{display:grid;place-items:end center;padding:8px 2px 6px;image-rendering:pixelated}
+.grass{background:#5da33a url(art/grass.png) 0 0/256px}.cave{background:#4a4157}.slot{background:#e4c078;place-items:center}
+canvas{display:block;image-rendering:pixelated;max-width:100%}
+.o span{padding:5px 2px;font-size:15px;color:var(--ink)}
+.o button[aria-pressed=true]{border-color:#2a1420;box-shadow:0 0 0 3px var(--sun)}
+.o button[aria-pressed=true] span{background:var(--sun);color:#2a1420}
+.no{display:grid;place-items:center;border:2px dashed var(--line);border-radius:6px;color:var(--soft);font-size:14px;text-align:center;padding:4px}
+label{display:block;font-weight:800;margin:28px 0 6px}
+textarea{width:100%;min-height:84px;padding:10px;font-weight:500}
+.end{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.go{background:var(--sun);color:#2a1420;border-color:#2a1420}
+dialog{width:min(94vw,720px);max-height:92dvh;border:4px solid var(--sun);border-radius:8px;background:var(--bg);color:var(--ink);padding:14px}
+dialog::backdrop{background:#12211fcc}
+#big{display:grid;gap:12px;margin:10px 0;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+#big button{padding:0;overflow:hidden;display:grid;grid-template-rows:1fr auto;border-width:3px}#big span{padding:8px}
+#big button[aria-pressed=true] span{background:var(--sun);color:#2a1420}
+@media(max-width:420px){nav{gap:6px}nav button{padding:6px 10px}}
+</style></head><body>
+<header><h1>Pick the art</h1><p>Tap the picture you like in each row. Nothing goes into the game until you have picked.</p></header>
+<nav aria-label="Groups"><button id="prev">Back</button><select id="sel" aria-label="Group"></select><button id="next">Next</button></nav>
+<main><h2 id="t">Loading the pictures</h2><p class="mine" id="mine"></p>
+<div class="all" id="all"><button data-a="n">All new</button><button data-a="o">All old</button><button data-a="c" id="ac">Codex where there is one</button><button id="undo" disabled>Undo</button></div>
+<p id="st" role="status"></p><div id="list"></div>
+<label for="note">Anything to change in this group?</label><textarea id="note" placeholder="For example: make the goat smaller"></textarea>
+<div class="end"><button id="next2" class="go">Next group</button><button id="copy">Copy my picks</button></div></main>
+<dialog id="dlg" aria-labelledby="dn"><div class="n"><b id="dn"></b><button id="dx">Close</button></div><div id="big"></div></dialog>
+<script>
+{
+const $=i=>document.getElementById(i),N={o:'Old',c:'Codex',n:'New'},K=['o','c','n'],LS='bc-picks';
+const MINE={
+animals:'My opinion: new. All 16 now share one style.',
+monsters:'My opinion: new for most. Codex is close on some, so look at each one.',
+bosses:'My opinion: a real choice. Codex has richer detail, mine are easier to read at a glance.',
+machines:'My opinion: new. You can see what each machine does.',
+'fruit-trees':'My opinion: new for most. The Codex mango and durian are also very good.',
+'wild-trees':'My opinion: new.',landmarks:'My opinion: new. The Codex lighthouse is just as good.',
+mysteries:'Left is how you find it, right is after you solve it. My opinion: new.',
+'city-1':'My opinion: new. Each building now shows its own story.','city-2':'My opinion: new. The Codex shop terrace is lovely too.','city-3':'My opinion: new.',
+oil:'My opinion: new.',pickles:'My opinion: new. You can see the real vegetable in the jar.',crisps:'My opinion: new.',jams:'My opinion: new.',cordials:'My opinion: new.',essences:'My opinion: new.',garlands:'My opinion: new.',
+'cut-gems':'My opinion: old. The old gems have finer cuts and are already very good.',
+'other-goods':'My opinion: new. Many old ones shared the same picture.',tools:'My opinion: new. The old tools only changed colour.',weapons:'My opinion: new.',books:'My opinion: new. Every cover is different now.'};
+let D=[],g=0,S={},und=null,db=null,imgs={},tm={},busy={};
+try{S=JSON.parse(localStorage.getItem(LS))||{}}catch(e){}
+const grp=k=>S[k]||(S[k]={c:{},note:'',at:0});
+const cnt=d=>d.r.filter(r=>grp(d.k).c[r[0]]).length;
+const load=k=>imgs[k]||(imgs[k]=new Promise((y,n)=>{const i=new Image;i.onload=()=>y(i);i.onerror=n;i.src='art/'+k+'.png'}));
+const status=x=>{const d=D[g];$('st').textContent=`${cnt(d)} of ${d.r.length} picked here. ${D.reduce((a,d)=>a+cnt(d),0)} of ${D.reduce((a,d)=>a+d.r.length,0)} in all.`+(x?' '+x:'')};
+const opts=()=>[...$('sel').options].forEach((o,i)=>o.textContent=`${D[i].t} (${cnt(D[i])}/${D[i].r.length})`);
+function save(k){
+ const s=grp(k);s.at=Date.now();let here=1;try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){here=0}
+ opts();status(db?'Saving.':here?'Saved on this device.':'');clearTimeout(tm[k]);if(db)tm[k]=setTimeout(()=>push(k),500)}
+async function push(k){
+ if(busy[k]){busy[k]=2;return}busy[k]=1;
+ try{await db.doc('choices/'+k).set(JSON.parse(JSON.stringify(grp(k))));status('Saved.')}catch(e){status('Saved on this device only. Use Copy my picks at the end.')}
+ const again=busy[k]===2;busy[k]=0;if(again)push(k)}
+function pic(im,a,w,h,row,same){
+ const dpr=Math.min(3,window.devicePixelRatio||1),all=row.slice(2).filter(Boolean),mw=same?Math.max(...all.map(q=>q[2])):a[2],mh=same?Math.max(...all.map(q=>q[3])):a[3];
+ const k=Math.max(1,Math.floor(Math.min(w*dpr/mw,h*dpr/mh))),c=document.createElement('canvas');c.width=a[2]*k;c.height=a[3]*k;c.style.width=c.width/dpr+'px';c.style.height='auto';
+ const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(im,...a,0,0,c.width,c.height);return c}
+function choice(im,d,r,o,w,h){
+ const b=document.createElement('button'),p=document.createElement('div'),s=document.createElement('span'),on=grp(d.k).c[r[0]]===o;
+ p.className='p '+d.g;p.style.minHeight=h+14+'px';p.append(pic(im,r[2+K.indexOf(o)],w,h,r,d.same));s.textContent=N[o];b.append(p,s);b.dataset.o=o;b.dataset.i=r[0];b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',N[o]+' '+r[1]);return b}
+function mark(){const c=grp(D[g].k).c;document.querySelectorAll('[data-o]').forEach(b=>b.setAttribute('aria-pressed',c[b.dataset.i]===b.dataset.o))}
+let run=0;
+async function draw(){
+ const d=D[g],me=++run;$('sel').value=g;$('t').textContent=d.t;$('mine').textContent=MINE[d.k]||'';$('note').value=grp(d.k).note;$('prev').disabled=!g;$('next').disabled=$('next2').disabled=g===D.length-1;
+ $('ac').hidden=!d.r.some(r=>r[3]);und=null;$('undo').disabled=true;status();
+ let im;try{im=await load(d.k)}catch(e){delete imgs[d.k];if(me===run)$('list').textContent='These pictures did not load. Check the internet and open the page again.';return}
+ if(me!==run)return;const L=$('list'),cw=Math.floor((L.clientWidth+28)/358)||1,w=((L.clientWidth-(cw-1)*28)/cw-16)/3-12,f=document.createDocumentFragment();
+ for(const r of d.r){
+  const v=document.createElement('div'),n=document.createElement('div'),b=document.createElement('b'),z=document.createElement('button'),o=document.createElement('div');
+  n.className='n';b.textContent=r[1];z.textContent='Bigger';z.setAttribute('aria-label','Bigger pictures of '+r[1]);z.onclick=()=>zoom(im,d,r);n.append(b,z);o.className='o';
+  for(const q of K)if(r[2+K.indexOf(q)])o.append(choice(im,d,r,q,w,d.box));else{const e=document.createElement('div');e.className='no';e.textContent='No Codex picture';o.append(e)}
+  v.append(n,o);f.append(v)}
+ L.replaceChildren(f)}
+function zoom(im,d,r){$('dn').textContent=r[1];$('dlg').showModal();const c=K.filter(q=>r[2+K.indexOf(q)]),W=$('big').clientWidth,wide=W>=190*c.length+12*(c.length-1),w=(wide?(W-12*(c.length-1))/c.length:W)-14,h=wide?260:Math.max(90,Math.min(260,(document.documentElement.clientHeight*.92-100)/c.length-70));$('big').replaceChildren(...c.map(q=>choice(im,d,r,q,w,h)))}
+function pick(b){const d=D[g],c=grp(d.k).c,i=b.dataset.i;if(c[i]===b.dataset.o)delete c[i];else c[i]=b.dataset.o;mark();save(d.k)}
+for(const i of['list','big'])$(i).addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(b)pick(b)});
+$('all').addEventListener('click',e=>{const a=e.target.dataset.a;if(!a)return;const d=D[g],s=grp(d.k);und={...s.c};$('undo').disabled=false;for(const r of d.r)if(r[2+K.indexOf(a)])s.c[r[0]]=a;mark();save(d.k)});
+$('undo').onclick=()=>{if(und){grp(D[g].k).c=und;und=null;$('undo').disabled=true;mark();save(D[g].k)}};
+$('dx').onclick=()=>$('dlg').close();$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+const to=n=>{g=Math.max(0,Math.min(D.length-1,n));try{localStorage.setItem(LS+'-at',D[g].k)}catch(e){}draw();scrollTo(0,0)};
+$('sel').onchange=e=>to(+e.target.value);$('prev').onclick=()=>to(g-1);$('next').onclick=$('next2').onclick=()=>to(g+1);
+$('note').addEventListener('input',e=>{grp(D[g].k).note=e.target.value.slice(0,2000);save(D[g].k)});
+$('copy').onclick=async()=>{
+ const x=D.map(d=>{const s=grp(d.k),a=K.map(o=>[o,d.r.filter(r=>s.c[r[0]]===o)]),big=a.slice().sort((p,q)=>q[1].length-p[1].length)[0];if(!big[1].length&&!s.note)return'';
+  return d.t+': '+a.filter(q=>q[1].length).map(([o,l])=>l.length===d.r.length?'all '+N[o]:N[o]+(o===big[0]?` ${l.length}`:' = '+l.map(r=>r[0]).join(', '))).join('; ')+(s.note?'. Note: '+s.note:'')}).filter(Boolean).join('\n')||'No picks yet.';
+ try{await navigator.clipboard.writeText(x);status('Copied. Paste it in our chat.')}catch(e){$('dn').textContent='Copy this text';const t=document.createElement('textarea');t.value=x;t.style.minHeight='240px';t.setAttribute('aria-label','My picks');$('big').replaceChildren(t);$('dlg').showModal();t.select()}};
+let lw=innerWidth,rt;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;clearTimeout(rt);rt=setTimeout(()=>D.length&&draw(),200)}});
+(async()=>{
+ try{D=await(await fetch('data.json')).json()}catch(e){$('t').textContent='The pictures did not load';$('st').textContent='Check the internet and open the page again.';return}
+ $('sel').replaceChildren(...D.map((d,i)=>new Option(d.t,i)));opts();
+ try{g=Math.max(0,D.findIndex(d=>d.k===localStorage.getItem(LS+'-at')))}catch(e){}draw();
+ const c=window.claude;if(!c||!c.use)return;
+ try{const h=await c.use('db');if(!h)return;const q=await h.collection('choices').get();
+  q.docs.forEach(s=>{const v=s.data();if(!v||!v.c)return;const m=S[s.id];if(!m||(m.at||0)<(v.at||0))S[s.id]={c:{...v.c},note:v.note||'',at:v.at||0}});
+  db=h;for(const k in S){const s=q.docs.find(x=>x.id===k),v=s&&s.data();if(S[k].at&&(!v||(v.at||0)<S[k].at))push(k)}
+  opts();mark();status();if(document.activeElement!==$('note'))$('note').value=grp(D[g].k).note}catch(e){}
+})();
+}
+</script></body></html>

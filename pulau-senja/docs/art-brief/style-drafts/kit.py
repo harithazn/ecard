@@ -1,6 +1,6 @@
 import json,math
 from PIL import Image,ImageDraw
-P=json.load(open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'palette.json')))['ramps']
+P=json.load(open('/tmp/claude-0/s/907762999358/scratchpad/grp2/banana-creek-art/data/palette.json'))['ramps']
 P={k:[tuple(bytes.fromhex(c))+(255,) for c in v] for k,v in P.items()}
 INK=(42,20,32,255);CL=(0,0,0,0)
 class A:
