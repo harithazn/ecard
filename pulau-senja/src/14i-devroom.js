@@ -1,5 +1,5 @@
 // ---------- the developer room: every box, animal, building and thing in the game on show, with boxes that never run out. Reached by ten taps on the Developer mode tab ----------
-const DEVHALLS = { store: 'Unlimited boxes', animals: 'Animals and creatures', build: 'Buildings', city: 'City of New Senja', crops: 'Crops and trees', wild: 'Wild things and props', home: 'Furniture and machines' }, DEVW = 62;
+const DEVHALLS = { store: 'Unlimited boxes', animals: 'Animals and creatures', build: 'Buildings', city: 'City of New Sundown', crops: 'Crops and trees', wild: 'Wild things and props', home: 'Furniture and machines' }, DEVW = 62;
 const shown = (n, c, o = {}) => ({ n, c, ...o }), tryArt = fn => { try { return fn(); } catch (e) { return null; } };
 const devPalette = () => RANGES.map(r => r[0]), swatchRoom = (wall, floor) => { const m = new GMap('swatch', 5, 5, G.HWALL); m.rect(0, 3, 5, 2, G.FLOOR); m.indoor = 1; m.room = 'swatch'; m.decor = { wall, floor }; return groundCanvas(m); };
 const strip = (L, gap) => { const w = L.reduce((a, c) => a + gap(c), 0), h2 = Math.max(...L.map(c => c.height)), q = mk(w, h2), g = q.getContext('2d'); let x = 0; for (const c of L) { g.drawImage(c, x + (gap(c) - c.width) / 2 | 0, h2 - c.height); x += gap(c); } return q; };

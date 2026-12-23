@@ -132,7 +132,7 @@ M_('temple', 'Drowned Court', 'gamelan', { bpm: 104, key: 62, mode: 'pelog', lea
  dum dr x..x..x...x..... .5 .15 ABab
  tak dr ..x..x..x..x.xx. .38 -.2 ABab
  tick dr x.x.x.x.x.x.x.x. .35 .3`);
-M_('volcano', 'Gunung Api', 'galloping guitars and war drums', { bpm: 154, key: 55, mode: 'harm', oct: 1, lead: 'brass', lead2: 'lead', A: ['1 1 6 5', "1 1 3 1 5 1 4 3 | 1 1 3 5 1':2 7:2 | 6:3 5 4:2 3:2 | 2:2 5:2 7:4"], B: ['4 1 4 5', "4':3 3' 1':4 | 3':3 2' 5:4 | 6 1' 4' 1' 6 1' 4' 1' | 7:4 2':4"] }, `
+M_('volcano', 'Mount Ember', 'galloping guitars and war drums', { bpm: 154, key: 55, mode: 'harm', oct: 1, lead: 'brass', lead2: 'lead', A: ['1 1 6 5', "1 1 3 1 5 1 4 3 | 1 1 3 5 1':2 7:2 | 6:3 5 4:2 3:2 | 2:2 5:2 7:4"], B: ['4 1 4 5', "4':3 3' 1':4 | 3':3 2' 5:4 | 6 1' 4' 1' 6 1' 4' 1' | 7:4 2':4"] }, `
  dist ba 0.000.000.000.00 .5 -.2
  growl ba 0.000.000.000.00 .5 .15
  taiko dr x.....x.x.....x. .65 0
@@ -165,7 +165,7 @@ M_('shop', 'Ting Ting, Come In', 'ragtime xylophone', { bpm: 156, key: 65, mode:
  brush dr x...x.o.x...x.o. .7 .3
  wood dr x.....x.....x... .35 -.4 Bb
  tri dr ............x... .4 .4 ABab`);
-M_('city', 'New Senja', 'city funk, slap bass', { bpm: 116, key: 60, mode: 'dorian', u: 1, v7: 1, lead: 'lead', lead2: 'brass', A: ['1 4 1 4', "5:3 5:1 -:2 7:2 1':4 -:4 | 1':2 7:2 5:2 4:2 6:4 -:4 | 3:3 4:1 -:2 5:2 7:2 5:2 4:2 3:2 | 4:3 2:3 1:2 -:8"], B: ['3 7 4 5', "7:3 5:3 3:2 5:4 7:4 | 4':3 2':3 7:2 2':8 | 1':2 1':2 -:2 6:2 1':2 -:2 3':4 | 2':3 7:3 5:2 -:8"] }, `
+M_('city', 'New Sundown', 'city funk, slap bass', { bpm: 116, key: 60, mode: 'dorian', u: 1, v7: 1, lead: 'lead', lead2: 'brass', A: ['1 4 1 4', "5:3 5:1 -:2 7:2 1':4 -:4 | 1':2 7:2 5:2 4:2 6:4 -:4 | 3:3 4:1 -:2 5:2 7:2 5:2 4:2 3:2 | 4:3 2:3 1:2 -:8"], B: ['3 7 4 5', "7:3 5:3 3:2 5:4 7:4 | 4':3 2':3 7:2 2':8 | 1':2 1':2 -:2 6:2 1':2 -:2 3':4 | 2':3 7:3 5:2 -:8"] }, `
  slap ba 0..4..0.0.4.3.2. .68 0
  keys ch ..x..x....x..x.. .4 -.3
  guitar ch ....o.oo....o.oo .28 .4 ABab

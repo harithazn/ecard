@@ -162,7 +162,7 @@ Written by `node tools/audio-check.js`. "Measured" means the signal passed the a
 |---|---|---|---|---|---|
 | Flower Parade | music and crowd | festival, crowd | in game | measured |  |
 | Coconut Scramble | music and crowd | festival, crowd | in game | measured |  |
-| Senja Regatta Derby | music and crowd | festival, crowd | in game | measured |  |
+| Sundown Regatta Derby | music and crowd | festival, crowd | in game | measured |  |
 | Lantern Drift | music and crowd | festival, crowd | in game | measured |  |
 | Grand Pasar Malam | music and crowd | festival, crowd | in game | measured |  |
 | Toyol Night | music and crowd | festival, crowd | in game | measured |  |
@@ -272,12 +272,12 @@ Written by `node tools/audio-check.js`. "Measured" means the signal passed the a
 
 | Element | Role | Audio | Status | Validation | Note |
 |---|---|---|---|---|---|
-| 10 people | speech murmur, own pitch each | voice_elder_m | in game | measured | Pak Harun, Tok Rimba, Old Omar, Baba Chang, Gopal, Kasim, Tok Laut, Gading, Pak Tuah, Old Tukang |
-| 4 people | speech murmur, own pitch each | voice_elder_w | in game | measured | Mak Siti, Nenek Wan, Nek Puteh, Grandmother Odval |
-| 5 people | speech murmur, own pitch each | voice_deep | in game | measured | Kapitan Bala, Big Dollah, Wira, Batu, Bongsu |
-| 43 people | speech murmur, own pitch each | voice_woman | in game | measured | Mei Lin, Dr. Anjali, Nurul, Lani, Dewi, Hana, Cik Melur, Datin Salmah, Zara, Mimi, Nadia, Gemala, Priya, Inara, Melati, Madam Siew, Rosnah, Elok, Anis, Yuki, Sofea, Mutiara, Bunga, Dayang, Cempaka, Intan, Seri, Orked, Aunty Nenas, Langit, Sutera, Gula, Embun, Rimau, Sarnai, Zolzaya, Delima, Nila, Kuntum, Dian, Lampu, Serai, Gema |
-| 32 people | speech murmur, own pitch each | voice_man | in game | measured | Jaya, Ravi, Kai, Budi, Teo, Hakim, Captain Lim, Felix, Raju, Kenji, Ujang, Tariq, Halim, Faris, Jai, Pak Hantu, Uncle Sotong, Bidin, Kumbang, Jati, Kabut, Bayu, Garam, Suling, Khan Merah, Altan, Temuri, Jebat, Gombak, Kudin, Long Panjang, Uncle Tempang |
-| 6 people | speech murmur, own pitch each | voice_kid | in game | measured | Aiman, Suri, Little Pari, Dahan, Erden, Puspa |
+| 10 people | speech murmur, own pitch each | voice_elder_m | in game | measured | Elder Henry, Old Moss, Old Otis, Baba Chang, Gopal, Gus, Elder Marlin, Ellis, Old Arthur, Old Cog |
+| 4 people | speech murmur, own pitch each | voice_elder_w | in game | measured | Auntie Rosie, Granny Joy, Granny Snow, Grandmother Odval |
+| 5 people | speech murmur, own pitch each | voice_deep | in game | measured | Captain Bala, Big Duke, Rocky, Cliff, Tiny |
+| 43 people | speech murmur, own pitch each | voice_woman | in game | measured | Mei Lin, Dr. Anjali, Nora, Lani, Talia, Hana, Jasmine, Lady Sterling, Zara, Mimi, Nadia, Coco, Priya, Inara, Marisol, Madam Siew, Bonnie, Paige, Violet, Yuki, Sophia, Pearl, Lily, Marina, Magnolia, Gemma, Camille, Dahlia, Auntie Clementine, Skye, Silvia, Candy, Misty, Leona, Sarnai, Zolzaya, Ruby, Indie, Bella, Luna, Wick, Sage, Harper |
+| 32 people | speech murmur, own pitch each | voice_man | in game | measured | Miles, Ravi, Kai, Benny, Teo, Hank, Captain Lim, Felix, Raju, Kenji, Barney, Drake, Byron, Frankie, Jai, Mister Boo, Uncle Inky, Billy, Dash, Forrest, Fogarty, Gale, Sal, Piper, Khan Rufus, Altan, Temuri, Ronan, Boomer, Chance, Slim, Uncle Morty |
+| 6 people | speech murmur, own pitch each | voice_kid | in game | measured | Finn, Ada, Little Ray, Twig, Erden, Poppy |
 
 ## Items
 

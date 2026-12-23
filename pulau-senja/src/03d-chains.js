@@ -1,4 +1,4 @@
-// ---------- workshops: goods made from other goods. Each row is one step; most outputs feed another row, a tool, a building or New Senja ----------
+// ---------- workshops: goods made from other goods. Each row is one step; most outputs feed another row, a tool, a building or New Sundown ----------
 // groups let any member of a family be used. The cheapest one in the bag is always taken first.
 const pendingBench = [], pendingMade = [];
 const bugIs = (...t) => i => i.cat === 'bug' && t.includes(BUGS[i.id].type), SHELLY = /^(shell|conch|scallop|spiral|disc|starfish)$/, endsIn = s => i => i.cat === 'artisan' && i.id.endsWith(s);
@@ -109,12 +109,12 @@ apothecary_table|Spice Balm|artisan|jar|c8502a|f8c080|@spice*2,coconut_oil*1|2|4
 apothecary_table|Monster Tonic|artisan|potion|6a3ab0|d8a0f8|@monster*4,@spice*1|1|8|1.35|150|Fight the slime by becoming slightly slime.
 apothecary_table|Perfume of Senja|artisan|perfume|f0a0b8|ffe0a0|@essence*2,agarwood_chip*1,glass_pane*1|1|16|1.35||Dusk, warm stone, and someone you miss.
 apothecary_table|Healers Kit|artisan|box|e8f0f0|d84040|wild_salve*1,spice_balm*1,cotton_cloth*1|1|4|1.3||Everything but the bedside manner.
-apothecary_table|Elixir of Long Years|artisan|potion|f8e060|fff|@wonder*1,monster_tonic*1,jungle_honey*1|1|40|1.35|900|Nek Puteh says she has never tried it. She winks.
+apothecary_table|Elixir of Long Years|artisan|potion|f8e060|fff|@wonder*1,monster_tonic*1,jungle_honey*1|1|40|1.35|900|Granny Snow says she has never tried it. She winks.
 jewellers_bench|Silver Ring|artisan|ring|e0e8f8|7ad|silver_bar*1,@cutlow*1|1|6|1.3||Small stone, big question.
 jewellers_bench|Pearl Earrings|artisan|pearl|fff|f0d0a0|white_pearl*2,silver_bar*1|1|6|1.28||They make any ear look educated.
 jewellers_bench|Gold Pendant|artisan|necklace|f8c840|d84060|gold_bar*1,@cutmid*1|1|10|1.28||Worn close and shown rarely.
 jewellers_bench|Rose Gold Bangle|artisan|ring|f0a890|f8e0d0|rose_gold_bar*1,@cutlow*2|1|10|1.28||It chimes against teacups.
-jewellers_bench|Peacock Brooch|artisan|feather|2a8ab0|f0d040|peacock_feather*1,gold_bar*1,@cutlow*1|1|10|1.3||Dewi has asked to borrow it twice.
+jewellers_bench|Peacock Brooch|artisan|feather|2a8ab0|f0d040|peacock_feather*1,gold_bar*1,@cutlow*1|1|10|1.3||Talia has asked to borrow it twice.
 jewellers_bench|Coral Comb|artisan|comb|f07a6a|fff|sunset_coral*2,silver_bar*1|1|6|1.3||Holds up hair and conversation.
 jewellers_bench|Moonsilver Tiara|artisan|crown|d0dcff|9ab0f8|moonsilver_bar*2,@cutmid*3|1|24|1.27||Somebody at every party asks if you are royalty.
 jewellers_bench|Regalia of the Tide|artisan|crown|f8d040|3ac8c0|skymetal_bar*1,@cuthigh*2,golden_pearl*2|1|60|1.27||There are four on earth. You made one of them.
@@ -124,7 +124,7 @@ batik_dye_table|Dyed Cloth|artisan|cloth|e8603a|f8d060|cotton_cloth*1,@dye*1|1|8
 batik_dye_table|Songket|artisan|cloth|8a1a4a|f8d040|silk_cloth*1,gold_bar*1,thread_spool*2|1|30|1.32||Gold thread, counted by hand, in candlelight.
 tailors_table|Village Shirt|artisan|garment|5aa8c8|fff|cotton_cloth*1,thread_spool*1|1|4|1.3||Fits everybody somehow.
 tailors_table|Batik Shirt|artisan|garment|2a5a9a|f8c050|dyed_cloth*1,thread_spool*1,shell_powder*1|1|6|1.3||With real shell buttons.
-tailors_table|Wool Shawl|artisan|cloth|c86a5a|fcd|wool_cloth*1,@dye*1|1|6|1.28||Essential in Tanah Embun, ridiculous anywhere else.
+tailors_table|Wool Shawl|artisan|cloth|c86a5a|fcd|wool_cloth*1,@dye*1|1|6|1.28||Essential in Dewfall Hills, ridiculous anywhere else.
 tailors_table|Work Gloves|artisan|garment|b88a5a|643|wool_cloth*1,spider_cord*2|2|5|1.28||Thorns, chillies and handshakes, solved.
 tailors_table|Lucky Plush|artisan|animal|f0c8d8|d86a8a|rabbit_charm_foot*1,cotton_cloth*1,cotton*2|1|8|1.3||No rabbits were harmed. They leave the charms behind.
 tailors_table|Songket Gown|artisan|garment|a01a4a|f8d850|songket*1,thread_spool*3,pearl_earrings*1|1|40|1.3||The room goes quiet, then very loud.
@@ -138,13 +138,13 @@ parts_bench|Sky Engine|material|engine|a070f0|bff|golem_motor*1,skymetal_bar*1,c
 parts_bench|Clockwork Buffalo|artisan|cog_toy|b87a4a|f8d060|gear*3,plank*2,beetle_lacquer*1|1|6|1.3||Walks nine steps, then thinks about it.
 parts_bench|Storm Lantern|artisan|lamp|e8b040|fff0a0|bronze_bar*1,glass_pane*2,coconut_oil*1|1|4|1.3||Burns through any weather you can name.
 parts_bench|Kampung Radio|artisan|box|a85a3a|f8e0a0|circuit*1,plank*3,copper_wire*2|1|8|1.28||One station, all of it good.
-parts_bench|Brass Telescope|artisan|spyglass|d8a040|9df|bronze_bar*3,glass_pane*2,gear*2|1|12|1.28||Langit's waiting list is eleven names long.
+parts_bench|Brass Telescope|artisan|spyglass|d8a040|9df|bronze_bar*3,glass_pane*2,gear*2|1|12|1.28||Skye's waiting list is eleven names long.
 packing_table|Breakfast Basket|artisan|hamper|d8a060|f8d050|country_loaf*1,@jam*1,butter*1,@honey*1|1|2|1.28|300|Leave it on a doorstep. Knock. Run.
 packing_table|Picnic Hamper|artisan|hamper|c88a4a|6ab04a|@crisps*2,@cordial*1,cheese_bread*1,rattan_weave*1|1|3|1.28|320|A blanket is not included, but it is implied.
 packing_table|Fishers Crate|artisan|box|b08a5a|5ab0d8|@smoked*2,@pickle*1,vintage_fish_sauce*1,plank*2|1|3|1.27||The boat crews fight over these.
 packing_table|Garden Gift|artisan|hamper|a87a4a|f08ab0|@garland*1,lotus_soap*1,flower_dye*1,paper*1|1|3|1.28||For apologies of medium size.
 packing_table|Curiosity Cabinet|artisan|box|6a4a3a|d8c060|@relic*2,@wing*2,glass_pane*2,hardwood_beam*1|1|8|1.3||Someone else's attic, beautifully labelled.
-packing_table|Tea Ceremony Set|artisan|bowlart|8ab8a0|e8f0d0|dried_tea*2,spice_biscuits*2,brick*2,ochre_glaze*1,@honey*1|1|4|1.28||Seri inspects every one herself.
+packing_table|Tea Ceremony Set|artisan|bowlart|8ab8a0|e8f0d0|dried_tea*2,spice_biscuits*2,brick*2,ochre_glaze*1,@honey*1|1|4|1.28||Camille inspects every one herself.
 packing_table|Cheese Board|artisan|cheese|e8b050|c86a4a|aged_village_cheese*1,cave_goat_cheese*1,@crisps*1,hardwood_beam*1|1|4|1.25|500|Somebody will eat the decorative grape.
 packing_table|Sunset Banquet Box|artisan|hamper|b84a3a|f8c840|reserve_cordial*2,island_fruitcake*1,@smoked*1,dyed_cloth*1|1|6|1.27|700|The export boat waits for this one.
 packing_table|Royal Dowry Chest|artisan|chest|a01a3a|f8d840|songket_gown*1,moonsilver_tiara*1,perfume_of_senja*2,hardwood_beam*4|1|24|1.25||Eleven kingdoms have asked for the maker's name.

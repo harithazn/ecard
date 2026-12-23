@@ -20,8 +20,8 @@ Read this first when picking the work up again. Update it at every checkpoint.
 | `node tools/rebuild-check.js`, `roads-check.js` | broken places in all five villages, lessons, tool table; closed roads, shop days, trust | PASS |
 | `node tools/sheets-check.js [dir] [pc\|phone]` | every item sheet says how to get it and what it is for | PASS |
 | `node tools/names-check.js` | no name is used twice across files. Run after every edit | PASS |
-| `node tools/look-check.js` | no object on the ground is invisible (New Senja's dead trees and scrap once were) | PASS |
-| `node tools/rooms-check.js` | walks into every house and shop (New Senja at year 30, 60 and 100 too), uses the counter, checks the way out; puts down and picks up every furniture piece | PASS |
+| `node tools/look-check.js` | no object on the ground is invisible (New Sundown's dead trees and scrap once were) | PASS |
+| `node tools/rooms-check.js` | walks into every house and shop (New Sundown at year 30, 60 and 100 too), uses the counter, checks the way out; puts down and picks up every furniture piece | PASS |
 | `node tools/plant-check.js` | every crop and dish has its own picture, unlike the others in shape and not only colour; every plant's foot leaves soil showing | PASS |
 | `node tools/turn-check.js` | upright phone plays sideways: stick, taps, sliders, scrolling | PASS |
 | `node tools/purpose-audit.js`, `powers-play-test.js` | every item has a use, and it works | PASS, 91 of 91 |
@@ -48,7 +48,7 @@ Run heavy checks two or three at a time. More than that can cause false failures
 - No pull request, publishing or paid services unless the owner asks.
 
 ## Built last
-- The well and the Cahaya Platform: words and steps `07i-oil.js`, rules `08d-oil.js`, map and art `06f-rig.js`, screens `14b-oil-screens.js`, goods `03g-oil-goods.js`. State is `S.oil`. The three pacts change speed, share, wear and price.
+- The well and the Aurora Platform: words and steps `07i-oil.js`, rules `08d-oil.js`, map and art `06f-rig.js`, screens `14b-oil-screens.js`, goods `03g-oil-goods.js`. State is `S.oil`. The three pacts change speed, share, wear and price.
 - Touch screens are always wide. `01b-view.js` measures the window and turns the page when the phone is upright. Never read `innerWidth` or `clientX` elsewhere: use `VIEW` and `viewXY`. In the style sheet use `--vw`, `--vh`, `--sl` and so on, and `@layout short|slim|slimtall|mid|tallwide{}` instead of size media queries.
 - Example mods, `README.txt`, and the zip.
 - `05h-ground-art.js`: tilled soil, dead trees and ruins. A new object kind needs a `case` in `10-render.js`; `look-check.js` catches a missing one.
@@ -69,12 +69,12 @@ Run heavy checks two or three at a time. More than that can cause false failures
 - Fish `05r-fish-art.js`: `FISHES` is one line per fish (length, depth, tail, fin, marking, extras); `SEAFOLK` draws everything that is not fish shaped. Gems `05s-gem-art.js`: `ROUGH` and `PEARLS` as found, `CUTFOR` picks the cut of each polished stone. These are the bag pictures; the world keeps the small `ICON` drawing, and mod fish fall back to it.
 - The Stardew art archive the owner linked is only for comparison. It must never enter the game or this repository.
 
-- Moving things: `09e-moving.js`. An axe or pickaxe lifts what people put there: a whack for plain things, a hold for things a tap would use. Whole buildings are moved by Jaya overnight, as the owner chose: `openMoves`, `lift` (choosing), `S.move` (the job), `dawnMove`. One a night, free. Farm fixtures are ordinary placed objects with `fx_` items (`firstFixtures` converts a farm once). House kit positions are `S.kit`, the house and greenhouse `S.site`, cleared wild greenery `S.gone`. Never write the house door as fixed numbers: use `homeStep(dx, dy)`.
+- Moving things: `09e-moving.js`. An axe or pickaxe lifts what people put there: a whack for plain things, a hold for things a tap would use. Whole buildings are moved by Miles overnight, as the owner chose: `openMoves`, `lift` (choosing), `S.move` (the job), `dawnMove`. One a night, free. Farm fixtures are ordinary placed objects with `fx_` items (`firstFixtures` converts a farm once). House kit positions are `S.kit`, the house and greenhouse `S.site`, cleared wild greenery `S.gone`. Never write the house door as fixed numbers: use `homeStep(dx, dy)`.
 - Drops: `dropItem` breaks a pile into single pieces that fly apart and wait `hold` seconds. With a full bag they stay put. `S.left` keeps them per place until the next morning, placeable things for ever.
 - Tool levels: `needTier` for ores, gems and hardwood, `BIG` for the large obstacles. The one-hit cheat ignores both, as the owner expects.
 - Moments: `13b-moments.js`. `showCatch` is the fish pop-up. `spill` opens the bag when a reward does not fit; nothing is lost by closing it. Common pickings ask once per kind per day and then just stay on the ground. What is put down has `shy`, so it is not picked up again until the player walks away.
 - Picture: the canvas is drawn at `RS` times art size, and the camera slides by screen pixels locked to the player (`gliding`). `VW` and `VH` are one art pixel larger than the view. No camera easing: the owner saw it as shaking.
-- Lamps: `setLamps` moves each lamp off roads, water and doorways. `clearYard` takes trees off paths and doorsteps. `place-check.js` proves it for every map and New Senja at eight ages; `move-check.js` covers lifting, scattering, the full bag and the dark screen.
+- Lamps: `setLamps` moves each lamp off roads, water and doorways. `clearYard` takes trees off paths and doorsteps. `place-check.js` proves it for every map and New Sundown at eight ages; `move-check.js` covers lifting, scattering, the full bag and the dark screen.
 - Water is only heard near water. Leaves and wind no longer hiss all day on land.
 - The owner reported a blank screen when sailing. It could not be reproduced (724 random trips). `fade` now always lifts the dark, and `unstick` does so after four seconds whatever happens. If it returns, ask which island and device.
 
@@ -87,7 +87,7 @@ Run heavy checks two or three at a time. More than that can cause false failures
 ## The great wind (a new farm starts in ruins; `S.town.old` marks a farm from before, where everything stands and is open)
 - Rule for money: materials are gathered, money pays people. No dead ends: whatever a broken place asks for can be had without it.
 - `08e-town.js`: `SITES` for the village, wages, `STORY` changes, lessons (`LESSONFEE`, `TABLEDAYS`). `08h-far.js`: the four far villages, `REGIONS` (a crew each, so four can work at once; a whole village sells 15% cheaper for good). `06h-ruins.js` cuts each ruin out of the finished house; `tentRuin` does the tents of Padang. `09f-town.js` puts people beside their tents, `09g-tent-talk.js` is what they say. Screens in `14c`.
-- Broken shops sell only what `TENTGOODS` lists, mostly recipes. The store and Jaya's workshop survived, as the owner asked.
+- Broken shops sell only what `TENTGOODS` lists, mostly recipes. The store and Miles's workshop survived, as the owner asked.
 - `09h-roads.js`: `ROADS` closed until something is done or mended, `SHUTDAY` (all open on Monday, Wednesday and Saturday only), `TRUST` hearts to enter an empty home. `08f-favours.js`: deliveries with pay and a deadline, lucky gifts, the to-do list.
 - Cut scenes: `14f-cutscenes.js` is the engine (`playCut`, always skippable, `OPT.scenes`), `14g-scenes.js` the scenes and the list for watching again. `tools/lab.js open({scenes:1})` turns them on.
 - Motion: `10c-motion.js`. It thins itself out on slow devices (`fxq`) and has a switch in Options.
@@ -100,6 +100,7 @@ Run heavy checks two or three at a time. More than that can cause false failures
 - Sailing: `09k-voyage.js`. Hop in, push off, off the screen, hard cut, hop out. `OPT.scenes` 0 gives a plain fade.
 - Walking: `14k-walking.js`. `OPT.move` is `stick`, `tap` or `drag`. The red button is the same in all three. The Controls page is `MENU.controls`.
 - Squares: `GMap.square` makes uneven ground and `crowdSpots` gives a hundred people a place each on festival days. The owner dislikes any perfectly straight square of ground.
+- Names: people and places have international names since the owner asked for them (Sundown Island, Merbau Port, Auntie Rosie, Elder Henry). Ids keep the first Malay names (`harun`, `bandar`, `oil_sea`, `star_of_senja`) because saves hold them: never rename an id. Items keep their own names, and `03h-names.js` puts the English meaning in front (`MEANS`) and holds one line for each dish and pantry good (`TASTE`). The six items named after a place are renamed there, not in the data, because `slug(name)` makes the id.
 - Windows and type: every word is in `Pix`. `tools/make-digits.js` draws the letters that were hard to tell apart (it prints the `unicode-range` for `style.css` and `room.html`). Round corners are whole pixel steps, never `border-radius` curves: `build.js` turns each `border:2px|3px solid colour` into a stepped nine-slice (`corners`, `edge`), and windows use `--steps` with `--u` as the pixel size.
 - Lists: use `bullets()` for more than two things, never one long line with commas.
 - Big questions: `14l-questions.js`. `WHYS` holds twelve, each with `seen`, `now` (the next step), `how` (progress), `done`. `whyNow()` is the one followed and goes in the to do list. The page arrives on the second morning (`S.flags.page`). The cellar is a room, `in:farm:cellar`. The blue light off the pier shows after dark until the ship is found.
@@ -110,13 +111,13 @@ Run heavy checks two or three at a time. More than that can cause false failures
 Nothing on the original plan is open. **Next:** what the owner and family report after playing, and the owner's second listen in the sound room.
 
 ## Ideas the owner wants kept for later (do not build until asked)
-- A horse to ride: earn Altan's friendship, win a race, then get and name your own horse. Faster than the buffalo. Riding today is only the water buffalo, through the Buffalo Bell from Budi at 6 hearts (`P.ride` in `09-game.js`).
+- A horse to ride: earn Altan's friendship, win a race, then get and name your own horse. Faster than the buffalo. Riding today is only the water buffalo, through the Buffalo Bell from Benny at 6 hearts (`P.ride` in `09-game.js`).
 
 ## Known gaps
 - Many checks print FAIL but still exit 0. Always search their output for FAIL.
 - No human play-test. Real phones and Safari untested.
 - Balance after day 28 is modelled only. Catalogue prices are a guess and are not in the money model.
-- The coop, barn and shed on the farm still open a list instead of a room. The night seed stall in Kampung Air is an open stall.
+- The coop, barn and shed on the farm still open a list instead of a room. The night seed stall in Driftwood Village is an open stall.
 
 ## Crop and dish pictures
 - `src/05i-plant-art.js`: `CROPART`, one 24 by 24 drawing of what each crop gives. `a.cut(...)` marks parts shown only in the bag (cut halves).

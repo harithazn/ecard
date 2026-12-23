@@ -26,5 +26,5 @@ const SEASONS = ['Bloom', 'Sun', 'Monsoon', 'Harvest'], SCODE = 'BSMH', DAYS = 2
 const WEEK = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const timeStr = m => { m = Math.floor(m / 10) * 10; let h = Math.floor(m / 60) % 24; const mm = String(m % 60).padStart(2, '0'); return (h % 12 || 12) + ':' + mm + (h < 12 ? ' am' : ' pm'); };
 const seasonNames = c => c === 'BSMH' ? 'any season' : [...c].map(k => SEASONS[SCODE.indexOf(k)]).join(', ');
-const MAPNAMES = { farm: 'your farm', village: 'Banana Creek', beach: 'Senja Beach', jungle: 'Rimba Jungle', mountain: 'Bukit Tinggi', mangrove: 'the Mangrove', coral: 'Coral Isle', ember: 'Ember Isle', mist: 'Mist Isle', house: 'Farmhouse', greenhouse: 'Glasshouse' };
-const DUNNAMES = { caves: 'Echo Caves', temple: 'the Sunken Temple', volcano: 'Gunung Api' };
+const MAPNAMES = { farm: 'your farm', village: 'Banana Creek', beach: 'Sundown Beach', jungle: 'Greenveil Jungle', mountain: 'Highridge', mangrove: 'the Mangrove', coral: 'Coral Isle', ember: 'Ember Isle', mist: 'Mist Isle', house: 'Farmhouse', greenhouse: 'Glasshouse' };
+const DUNNAMES = { caves: 'Echo Caves', temple: 'the Sunken Temple', volcano: 'Mount Ember' };

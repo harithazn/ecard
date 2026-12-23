@@ -1,4 +1,4 @@
-// Nothing may stand where it does not belong: no building on a road, no lamp in a road, in the sea or at a door, no tree on a path or hiding a doorway. Every outdoor place, and New Senja at eight ages.
+// Nothing may stand where it does not belong: no building on a road, no lamp in a road, in the sea or at a door, no tree on a path or hiding a doorway. Every outdoor place, and New Sundown at eight ages.
 const { open } = require('./lab');
 (async () => {
   const L = await open({ w: 900, h: 500, seed: 11 }); await L.fresh();
@@ -11,7 +11,7 @@ const { open } = require('./lab');
     for(const [x,y,n] of doors)if(m.solidSet.has(K(x,y)))out.push(tag+': door blocked '+n+' '+[x,y]);
     const O=objs();for(const k in O){const o=O[k],[x,y]=unK(k),g=m.at(x,y);if(!['tree','sap','stump'].includes(o.t))continue;if(id!=='farm'&&road.includes(g))out.push(tag+': '+o.t+' on the path '+k);const d=doors.find(d=>Math.abs(d[0]-x)<=1&&y>=d[1]&&y<=d[1]+3);if(d)out.push(tag+': '+o.t+' hides the door of '+d[2])}};
   for(const id of Object.keys(MAPNAMES))if(MAPDEFS[id]&&!['house','greenhouse','city'].includes(id))look(id,id);
-  for(const y of [0,5,12,22,38,55,75,100]){S.city.y=y;delete MAPS.city;look('city','New Senja year '+y)}
+  for(const y of [0,5,12,22,38,55,75,100]){S.city.y=y;delete MAPS.city;look('city','New Sundown year '+y)}
   return [...new Set(out)]})()`);
   console.log(bad.slice(0, 60).join('\n')); console.log(L.errs.join('\n')); const ok = !bad.length && !L.errs.length; console.log(ok ? 'PASS everything stands in its place' : `FAIL ${bad.length}`); await L.close(); process.exit(ok ? 0 : 1);
 })();

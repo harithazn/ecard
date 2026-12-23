@@ -81,7 +81,7 @@ function soilSprite(wet, mask, v) {
   });
 }
 const soilMask = (So, x, y) => [[0, -1], [1, 0], [0, 1], [-1, 0], [1, -1], [1, 1], [-1, 1], [-1, -1]].reduce((m, [a, b], i) => m | (So[K(x + a, y + b)] ? 1 << i : 0), 0);
-// ---- New Senja before you: dead trees and the ruins of the first town
+// ---- New Sundown before you: dead trees and the ruins of the first town
 const deadTreeSprite = v => spr('deadtree' + v, () => {
   const p = new Px(40, 50), c = ['7c6458', '6e5c5c', '866a50'][v % 3], R = mulberry(v * 53 + 19), H = [25, 20, 28, 13, 23, 17][v % 6], lean = [0, 4, -3, 0, -5, 3][v % 6];
   const limb = (x, y, a, len, th) => { const X = x + Math.cos(a) * len, Y = y + Math.sin(a) * len; p.line(x, y, X, Y, tone(c, -.7), th); p.line(x - (th > 1 ? 1 : 0), y, X, Y, tone(c, .9)); if (len > 4) { limb(X, Y, a - .35 - R() * .4, len * .62, th - 1); limb(X, Y, a + .3 + R() * .5, len * .55, th - 1); } };

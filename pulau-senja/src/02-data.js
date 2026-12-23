@@ -167,7 +167,7 @@ Tree of Senja|X|star|ff9a5a|ffe8a0|BSMH|28|10|15000|12000|stalk|x|It is always s
 `).forEach(r => {
   const [n, kind, shape, c1, c2, seas, days, re, sc, sell, form, src, d, rk, req] = r, id = slug(n), rank = rk || ({ x: 'Mythic', e: 'Fantasy' })[src] || (+days > 11 || src === 'c' ? 'Uncommon' : 'Common');
   const catN = { V: 'veg', F: 'fruit', L: 'flower', G: 'grain', S: 'spice', X: 'special' }[kind];
-  const srcTxt = { s: 'Seeds: Mak Siti\'s store', c: 'Seeds: Coral Isle trader', e: 'Seeds: Ember Isle trader', x: 'Seeds: rare chests, treasure maps and bosses', m: 'Seeds: Merbau Market', k: 'Seeds: Kumbang, Kampung Air jetty after dark', y: 'Seeds: the New Senja seed lab' }[src];
+  const srcTxt = { s: 'Seeds: Auntie Rosie\'s store', c: 'Seeds: Coral Isle trader', e: 'Seeds: Ember Isle trader', x: 'Seeds: rare chests, treasure maps and bosses', m: 'Seeds: Merbau Market', k: 'Seeds: Dash, Driftwood Village jetty after dark', y: 'Seeds: the New Sundown seed lab' }[src];
   item(n, catN, ECON.crop(+sell, +days, +sc), [shape, c1, c2], d + (req ? ' ' + REQ[req][0] : ''), { crop: 1, rank, src: 'Grow it in ' + seasonNames(seas) + '. ' + srcTxt, e: kind === 'L' ? 0 : Math.round(8 + Math.pow(sell, .82) * .5) });
   const seed = item(n + (['tuber', 'ginger', 'bulb'].includes(shape) ? ' Starter' : ' Seeds'), 'seed', sc / 2.2, ['seed', c1, c2, shape], `Plant in ${seasonNames(seas)}. Ripe in ${days} days${+re ? `, then again every ${re} days` : ''}.${req ? ' ' + REQ[req][0] : ''}`, { rank, grows: id, src: srcTxt, id: id + '_seeds' });
   CROPS[id] = { id, n, kind, seas, days: +days, re: +re, cost: +sc, sell: ECON.crop(+sell, +days, +sc), form, src, c1, c2, shape, seed: seed.id, rank, req };
@@ -207,11 +207,11 @@ Nutmeg|round|db7|a53|H|2600|190|c|Wars were fought for these little seeds.
 Clove Bud|sprig|a43|5a4|SM|2500|175|c|Smells like a warm cupboard.
 Cinnamon Bark|bark|a63|853|H|2800|205|c|Rolls itself up when it dries.
 Island Fig|mangosteen|748|c46|BH|1600|108|s|Hornbills will compete with you for these.
-Noni|scaly|cd9|ab7|BSMH|1200|60|s|Smells dreadful, but Nenek Wan swears by it.
+Noni|scaly|cd9|ab7|BSMH|1200|60|s|Smells dreadful, but Granny Joy swears by it.
 Miracle Berry|berry|e24|4a3|M|5200|260|c|Makes limes taste like candy for an hour.
 Frangipani|daisy|fff|fc4|BSMH|1500|72|s|Tuck one behind your ear. Left means taken.
 `).forEach(([n, shape, c1, c2, seas, sc, sell, src, d]) => {
-  const id = slug(n), fl = n === 'Frangipani', st = src === 's' ? 'Saplings: Mak Siti\'s store' : 'Saplings: Coral Isle trader';
+  const id = slug(n), fl = n === 'Frangipani', st = src === 's' ? 'Saplings: Auntie Rosie\'s store' : 'Saplings: Coral Isle trader';
   item(n, fl ? 'flower' : 'fruit', +sell, [shape, c1, c2], d, { crop: 1, tree: 1, e: fl ? 0 : Math.round(12 + sell * .18), src: `Fruit tree, bears in ${seasonNames(seas)}. ${st}` });
   const sap = item(n + ' Sapling', 'seed', ECON.sapling(+sc, seas.length) / 2.5, ['sapling', c1, c2], `Needs clear ground around it. Bears fruit in ${seasonNames(seas)} after 20 days.`, { sapling: id, src: st, id: id + '_sapling' });
   TREES[id] = { id, n, seas, cost: ECON.sapling(+sc, seas.length), src, c1, c2, sapling: sap.id };
@@ -361,8 +361,8 @@ Mist Marlin|d|SH|d|10|1600|78a|eff|sail
 Glass Jelly|d|BSMH|n|6|480|aff|fff|jelly
 `).forEach(([n, loc, seas, time, diff, price, c1, c2, body]) => addFish(n, loc, seas, time, +diff, +price, c1, c2, body));
 rows(`
-Old Man Tide|o|S|a|11|5000|468|fff|std|The grandfather of every fish off Senja pier.
-Naga Fingerling|r|M|a|11|6000|2a8|fd4|long|Pak Harun saw it once, in 1974.
+Old Man Tide|o|S|a|11|5000|468|fff|std|The grandfather of every fish off Sundown pier.
+Naga Fingerling|r|M|a|11|6000|2a8|fd4|long|Elder Henry saw it once, in 1974.
 Mirror Carp|l|B|a|11|5500|dff|fff|std|You can see tomorrow's weather in its scales.
 Mangrove Phantom|m|H|n|12|7000|537|b8f|ray|A shadow that pulls back.
 The Echo King|c|BSMH|a|12|8000|315|f8d|cat|Rules the still pools below floor fifty.
@@ -372,7 +372,7 @@ Queen of the Reef|s|BH|a|12|10000|f6b|fe8|fancy|Every coral leans when she passe
 Tidemother|d|BSMH|a|14|20000|145|9ff|shark|The sea remembers her name. So will you.
 `).forEach(([n, loc, seas, time, diff, price, c1, c2, body, d]) => { const f = addFish(n, loc, seas, time, +diff, +price, c1, c2, body); f.legend = 1; ITEMS[f.id].d = d; ITEMS[f.id].legend = 1; });
 function addFish(n, loc, seas, time, diff, price, c1, c2, body) {
-  const where = { r: 'rivers and the farm pond', l: 'the mountain lake', o: 'the sea off Senja Beach', m: 'the mangrove', c: 'Echo Caves pools', t: 'Sunken Temple pools', v: 'Gunung Api lava pools', s: 'Coral Isle reef', d: 'the deep water of Mist Isle' }[loc];
+  const where = { r: 'rivers and the farm pond', l: 'the mountain lake', o: 'the sea off Sundown Beach', m: 'the mangrove', c: 'Echo Caves pools', t: 'Sunken Temple pools', v: 'Mount Ember lava pools', s: 'Coral Isle reef', d: 'the deep water of Mist Isle' }[loc];
   const when = time === 'a' ? 'at any hour' : time === 'd' ? 'by day' : 'after dark';
   price = ECON.fish(price, loc); const it = item(n, 'fish', price, ['fish', c1, c2, body], `Found in ${where}, ${when}, ${seasonNames(seas)}.`, { e: Math.round(10 + price * .06), src: `Fishing: ${where}, ${when}, ${seasonNames(seas)}` });
   return FISH[it.id] = { id: it.id, loc, seas, time, diff, trap: ['crab', 'clam', 'shrimp', 'snail'].includes(body) };
@@ -502,8 +502,8 @@ Copper Ore|ore|c73|998|8|Echo Caves, floors 1 and below.
 Iron Ore|ore|bbc|887|16|Echo Caves, floor 20 and below.
 Gold Ore|ore|fc3|887|32|Echo Caves, floor 45 and below.
 Cobalt Ore|ore|46d|778|58|Echo Caves floor 75, Sunken Temple.
-Orichalcum Ore|ore|e58|766|95|Sunken Temple floor 30, Gunung Api.
-Starmetal Ore|ore|aef|557|180|Gunung Api floor 50 and below.
+Orichalcum Ore|ore|e58|766|95|Sunken Temple floor 30, Mount Ember.
+Starmetal Ore|ore|aef|557|180|Mount Ember floor 50 and below.
 Copper Bar|bar|d84|fb7|60|Smelted from copper ore.
 Iron Bar|bar|ccd|fff|120|Smelted from iron ore.
 Gold Bar|bar|fc4|ffa|250|Smelted from gold ore.
@@ -558,7 +558,7 @@ White Pearl|pearl|fff|dde|0|260
 Black Pearl|pearl|334|88a|20|540
 Golden Pearl|pearl|fd7|ffc|40|900
 Naga Eye|gem3|2b5|fe4|98|7500
-`).forEach(([n, shape, c1, c2, pw, p]) => { const it = item(n, 'gem', +p, [shape, c1, c2], 'A gemstone worth donating, gifting or selling.', { src: +pw === 0 ? 'Mining rocks, digging and oysters' : +pw < 40 ? 'Echo Caves rocks and gem nodes' : +pw < 62 ? 'Deep caves and the Sunken Temple' : 'Gunung Api and rare chests' }); GEMS[it.id] = { id: it.id, pw: +pw }; });
+`).forEach(([n, shape, c1, c2, pw, p]) => { const it = item(n, 'gem', +p, [shape, c1, c2], 'A gemstone worth donating, gifting or selling.', { src: +pw === 0 ? 'Mining rocks, digging and oysters' : +pw < 40 ? 'Echo Caves rocks and gem nodes' : +pw < 62 ? 'Deep caves and the Sunken Temple' : 'Mount Ember and rare chests' }); GEMS[it.id] = { id: it.id, pw: +pw }; });
 // Name|shape|c1|c2|zone|price|desc    zone: farm village beach jungle mountain mangrove coral ember mist caves temple volcano
 rows(`
 Cracked Kendi|vase|b64|964|farm|60|A spouted water jar. The spout still pours.
@@ -610,7 +610,7 @@ Charred Tablet|tablet|433|a65|ember|540|Half a recipe, half a warning.
 Phoenix Plume|feather|f62|fd4|ember|980|It has been falling for years.
 Mist Compass|compass|bcd|fff|mist|1100|Points to whatever you lost.
 Moon Dial|disc|cde|89b|mist|1250|Tells the time of dreams.
-Crown of First Tide|crown|fd5|6de|mist|4000|The first queen of Senja wore the sea.
+Crown of First Tide|crown|fd5|6de|mist|4000|The first queen of Sundown wore the sea.
 Cave Painting Slab|tablet|b85|632|caves|240|Hands, fish, and one very proud dog.
 Echo Bell|bell|789|bcd|caves|310|Rings a second after you strike it.
 Miners Journal|book|753|dca|caves|200|The last page says: it is singing again.
@@ -618,7 +618,7 @@ Crystal Skull|skull|cef|fff|caves|900|Definitely real. Do not check.
 Giants Finger Bone|bone|edc|ba9|caves|420|Only one finger was found. So far.
 Drowned Crown|crown|da5|486|temple|850|Barnacles where the jewels were.
 Temple Lion|animal|da4|a72|temple|620|One of a pair. The other blinked.
-Jade Tablet|tablet|3a7|8db|temple|760|A love letter, according to Nurul.
+Jade Tablet|tablet|3a7|8db|temple|760|A love letter, according to Nora.
 Golden Lotus|lotus|fd4|fa2|temple|1100|Offered once every hundred years.
 Bronze Mirror|disc|b84|edb|temple|540|Shows the room, but emptier.
 Stone Naga Head|idol|586|9b8|temple|880|The missing head of the river statue.

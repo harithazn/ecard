@@ -19,7 +19,7 @@ for (const k in TENTGOODS) { const plain = SHOPS[k][2]; SHOPS[k][2] = () => { co
 { const plain = SHOPS.store[2]; SHOPS.store[2] = () => plain().map(([n, g]) => [n, ruined('cafe') ? g.filter(q => q.id !== 'steamed_rice') : g]); }
 function tentTrade(k) {
   const go = (t, fn) => [t, () => { const [o, c] = shopHours(k === 'bigtent' ? 'camp' : k), hr = S.time / 60; if (hr < o || hr >= c) { toast(`Nobody is selling now. Come back at ${o} am.`, 'lucky_coin'); sfx('no'); return; } fn(); }];
-  return k === 'smith' ? go('Mei Lin\'s lessons', () => openLessons()) : ['cafe', 'noodle', 'bakery', 'teahouse', 'floatshop'].includes(k) ? go('Buy a recipe', () => openShop(k)) : k === 'bigtent' ? go('Buy wool and milk', () => openShop('camp')) : k === 'clinic' ? go('Buy medicine', () => openShop('clinic')) : k === 'fishshop' ? go('Buy bait', () => openShop('fishshop')) : k === 'dewi' ? go('Buy cloth', () => openShop('dewi')) : k === 'hall' ? go('Budi\'s hens', () => openHall()) : null;
+  return k === 'smith' ? go('Mei Lin\'s lessons', () => openLessons()) : ['cafe', 'noodle', 'bakery', 'teahouse', 'floatshop'].includes(k) ? go('Buy a recipe', () => openShop(k)) : k === 'bigtent' ? go('Buy wool and milk', () => openShop('camp')) : k === 'clinic' ? go('Buy medicine', () => openShop('clinic')) : k === 'fishshop' ? go('Buy bait', () => openShop('fishshop')) : k === 'dewi' ? go('Buy cloth', () => openShop('dewi')) : k === 'hall' ? go('Benny\'s hens', () => openHall()) : null;
 }
 // ---- a village that stands whole again charges its mayor less
 const REGIONSHOPS = { stilt: ['floatshop', 'nightseeds'], highland: ['teahouse'], bandar: ['market', 'jewel', 'noodle', 'bakery', 'sushi', 'perfume', 'library', 'lab'], padang: ['camp'] };

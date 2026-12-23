@@ -7,7 +7,7 @@ Written by `tools/purpose-audit.js`. Each functional item, what it does for the 
 | Item | What it does | Power |
 |---|---|---|
 | Straw Farmer Hat | Hoeing and watering under the sun tires you a third less. | shade |
-| Songkok | The first kind thing you do for each villager in a day counts double. | greet |
+| Songkok | A songkok is a black velvet cap. The first kind thing you do for each villager in a day counts double. | greet |
 | Fishers Bucket Hat | Shows what is on the hook before you decide to pull. | seebite |
 | Flower Crown | Bugs stop being afraid of you, and more of them come. | bugcalm |
 | Coconut Helmet | Takes one whole hit for you, then needs half a minute to mend. | shell |
@@ -42,7 +42,7 @@ Written by `tools/purpose-audit.js`. Each functional item, what it does for the 
 | Moon Ring | Stand still a moment and energy returns, up to two fifths of full. | nap |
 | Scholars Ring | You learn 12% faster. | xp |
 | Phantom Ring | After being hurt, nothing can touch you for much longer. | blink |
-| Naga Bangle | Defense +9. | def |
+| Naga Bangle | A naga is a great sea dragon. Defense +9. | def |
 | Emperor Ring | Everything sells for 6% more. | gold |
 | Heart of Jade | Health +70. | hp |
 | Star Compass | In a dungeon, the rock that hides the ladder glows. | ladder |
@@ -54,8 +54,8 @@ Written by `tools/purpose-audit.js`. Each functional item, what it does for the 
 | Ruby Champion Collar | You hit bosses 35% harder. | duel |
 | Diamond Merchants Chain | Notice board requests pay a quarter more. | haggle |
 | Dragon Tear Crownstone | The closer you are to falling, the harder you hit, up to double. | berserk |
-| Star of Senja Locket | Every morning, five of your plants wake three days older. | dawnripe |
-| Eye of the Naga | Foes that look at you move a third slower. | gaze |
+| Star of Sundown Locket | Every morning, five of your plants wake three days older. | dawnripe |
+| Eye of the Naga | A naga is a great sea dragon. Foes that look at you move a third slower. | gaze |
 
 ## Boots (7)
 
@@ -67,20 +67,20 @@ Written by `tools/purpose-audit.js`. Each functional item, what it does for the 
 | Cloud Walkers | Swinging and charging a tool no longer slow you down. | lightstep |
 | Magma Boots | Walk on lava. Whole corners of the volcano open up. | lavawalk |
 | Steel Toe Boots | Walk into weeds, twigs and small stones to kick them apart. | kick |
-| Naga Steel Greaves | The heaviest armour there is. Nothing knocks you back. | steady |
+| Naga Steel Greaves | A naga is a great sea dragon. The heaviest armour there is. Nothing knocks you back. | steady |
 
 ## Weapons (30)
 
 | Item | What it does | Power |
 |---|---|---|
 | Bamboo Stick | Long reach. Also knocks coconuts and ripe fruit out of a tree without hurting it. | spear, poke |
-| Farm Parang | A wide swing that clears weeds and twigs three tiles across. | sword, reap |
+| Farm Parang | A parang is a long jungle knife. A wide swing that clears weeds and twigs three tiles across. | sword, reap |
 | Palm Slingshot | Shots break pots and weeds from across the room. | sling, snipe |
 | Coconut Mallet | Slow, heavy, and one hit in three leaves a foe seeing stars. | hammer, daze |
 | Fishbone Dagger | Quick little cuts that keep hurting for four seconds. | dagger, bleed |
 | Bamboo Blowpipe | Weak darts. A foe that has not noticed you falls asleep. | sling, sleepdart |
 | Stone Maul | Breaks rock as it swings, so you can mine and fight at once. | hammer, quarry |
-| Kerambit | Triple damage to a foe that is asleep, stunned or unaware. | dagger, backstab |
+| Kerambit | A kerambit is a small knife, curved like a claw. Triple damage to a foe that is asleep, stunned or unaware. | dagger, backstab |
 | Boar Spear | Each thrust carries you forward, out of harm for a moment. | spear, lunge |
 | Bronze Gong Hammer | Every third swing rings out and stuns everything close by. | hammer, gong |
 | Moonlit Sickleblade | Half as strong again after dark. | dagger, moonedge |
@@ -88,21 +88,21 @@ Written by `tools/purpose-audit.js`. Each functional item, what it does for the 
 | Coral Trident | Thrown, passes through foes, and comes back to your hand. | spear, recall |
 | Shellshot Launcher | Three shells in a fan. Best with your back to a wall. | sling, spread |
 | Crab Claw Crusher | Drags foes toward you instead of knocking them away. | hammer, grab |
-| Temple Kris | A well-timed swing sends enemy shots back where they came from. | sword, parry |
+| Temple Kris | A kris is a dagger with a wavy blade. A well-timed swing sends enemy shots back where they came from. | sword, parry |
 | Viper Fang | Poison that jumps to everything nearby when the foe falls. | dagger, plague |
-| Shadow Kerambit | You arrive behind the foe before the blade does. | dagger, shadowstep |
+| Shadow Kerambit | A kerambit is a small knife, curved like a claw. You arrive behind the foe before the blade does. | dagger, shadowstep |
 | Tidebreaker Trident | Every thrust sends a wave rolling through a whole line of foes. | spear, wave |
 | Monsoon Bow | Lightning leaps from the target to three more. | sling, storm |
 | Phoenix Spear | Leaves fire on the ground that foes must walk through. | spear, scorch |
 | Volcano Pestle | Each landing blow bursts, hurting a crowd and cracking rock. | hammer, erupt |
 | Mist Needle | After a kill, nothing can see you for three seconds. | dagger, vanish |
 | Star Slinger | Its shots turn in the air and find somebody. | sling, seek |
-| Keris Taming Sari | Fights on its own from inside your bag, whatever you are holding. | sword, loyal |
-| Whisper of the Naga | Gives you back a little of the life it takes. | dagger, drain |
+| Keris Taming Sari | A keris is a dagger with a wavy blade. Fights on its own from inside your bag, whatever you are holding. | sword, loyal |
+| Whisper of the Naga | A naga is a great sea dragon. Gives you back a little of the life it takes. | dagger, drain |
 | Spear of First Dawn | Double damage to ghosts, mummies and shadows, and it lights the dark. | spear, dawn |
 | Heavens Blowpipe | One breath, and darts fall on every foe you can see. | sling, rain |
 | Hammer of the Mountain | The ground answers: rocks shatter and foes lose their footing. | hammer, quake |
-| Moonglass Keris | Cuts three times as deep as steel. It is glass, so it breaks after thirty good blows. | sword, brittle |
+| Moonglass Keris | A keris is a dagger with a wavy blade. Cuts three times as deep as steel. It is glass, so it breaks after thirty good blows. | sword, brittle |
 
 ## Books (13)
 
@@ -117,8 +117,8 @@ Written by `tools/purpose-audit.js`. Each functional item, what it does for the 
 | What the Mountain Keeps | Bombs shake twice the ore out of a rock. Reading it again gives Mining experience. | blast |
 | Knots, Hooks and Lies | Half the time, your bait is still on the hook. Reading it again gives Fishing experience. | baitsave |
 | Reading the Tide | Bubbling fishing spots come more often and last longer. Reading it again gives Fishing experience. | bubbles |
-| Silat Basics | Your first strike after being hurt lands twice as hard. Reading it again gives Combat experience. | counter |
-| How to Greet a Naga | Foes far weaker than you leave you alone unless you start it. Reading it again gives Combat experience. | peace |
+| Silat Basics | Silat is an old island way of fighting. Your first strike after being hurt lands twice as hard. Reading it again gives Combat experience. | counter |
+| How to Greet a Naga | A naga is a great sea dragon. Foes far weaker than you leave you alone unless you start it. Reading it again gives Combat experience. | peace |
 | Sambal in Ten Lessons | Meals can fill you up to 50 energy past full. Reading it again gives Cooking experience. | feast |
 | Grandmothers Do Not Measure | What a meal gives you lasts through the night. Reading it again gives Cooking experience. | keepbuff |
 
@@ -174,10 +174,10 @@ Written by `tools/purpose-audit.js`. Each functional item, what it does for the 
 | Clay Furnace | Smelts 5 ore with 1 coal. | its own recipes |
 | Charcoal Kiln | 10 wood into charcoal and coal. | its own recipes |
 | Beehive Box | Makes honey every few days on its own. | its own recipes |
-| Kaya Pot | Eggs into kaya spread. | its own recipes |
+| Kaya Pot | Kaya is coconut egg jam. Eggs into kaya spread. | its own recipes |
 | Cheese Churn | Milk into cheese or curd. | its own recipes |
 | Loom | Cotton, wool or silk into cloth. | its own recipes |
-| Batik Dye Table | Cloth into batik. | its own recipes |
+| Batik Dye Table | Batik is cloth patterned with hot wax and dye. Cloth into batik. | its own recipes |
 | Roaster | Coffee, tea and cacao into powder. | its own recipes |
 | Smokehouse | Fish into smoked fish. | its own recipes |
 | Coconut Mill | Coconut into coconut milk. | its own recipes |
@@ -221,8 +221,8 @@ Written by `tools/purpose-audit.js`. Each functional item, what it does for the 
 | Mini Shipping Box | A second place to sell overnight. | ship |
 | Storage Chest | Holds 36 stacks. | chest |
 | Home Totem | Whisks you home to the farm. | totem |
-| Sea Totem | Whisks you to Senja Beach. | totem |
-| Hill Totem | Whisks you to Bukit Tinggi. | totem |
+| Sea Totem | Whisks you to Sundown Beach. | totem |
+| Hill Totem | Whisks you to Highridge. | totem |
 | Rain Totem | Calls rain for tomorrow. | totem |
 | Simple Sprinkler | Waters 4 tiles every morning. | coverage against cost |
 | Good Sprinkler | Waters 8 tiles every morning. | coverage against cost |
@@ -240,10 +240,10 @@ Written by `tools/purpose-audit.js`. Each functional item, what it does for the 
 | Cork Bobber | The line can take a harder pull before it is in danger. | which part of the fight it helps |
 | Lead Sinker | The line strains more slowly while you reel. | which part of the fight it helps |
 | Treasure Lure | Something shiny drifts by twice as often while you reel. | which part of the fight it helps |
-| Naga Hook | A hooked fish can hardly take any line back. | which part of the fight it helps |
+| Naga Hook | A naga is a great sea dragon. A hooked fish can hardly take any line back. | which part of the fight it helps |
 | Palm Bomb | Clears a small circle of rock. | size of the blast |
 | Durian Bomb | Clears a large circle. Smells terrible. | size of the blast |
 | Volcano Bomb | Clears almost the whole screen. | size of the blast |
-| Jamu Tonic | Restores 120 health. | how much, and whether energy too |
-| Royal Jamu | Restores all health and energy. | how much, and whether energy too |
+| Jamu Tonic | Jamu is a drink of roots and herbs. Restores 120 health. | how much, and whether energy too |
+| Royal Jamu | Jamu is a drink of roots and herbs. Restores all health and energy. | how much, and whether energy too |
 | Jungle Antidote | Restores 60 health. | how much, and whether energy too |

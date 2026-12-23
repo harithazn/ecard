@@ -38,9 +38,9 @@ const MAPDEFS = {
     m.path([[0, 25], [73, 25]], 3, G.DIRT).path([[37, 0], [37, 51]], 3, G.DIRT).path([[6, 17], [68, 17]], 2, G.DIRT).path([[6, 41], [68, 41]], 2, G.DIRT);
     m.path([[12, 17], [12, 41]], 2, G.DIRT).path([[62, 17], [62, 41]], 2, G.DIRT);
     m.blob(20, 32, 4, 3, G.WATER).blob(54, 32, 4, 2.6, G.WATER); m.square(37, 26.5, 21, 9.4, G.STONE, [G.GRASS, G.DIRT]);
-    const S = [['store', 4, 'Mak Siti\'s Kedai', '3a8', 'd64', 'kangkung'], ['clinic', 13, 'Clinic', 'eef', '5ab', 'jamu_tonic'], ['museum', 22, 'Museum', 'ecb', '954', 'bronze_drum'], ['cafe', 43, 'Warung Ravi', 'fc6', 'c43', 'nasi_lemak'], ['smith', 53, 'Mei Lin\'s Forge', '998', '556', 'hammer'], ['carpenter', 63, 'Jaya Carpentry', 'c95', '863', 'wood']];
+    const S = [['store', 4, 'Rosie\'s Store', '3a8', 'd64', 'kangkung'], ['clinic', 13, 'Clinic', 'eef', '5ab', 'jamu_tonic'], ['museum', 22, 'Museum', 'ecb', '954', 'bronze_drum'], ['cafe', 43, 'Ravi\'s Kitchen', 'fc6', 'c43', 'nasi_lemak'], ['smith', 53, 'Mei Lin\'s Forge', '998', '556', 'hammer'], ['carpenter', 63, 'Miles Carpentry', 'c95', '863', 'wood']];
     S.forEach(([k, x, n, wall, roof, ic]) => m.bld({ k, x, y: 15, w: 7, d: 3, door: 3, act: k, name: n, wall, roof, icon: ic }));
-    [['dewi', 4, 'Dewi\'s Weaving House', '37a', 'fb5', 'royal_batik'], ['hall', 27, 'Village Hall', 'fed', 'b43', 'royal_seal'], ['home1', 14, '', 'da7', '864'], ['home2', 43, '', '8c9', '953'], ['home3', 53, '', 'f9a', '745'], ['home4', 63, '', 'adf', '864']].forEach(([k, x, n, wall, roof, ic]) => m.bld({ k, x, y: 39, w: 7, d: 3, door: 3, act: k, name: n, wall, roof, icon: ic }));
+    [['dewi', 4, 'Talia\'s Weaving House', '37a', 'fb5', 'royal_batik'], ['hall', 27, 'Village Hall', 'fed', 'b43', 'royal_seal'], ['home1', 14, '', 'da7', '864'], ['home2', 43, '', '8c9', '953'], ['home3', 53, '', 'f9a', '745'], ['home4', 63, '', 'adf', '864']].forEach(([k, x, n, wall, roof, ic]) => m.bld({ k, x, y: 39, w: 7, d: 3, door: 3, act: k, name: n, wall, roof, icon: ic }));
     m.bld({ k: 'statue', x: 36, y: 25, w: 3, d: 2, act: 'statue' });
     m.bld({ k: 'board', x: 31, y: 21, w: 2, d: 1, act: 'board', name: 'Notice board' }); m.bld({ k: 'trishaw', x: 42, y: 21, w: 3, d: 1, act: 'trishaw', name: 'Trishaw stop' });
     m.exit(0, 24, 1, 3, 'farm', 83, 25).exit(36, 0, 3, 1, 'mountain', 29, 42).exit(36, 51, 3, 1, 'beach', 41, 3).exit(73, 24, 1, 3, 'mangrove', 2, 23);
@@ -52,8 +52,8 @@ const MAPDEFS = {
     m.rect(0, 0, 2, 38, G.CLIFF).rect(82, 0, 2, 38, G.CLIFF);
     m.path([[11, 0], [11, 12], [41, 12], [41, 0]], 2, G.DIRT).path([[41, 12], [70, 12]], 2, G.DIRT);
     m.rect(40, 13, 3, 18, G.PLANK).rect(36, 28, 11, 3, G.PLANK);
-    m.bld({ k: 'fishshop', x: 27, y: 10, w: 7, d: 3, door: 3, act: 'fishshop', name: 'Kapitan Bala\'s Boathouse', wall: '6bc', roof: '357', icon: 'red_snapper' });
-    m.bld({ k: 'lighthouse', x: 68, y: 10, w: 5, d: 3, door: 2, act: 'lighthouse', name: 'Old Lighthouse' }); m.bld({ k: 'boat', x: 47, y: 30, w: 4, d: 2, act: 'boat', name: 'Kapitan Bala\'s boat' });
+    m.bld({ k: 'fishshop', x: 27, y: 10, w: 7, d: 3, door: 3, act: 'fishshop', name: 'Captain Bala\'s Boathouse', wall: '6bc', roof: '357', icon: 'red_snapper' });
+    m.bld({ k: 'lighthouse', x: 68, y: 10, w: 5, d: 3, door: 2, act: 'lighthouse', name: 'Old Lighthouse' }); m.bld({ k: 'boat', x: 47, y: 30, w: 4, d: 2, act: 'boat', name: 'Captain Bala\'s boat' });
     m.exit(10, 0, 3, 1, 'farm', 35, 61).exit(40, 0, 3, 1, 'village', 37, 49); m.lights = [[39, 14], [42, 22], [36, 28], [26, 11], [34, 11]]; m.fish = 'o'; return m;
   },
   jungle() {
@@ -61,7 +61,7 @@ const MAPDEFS = {
     m.path([[24, 0], [22, 14], [28, 26], [20, 40], [24, 59]], 4, G.WATER, [G.CLIFF]); m.blob(26, 26, 5, 4, G.WATER);
     m.path([[35, 59], [35, 44], [38, 30], [73, 30]], 2, G.DIRT).path([[36, 42], [10, 42], [12, 18]], 2, G.DIRT).path([[40, 30], [50, 17]], 2, G.DIRT);
     m.rect(17, 41, 9, 2, G.PLANK).blob(52, 44, 7, 5, G.GRASS).blob(60, 12, 6, 4, G.GRASS).blob(12, 20, 6, 5, G.STONE);
-    m.bld({ k: 'temple', x: 9, y: 14, w: 7, d: 4, door: 3, act: 'temple', name: 'Sunken Temple', big: 1 }); m.bld({ k: 'hut', x: 48, y: 14, w: 5, d: 3, door: 2, act: 'hut', name: 'Tok Rimba\'s Hut', wall: '864', roof: '7a4', icon: 'spirit_lotus' });
+    m.bld({ k: 'temple', x: 9, y: 14, w: 7, d: 4, door: 3, act: 'temple', name: 'Sunken Temple', big: 1 }); m.bld({ k: 'hut', x: 48, y: 14, w: 5, d: 3, door: 2, act: 'hut', name: 'Old Moss\'s Hut', wall: '864', roof: '7a4', icon: 'spirit_lotus' });
     m.exit(34, 59, 3, 1, 'farm', 35, 3).exit(73, 29, 1, 3, 'mountain', 2, 31); m.lights = [[46, 15], [54, 15]]; m.fish = 'r'; return m;
   },
   mountain() {
@@ -77,7 +77,7 @@ const MAPDEFS = {
     m.exit(0, 22, 1, 3, 'village', 71, 25); m.lights = [[20, 21], [24, 34], [46, 34], [24, 12]]; m.fish = 'm'; return m;
   },
   coral() { const m = isle('coral', G.SAND, G.GRASS); m.bld({ k: 'cshop', x: 34, y: 24, w: 6, d: 3, door: 2, act: 'cshop', name: 'Coral Isle Trader', wall: 'f9a', roof: '3bc', icon: 'sunset_coral' }); m.fish = 's'; return m; },
-  ember() { const m = isle('ember', G.ASH, G.ASH); m.rect(16, 6, 26, 6, G.CLIFF); m.blob(14, 22, 3, 2, G.LAVA).blob(42, 20, 3, 2, G.LAVA); m.bld({ k: 'volcano', x: 27, y: 12, w: 5, d: 3, door: 2, act: 'volcano', name: 'Gunung Api', big: 1 }); m.bld({ k: 'eshop', x: 36, y: 29, w: 6, d: 3, door: 2, act: 'eshop', name: 'Ember Isle Trader', wall: '544', roof: 'c42', icon: 'emberfruit' }); m.fish = 'o'; return m; },
+  ember() { const m = isle('ember', G.ASH, G.ASH); m.rect(16, 6, 26, 6, G.CLIFF); m.blob(14, 22, 3, 2, G.LAVA).blob(42, 20, 3, 2, G.LAVA); m.bld({ k: 'volcano', x: 27, y: 12, w: 5, d: 3, door: 2, act: 'volcano', name: 'Mount Ember', big: 1 }); m.bld({ k: 'eshop', x: 36, y: 29, w: 6, d: 3, door: 2, act: 'eshop', name: 'Ember Isle Trader', wall: '544', roof: 'c42', icon: 'emberfruit' }); m.fish = 'o'; return m; },
   mist() { const m = isle('mist', G.MIST, G.MIST); m.blob(20, 18, 4, 3, G.WATER); m.bld({ k: 'altar', x: 27, y: 16, w: 5, d: 2, act: 'altar', name: 'Altar of the First Tide' }); m.fish = 'd'; return m; },
   house() { const L = S ? S.houseLv : 0, w = 12 + L * 4, h = 10 + L * 2; const m = new GMap('house', w, h, G.VOID); m.rect(1, 1, w - 2, 3, G.HWALL).rect(1, 4, w - 2, h - 5, G.FLOOR); const d = w >> 1; m.set(d, h - 1, G.FLOOR); m.indoor = 1; m.door = [d, h - 2]; m.decor = houseLook(L, [['paper', 'f4dca8', 'd8783a'], ['plank', 'e8bc78', '9a6a3a'], ['paper', 'e4ecd0', '5a8a5a'], ['dado', 'f4e8d0', '7a3a4a'], ['batik', '2f7a8a', 'f0c860']][L], [['plank', 'c8874c'], ['plank', 'd09a58'], ['plank', 'b0683a'], ['plank', '9a5430'], ['plank', 'b87a48']][L]); m.exit(d, h - 1, 1, 1, 'farm', ...homeStep()); for (const [k, x, y, w_, d_, o] of [['bed', 2, 6, 2, 3], ['kitchen', w - 5, 4, 4, 1], ['calendar', 6, 3, 1, 1], ['album', 4, 3, 1, 1, { lab: 'Decorate' }]]) { let q = kitAt(k, x, y); if (!q) continue; const bad = ([X, Y]) => m.blds.some(b => X < b.x + b.w && b.x < X + w_ && Y - d_ < b.y && b.y - b.d < Y) || Y >= h - 2 && X <= d && X + w_ > d; if (bad(q)) q = [x, y]; for (let r = 1; bad(q) && r < w; r++) q = [r, y]; m.bld({ k, x: q[0], y: q[1], w: w_, d: d_, act: k, ...o }); } return m; },
   greenhouse() { const m = new GMap('greenhouse', 20, 18, G.VOID); m.rect(1, 1, 18, 2, G.HWALL).rect(1, 3, 18, 14, G.FLOOR).rect(3, 4, 14, 11, G.SOIL); m.set(10, 17, G.FLOOR); m.rect(1, 3, 1, 3, G.WATER); m.indoor = 1; m.farm = 1; m.exit(10, 17, 1, 1, 'farm', siteOf('glass')[0] + 3, siteOf('glass')[1] + 1); m.fish = 'r'; return m; },
@@ -109,7 +109,7 @@ const DUN = {
     boss: { 30: ['Priest King', 'mummy', 'da4', '4f8', 'priest_kings_staff'], 60: ['Lotus Leviathan Shade', 'naga', '39a', 'fbd', 'leviathan_scale'] } },
   volcano: { floors: 100, lv: f => 50 + f * .5, themes: [[0, 'Ash Tunnels', '6a5a55', '453a3a', 'volcano'], [35, 'Magma Veins', '6a4038', '40242a', 'volcano'], [70, 'Heart of Fire', '55283a', '2e1424', 'volcano']], rock: ['807068', '905048', '703848'], home: ['ember', 29, 14], fish: 'v',
     mons: [[0, 'lizard', 'a64', 'fc4', 'lizard_scale'], [0, 'slime', 'e42', 'fc3', 'magma_glob'], [8, 'bat', '422', 'f73', 'ash_feather'], [15, 'fire', 'f62', 'fe5', 'fire_essence'], [30, 'golem', '433', 'f62', 'golem_core'], [35, 'imp', 'c33', 'fd4', 'imp_horn'], [50, 'skeleton', '654', 'f84', 'bone_shard'], [60, 'snake', '311', 'f62', 'magma_glob'], [70, 'fire', '5bf', 'fff', 'fire_essence'], [80, 'lion', 'c42', 'fd4', 'ash_feather', 'Barong Cub']],
-    boss: { 50: ['Molten Barong', 'lion', 'e63', 'fd4', 'molten_heart'], 100: ['Naga of Gunung Api', 'naga', 'fa2', 'e33', 'naga_gold_horn'] } },
+    boss: { 50: ['Molten Barong', 'lion', 'e63', 'fd4', 'molten_heart'], 100: ['Naga of Mount Ember', 'naga', 'fa2', 'e33', 'naga_gold_horn'] } },
 };
 function dungeonFloor(id, f) {
   const D = DUN[id], boss = D.boss[f], w = boss ? 24 : 34 + ri(0, 8), h = boss ? 20 : 26 + ri(0, 6), m = new GMap('dun', w, h, G.WALL, ri(1, 1e6));

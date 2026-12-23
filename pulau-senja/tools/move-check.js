@@ -1,4 +1,4 @@
-// Lifting and moving: real key presses on the farm and at home, buildings moved overnight by Jaya, piles scattered, a full bag, the black screen, tool levels, and all of it again after a reload.
+// Lifting and moving: real key presses on the farm and at home, buildings moved overnight by Miles, piles scattered, a full bag, the black screen, tool levels, and all of it again after a reload.
 const { open } = require('./lab'), SHOT = process.env.SHOTS;
 (async () => {
   const L = await open({ w: 1280, h: 720, seed: 5 }), { E, p } = L; await L.fresh(); let bad = 0; const ok = (n, v, x) => { if (!v) bad++; console.log(v ? 'ok  ' : 'FAIL', n, x === undefined ? '' : JSON.stringify(x)); }, w = ms => p.waitForTimeout(ms), shot = async n => { if (SHOT) await p.screenshot({ path: `${SHOT}/mv_${n}.png` }); };
@@ -15,7 +15,7 @@ const { open } = require('./lab'), SHOT = process.env.SHOTS;
   await shot('house');
   // buildings
   await E(`raise('coop',14,18);S.blds[0].an.push&&0;enterMap('farm',30,30,0);{const O=objs();for(let y=24;y<44;y++)for(let x=20;x<60;x++)delete O[K(x,y)]}S.sel=S.inv.findIndex(s=>s&&ITEMS[s.id].tool==='axe');0`); 
-  await E(`hitObj(S.blds[0].x+1,S.blds[0].y,'axe',1);0`); ok('whacking a building only points to Jaya', await E(`!lift&&S.blds.length===1&&/Jaya/.test($('#toasts').textContent)`));
+  await E(`hitObj(S.blds[0].x+1,S.blds[0].y,'axe',1);0`); ok('whacking a building only points to Miles', await E(`!lift&&S.blds.length===1&&/Miles/.test($('#toasts').textContent)`));
   const click = async t => { await p.locator('#panel button', { hasText: t }).first().click(); await w(1300); }, night = async () => { await E(`window.__r=newDay(1);getHouse();enterMap('house',5,6,0);0`); return E('window.__r.moved.join(" ")'); };
   const pick_ = async (name, x, y) => { await E(`closeUI(1);queue.length=0;closeUI(1);enterMap('village',30,24,0);openCarpenter();0`); await w(200); await click('Move a building'); if (name === 'Coop') await shot('moves'); await click(name); await E(`P.x=${x}*T+8;P.y=${y}*T+8;0`); await w(200); };
   await pick_('Coop', 40, 34); ok('the farm is shown to choose a spot', await E(`!!lift&&MAP.id==='farm'`)); const t0 = await E(`S.time`); await p.keyboard.down('d'); await w(500); await p.keyboard.up('d'); await w(100); ok('the keys slide the outline and time stands still', await E(`P.x>42*T`) && t0 === await E('S.time')); await shot('coop'); await E(`P.x=40*T+8;0`); await tap(); await w(1200);

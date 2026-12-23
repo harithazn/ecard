@@ -1,5 +1,5 @@
 // ---------- lifting, moving and scattering ----------
-// Anything somebody put on the farm can be lifted with an axe or a pickaxe and set down again. Small things become an item. Whole buildings are moved overnight by Jaya, from her workshop.
+// Anything somebody put on the farm can be lifted with an axe or a pickaxe and set down again. Small things become an item. Whole buildings are moved overnight by Miles, from her workshop.
 // What grew or fell there by itself is an obstacle: it breaks, and it wants the right tool.
 const fixSprite = () => ({
   fx_lamp: lampSprite, fx_cart: () => propSpr('cart', 0), fx_hay: () => propSpr('hay', 0), fx_mail: mailSprite, fx_crate: crateSprite, fx_bed: () => houseSprite({ k: 'bed' }), fx_kitchen: () => houseSprite({ k: 'kitchen' }), fx_calendar: () => houseSprite({ k: 'calendar' }), fx_album: () => houseSprite({ k: 'album' }),
@@ -47,7 +47,7 @@ let toldAt = -99;
   if (tool !== 'axe' && tool !== 'pick' || MAP.room || MAP.dun) return plain(x, y, tool, pow); const cx = x * T + 8, cy = y * T + 8, m = movableAt(x, y);
   if (m && m.t === 'kit') { const k = m.b.k; (S.kit = S.kit || {})[k] = 0; sfx('chop'); fx.burst(cx, cy, ['#d8a060', '#a86a34'], 8); refreshHouse(); dropItem(cx, Math.max(cy, 4 * T + 10), 'fx_' + k); return true; }
   if (m && m.t === 'd') { const { o } = m; sfx('chop'); fx.burst(cx, cy, ['#d8a060', '#a86a34'], 6); startDeco(null); if (o.top) { const t = o.top; delete o.top; backIn(...t); } else { clearSpan(objs(), m.x, m.y); backIn(o.id, o.r); } return true; }
-  if (m && m.t === 'big') { sfx('chop'); fx.burst(cx, cy, ['#d8a060', '#a86a34'], 4); if (!(clock - toldAt < 6)) { toldAt = clock; toast(`Jaya the carpenter can move ${m.f ? 'the ' + m.n : m.n}. Ask at the workshop.`, 'wood'); } return true; }
+  if (m && m.t === 'big') { sfx('chop'); fx.burst(cx, cy, ['#d8a060', '#a86a34'], 4); if (!(clock - toldAt < 6)) { toldAt = clock; toast(`Miles the carpenter can move ${m.f ? 'the ' + m.n : m.n}. Ask at the workshop.`, 'wood'); } return true; }
   const p = !m && natAt(x, y); if (p) { if (NATURAL[p.k] !== tool) return false; p.hits = (p.hits || 0) + pow; sfx(tool === 'pick' ? 'mine' : 'chop'); fx.burst(cx, cy, tool === 'pick' ? ['#bbb', '#888'] : ['#6b4', '#a86'], 6); if (p.hits >= (p.k === 'log' || p.k === 'boulder' ? 5 : 2)) { (S.gone = S.gone || {})[K(p.tx, p.ty)] = 1; MAP.props = MAP.props.filter(q => q !== p); for (let i = 0; i < propW(p); i++) MAP.solidSet.delete(K(p.tx + i, p.ty)); if (p.k === 'boulder') dropItem(cx, cy, 'stone', ri(4, 7)); else if (p.k === 'log') dropItem(cx, cy, 'wood', ri(6, 9)); else dropItem(cx, cy, 'plant_fiber', ri(2, 4)); sfx('break'); } return true; }
   return plain(x, y, tool, pow);
 }; }
@@ -62,7 +62,7 @@ let tapOn = null; const whackTool = () => { const t = heldItem(); return t && (t
 }; }
 function moveTick() { if (!tapOn || input.a) return; const t = tapOn; tapOn = null; if (!t.done && !uiOpen && !warping) { t.i.fn(); actCd = .22; } }
 
-// ---- moving a building. Jaya's crew does it overnight: the player looks over the farm, picks the spot, and the job waits in S.move until morning
+// ---- moving a building. Miles's crew does it overnight: the player looks over the farm, picks the spot, and the job waits in S.move until morning
 let lift = null; // while choosing: { f or b, n, w, d, back, to }. P is only the eye over the farm and is not drawn
 const moveList = () => [...getMap('farm').blds.filter(b => SITE[b.k]).map(b => ({ key: b.k, b, n: b.k === 'home' ? 'your house' : 'the greenhouse', w: b.w, d: b.d })), ...S.blds.map((f, i) => ({ key: i, f, n: 'the ' + BUILDS[f.k].n, w: BUILDS[f.k].w, d: BUILDS[f.k].d }))], moveJob = () => S.move ? moveList().find(m => m.key === S.move.key) : null;
 function liftBar() { let e = $('#deco'); if (!lift) { if (e) e.remove(); return; } if (!e) { e = h('div', { id: 'deco' }); $('#hud').append(e); } e.replaceChildren(h('span', { role: 'status' }, `Where should ${lift.n} go?`), btn('Never mind', () => stopLift())); }
@@ -73,7 +73,7 @@ function liftNo(x, y, m = lift) {
   const { w, d, f, b } = m, M = getMap('farm'), O = objsOf('farm'), So = S.maps.farm.soil, mine = (X, Y) => f ? farmBld(X, Y) === f : inRect(b, X, Y); if (x === (f || b).x && y === (f || b).y) return 'It stands there already.';
   for (let j = 1 - d; j <= 1; j++) for (let i = 0; i < w; i++) { const X = x + i, Y = y + j, k = K(X, Y), o = O[k], g = M.at(X, Y); if (SOLIDG.has(g) || g === G.PLANK) return 'It needs dry, open ground.'; if (o && ['p', 'px', 'ftree', 'big', 'bigp'].includes(o.t) || So[k] && So[k].c) return 'Something is in the way.'; if (!mine(X, Y) && (M.solidSet.has(k) || farmBld(X, Y))) return 'Something is in the way.'; if (M.exits.some(e => X >= e.x - 1 && X <= e.x + e.w && Y >= e.y - 1 && Y <= e.y + e.h)) return 'That would block the road.'; } return null;
 }
-function setLift() { const [x, y] = liftSpot(), no = liftNo(x, y); actCd = .3; if (no) { toast(no); sfx('no'); return; } S.move = { key: lift.key, x, y }; sfx('place'); toast(`Jaya will move ${lift.n} tonight.`, 'wood'); stopLift(); }
+function setLift() { const [x, y] = liftSpot(), no = liftNo(x, y); actCd = .3; if (no) { toast(no); sfx('no'); return; } S.move = { key: lift.key, x, y }; sfx('place'); toast(`Miles will move ${lift.n} tonight.`, 'wood'); stopLift(); }
 function liftTick(dt, f) { // arrows and the stick slide the outline, a tap or click sends it there, a tap on it says yes
   if (MAP.id !== 'farm') { stopLift(1); return; } if (actCd > 0) actCd -= dt; let mx = input.mx, my = input.my; const l = Math.hypot(mx, my); if (l > 1) { mx /= l; my /= l; }
   if (mx || my) lift.to = null; else if (lift.to) { mx = (lift.to[0] - P.x) / 24; my = (lift.to[1] - P.y) / 24; const q = Math.hypot(mx, my); if (q < .06) { [P.x, P.y] = lift.to; lift.to = null; mx = my = 0; } else if (q > 1.6) { mx *= 1.6 / q; my *= 1.6 / q; } }
@@ -87,9 +87,9 @@ function drawPegs(put, g) {
   put(Y + H, () => { g.fillStyle = 'rgba(255,240,200,.75)'; g.fillRect(X + 2 - camX, Y + H - 7 - camY, W - 4, 1); }); for (const [a, b] of [[X + 1, Y], [X + W - 4, Y], [X + 1, Y + H - 4], [X + W - 4, Y + H - 4]]) put(b + 4, () => { g.fillStyle = '#6a4426'; g.fillRect(a - camX, b - 6 - camY, 3, 10); g.fillStyle = '#d8433a'; g.fillRect(a - camX, b - 6 - camY, 3, 3); });
 }
 function dawnMove() {
-  if (!S.move) return []; const { x, y } = S.move, m = moveJob(); if (!m) { S.move = null; return []; } if (liftNo(x, y, m)) return [`Jaya could not move ${m.n}. Something is standing between the pegs. Clear it and it will be done tomorrow, or choose another spot at the workshop.`];
+  if (!S.move) return []; const { x, y } = S.move, m = moveJob(); if (!m) { S.move = null; return []; } if (liftNo(x, y, m)) return [`Miles could not move ${m.n}. Something is standing between the pegs. Clear it and it will be done tomorrow, or choose another spot at the workshop.`];
   const O = objsOf('farm'), So = S.maps.farm.soil; for (let j = 1 - m.d; j <= 1; j++) for (let i = 0; i < m.w; i++) { delete O[K(x + i, y + j)]; delete So[K(x + i, y + j)]; }
-  if (m.f) { m.f.x = x; m.f.y = y; } else (S.site = S.site || {})[m.b.k] = [x, y]; S.move = null; for (const id of ['farm', 'house', 'greenhouse']) delete MAPS[id]; for (const k in gcache) if (k.startsWith('farm')) delete gcache[k]; if (MAP.id === 'farm') MAP = getMap('farm'); return [`Jaya's crew came in the night. ${cap(m.n)} ${m.b && m.b.k === 'home' ? 'has moved, with you asleep in it' : 'stands in its new place'}.`];
+  if (m.f) { m.f.x = x; m.f.y = y; } else (S.site = S.site || {})[m.b.k] = [x, y]; S.move = null; for (const id of ['farm', 'house', 'greenhouse']) delete MAPS[id]; for (const k in gcache) if (k.startsWith('farm')) delete gcache[k]; if (MAP.id === 'farm') MAP = getMap('farm'); return [`Miles's crew came in the night. ${cap(m.n)} ${m.b && m.b.k === 'home' ? 'has moved, with you asleep in it' : 'stands in its new place'}.`];
 }
 function openMoves() {
   const j = moveJob(); panel({ title: 'Move a building', icon: 'wood', cls: 'small', body: [h('p', null, j ? `The crew is booked tonight for ${j.n}. They move one building a night.` : 'Choose a building, then show the crew where it should go. It will be there in the morning. Moving is free.'),

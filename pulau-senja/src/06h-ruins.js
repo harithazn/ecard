@@ -1,4 +1,4 @@
-// ---------- what the great wind left: broken houses, the tents beside them, and Jaya's scaffolding ----------
+// ---------- what the great wind left: broken houses, the tents beside them, and Miles's scaffolding ----------
 // each picture is cut out of the real finished house, so the ruin always matches what will stand there again
 const pxOf = c => { const p = new Px(c.width, c.height), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; for (let i = 0; i < p.d.length; i++) if (d[i * 4 + 3] > 127) p.d[i] = d[i * 4] << 16 | d[i * 4 + 1] << 8 | d[i * 4 + 2]; return p; };
 const weather_ = (c, k) => { const r = c >> 16, g = c >> 8 & 255, b = c & 255, l = (r * 3 + g * 5 + b * 2) / 10; const f = (v, t) => Math.max(0, Math.min(255, Math.round((v + (l - v) * k) * .9 + t))); return f(r, 4) << 16 | f(g, 1) << 8 | f(b, 0); };

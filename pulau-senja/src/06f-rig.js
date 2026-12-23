@@ -1,4 +1,4 @@
-// ---------- the well at New Senja and the platform at sea ----------
+// ---------- the well at New Sundown and the platform at sea ----------
 const oilOn = id => !!(S && S.oil && S.oil.st[id]);
 MAPDEFS.rig = () => { const m = new GMap('rig', 46, 36, G.WATER); m.rect(11, 12, 24, 14, G.PLANK).rect(7, 17, 5, 4, G.PLANK).rect(27, 25, 3, 7, G.PLANK).rect(24, 30, 13, 3, G.PLANK);
   if (oilOn('drill')) m.bld({ k: 'rigtower', x: 14, y: 17, w: 6, d: 3, act: 'drill', name: 'The Long Drill' }); m.bld({ k: 'rigmess', x: 25, y: 15, w: 7, d: 3, door: 3, act: 'mess', name: 'The kitchen', wall: 'f0e0c0', roof: 'c84a3a', icon: 'steamed_rice' }); m.rect(28, 16, 1, 1, G.PLANK); if (oilOn('valve')) m.bld({ k: 'rigvalve', x: 8, y: 18, w: 2, d: 1, act: 'seavalve', name: 'Sea valve' });

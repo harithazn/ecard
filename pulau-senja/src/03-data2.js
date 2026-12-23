@@ -138,7 +138,7 @@ const MACHNAMES = { hoe: ['Rotary Tiller', 'Tractor Plough', 'Field Titan', 'Dew
 // what the forge and the garage ask for, on top of coins and the tool you already own
 const TOOLMATS = { 1: ['copper_bar*5', 'plank*4'], 2: ['iron_bar*6', 'bronze_bar*3', 'plank*6'], 3: ['gold_bar*6', 'silver_bar*3', 'hardwood_beam*3'], 4: ['cobalt_bar*8', 'steel_bar*5', 'spider_cord*2'], 5: ['orichalcum_bar*8', 'moonsilver_bar*2', 'cut_amethyst*2'], 6: ['starmetal_bar*8', 'naga_steel_bar*2', 'cut_topaz*2'], 7: ['engine*1', 'steel_frame*3', 'orichalcum_bar*10'], 8: ['engine*4', 'steel_frame*10', 'starmetal_bar*12'], 9: ['golem_motor*3', 'naga_steel_bar*8', 'molten_heart*1'], 10: ['sky_engine*1', 'skymetal_bar*10', 'naga_gold_horn*1'] }, MACHYEAR = { 7: 5, 8: 20, 9: 50, 10: 90 };
 const TOOLS = { hoe: ['Hoe', 'Tills soil and digs up buried things.'], can: ['Watering Can', 'Waters crops. Refill at any water.'], axe: ['Axe', 'Fells trees and splits stumps.'], pick: ['Pickaxe', 'Breaks rocks and ore.'], sickle: ['Sickle', 'Clears weeds and grass at no energy cost.'], rod: ['Fishing Rod', 'Cast into any water and hold on.'], net: ['Bug Net', 'Catches butterflies, beetles and crabs.'] };
-for (const t in TOOLS) TIERS.forEach((tr, i) => item(i > 6 ? MACHNAMES[t][i - 7] : `${tr[0]} ${TOOLS[t][0]}`, 'tool', 1, ['tool_' + t, tr[1], tr[2], i], TOOLS[t][1] + (i > 6 ? ' ' + { axe: 'Fells everything in a wide path.', pick: 'Breaks every rock in a wide path.', hoe: 'Ploughs a whole field at once.', can: 'Waters a whole field at once.', sickle: 'Harvests and clears a wide path.', rod: 'Bites come fast and nothing slips off.', net: 'Pulls in every wing nearby.' }[t] : i ? ` Level ${i}: ${t === 'can' || t === 'hoe' || t === 'sickle' ? 'hold to cover more tiles.' : 'stronger and less tiring.'}` : ''), { id: t + '_' + i, tool: t, tier: i, noSell: 1, src: i > 6 ? `Heavy Works garage in Port Merbau, New Senja year ${MACHYEAR[i]}` : i ? 'Mei Lin\'s forge upgrade' : 'Starting kit' }));
+for (const t in TOOLS) TIERS.forEach((tr, i) => item(i > 6 ? MACHNAMES[t][i - 7] : `${tr[0]} ${TOOLS[t][0]}`, 'tool', 1, ['tool_' + t, tr[1], tr[2], i], TOOLS[t][1] + (i > 6 ? ' ' + { axe: 'Fells everything in a wide path.', pick: 'Breaks every rock in a wide path.', hoe: 'Ploughs a whole field at once.', can: 'Waters a whole field at once.', sickle: 'Harvests and clears a wide path.', rod: 'Bites come fast and nothing slips off.', net: 'Pulls in every wing nearby.' }[t] : i ? ` Level ${i}: ${t === 'can' || t === 'hoe' || t === 'sickle' ? 'hold to cover more tiles.' : 'stronger and less tiring.'}` : ''), { id: t + '_' + i, tool: t, tier: i, noSell: 1, src: i > 6 ? `Heavy Works garage in Merbau Port, New Sundown year ${MACHYEAR[i]}` : i ? 'Mei Lin\'s forge upgrade' : 'Starting kit' }));
 // ---------- weapons: Name|type|tier|c1|c2|source|power|what it does. Every weapon has a power no other weapon has. Raw damage is not a reason to exist: any of them can be tempered at the forge ----------
 rows(`
 Bamboo Stick|spear|0|bc6|7a4|s|poke|Long reach. Also knocks coconuts and ripe fruit out of a tree without hurting it.
@@ -200,7 +200,7 @@ Shadow Hood|hat_hood|324|85c|sneak:1|16000|Foes notice you at half the distance.
 Jade Circlet|hat_crown|3b7|bfd|safe:1|12000|If you are knocked out, your purse is left alone.
 Golden Farmer Hat|hat_cone|fd4|c92|glean:1|45000|Picking one ripe crop picks the ripe ones touching it too.
 Crown of the Island|hat_crown|fd6|f57|beloved:1|250000|People are pleased with whatever you bring them.
-`).forEach(([n, shape, c1, c2, e, cost, d]) => { const it = item(n, 'hat', +cost * .3, [shape, c1, c2], d, { eff: parseEff(e), cost: +cost, src: 'Dewi\'s weaving house' }); HATS[it.id] = it; });
+`).forEach(([n, shape, c1, c2, e, cost, d]) => { const it = item(n, 'hat', +cost * .3, [shape, c1, c2], d, { eff: parseEff(e), cost: +cost, src: 'Talia\'s weaving house' }); HATS[it.id] = it; });
 rows(`
 Lucky Coin|coin|fc4|c93|lck:2|0|Luck +2. It always lands the way you hoped.
 Seed Pouch|pouch|a74|6b4|sow:1|0|Sowing one seed also sows the tilled tiles to its left and right.
@@ -217,7 +217,7 @@ Naga Bangle|ring|3a6|fd4|def:9|4|Defense +9.
 Emperor Ring|ring|fc4|d23|gold:6|4|Everything sells for 6% more.
 Heart of Jade|necklace|3b7|cfe|hp:70|5|Health +70.
 Star Compass|compass|236|ffc|ladder:1|5|In a dungeon, the rock that hides the ladder glows.
-`).forEach(([n, shape, c1, c2, e, t, d]) => { const it = item(n, 'charm', 150 * Math.pow(2.6, +t), [shape, c1, c2], d, { eff: parseEff(e), tier: +t, cost: Math.round(900 * Math.pow(2.7, +t)), src: 'Dungeon chests, or Tok Rimba\'s rotating shelf' }); CHARMS[it.id] = it; });
+`).forEach(([n, shape, c1, c2, e, t, d]) => { const it = item(n, 'charm', 150 * Math.pow(2.6, +t), [shape, c1, c2], d, { eff: parseEff(e), tier: +t, cost: Math.round(900 * Math.pow(2.7, +t)), src: 'Dungeon chests, or Old Moss\'s rotating shelf' }); CHARMS[it.id] = it; });
 rows(`
 Trail Boots|864|543|trail:1,def:2|0|Rough ground feels like a path.
 Reef Shoes|37c|fd4|wade:1,def:3|1|Wade up to two tiles out from any seashore. Now and then your toes find a shell.
@@ -226,7 +226,7 @@ Cloud Walkers|def|9cf|lightstep:1,def:8|4|Swinging and charging a tool no longer
 Magma Boots|433|f62|lavawalk:1,def:12|5|Walk on lava. Whole corners of the volcano open up.
 `).forEach(([n, c1, c2, e, t, d]) => { const it = item(n, 'boots', 120 * Math.pow(2.6, +t), ['boots', c1, c2], d, { eff: parseEff(e), tier: +t, cost: Math.round(600 * Math.pow(2.7, +t)), src: 'Adventurers\' Lodge and dungeon chests' }); BOOTS[it.id] = it; });
 // ---------- furniture: twelve pieces that each do something. The look is a finish you paint on, not another item ----------
-const STYLES = [['Bamboo', 'cb6', '8a4', 'bamboo_board'], ['Rattan', 'c95', '853', 'rattan_weave'], ['Teak', '953', '632', 'hardwood_beam'], ['Seashell', 'fdc', 'f9a', 'shell_powder'], ['Batik', '37a', 'fc5', 'dyed_cloth'], ['Coral', 'f87', 'fdb', 'coral_grit'], ['Volcanic', '445', 'f73', 'volcanic_glass'], ['Royal Senja', 'c33', 'fd5', 'songket']];
+const STYLES = [['Bamboo', 'cb6', '8a4', 'bamboo_board'], ['Rattan', 'c95', '853', 'rattan_weave'], ['Teak', '953', '632', 'hardwood_beam'], ['Seashell', 'fdc', 'f9a', 'shell_powder'], ['Batik', '37a', 'fc5', 'dyed_cloth'], ['Coral', 'f87', 'fdb', 'coral_grit'], ['Volcanic', '445', 'f73', 'volcanic_glass'], ['Royal Sundown', 'c33', 'fd5', 'songket']];
 // finishes for things laid outdoors: [name, colour, colour, material that applies it]
 const FINISHES = { path: [['Wood', 'b85', '964', 'wood'], ['Stone', 'aaa', '887', 'stone'], ['Shell', 'fed', 'dcb', 'cowrie_shell'], ['Terracotta', 'c75', 'a54', 'clay']], fence: [['Bamboo', 'bc6', '8a4', 'bamboo_board'], ['Stone', 'aaa', '887', 'stone'], ['Hardwood', '853', '532', 'hardwood']] };
 rows(`
@@ -321,8 +321,8 @@ Jamu Tonic|potion|b72|fc6|turmeric*1,ginger*1,honey*1|foraging:3|potion|Restores
 Royal Jamu|potion|d42|fe8|moonstone*1,mangrove_honey*1,ginger*2|foraging:9|potion|Restores all health and energy.
 Jungle Antidote|potion|4a4|cfa|wild_pegaga*2,mountain_sage*1|foraging:1|potion|Restores 60 health.
 Home Totem|totem|a63|6d8|hardwood*1,honey*1,plant_fiber*10|foraging:6|totem|Whisks you home to the farm.
-Sea Totem|totem|5ab|cff|hardwood*1,conch_shell*1,plant_fiber*10|foraging:7|totem|Whisks you to Senja Beach.
-Hill Totem|totem|887|cde|hardwood*1,iron_bar*1,stone*25|foraging:7|totem|Whisks you to Bukit Tinggi.
+Sea Totem|totem|5ab|cff|hardwood*1,conch_shell*1,plant_fiber*10|foraging:7|totem|Whisks you to Sundown Beach.
+Hill Totem|totem|887|cde|hardwood*1,iron_bar*1,stone*25|foraging:7|totem|Whisks you to Highridge.
 Rain Totem|totem|46b|adf|hardwood*1,blue_coral*1,damar_resin*3|foraging:10|totem|Calls rain for tomorrow.
 Campfire|campfire|a63|f73|wood*10,stone*10|start|kitchen|Cook anywhere outdoors.
 Mini Shipping Box|shipbox|853|5bd|hardwood*20,gold_bar*2|farming:8|ship|A second place to sell overnight.
@@ -341,13 +341,13 @@ Object.assign(ITEMS.simple_sprinkler, { rad: 0 }); ITEMS.good_sprinkler.rad = 1;
 // ---------- treasure hunt, keys and special ----------
 [['Scrap Map', 'dc9', 'a75', 'A torn corner of coastline. Something is buried there.'], ['Sailors Map', 'cb7', '37a', 'Salt-stained, with a neat red cross.'], ['Smugglers Map', 'b96', 'b33', 'Whoever drew this did not want it found.'], ['Royal Map', 'fd8', '735', 'Gold ink. The palace buried this one itself.'], ['Naga Map', '9d8', '2a6', 'The ink moves when you look away.']].forEach(([n, c1, c2, d], i) =>
   item(n, 'treasure', 150 * Math.pow(2.5, i), ['mapscroll', c1, c2], d + ' Use it to start the hunt.', { map: i, src: ['Digging, fishing chests and bottles', 'Fishing chests and dungeon chests', 'Dungeon chests, floor 25 and below', 'Deep dungeon chests', 'Volcano chests and naga gifts'][i] }));
-item('Message in a Bottle', 'treasure', 20, ['bottle', '9dc', 'fed'], 'Open it. Somebody walked a long beach to throw this.', { bottle: 1, src: 'Washes up on Senja Beach' });
+item('Message in a Bottle', 'treasure', 20, ['bottle', '9dc', 'fed'], 'Open it. Somebody walked a long beach to throw this.', { bottle: 1, src: 'Washes up on Sundown Beach' });
 item('Sealed Chest', 'treasure', 300, ['chest', '976', 'cc5'], 'Rusted shut. Mei Lin can crack it open at the forge.', { geode: 1, src: 'Dungeons and deep fishing' });
 item('Mossy Geode', 'treasure', 60, ['rock', '697', 'bfa'], 'Rattles. Mei Lin will open it for 50 coins.', { geode: 0, src: 'Breaking rocks' });
-item('Shell Pendant', 'treasure', 5000, ['necklace', 'fdc', '6cf'], 'Offer it to someone who loves you. Needs 10 hearts.', { src: 'Kapitan Bala, once somebody reaches 10 hearts' });
-item('Sea Pearl Shard', 'treasure', 500, ['pearl', '9ef', 'fff'], 'Four of these become one Sea Pearl for Tok Rimba.', { shard: 1, src: 'Hidden sparkles, bosses and deep chests' });
+item('Shell Pendant', 'treasure', 5000, ['necklace', 'fdc', '6cf'], 'Offer it to someone who loves you. Needs 10 hearts.', { src: 'Captain Bala, once somebody reaches 10 hearts' });
+item('Sea Pearl Shard', 'treasure', 500, ['pearl', '9ef', 'fff'], 'Four of these become one Sea Pearl for Old Moss.', { shard: 1, src: 'Hidden sparkles, bosses and deep chests' });
 item('Golden Coconut', 'treasure', 10000, ['coconut', 'fc3', 'ffb'], 'Palm trees drop one in a very, very long while.', { src: 'Rarely falls from coconut palms' });
-item('Buffalo Bell', 'treasure', 100, ['bell', 'da4', 'a72'], 'Ring it outdoors to ride your water buffalo.', { ride: 1, noSell: 1, src: 'Raise Budi\'s friendship to 6 hearts' });
+item('Buffalo Bell', 'treasure', 100, ['bell', 'da4', 'a72'], 'Ring it outdoors to ride your water buffalo.', { ride: 1, noSell: 1, src: 'Raise Benny\'s friendship to 6 hearts' });
 item('Island Snow Globe', 'treasure', 2500, ['pearl', 'bdf', '5b7'], 'It has never snowed here. That is the joke.', { src: 'Tide Calendar and festivals' });
 const ALLIDS = () => Object.keys(ITEMS);
 const CATS = { veg: 'Vegetables', fruit: 'Fruit', flower: 'Flowers', grain: 'Grains', spice: 'Herbs and spices', special: 'Wonders', seed: 'Seeds and saplings', artisan: 'Artisan goods', animal: 'Animal goods', dish: 'Dishes', fish: 'Fish', bug: 'Bugs', forage: 'Forage', gem: 'Gems and pearls', material: 'Materials', artifact: 'Artifacts', drop: 'Monster drops', weapon: 'Weapons', tool: 'Tools', hat: 'Hats', charm: 'Charms', boots: 'Footwear', craft: 'Craftables', furniture: 'Furniture', book: 'Books', treasure: 'Treasure', trash: 'Trash' };

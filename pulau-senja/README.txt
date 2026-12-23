@@ -53,7 +53,7 @@ Choose a tool    1 to 0, wheel, Q and R       tap it in the bar
 Menu             E or Escape                  Menu button, top right
 Fishing          hold to reel, let go when the fish runs
 Moving things    whack a lamp or fence with an axe, or hold the button on a bed
-                 or crate. Jaya the carpenter moves whole buildings overnight
+                 or crate. Miles the carpenter moves whole buildings overnight
 
 SAVES
 Sleeping saves the game. You see what you did, then the news of the new day. Saves live in the browser, on that one device.
