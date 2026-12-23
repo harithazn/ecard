@@ -148,3 +148,5 @@ A separate art worker draws portraits, sprite sheets and animation data from a b
 ## Art brief for pre-rendered pictures
 
 `docs/art-brief/` holds the master prompt for a separate artist (Codex) and the list of 6,511 PNG files to make. It is a brief only. No renderer change has been made, and the code-drawn art stays as the fallback. Work comes back as `banana-creek-art/`: a trial batch first, then batches 1 to 9 after the owner approves it. The player (batch 10) needs a separate yes. Townspeople are a separate job.
+
+**Decision after the art trial:** the owner agreed to a mix. Codex makes monsters, bosses, machines, fruit trees and wild trees (not palms), landmarks, mysteries, the city, oil works, animals, pets, made goods, tools, weapons and books. The code-drawn art stays for everything else. `docs/art-brief/CODEX_NEXT_STEPS.md` has the order and the fix list, and overrides the master prompt where they differ. Nothing from the trial is in the game yet.
