@@ -9,6 +9,9 @@ class GMap {
   set(x, y, t) { if (x >= 0 && y >= 0 && x < this.w && y < this.h) this.g[y * this.w + x] = t; }
   rect(x, y, w, h, t) { for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) this.set(i, j, t); return this; }
   blob(cx, cy, rx, ry, t, only) { for (let y = Math.floor(cy - ry - 2); y <= cy + ry + 2; y++) for (let x = Math.floor(cx - rx - 2); x <= cx + rx + 2; x++) { const d = ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 + (vnoise(x * .35, y * .35, this.seed) - .5) * .7; if (d < 1 && (!only || only.includes(this.at(x, y)))) this.set(x, y, t); } return this; }
+  // open ground with no straight side: a wide soft shape whose edge wanders. It only grows over the ground in `on`, and stops a step short of water
+  square(cx, cy, rx, ry, t, on) { const L = new Set(); for (let y = cy - ry - 3 | 0; y <= cy + ry + 3; y++) for (let x = cx - rx - 3 | 0; x <= cx + rx + 3; x++) { const e = Math.pow(Math.abs(x - cx) / rx, 2.3) + Math.pow(Math.abs(y - cy) / ry, 2.3) + (vnoise(x * .22, y * .22, this.seed + 5) - .5) * .85 + (hash2(x >> 1, y >> 1, this.seed) - .5) * .12; if (e < 1 && on.includes(this.at(x, y)) && ![[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => this.at(x + a, y + b) === G.WATER)) L.add(K(x, y)); }
+    while (L.size) { const q = [[...L][0]]; L.delete(q[0]); for (let i = 0; i < q.length; i++) { const [x, y] = unK(q[i]); for (const k of [K(x + 1, y), K(x - 1, y), K(x, y + 1), K(x, y - 1)]) if (L.delete(k)) q.push(k); } if (q.length > 11) for (const k of q) this.set(...unK(k), t); } return this; } // no lonely crumbs
   path(pts, w, t, skip) { for (let i = 0; i + 1 < pts.length; i++) { const [ax, ay] = pts[i], [bx, by] = pts[i + 1], n = Math.ceil(Math.max(Math.abs(bx - ax), Math.abs(by - ay)) * 2) || 1; for (let k = 0; k <= n; k++) { const x = Math.round(lerp(ax, bx, k / n)), y = Math.round(lerp(ay, by, k / n)); for (let a = 0; a < w; a++) for (let b = 0; b < w; b++) { const X = x + a - (w >> 1), Y = y + b - (w >> 1); if (!skip || !skip.includes(this.at(X, Y))) this.set(X, Y, t); } } } return this; }
   // building: footprint x..x+w-1, bottom row y, d rows deep; door offset
   bld(o) { this.blds.push(o); for (let j = 0; j < o.d; j++) for (let i = 0; i < o.w; i++) this.solidSet.add(K(o.x + i, o.y - j)); if (o.door !== undefined) { const k = K(o.x + o.door, o.y); this.solidSet.add(k); this.rect(o.x + o.door - (o.big ? 1 : 0), o.y + 1, o.big ? 3 : 1, 1, this.id === 'beach' ? G.SAND : G.DIRT); } return this; }
@@ -34,14 +37,14 @@ const MAPDEFS = {
     m.rect(0, 0, 74, 2, G.CLIFF).rect(0, 50, 74, 2, G.CLIFF);
     m.path([[0, 25], [73, 25]], 3, G.DIRT).path([[37, 0], [37, 51]], 3, G.DIRT).path([[6, 17], [68, 17]], 2, G.DIRT).path([[6, 41], [68, 41]], 2, G.DIRT);
     m.path([[12, 17], [12, 41]], 2, G.DIRT).path([[62, 17], [62, 41]], 2, G.DIRT);
-    m.rect(28, 20, 19, 11, G.STONE); m.blob(20, 32, 4, 3, G.WATER).blob(54, 32, 4, 2.6, G.WATER);
+    m.blob(20, 32, 4, 3, G.WATER).blob(54, 32, 4, 2.6, G.WATER); m.square(37, 26.5, 21, 9.4, G.STONE, [G.GRASS, G.DIRT]);
     const S = [['store', 4, 'Mak Siti\'s Kedai', '3a8', 'd64', 'kangkung'], ['clinic', 13, 'Clinic', 'eef', '5ab', 'jamu_tonic'], ['museum', 22, 'Museum', 'ecb', '954', 'bronze_drum'], ['cafe', 43, 'Warung Ravi', 'fc6', 'c43', 'nasi_lemak'], ['smith', 53, 'Mei Lin\'s Forge', '998', '556', 'hammer'], ['carpenter', 63, 'Jaya Carpentry', 'c95', '863', 'wood']];
     S.forEach(([k, x, n, wall, roof, ic]) => m.bld({ k, x, y: 15, w: 7, d: 3, door: 3, act: k, name: n, wall, roof, icon: ic }));
     [['dewi', 4, 'Dewi\'s Weaving House', '37a', 'fb5', 'royal_batik'], ['hall', 27, 'Village Hall', 'fed', 'b43', 'royal_seal'], ['home1', 14, '', 'da7', '864'], ['home2', 43, '', '8c9', '953'], ['home3', 53, '', 'f9a', '745'], ['home4', 63, '', 'adf', '864']].forEach(([k, x, n, wall, roof, ic]) => m.bld({ k, x, y: 39, w: 7, d: 3, door: 3, act: k, name: n, wall, roof, icon: ic }));
     m.bld({ k: 'statue', x: 36, y: 25, w: 3, d: 2, act: 'statue' });
     m.bld({ k: 'board', x: 31, y: 21, w: 2, d: 1, act: 'board', name: 'Notice board' }); m.bld({ k: 'trishaw', x: 42, y: 21, w: 3, d: 1, act: 'trishaw', name: 'Trishaw stop' });
     m.exit(0, 24, 1, 3, 'farm', 83, 25).exit(36, 0, 3, 1, 'mountain', 29, 42).exit(36, 51, 3, 1, 'beach', 41, 3).exit(73, 24, 1, 3, 'mangrove', 2, 23);
-    m.lights = [[27, 19], [47, 19], [27, 31], [47, 31], [10, 24], [64, 24], [37, 8], [37, 44]]; m.fish = 'r'; return m;
+    m.lights = [[22, 21], [52, 21], [27, 32], [48, 33], [10, 24], [64, 24], [37, 8], [37, 44]]; m.fish = 'r'; return m;
   },
   beach() {
     const m = new GMap('beach', 84, 38, G.SAND);
