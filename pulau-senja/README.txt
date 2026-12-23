@@ -27,6 +27,13 @@ iPhone or iPad
 The game is always played wide. If your phone is upright, or its screen
 rotation is locked, just turn the phone on its side.
 
+THE WIKI
+"Banana Creek Wiki.html" is a whole book about the game: every item, person,
+place, quest, monster, season, number and cheat, with pictures. Open it like
+the game. It needs no internet either. Answers and endings stay hidden until
+you tap them. On an iPhone, start "Play on my phone" and add /wiki to the
+address.
+
 YOUR JOB
 You are the new mayor of Banana Creek. A great wind broke nearly every roof.
 Gather the materials, pay the crew, and bring everybody home. The far

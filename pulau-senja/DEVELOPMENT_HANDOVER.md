@@ -19,6 +19,8 @@ Read this first when picking the work up again. Update it at every checkpoint.
 | `node tools/oil-check.js` | builds and runs the well under all three pacts | PASS |
 | `node tools/rebuild-check.js`, `roads-check.js` | broken places in all five villages, lessons, tool table; closed roads, shop days, trust | PASS |
 | `node tools/sheets-check.js [dir] [pc\|phone]` | every item sheet says how to get it and what it is for | PASS |
+| `node tools/wiki-build.js` | writes `dist/wiki.html` out of the running game (about a minute, needs python3 with Pillow). `--page` repeats only the last step | OK |
+| `node tools/wiki-check.js [quick]` | every item, person, place and rule has a page; all 2,368 pages open and fit on a PC and a phone; no broken link or picture | PASS |
 | `node tools/names-check.js` | no name is used twice across files. Run after every edit | PASS |
 | `node tools/look-check.js` | no object on the ground is invisible (New Sundown's dead trees and scrap once were) | PASS |
 | `node tools/rooms-check.js` | walks into every house and shop (New Sundown at year 30, 60 and 100 too), uses the counter, checks the way out; puts down and picks up every furniture piece | PASS |
@@ -175,3 +177,12 @@ The owner compared old, Codex and new drawings and picked one for each of 850 th
 - **Same wifi:** `phone/Play on my phone.bat` runs `phone/phone-server.ps1` (plain Windows PowerShell, nothing to install). It hands out the game page only, answers only home addresses, and shows the address to type. It goes into the zip. Tested with PowerShell 7 on Linux, not yet on a real Windows PC.
 - **Sound helper:** some pages stop the background sound worker without an error. `startWorker` now gives it five seconds to say anything, then `dropWorker` and the game renders its own sounds. `wakeAudio` also wakes the sound from the iPhone's 'interrupted' state.
 - **Check:** `node tools/iphone-sound-check.js`. Nobody has confirmed the cure on a real iPhone yet.
+
+## The wiki
+- **What it is:** `dist/wiki.html`, one offline page with 2,368 pages in it. It goes into the zip as "Banana Creek Wiki.html", and the phone server gives it at `/wiki`.
+- **Who writes it:** the game. `tools/wiki/NN-*.js` run inside the real game (one after another, in one scope), so numbers, names and pictures come from the game's own tables. Only guide sentences are typed by hand (`50` to `90`); check those when a rule changes.
+- **When the game changes:** `node build.js`, `node tools/wiki-build.js`, `node build.js`. `build.js` prints a NOTE when the wiki is older than the game.
+- **Order of files:** `00-kit` (helpers, block kinds), `05-parts`, `10-items`, `20-people`, `30-stages`, `40-places`, `50-odd`, `60-home`, `70-year`, `80-how`, `90-start`, `95-end` (front page, menus, names that become links).
+- **The page itself:** `tools/wiki/page/`. Data is packed with deflate and opened by a small unpacker, so old iPhones can read it. Art is on sheets and drawn on small canvases; maps are WebP.
+- **Try without building:** `node tools/wiki-try.js page-id` prints one page as data.
+- **Size:** 14.5 MB, and 16 MB is the limit for a private web page. The maps take 12 MB of it; their quality is set in `tools/wiki-pics.py`.

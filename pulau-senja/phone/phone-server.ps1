@@ -1,5 +1,5 @@
 # Lets a phone on the same home network open Banana Creek in its browser.
-# It can hand out one file only, the game page, and it answers only to addresses inside a home network.
+# It can hand out two files only, the game page and its wiki, and it answers only to addresses inside a home network.
 # Nothing is sent to the internet. Close the window and it is off.
 param([int]$Port = 8420, [switch]$Quiet)
 $ErrorActionPreference = 'Stop'
@@ -7,6 +7,8 @@ $page = Join-Path $PSScriptRoot '..'
 $file = Join-Path $page 'Banana Creek.html'
 if (-not (Test-Path -LiteralPath $file)) { Write-Host 'I cannot find "Banana Creek.html". Please unzip the whole folder first.' -ForegroundColor Red; return }
 $game = [IO.File]::ReadAllBytes((Resolve-Path -LiteralPath $file).Path)
+$book = Join-Path $page 'Banana Creek Wiki.html'
+$wiki = if (Test-Path -LiteralPath $book) { [IO.File]::ReadAllBytes((Resolve-Path -LiteralPath $book).Path) } else { $null }
 
 function Test-Home([Net.IPAddress]$a) {
   if ($a.IsIPv4MappedToIPv6) { $a = $a.MapToIPv4() }
@@ -41,6 +43,7 @@ if (-not $Quiet) {
   Write-Host ''
   if ($me.Count) { Write-Host "       http://$($me[0]):$Port" -ForegroundColor Green } else { Write-Host '       I could not find a home network. Is the cable or the wifi connected?' -ForegroundColor Red }
   foreach ($m in ($me | Select-Object -Skip 1)) { Write-Host "       or, if that does not open: http://${m}:$Port" }
+  if ($wiki -and $me.Count) { Write-Host "  The wiki is at http://$($me[0]):$Port/wiki" }
   Write-Host ''
   Write-Host '  If Windows asks, allow PRIVATE networks only.'
   Write-Host '  Keep this window open while you play. Close it to stop.'
@@ -58,6 +61,7 @@ try {
       $ask = ($text -split "`r`n")[0] -split ' '
       if ($ask[0] -ne 'GET' -and $ask[0] -ne 'HEAD') { Send-Reply $s '405 Method Not Allowed' $none 'text/plain; charset=utf-8' $true; continue }
       if (($ask[1] -split '\?')[0] -eq '/') { Send-Reply $s '200 OK' $game 'text/html; charset=utf-8' ($ask[0] -eq 'GET'); if (-not $Quiet -and $ask[0] -eq 'GET') { Write-Host "  $(Get-Date -Format HH:mm)  the game was opened by $($c.Client.RemoteEndPoint.Address)" } }
+      elseif ($wiki -and ($ask[1] -split '\?')[0] -eq '/wiki') { Send-Reply $s '200 OK' $wiki 'text/html; charset=utf-8' ($ask[0] -eq 'GET') }
       else { Send-Reply $s '404 Not Found' $none 'text/plain; charset=utf-8' ($ask[0] -eq 'GET') }
     } catch { } finally { $c.Close() } # a phone that hangs up early is nothing to worry about
   }
