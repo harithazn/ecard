@@ -63,29 +63,28 @@ def jackfruit():
     fruit(27,57,4,7);fruit(45,54,4,6);fruit(37,69,4,7)
     grass(a,24,49);return a.im
 def goat(n=0):
-    a=A(48,40);v=n%2;W='linen'
+    a=A(48,40);v=n%2;W='teak'
     # leg: thick thigh, thin shin, knee bend, split hoof
     def leg(hx,fx,lift,far,back):
-        r='stone' if far else W;top=23+v;ky=30-(1 if lift else 0);kx=(hx+fx)//2+(-1 if back else 1);fy=35-lift
-        a.poly(r,(hx-3,top),(hx+3,top),(kx+2,ky),(kx-1,ky),lo=0 if far else 1,base=1 if far else 2,hi=2 if far else 3)
-        a.lim(r,(kx,ky),(fx,fy),w=2,lo=0 if far else 1,base=1 if far else 2,hi=2 if far else 3)
+        r=W;top=23+v;ky=30-(1 if lift else 0);kx=(hx+fx)//2+(-1 if back else 1);fy=35-lift
+        a.poly(r,(hx-3,top),(hx+3,top),(kx+2,ky),(kx-1,ky),lo=0,base=0 if far else 1,hi=1 if far else 2)
+        a.lim(r,(kx,ky),(fx,fy),w=2,lo=0,base=0 if far else 1,hi=1 if far else 2)
         a.box(fx-1,fy,fx+2,fy+2,'slate',lo=0,base=1,hi=2);a.pts(INK,0,(fx+1,fy+2))
     S=[((14,12,0),(29,31,0),(18,20,0),(33,32,0)),((14,9,0),(29,33,0),(18,22,2),(33,29,2)),((14,13,0),(29,30,0),(18,17,0),(33,34,0)),((14,17,2),(29,26,2),(18,14,0),(33,36,0))][n]
     leg(*S[2],1,1);leg(*S[3],1,0)
-    a.poly(W,(9,17+v),(5,14+v),(6,10+v),(8,11+v),(12,14+v),lo=1)
-    a.poly(W,(9,18+v),(12,14+v),(20,13+v),(29,14+v),(35,16+v),(36,22+v),(33,27+v),(27,26+v),(20,28+v),(13,26+v),(9,23+v),lo=0,base=2,hi=3)
-    a.poly('sand',(11,17+v),(15,14+v),(23,14+v),(24,18+v),(21,20+v),(20,23+v),(14,23+v),(11,21+v),o=None,lo=0,base=1,hi=2)
+    a.poly(W,(9,17+v),(5,14+v),(6,10+v),(8,11+v),(12,14+v),lo=0,base=1,hi=2)
+    a.poly(W,(9,18+v),(12,14+v),(20,13+v),(29,14+v),(35,16+v),(36,22+v),(33,27+v),(27,26+v),(20,28+v),(13,26+v),(9,23+v),lo=0,base=1,hi=2)
     leg(*S[0],0,1);leg(*S[1],0,0)
     # belly fringe, chest
-    for x in(18,21,24):a.pts(W,1,(x,27+v),(x,28+v));a.pts(INK,0,(x,29+v),(x+1,28+v))
-    a.poly(W,(29,22+v),(30,15+v),(33,10+v),(39,11+v),(38,19+v),(35,25+v),(32,26+v),lo=1,base=2,hi=3)
-    a.lim('rock',(35,7+v),(33,3+v),(28,2+v),(25,5+v),w=2,lo=0,base=2,hi=4)
-    for q in((32,3+v),(29,2+v),(26,4+v)):a.pts('rock',0,q)
-    a.poly('sand',(34,10+v),(29,10+v),(26,13+v),(29,15+v),(34,13+v),lo=0,base=1,hi=2);a.pts('rose',3,(29,13+v),(30,13+v))
-    a.poly(W,(33,8+v),(38,7+v),(42,10+v),(45,14+v),(44,18+v),(39,18+v),(35,15+v),lo=1,base=2,hi=3)
-    a.poly('sand',(33,8+v),(37,8+v),(39,10+v),(37,14+v),(35,13+v),o=None,lo=1,base=1,hi=2)
+    for x in(18,21,24):a.pts(W,0,(x,27+v),(x,28+v));a.pts(INK,0,(x,29+v),(x+1,28+v))
+    a.poly(W,(29,22+v),(30,15+v),(33,10+v),(39,11+v),(38,19+v),(35,25+v),(32,26+v),lo=0,base=1,hi=2)
+    a.lim('ember',(35,7+v),(33,3+v),(28,2+v),(25,5+v),w=2,lo=1,base=3,hi=4)
+    for q in((32,3+v),(29,2+v),(26,4+v)):a.pts('ember',1,q)
+    a.poly('teak',(34,10+v),(29,10+v),(26,13+v),(29,15+v),(34,13+v),lo=0,base=0,hi=1);a.pts('rose',3,(29,13+v),(30,13+v))
+    a.poly(W,(33,8+v),(38,7+v),(42,10+v),(45,14+v),(44,18+v),(39,18+v),(35,15+v),lo=0,base=1,hi=2)
     a.pts(INK,0,(37,10+v),(38,10+v),(39,10+v),(40,11+v),(39,12+v),(38,12+v));a.pts('gold',3,(38,11+v));a.pts('gold',4,(37,11+v));a.pts(INK,0,(39,11+v))
     a.pts('rose',2,(44,14+v),(45,15+v));a.pts('rose',1,(44,15+v));a.pts(INK,0,(42,17+v),(43,16+v),(41,17+v))
-    a.poly('rock',(39,20+v),(43,20+v),(42,23+v),(40,26+v),lo=2,base=3,hi=4)
+    a.poly('slate',(38,19+v),(43,19+v),(43,22+v),(41,27+v),(39,23+v),lo=2,base=3,hi=4)
+    a.ln('teak',2,(14,15+v),(26,15+v));a.pts('teak',3,(16,14+v),(17,14+v),(21,14+v),(22,14+v),(40,9+v),(41,10+v))
     a.ln('clay',2,(31,19+v),(34,21+v),(38,21+v));a.e(35,23+v,1,1,'gold',lo=2,base=3,hi=4)
     return a.im
