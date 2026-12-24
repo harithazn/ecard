@@ -2,6 +2,7 @@
 const PROPINK = { w: 'b87a42', W: '7a4a28', s: 'd4dce4', S: '8a96a4', g: 'f2c444', G: 'b8862a', r: 'd84a3a', R: '8e2a2a', y: 'f0d878', Y: 'c8a040', b: '4a86d0', B: '2c5490', c: '9ae0ec', C: '5aaac8', k: '33222e', K: '5a4450', p: 'fff4dc', P: 'd8c49c', n: '62b850', N: '357a3a', o: 'f08a34', v: '9a6ad0', V: '6a3e9e', m: 'f49ab8', t: 'c8683e', T: '8a4226', q: 'f8f8ff', a: 'a8a0a8', A: '6e6670' };
 // name: [rows, where the hand holds it as [x, y] in the rows]
 const PROPS_ = {
+  spade: [['.W.', 'www', '.w.', '.w.', '.W.', '.w.', '.w.', '.W.', '.w.', 'sSs', 'sSS', 'sSS', '.S.'], [1.5, 3]],
   hammer: [['SsssS', 'SSsSS', '..w..', '..w..', '..W..', '..w..', '..W..', '..w..'], [2.5, 6]], mallet: [['wWwwwWw', 'wWwwwWw', 'WWWWWWW', '...w...', '...w...', '...W...', '...w...'], [3.5, 6]],
   wrench: [['s.s', 's.s', 'sss', '.S.', '.s.', '.S.', '.s.', 'sSs'], [1.5, 6]], chisel: [['s', 's', 's', 'S', 'o', 'o', 'T'], [.5, 4]], broom: [['YyYyYyY', 'yYyyYyy', 'yyYyyYy', '.yyyyy.', '..rRr..', '...w...', '...W...', '...w...', '...w...', '...W...', '...w...', '...w...', '...W...', '...w...', '...w...'], [3.5, 11]],
   spoon: [['www', 'wWw', 'www', '.w.', '.W.', '.w.', '.w.', '.W.', '.w.'], [1.5, 7]], ladle: [['sSs', 'sss', '.s.', '.S.', '.s.', '.S.', '.s.', '.k.'], [1.5, 6]], knife: [['.s', 'ss', 'sS', 'sS', 'sS', 'kk', 'WW', 'WW'], [1, 6.5]], saw: [['Ss', 'sS.', 'Ss', 'sS.', 'Ss', 'sS.', 'Ss', 'WW', 'wW', 'WW'], [1, 8.5]],

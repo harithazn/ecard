@@ -268,3 +268,20 @@ The owner compared old, Codex and new drawings and picked one for each of 850 th
 - **Layers:** `pondGround` (changes with the season), `pondWater` (8 pictures), the fish, `pondFall` (level 3), `pondTop` (lilies, papyrus, leaves). `pondSprite` is all of it as one still picture.
 - **Fish:** `pondCols` reads the colours from the fish's own icon, `pondFishPic` draws it from above in 16 directions, `pondSwim` moves the school. Nothing of this is saved.
 - **Check:** `node tools/pond-wear-check.js`.
+
+## Grandfather's plan, the work houses and Rosie's shelves (`06k`, `08i`, `14u`, `14v`, `plan-check.js`)
+- **Why:** the owner felt that big things were too easy to get, without a build-up. No price went up. Every big building now goes: see the old place, look, ask the person who remembers, do what they ask, clear the ground, build, a scene, somebody moves in. Each level adds something new, and what comes next is always shown as a drawing.
+- **The plan:** `PLAN` in `08i-plan.js`. Front: Coop, Fish Pond, Barn, Rice Store, Processing Shed, Golden Naga Statue. Back (opens after two of the front): Pickle House, Smokery, Dairy, Windmill. `planState(k)` is done, ready, going, seen or hidden; Miles only sells what `canRaise(k)` allows.
+- **Old places:** `S.plan.lots`, laid once by `planReady()` when a game begins (before the first `enterMap`). An older farm keeps everything and gets the old places that fit without touching soil, crops or buildings. `lotAt`, `lotWall`, `lotFloor`, `lotRuin`, `lotDry`.
+- **Work houses:** `dawnWorks(yesterday's weather)`. Pickle House: 12 jars, one star better every 2 days. Smokery: 20 hooks, wood or hardwood. Dairy: takes the milk of all barns each morning. Windmill: the weather decides how much is ground.
+- **Levels:** `LEVELS` and `dawnBarns`. Barn 2 makes compost, barn 3 and coop 2 collect in one press, coop 3 hatches, pond 2 waters, pond 3 has a second kind of fish (`b.two`).
+- **Shelves:** `SHELFAT` holds the harvest counts for a new crate. `shelfComing(tab)` feeds the shapes in the shop. Farms older than 14 days have full shelves.
+- **Screens and scenes:** `14u-plan.js`, `14v-plan-scenes.js` (`planShots(k)`, two pictures each; the first line of voice notes is in `tools/voice/lines.js`, `exports.plan`).
+- **Check:** `node tools/plan-check.js` (all parts side by side, about 40 seconds).
+
+### The building site (08j-site.js, 06l-site-art.js, end of 14u-plan.js)
+- Miles builds one thing at a time. `S.job = {k,x,y,p,need,help,i}`: `i` is set when a standing building is being made bigger, `k === 'home'` is the house. `NIGHTS`, `HOMENIGHTS` and `UPNIGHTS` hold the number of nights.
+- `jobStart / jobRaise / jobHome` begin it, `dawnSite()` (called from `newDay`) moves it on one step and finishes it, and `S.stood` keeps the scene until the player steps out on the farm (`stoodTick`).
+- The plot counts as an old place: `lotAt` and `lotWall` answer `'job'`, so walking, tilling, planting, building and moving all respect it.
+- Pictures: `siteSprite(k, step)` cuts every step out of the finished building, so a new building needs no extra art. Step 0 pegs and string, 1 timber frame, 2 half walls with scaffolding, 3 nearly whole. The pond is dug, the statue stands under a sheet. `siteOver` puts scaffolding round a building that is being made bigger.
+- "Lend a hand" once per job: 40 energy, one night less. The free building cheat still builds at once.

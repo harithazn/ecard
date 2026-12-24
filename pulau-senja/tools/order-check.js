@@ -6,7 +6,7 @@ const actMap={};for(const m of Object.keys(MAPDEFS))for(const b of getMap(m).bld
 for(const s of S.inv)if(s)add(s.id,'start');for(const it of Object.values(ITEMS))if(it.cat==='tool'&&!it.tier)add(it.id,'start');
 const tier=t=>Math.max(...[...Array(11)].map((_,i)=>have[t+'_'+i]?i:0)),skillsUp=()=>{for(const s in SKILLS)S.skills[s]=XPT[20]},floors={caves:0,temple:0,volcano:0},shopSeen=k=>(actMap[k]||[]).some(m=>maps.has(m)&&!(SITES[k]&&!S.town.done[k]));skillsUp();
 const stages=()=>{ // one round
- if(round>1&&rebuiltCount()>=1&&maps.has('mountain'))0;
+ if(round>1)S.plan.stage=SHELFAT.length-1; // the first harvests fill Rosie's shelves
  for(const k in ROADS){const R=ROADS[k];if(roads()[k])continue;S.inv=S.inv.filter(s=>s&&!/^axe/.test(s.id)).concat([{id:'axe_'+tier('axe'),n:1,q:0}]);const near={mountain:1,jungle:1,mangrove:1,stilt:maps.has('mangrove'),bandar:1,highland:maps.has('mountain'),padang:1,city:1,boat:1}[k];if(near&&(!R.ok||R.ok())&&all(R.need)){roads()[k]=1;for(const m in MAPS)MAPS[m].block=null;if(k==='boat')fact('boat');else open(k,'road')}}
  if(facts.boat){for(const m of ['coral','ember','mist'])if(S.flags[m])open(m,'boat');open('bandar','boat');if(facts['oil deck'])open('rig','boat')}
  const M=[...maps],bio=M.map(bioOf);
