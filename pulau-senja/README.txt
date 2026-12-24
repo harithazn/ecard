@@ -2,27 +2,37 @@ BANANA CREEK
 A tropical farming game. One file, no internet, no accounts.
 
 HOW TO START
-Computer (Windows, Mac, Linux)
-  1. Unzip the folder first. Do not play from inside the zip.
-  2. Double-click "Banana Creek.html". It opens in your browser.
-     Chrome, Edge, Firefox and Safari should all work.
+Unzip the folder first. Do not play from inside the zip.
+
+Windows PC
+  Open "Windows app" and double-click "Banana Creek". It runs in its own
+  window, in full screen. F11 leaves full screen.
+  Windows may show a blue box the first time, because the game is not from
+  a shop: choose More info, then Run anyway.
 Android phone or tablet
-  1. Copy the zip to the phone and unzip it with the Files app.
-  2. Tap "Banana Creek.html" and choose Chrome.
+  Send "Banana Creek.apk" from "Android app" to the phone and tap it.
+  The phone asks if it may install an app from here: allow it once.
 iPhone or iPad
-  An iPhone cannot open the file by itself, so a Windows PC at home hands
-  it over. The PC may use wifi or a cable, as long as it is plugged into
-  the same router as the phone's wifi.
+  Apple only lets apps in through its own shop, so an iPhone plays the web
+  page. A Windows PC at home hands it over. The PC may use wifi or a cable,
+  as long as it is plugged into the same router as the phone's wifi.
   1. On the PC, open the "phone" folder and double-click
      "Play on my phone". If Windows warns you, choose More info, Run anyway.
      If it asks about the network, tick PRIVATE networks only.
   2. On the phone, open Safari and type the green address from the PC.
   3. For the full screen: Share, then Add to Home Screen.
   Keep the PC window open while you play. Only your home network can reach
-  it. Now and then use Options, Copy a save code, and keep the code in your
-  Notes: Safari may clear a page that was not opened for a week, and the
-  save belongs to that one address.
+  it. Now and then use Options, Save a copy to a file. Safari may clear a
+  page that was not opened for a week, and the save belongs to that one
+  address.
   No sound? Check the silent switch on the side of the phone.
+Mac, Linux, or no app at all
+  Double-click "Banana Creek.html". It is the same game in your browser:
+  Chrome, Edge, Firefox and Safari should all work.
+
+The apps and the web page are the same game. The apps fit themselves to the
+whole screen, keep clear of a phone's camera hole, and keep each farm as a
+file of its own.
 
 The game is always played wide. If your phone is upright, or its screen
 rotation is locked, just turn the phone on its side.
@@ -72,10 +82,16 @@ Moving things    whack a lamp or fence with an axe, or hold the button on a bed
                  or crate. Miles the carpenter moves whole buildings overnight
 
 SAVES
-Sleeping saves the game. You see what you did, then the news of the new day. Saves live in the browser, on that one device.
-Clearing browser data erases them, and so can moving the game file.
-To keep a copy or move to another device: Menu, Options, and copy the save
-code. On the other device choose "Load a save code" on the first screen.
+Sleeping saves the game. You see what you did, then the news of the new day.
+In the apps the farm is a file on the device. On Windows it is in
+  %APPDATA%\Banana Creek\saves
+In a browser the farm lives in that one browser. Clearing browser data erases
+it, and so can moving the game file.
+To move a farm, for example from the browser to the app:
+  1. Where the farm is now: Menu, Options, "Save a copy to a file".
+  2. In the other one: "Bring a farm here" on the first screen, and open
+     that file.
+Do the same before you remove the phone app: removing it removes its farms.
 There are three places, so three people can share one device.
 
 CHEATS (DEVELOPER MODE)

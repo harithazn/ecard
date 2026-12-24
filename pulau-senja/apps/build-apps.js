@@ -23,4 +23,5 @@ if (only !== 'windows') {
   run('zip', ['-qj', t('a.apk'), t('classes.dex')]); run('zipalign', ['-f', '-p', '4', t('a.apk'), t('b.apk')]);
   run('apksigner', ['sign', '--ks', key, '--ks-pass', 'pass:banana-creek', '--min-sdk-version', '24', '--out', out, t('b.apk')]); for (const f of fs.readdirSync(D)) if (f.endsWith('.idsig')) fs.rmSync(path.join(D, f)); size(out);
 }
+if (!only) fs.writeFileSync(path.join(A, 'made-from.txt'), require('crypto').createHash('sha1').update(fs.readFileSync(page, 'utf8')).digest('hex') + '\n');
 fs.rmSync(T, { recursive: true, force: true });

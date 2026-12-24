@@ -1,6 +1,6 @@
 // ---------- the shape of the window. A touch screen held upright gets the whole game turned on its side, so it is always played wide ----------
 // Every size and every finger position goes through here; the style sheet reads --vw, --vh and the class names set below.
-const APP = window.BananaApp || null, APPKIND = APP ? String(APP.kind()) : ''; // '', 'android' or 'windows'
+const APP = typeof window !== 'undefined' && window.BananaApp || null, APPKIND = APP ? String(APP.kind()) : ''; // '', 'android' or 'windows'
 const VIEW = { w: 1280, h: 720, turn: 0 };
 function measureView() {
   const a = document.activeElement; if (VIEW.set && a && /^(input|textarea)$/i.test(a.tagName) && !/^(range|checkbox)$/.test(a.type) && VIEW.sw === innerWidth) return false; // a keyboard sliding up must not flip the game over

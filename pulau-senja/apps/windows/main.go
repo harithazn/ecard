@@ -8,7 +8,6 @@ import (
 	"bytes"
 	_ "embed"
 	"encoding/json"
-	"fmt"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -65,7 +64,7 @@ var (
 	closing      bool
 	saveDir      string
 	address      string
-	opened       = time.Now().Unix()
+	pages        = gate{number: time.Now().Unix()}
 	keyOK        = regexp.MustCompile(`^[a-z0-9_]{1,40}$`)
 )
 
@@ -119,24 +118,29 @@ func saves() map[string]string {
 	return all
 }
 
-// Opens the page with what it sees as window.BananaApp. Reads are answered from memory, writes come back here as messages.
-// Every opening has its own number in the address. If the page is ever loaded twice under one number, its memory is old:
-// it may not write, and asks to be opened again with the farms as they are on the disk now.
+// Opens the page with what it sees as window.BananaApp. Reads are answered from memory, writes come back here as messages
+// that carry the number of the page. Which page may write is decided in gate.go, never by anything the page remembers.
 func open() {
-	opened++
-	id := fmt.Sprint(opened)
+	id := pages.next()
 	store, _ := json.Marshal(saves())
-	web.Init(`(()=>{if(window.top!==window||location.search!=='?` + id + `')return;const store=` + string(store) + `,old=sessionStorage.opened==='` + id + `',tell=(...m)=>window.chrome.webview.postMessage(JSON.stringify(m));sessionStorage.opened='` + id + `';
-window.BananaApp={kind:()=>'windows',get:k=>k in store?store[k]:null,put:(k,v)=>{store[k]=String(v);if(!old)tell('put',k,store[k]);return true},del:k=>{delete store[k];if(!old)tell('del',k)},full:on=>tell('full',on?'1':''),quit:()=>tell('quit')};if(old)tell('again');})()`)
+	web.Init(`(()=>{if(window.top!==window||location.search!=='?` + id + `')return;const store=` + string(store) + `,tell=(...m)=>window.chrome.webview.postMessage(JSON.stringify(['` + id + `',...m]));tell('open');
+window.BananaApp={kind:()=>'windows',get:k=>k in store?store[k]:null,put:(k,v)=>{store[k]=String(v);tell('put',k,store[k]);return true},del:k=>{delete store[k];tell('del',k)},full:on=>tell('full',on?'1':''),quit:()=>tell('quit')};})()`)
 	web.Navigate(address + "?" + id)
 }
 
 func heard(text string, _ *edge.ICoreWebView2, _ *edge.ICoreWebView2WebMessageReceivedEventArgs) {
 	var m []string
-	if json.Unmarshal([]byte(text), &m) != nil || len(m) == 0 {
+	if json.Unmarshal([]byte(text), &m) != nil || len(m) < 2 {
 		return
 	}
+	id := m[0]
+	m = m[1:]
 	switch {
+	case m[0] == "open":
+		if pages.hello(id) {
+			post.Call(hwnd, wmAgain, 0, 0)
+		}
+	case (m[0] == "put" || m[0] == "del") && !pages.mayWrite(id):
 	case m[0] == "put" && len(m) == 3:
 		if err := put(m[1], m[2]); err != nil {
 			say("Your farm could not be saved in\n" + saveDir + "\n\n" + err.Error())
@@ -145,8 +149,6 @@ func heard(text string, _ *edge.ICoreWebView2, _ *edge.ICoreWebView2WebMessageRe
 		del(m[1])
 	case m[0] == "full" && len(m) == 2:
 		setFull(m[1] == "1")
-	case m[0] == "again":
-		post.Call(hwnd, wmAgain, 0, 0)
 	case m[0] == "quit": // not from in here: the page's own message has to finish first
 		post.Call(hwnd, wmQuit, 0, 0)
 	}

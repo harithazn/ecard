@@ -19,6 +19,8 @@ const newTown = () => ({ old: 0, sites: {}, done: {}, lesson: {}, show: [], tax:
 const ruined = k => !!(SITES[k] && S && S.town && !S.town.old && !S.town.done[k]), siteState = k => S.town.sites[k] || (S.town.sites[k] = { got: {}, due: 0 }), sitePhase = k => siteState(k).due ? 'work' : 'ruin';
 const rebuiltCount = () => S.town.old ? SITEN : Object.keys(S.town.done).filter(k => SITES[k] && !SITES[k].far).length, siteLeft = k => SITES[k].need.map(([i, n]) => [i, n - (siteState(k).got[i] || 0)]).filter(m => m[1] > 0), siteShare = k => { const N = SITES[k].need; return N.reduce((a, [i, n]) => a + (siteState(k).got[i] || 0) / n, 0) / N.length; };
 const crewsOut = () => S.town.old ? [] : Object.keys(S.town.sites).filter(k => SITES[k] && S.town.sites[k].due && !S.town.done[k]), crewAt = k => crewsOut().find(q => !k || SITES[q].far === SITES[k].far) || null; // one crew in each village
+// a name inside a sentence: "the clinic", but "Ravi's Kitchen"
+const called = (s, start) => { const n = /^(Clinic|Museum|Village Hall)$/.test(s.name) ? 'the ' + s.name.toLowerCase() : s.name === 'Harbour Library' ? 'the ' + s.name : s.name; return start ? cap(n) : n; };
 const stands = s => /Tents$/.test(s.name) ? 'stand' : 'stands';
 // give what you have. Nothing is ever taken twice, and a half-filled pile waits as long as you like
 function siteGive(k, id) { let sent = 0; for (const [i, n] of siteLeft(k)) { if (id && i !== id) continue; const q = S.cheat.free ? n : Math.min(n, countAll(i)); if (!q) continue; if (!S.cheat.free) takeAll(i, q); siteState(k).got[i] = (siteState(k).got[i] || 0) + q; sent += q; } return sent; }
@@ -26,7 +28,7 @@ function siteStart(k) { if (siteLeft(k).length || crewAt(k) || !ruined(k) || !pa
 function siteFinish(k) { const s = SITES[k]; S.town.done[k] = S.days; S.town.show.push(k); for (const n of residents(`in:${s.map}:${k}`)) { S.npc[n].p = Math.min(HEART * 10, S.npc[n].p + 60); } S.stats.rebuilt = (S.stats.rebuilt || 0) + 1; }
 const weekPay = () => S.town.old ? 0 : Object.keys(S.town.done).reduce((a, k) => a + SITES[k].pay, 0);
 function dawnTown() { // the crew works at night. Once a week the open businesses pay the village, and the village pays its mayor
-  const news = []; if (S.town.old) return news; for (const k of crewsOut()) if (S.town.sites[k].due <= S.days) { siteFinish(k); news.push(`${SITES[k].name} ${stands(SITES[k])} again. Everybody is waiting for you there.`); } else news.push(`${crewName(k)} is still at ${SITES[k].name}. Ready in ${S.town.sites[k].due - S.days} day${S.town.sites[k].due - S.days > 1 ? 's' : ''}.`);
+  const news = []; if (S.town.old) return news; for (const k of crewsOut()) if (S.town.sites[k].due <= S.days) { siteFinish(k); news.push(`${called(SITES[k], 1)} ${stands(SITES[k])} again. Everybody is waiting for you there.`); } else news.push(`${crewName(k)} is still at ${called(SITES[k])}. Ready in ${S.town.sites[k].due - S.days} day${S.town.sites[k].due - S.days > 1 ? 's' : ''}.`);
   if (S.days % 7 === 1 && weekPay()) { earn(weekPay()); news.push(`The village shops paid their share this week: ${weekPay()} coins for the mayor's purse.`); } return news;
 }
 // ---- the story, with the village in it

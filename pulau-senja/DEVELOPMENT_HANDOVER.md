@@ -11,6 +11,7 @@ Read this first when picking the work up again. Update it at every checkpoint.
 | Command | What it does | Last result |
 |---|---|---|
 | `node build.js` | builds `dist/index.html`, `dist/sound-room.html` and `dist/banana-creek.zip` | OK |
+| `node apps/build-apps.js` | builds `dist/Banana Creek.exe` and `dist/Banana Creek.apk` from `dist/index.html`; run `node build.js` again after it, so that the zip gets them | OK |
 | `node tools/play-check.js [desktop\|phone]` | first days with real input | PASS on both |
 | `node tools/hearts-check.js` | all relationships | PASS |
 | `node tools/strain-check.js` | speed, memory, saves, reachable doors | PASS |
@@ -239,3 +240,25 @@ The owner compared old, Codex and new drawings and picked one for each of 850 th
 - **The page itself:** `tools/wiki/page/`. Data is packed with deflate and opened by a small unpacker, so old iPhones can read it. Art is on sheets and drawn on small canvases; maps are WebP.
 - **Try without building:** `node tools/wiki-try.js page-id` prints one page as data.
 - **Size:** 14.5 MB, and 16 MB is the limit for a private web page. The maps take 12 MB of it; their quality is set in `tools/wiki-pics.py`.
+
+## How everybody moves (`05q-rig`, `05q-rigclips`, `05q-righold`, `05qp-props`, `10e-figures`, `10e-habits`, `14q-doing`, `10f-animals`)
+- **One body with joints.** `bodyPx(look, dir, pose, held)` in `05q-rig.js` draws hips, chest, arms, hands, feet, head, eyes and mouth from a pose. Standing still it is pixel for pixel the old body.
+- **Clips:** `CLIPS` in `05q-rigclips.js`. A clip is a row of poses in time; each pose names only what changes. `hit` is the moment of the blow: the work happens there, not at the key press (`swingBlow`, `land`).
+- **In the hand:** `05q-righold.js` turns the real item picture on the same pixel grid. `05qp-props.js` has about 78 small things (broom, book, cup). `10e-habits.js` gives each villager habits of their own.
+- **Who uses it:** `meFig` (you), `npcFig` (them), `actor(..., { do: [[t, 'clip']] })` (cut scenes). The eight people with Codex bodies keep their own sheets.
+- **Bed:** `drawInBed`, `bedTick` and the `sleep` override in `14q-doing.js`: hop in, breathe, wake, stretch, or fall when you faint.
+- **Small touches:** `14r-touches.js`, one short block each. All of them, and all idle movement, stop when the device asks for less movement (`stillLife()`).
+- **Check:** `node tools/motion-check.js [phone]`.
+
+## The Windows and Android apps (`apps/`)
+- **Same game.** Both hold `dist/index.html` and give it `window.BananaApp` (`get`, `put`, `del`, `full`, `quit`, and on Android `copy`, `saveFile`, `insets`). In the game that is `APP` and `APPKIND` (`01b-view.js`); everything for the apps is in `14s-app.js`. In a browser `APP` is null.
+- **Farms are files** in the apps: Windows `%APPDATA%\Banana Creek\saves`, Android the app's own folder. Written beside the old file, then swapped. Moving a farm: `14t-copies.js` ("Save a copy to a file", "Bring a farm here"); codes start with `BC2.` and are packed; old codes still load.
+- **Windows:** `apps/windows/main.go`, Go with WebView2 (`wailsapp/go-webview2`). One window, one copy at a time. No WebView2 on the PC: a message, then the game opens in the browser. Each opening of the page has a number, so a reload can never write old farms over new ones. The program itself decides that (`gate.go`, `go test gate.go gate_test.go`), not the page: browser storage touched by an early script on a file:// page can look empty. The library ends the program on any error it reports, so call it only where it cannot fail (see `focus`).
+- **Android:** `apps/android`, one activity with a WebView, Android 7 or newer, no internet permission, always wide. Back closes a window, then asks for a break.
+- **Signing key:** `apps/key/banana-creek.p12` is not in the repository. The owner has it. Without the same key an update cannot install over the old app.
+- **Icon:** `apps/icon/make-icon.js`.
+- **Checks:** `node tools/app-check.js windows|android|browser` runs the page with a stand-in for the outside part. The EXE was started under Wine without WebView2 (it unpacks and shows its message). **Not yet run on a real Windows PC with WebView2 or on a real Android phone.** Neither app is signed by a known company, so both systems warn once.
+- **iPhone:** no app. It would need Apple's paid developer account and a Mac; the web page stays the way in.
+
+## The voice script (`tools/voice-script.js`, `tools/voice/`)
+- `dist/voice-script.html` has every cut scene line with tone tags for a voice generator. It fails when a line in the game is not in `tools/voice/lines.js`. The game has no voices yet; files would be named as on that page.
