@@ -262,3 +262,9 @@ The owner compared old, Codex and new drawings and picked one for each of 850 th
 
 ## The voice script (`tools/voice-script.js`, `tools/voice/`)
 - `dist/voice-script.html` has every cut scene line with tone tags for a voice generator. It fails when a line in the game is not in `tools/voice/lines.js`. The game has no voices yet; files would be named as on that page.
+
+## The fish pond (`06i-pond.js`)
+- **Shape:** `PONDSHORE` holds the shore of each level as hand-placed points, `PONDROCKS` every stone. `pondMap` works out water, distance to the shore and depth. Water and rock use the land's own textures (`TEXGEN`), so the pond matches the village pond.
+- **Layers:** `pondGround` (changes with the season), `pondWater` (8 pictures), the fish, `pondFall` (level 3), `pondTop` (lilies, papyrus, leaves). `pondSprite` is all of it as one still picture.
+- **Fish:** `pondCols` reads the colours from the fish's own icon, `pondFishPic` draws it from above in 16 directions, `pondSwim` moves the school. Nothing of this is saved.
+- **Check:** `node tools/pond-wear-check.js`.
