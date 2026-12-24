@@ -68,6 +68,8 @@ const countInv = (id, arr = S.inv) => arr.reduce((a, s) => a + (s && isWild(id, 
 function chests() { const r = []; for (const m in S.maps) for (const o of Object.values(S.maps[m].objs)) if (o.t === 'p' && o.inv && ITEMS[o.id].kind === 'chest') r.push(o.inv); return r; }
 const countAll = id => countInv(id) + chests().reduce((a, c) => a + countInv(id, c), 0);
 function takeFrom(arr, id, n) { const idx = arr.map((s, i) => i).filter(i => arr[i] && isWild(id, arr[i].id)).sort((a, b) => ITEMS[arr[a].id].p * QM[arr[a].q || 0] - ITEMS[arr[b].id].p * QM[arr[b].q || 0]); for (const i of idx) { const k = Math.min(n, arr[i].n); arr[i].n -= k; n -= k; if (!arr[i].n) arr[i] = null; if (!n) break; } return n; }
+// one look through the bag and every chest, for a page that asks about hundreds of things at once
+function bagTally() { const M = {}, W = {}; for (const a of [S.inv, ...chests()]) for (const s of a) if (s) M[s.id] = (M[s.id] || 0) + s.n; return id => id[0] !== '@' ? M[id] || 0 : W[id] !== undefined ? W[id] : (W[id] = Object.keys(M).reduce((t, i) => t + (isWild(id, i) ? M[i] : 0), 0)); }
 function takeAll(id, n) { n = takeFrom(S.inv, id, n); for (const c of chests()) if (n) n = takeFrom(c, id, n); return n; }
 const held = () => S.inv[S.sel]; const heldItem = () => held() ? ITEMS[held().id] : null;
 function useHeld(n = 1) { const h = held(); if (!h) return; h.n -= n; if (h.n <= 0) S.inv[S.sel] = null; hudDirty = 1; }

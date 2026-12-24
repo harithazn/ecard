@@ -23,6 +23,9 @@ Read this first when picking the work up again. Update it at every checkpoint.
 | `node tools/wiki-build.js` | writes `dist/wiki.html` out of the running game (about a minute, needs python3 with Pillow). `--page` repeats only the last step | OK |
 | `node tools/wiki-check.js [quick]` | every item, person, place and rule has a page; all 2,376 pages open and fit on a PC and a phone; no broken link or picture | PASS |
 | `node tools/pond-wear-check.js` | fish pond, roe, caviar, water and wear bars, tools that break and are made again, the Dewa rain (PC and phone) | PASS |
+| `node tools/storm-check.js` | puddles (never on grass, tilled soil or buildings; grow, stay overnight, dry) and lightning (where it lands, harms nothing, at most three flashes a second, what it costs), PC and phone | PASS |
+| `node tools/tap-check.js [phone\|pc] [guard\|exits\|jobs]` | the press that opens a window never clicks inside it; walking stops when you enter a map; a tap does the job of the thing in your hand | PASS |
+| `node tools/menu-speed-check.js` | choosing an item in Craft, the kitchen and the item book changes the pane beside the list and nothing else, also on a chip four times slower | PASS |
 | `node tools/order-check.js [v]` | dead ends: from the ruined start, every road, house, lighthouse wing, city year, well step, craft and dish opens in some order | PASS |
 | `node tools/travel-check.js part parts [phone]` | save and load in every place, and 2 am in every place: never stuck, lost or dark. Run as `1 3`, `2 3`, `3 3` | PASS |
 | `node tools/monkey-check.js [seconds] [seed] [phone] [ruins]` | a player with no plan presses everything; a watcher looks for broken numbers, items, windows and saves | PASS |
@@ -285,3 +288,21 @@ The owner compared old, Codex and new drawings and picked one for each of 850 th
 - The plot counts as an old place: `lotAt` and `lotWall` answer `'job'`, so walking, tilling, planting, building and moving all respect it.
 - Pictures: `siteSprite(k, step)` cuts every step out of the finished building, so a new building needs no extra art. Step 0 pegs and string, 1 timber frame, 2 half walls with scaffolding, 3 nearly whole. The pond is dug, the statue stands under a sheet. `siteOver` puts scaffolding round a building that is being made bigger.
 - "Lend a hand" once per job: 40 energy, one night less. The free building cheat still builds at once.
+## Storms: puddles and lightning (`10g-puddles.js`, `10h-lightning.js`, `storm-check.js`)
+- **Puddles** are not sprites. Every 128 px piece of bare ground (dirt, mud, stone, road) has a hidden height map (`pudLand`). The water line (`pudLine`) follows `S.pud` (0 to 1), so puddles start in the dips, grow, run together and dry from the edges. Grass, its ragged edge, tilled soil, lots and buildings stay dry. Dips under 70 pixels are left out.
+- `pudTick` runs on the game clock: a storm fills to 1, rain to .62. A night takes .22, so the morning after still has puddles, and they are gone by the afternoon. `inPuddle(x, y)` is what feet and sounds ask.
+- Buildings, trees, rocks, villagers and the player are drawn upside down in the water. There is a grey palette for bad weather and a bright one for after it.
+- **Lightning**: `boltPath` splits a line in the middle again and again, `boltArt` paints three pictures from it (all branches, the channel, a thin one). Time line in `strikeLight`: leader, flash, dark, second flash, slow fade in beads. The dark of the storm is lifted off (`skyTint`) instead of painting white over the picture, so colours stay.
+- `strikeSpot` picks a storm mast, a tree or open ground, never near the player, on beds or on buildings. Nothing is harmed. Bare ground keeps a burnt mark for 40 seconds, a hit tree shines and drops leaves, water splashes.
+- Far lightning is only a flicker, and its thunder comes later, lower and softer. Near thunder comes almost at once. The "Shaking and flashes" switch off means no light at all, only thunder. Reduced motion gives one soft light. Never more than three flashes in a second: keep the waits in `stormTick`.
+
+## Taps: windows, map exits, and the thing in your hand (`14w-touch-guard.js`, `14k-walking.js`, `tap-check.js`)
+- **Windows**: a press that began before a window opened never counts as a click inside it, nor the second half of a double tap, nor a key still held down. `14w-touch-guard.js` wraps `panel` and swallows those clicks before any button sees them.
+- **Entering a map** ends every trip and pull (`walkTick`, `stopWalk`). Do not carry `trip` or `drag` over a change of `MAP`.
+- **A tap does the job**: `tapWork(x, y)` says what the held thing would do on that square, `reachJob` finds the nearest square beside it, `startDeed` presses, lets go and presses again until a tree or rock is down. While a deed runs, `interactInfo` only looks at its square, so a neighbour cannot steal the press. Holding the finger down only walks.
+- An exit hidden under the tool bar is reached by tapping beside the bar (`barOver`).
+
+## Lists that answer at once (`pickOnly`, `canList`, `bagTally`)
+- Choosing an item must not rebuild the page. `pickOnly(key, about)` changes the pane on the right and moves the mark. Use it for every new page with a list and a pane.
+- Never call `hasAll` or `countAll` for each item of a list: each call walks through the bag and every chest. `canList()` looks once and answers for all.
+- `usesOf` remembers its answers. Item pictures are drawn ahead, one at a time, at the end of `14w-touch-guard.js`.

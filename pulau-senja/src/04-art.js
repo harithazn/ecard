@@ -296,4 +296,3 @@ function icon(id, small) {
   if (it && it.id && it.cat === 'tool' && it.tier >= 4) p.set(12, 1, 'fff');
   return iconCache[key] = p.canvas();
 }
-const iconURLs = {};
