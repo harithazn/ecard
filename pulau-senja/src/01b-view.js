@@ -1,5 +1,6 @@
 // ---------- the shape of the window. A touch screen held upright gets the whole game turned on its side, so it is always played wide ----------
 // Every size and every finger position goes through here; the style sheet reads --vw, --vh and the class names set below.
+const APP = window.BananaApp || null, APPKIND = APP ? String(APP.kind()) : ''; // '', 'android' or 'windows'
 const VIEW = { w: 1280, h: 720, turn: 0 };
 function measureView() {
   const a = document.activeElement; if (VIEW.set && a && /^(input|textarea)$/i.test(a.tagName) && !/^(range|checkbox)$/.test(a.type) && VIEW.sw === innerWidth) return false; // a keyboard sliding up must not flip the game over
@@ -9,4 +10,4 @@ function measureView() {
 }
 const viewXY = e => VIEW.turn ? [e.clientY, VIEW.sw - e.clientX] : [e.clientX, e.clientY]; // finger on the glass to place in the game
 // phones that allow it also hide the browser bars and hold the screen wide; the others simply carry on
-function goWide() { const d = document.documentElement; if (OPT.wide === 0 || !matchMedia('(pointer: coarse)').matches || !d.requestFullscreen || document.fullscreenElement || !(screen.orientation && screen.orientation.lock)) return; try { d.requestFullscreen({ navigationUI: 'hide' }).then(() => screen.orientation.lock('landscape')).catch(() => {}); } catch (e) { /* the page still turns itself */ } }
+function goWide() { const d = document.documentElement; if (APP || OPT.wide === 0 || !matchMedia('(pointer: coarse)').matches || !d.requestFullscreen || document.fullscreenElement || !(screen.orientation && screen.orientation.lock)) return; try { d.requestFullscreen({ navigationUI: 'hide' }).then(() => screen.orientation.lock('landscape')).catch(() => {}); } catch (e) { /* the page still turns itself */ } }

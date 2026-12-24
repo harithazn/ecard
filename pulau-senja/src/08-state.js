@@ -4,10 +4,11 @@ const DIFF = { easy: { n: 'Relaxed', hp: .7, dmg: .55, sell: 1.1, en: .7, d: 'Wo
 const memStore = {}; // fallback when the browser blocks storage for local files
 const OPT = Object.assign({ zoom: 0, dayLen: 1, stick: 1, flash: 1, scenes: 1, fxFull: 1, seenHelp: 0 }, JSON.parse(lsGet('senja_opts') || '{}'));
 const saveOpts = () => lsSet('senja_opts', JSON.stringify(OPT));
-function lsGet(k) { try { const v = localStorage.getItem(k); return v === null ? (memStoreGet(k)) : v; } catch (e) { return memStoreGet(k); } }
+// the apps keep every save as a real file on the device; a browser keeps it in its own storage
+function lsGet(k) { if (APP) { const v = APP.get(k); return v == null ? null : String(v); } try { const v = localStorage.getItem(k); return v === null ? (memStoreGet(k)) : v; } catch (e) { return memStoreGet(k); } }
 function memStoreGet(k) { return memStore[k] || null; }
-function lsSet(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { memStore[k] = v; return false; } }
-function lsDel(k) { try { localStorage.removeItem(k); } catch (e) { /* storage unavailable */ } delete memStore[k]; }
+function lsSet(k, v) { if (APP) return !!APP.put(k, v); try { localStorage.setItem(k, v); return true; } catch (e) { memStore[k] = v; return false; } }
+function lsDel(k) { if (APP) { APP.del(k); return; } try { localStorage.removeItem(k); } catch (e) { /* storage unavailable */ } delete memStore[k]; }
 // the new mayor is always a boy: older saves with a dress, a tudung or a long style get the closest thing he can wear
 const BOYHAIR = { bob: 'bowl', fringe: 'bowl', waves: 'curly', long: 'mullet2', flow: 'mullet2', halfup: 'topknot2', pony: 'topknot2', longpony: 'topknot2', bun: 'topknot2', lowbun: 'topknot2', buns: 'topknot2', twin: 'messy', braids: 'dreads', sidebraid: 'dreads' };
 function boyLook(L) { if (!L) return L; if (BOYHAIR[L.hs]) L.hs = BOYHAIR[L.hs]; if (L.out === 'kebaya') L.out = 'batik'; L.f = 0; L.dress = 0; L.scarf = ''; L.flower = ''; return L; }
@@ -30,13 +31,17 @@ function saveGame(quiet) {
   if (!S) return false; if (dropsOf === S) stashDrops(); const c = Object.assign({}, S); if (MAP && !MAP.dun && MAP.id === S.map && typeof P !== 'undefined' && Number.isFinite(P.x)) { c.x = P.x; c.y = P.y; c.dir = P.dir; } // where you stand now, even while a window is open
   if (MAP && MAP.dun) { const h = DUN[MAP.dun].home; c.map = h[0]; c.x = h[1] * T + 8; c.y = (h[2] + 1) * T; }
   if (typeof lift !== 'undefined' && lift) [c.map, c.x, c.y, c.dir] = lift.back;
-  const text = JSON.stringify(c), old = loadSlot(S.slot, 1); if (old && old.days !== c.days) { try { localStorage.setItem('senja_back_' + S.slot, JSON.stringify(old)); } catch (e) { /* no room for a second copy, the farm itself comes first */ } } // yesterday's farm, kept beside today's
-  const ok = lsSet('senja_slot_' + S.slot, text); if (!quiet) toast(ok ? 'Game saved.' : 'This browser blocks saving for local files. Use Export in Options to keep a copy.', 'book_save'); return ok;
+  const text = JSON.stringify(c), old = loadSlot(S.slot, 1); if (old && old.days !== c.days) { try { if (APP) APP.put('senja_back_' + S.slot, JSON.stringify(old)); else localStorage.setItem('senja_back_' + S.slot, JSON.stringify(old)); } catch (e) { /* no room for a second copy, the farm itself comes first */ } } // yesterday's farm, kept beside today's
+  const ok = lsSet('senja_slot_' + S.slot, text); if (!quiet) toast(ok ? 'Game saved.' : APP ? 'The save could not be written. Is the disk full?' : 'This browser blocks saving for local files. Use "Save a copy to a file" in Options.', 'book_save'); return ok;
 }
 const readSave = k => { try { const s = JSON.parse(lsGet(k)); return s && s.look && Array.isArray(s.inv) && s.days > 0 && s.npc && s.maps ? s : null; } catch (e) { return null; } };
 const loadSlot = (slot, only) => { const s = readSave('senja_slot_' + slot); if (s || only) return s; const b = lsGet('senja_slot_' + slot) && readSave('senja_back_' + slot); if (b) b.rescued = 1; return b || null; }; // a damaged farm comes back as it was the day before
 function upgradeSave(s) { delete s.rescued; if (!s.town) s.town = { ...newTown(), old: 1 }; if (!s.storyV) { s.story = storyMoved(s.story || 0); s.storyV = 2; } const d = newState({ slot: s.slot, look: s.look }); for (const k in d) if (s[k] === undefined) s[k] = d[k]; for (const k in NPCS) if (!s.npc[k]) s.npc[k] = d.npc[k]; for (const k in d.skills) if (s.skills[k] === undefined) s.skills[k] = 0; s.inv = s.inv.map(i => i && ITEMS[i.id] ? i : null); s.ship = s.ship.filter(i => ITEMS[i.id]); return s; }
+// a farm as text: packed small when the browser can, plain when it cannot. Both kinds, and codes from older versions, can be read
 const encodeSave = s => btoa(unescape(encodeURIComponent(JSON.stringify(s)))), decodeSave = t => JSON.parse(decodeURIComponent(escape(atob(t.trim()))));
+const squeeze = async (bytes, S_) => new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(S_)).arrayBuffer());
+async function packSave(s) { try { const b = await squeeze(new TextEncoder().encode(JSON.stringify(s)), new CompressionStream('deflate')); let t = ''; for (let i = 0; i < b.length; i += 8192) t += String.fromCharCode(...b.subarray(i, i + 8192)); return 'BC2.' + btoa(t); } catch (e) { return encodeSave(s); } }
+async function unpackSave(t) { t = String(t).replace(/\s+/g, ''); const s = t.startsWith('BC2.') ? JSON.parse(new TextDecoder().decode(await squeeze(Uint8Array.from(atob(t.slice(4)), c => c.charCodeAt(0)), new DecompressionStream('deflate')))) : decodeSave(t); if (!s.inv || !s.look || !(s.days > 0)) throw Error('not a farm'); return s; }
 // ---------- effects ----------
 let effCache = null; const dirtyEff = () => { effCache = null; };
 function ef(k) {
