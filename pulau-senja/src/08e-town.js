@@ -36,7 +36,7 @@ const STORYOLD = STORY.map(q => q[0]), putAfter = (t, q) => STORY.splice(STORY.f
 Object.assign(STORY[0], { 0: 'The New Mayor', 1: 'The government has made you mayor of Banana Creek. Your grandfather had the job before you, and his farm comes with it. Clear a little space with your axe, pickaxe and sickle.' });
 Object.assign(STORY[2], { 1: 'Follow the road east to Banana Creek. The great wind broke nearly every roof. Meet the people who live in the tents.' });
 Object.assign(STORY.find(q => q[0] === 'Better Metal'), { 1: 'Smelt 5 copper bars, pay Mei Lin for the copper lesson, and lay a tool on the table that she gives you.' });
-Object.assign(STORY.find(q => q[0] === 'A Roof for Feathers'), { 1: 'Ask Miles to build a coop. Benny sells hens from the steps of the village hall.' });
+Object.assign(STORY.find(q => q[0] === 'A Roof for Feathers'), { 1: 'There used to be a henhouse close to your own house. Look at the old place, ask Granny Joy about it, and let Miles build it again.' });
 Object.assign(STORY.find(q => q[0] === 'A Dark Lighthouse'), { 1: 'Elder Henry wants to show you the Old Lighthouse at the east end of the beach. The wind did not touch it. It was dark long before that.' });
 putAfter('Meet the Kampung', ['The First Roof', 'Pick a broken house in the village. Give it the materials, then pay Miles\'s crew. They build at night.', 'Rebuild 1 place', () => rebuiltCount() >= 1, { g: 150, i: [['jamu_tonic', 3]] }]);
 putAfter('X Marks the Spot', ['Somewhere to Eat', 'Nobody can sell you a meal until there is a kitchen. Ravi has the recipes, the spoon and no roof.', 'Rebuild Ravi\'s Kitchen', () => built('cafe'), { g: 250, i: [['red_chili_seeds', 10]] }]);

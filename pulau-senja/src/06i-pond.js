@@ -1,8 +1,8 @@
 // ---------- the fish pond: one kind of fish lives in it, has young, and leaves roe in the morning ----------
 const PONDCAP = 4, PONDSTORE = 12, NOPOND = new Set(['sea_turtle_friend', 'reef_shark', 'hammerhead_pup', 'manta_ray', 'oarfish', 'ghost_shark', 'coelacanth', 'moon_jelly', 'glass_jelly', 'priest_jelly', 'sea_cucumber', 'magma_eel', 'obsidian_bass', 'ember_goby', 'phoenix_betta', 'ash_flounder', 'lava_lantern', 'vampire_squid', 'giant_clam']);
-const pondable = id => !!FISH[id] && !FISH[id].legend && !FISH[id].trap && !NOPOND.has(id), roeOf = id => ITEMS[id].p >= 150 ? 'black_roe' : 'fish_roe', pondRoom = b => PONDCAP * (b.lv || 1), youngDays = id => ITEMS[id].p >= 150 ? 4 : 2;
+const pondable = id => !!FISH[id] && !FISH[id].legend && !FISH[id].trap && !NOPOND.has(id), roeOf = id => ITEMS[id].p >= 150 ? 'black_roe' : 'fish_roe', pondRoom = b => b.sub ? 6 : PONDCAP * (b.lv || 1), youngDays = id => ITEMS[id].p >= 150 ? 4 : 2;
 function dawnPonds() {
-  for (const b of S.blds) { if (b.k !== 'pond' || !b.f) continue; if (!ITEMS[b.f]) { b.f = null; b.n = 0; continue; }
+  for (const b of S.blds.flatMap(b => b.k === 'pond' ? [b, b.two] : [])) { if (!b || !b.f) continue; if (!ITEMS[b.f]) { b.f = null; b.n = 0; continue; }
     if (b.n > 1 && b.n < pondRoom(b)) { b.g = (b.g || 0) + 1; if (b.g >= youngDays(b.f) || S.cheat.grow) { b.g = 0; b.n++; } }
     if (b.n > 1 && (S.cheat.grow || chance(.3 + b.n * .06))) { const id = roeOf(b.f), n = 1 + Math.floor(b.n / 5); if (b.roe && b.roe[0] !== id) b.roe = null; b.roe = [id, Math.min(PONDSTORE, (b.roe ? b.roe[1] : 0) + n)]; } }
 }
@@ -47,15 +47,15 @@ function pondTaro(p, x, y, flip, small, green) { // one big heart-shaped leaf on
   for (let b = 0; b < H; b++) for (let a = 0; a < W; a++) { const q = TAROLEAF[b / k | 0][(flip ? W - 1 - a : a) / k | 0]; if (q !== '.') p.set(x + a, y + b, C[q]); }
 }
 const pondGreen = () => GCOL[SEASONS[S ? S.season : 0]].grass;
-function pondGround(lv) { // everything round the water
-  const green = pondGreen(); return spr('pondg' + lv + green, () => { const { wet, near } = pondMap(lv), W = PONDW, p = new Px(W, PONDH), grass = pondTex('grass', green), rock = pondTex('bank', lv < 2 ? 'a06c38' : 'a8854c'), mud = pondTex('dirt', 'b07c3c'), at = (x, y) => x >= 0 && y >= 0 && x < W && y < PONDH && wet[y * W + x];
+function pondGround(lv, old) { // everything round the water. An old pond has no fresh heap of earth beside it
+  const green = pondGreen(); return spr('pondg' + lv + green + (old ? 'o' : ''), () => { const { wet, near } = pondMap(lv), W = PONDW, p = new Px(W, PONDH), grass = pondTex('grass', green), rock = pondTex('bank', lv < 2 ? 'a06c38' : 'a8854c'), mud = pondTex('dirt', 'b07c3c'), at = (x, y) => x >= 0 && y >= 0 && x < W && y < PONDH && wet[y * W + x];
     for (let y = 0; y < PONDH; y++) for (let x = 0; x < W; x++) { const i = y * W + x; if (wet[i]) continue; const q = (y & TXM) * TXN + (x & TXM), clump = vnoise(x / 7, y / 6, 12 + lv) * 6 + hash2(x >> 1, y >> 1, 7) * 1.6, reach = (lv < 2 ? 4 : 3) + clump, o = near[i]; let f = 0; while (f < 14 && !at(x, y + f)) f++; const face = (lv < 2 ? 5 : 7) + (hash2(x >> 2, 2, lv) * 2 | 0), lip = 2 + (hash2(x >> 1, 6, lv) * 3 | 0);
       if (f <= face) p.set(x, y, f === 1 ? tone('b0803c', -3.4) : f > face - lip ? tone(green, f > face - 2 ? 1.1 : (x + f) % 3 ? .5 : -.7) : rock[q]); // the back: earth and stone going down to the water under a lip of grass
       else if (o < reach + (f < 14 ? 5 : 0)) { const shore = lv < 2 ? 2 + vnoise(x / 6, y / 6, 4) * 5 : 1.4 + vnoise(x / 9, y / 9, 4) * 2.2; p.set(x, y, o < 1.5 ? tone('8a6034', -1.4) : o < shore ? mud[q] : o < shore + 1 ? tone(green, -1.7) : o > reach - 1.3 && hash2(x >> 1, y, 3) > .4 ? tone(green, y > 60 ? -1.5 : .7) : grass[q]); } }
     const R = PONDROCKS[lv]; for (const [i, [x, by, w, h, c, moss]] of [...R.entries()].sort((a, b) => a[1][1] - b[1][1])) { pondStone(p, x, by, w, h, i * 7 + lv * 31, PONDROCK[c], moss, green); const dry = !at(Math.round(x), by + 2); if (dry) for (let k = -w / 2 | 0; k < w / 2; k++) if (hash2(k + 20, i, 6) > .35) { const hh = 1 + hash2(k + 20, i, 9) * 3 | 0; for (let z = 0; z < hh; z++) p.set(x + k, by + 1 - z, tone(green, z / hh * 1.8 - .9)); } }
     if (lv > 2) for (const [x, by, w, h, c, moss, s] of [[17, 37, 17, 14, 3, 0, 3], [36, 36, 15, 15, 0, 0, 5], [26, 25, 21, 15, 1, 1, 8], [13, 24, 10, 9, 0, 1, 4], [39, 23, 10, 8, 2, 0, 2]]) pondStone(p, x, by, w, h, s, PONDROCK[c], moss, green); // the spring comes out between the big ones
     pondBlades(p, 38, PONDH - 3, 5, green); pondBlades(p, 52, PONDH - 4, 3, green, 3); if (lv > 1) pondBlades(p, 1, PONDH - 14, 3, green, 4); if (lv < 3) pondBlades(p, 56, 30, 4, green, 6);
-    if (lv < 2) { // it was dug this week: a heap of earth, and the spade still stands in it
+    if (lv < 2 && !old) { // it was dug this week: a heap of earth, and the spade still stands in it
       for (let y = 26; y < 38; y++) for (let x = 5; x < 30; x++) { const top = 37 - Math.sqrt(Math.max(0, 1 - Math.pow((x - 17) / 11.5, 2))) * (8.5 + hash2(x >> 1, 8) * 2); if (y >= top) p.set(x, y, tone('8a5a30', y < top + 1.5 ? 1.1 : x > 21 ? -1.3 : (hash2(x >> 1, y >> 1, 3) - .5) * 1.8)); }
       pondBlades(p, 6, 38, 12, green, 2); p.line(18, 32, 21, 14, '3a1c12', 3).line(18, 32, 21, 14, 'b88048').line(19, 31, 22, 14, '7a4a26').rect(18, 11, 8, 4, '3a1c12').rect(19, 12, 6, 2, 'c08a50').rect(19, 12, 6, 1, 'e8b878'); }
     return p.canvas(); });
@@ -108,13 +108,13 @@ function pondSwim(b, lv, id, still) {
   return F.L;
 }
 function drawPondLife(g, b, x, y) {
-  const lv = b.lv || 1, still = stillLife(), blk = (a, c, w, hh, col) => { g.fillStyle = col; g.fillRect(x + a | 0, y + c | 0, w, hh); }, water = pondWater(lv, still ? 2 : Math.floor(clock * 3.2) % 8); g.drawImage(water, x, y); let L = [];
-  if (b.f && ITEMS[b.f]) { L = pondSwim(b, lv, b.f, still); const c = spr('pondlay', () => mk(PONDW, PONDH)), q = c.getContext('2d'); q.globalCompositeOperation = 'source-over'; q.clearRect(0, 0, PONDW, PONDH); const in_ = L.filter(f => f.leap < 0).sort((m, n) => m.y - n.y), way = f => (Math.round(f.a / TAU * 16) % 16 + 16) % 16;
-    q.globalAlpha = .22; for (const f of in_) q.drawImage(pondShade(pondFishPic(b.f, way(f), 0), b.f + way(f)), Math.round(f.x) - 13, Math.round(f.y) - 10); q.globalAlpha = 1; for (const f of in_) q.drawImage(pondFishPic(b.f, way(f), still ? 0 : Math.floor(f.s * (3 + 4 * Math.max(0, Math.sin(f.s * .9)))) % 4), Math.round(f.x) - 14, Math.round(f.y) - 14);
+  const lv = b.lv || 1, still = stillLife(), blk = (a, c, w, hh, col) => { g.fillStyle = col; g.fillRect(x + a | 0, y + c | 0, w, hh); }, water = pondWater(lv, still ? 2 : Math.floor(clock * 3.2) % 8); g.drawImage(water, x, y); let L = []; const kinds = [b, lv > 2 ? b.two : null].filter(q => q && q.n && ITEMS[q.f]);
+  if (kinds.length) { L = kinds.flatMap(q => pondSwim(q, lv, q.f, still).map(f => { f.id = q.f; return f; })); const c = spr('pondlay', () => mk(PONDW, PONDH)), q = c.getContext('2d'); q.globalCompositeOperation = 'source-over'; q.clearRect(0, 0, PONDW, PONDH); const in_ = L.filter(f => f.leap < 0).sort((m, n) => m.y - n.y), way = f => (Math.round(f.a / TAU * 16) % 16 + 16) % 16;
+    q.globalAlpha = .22; for (const f of in_) q.drawImage(pondShade(pondFishPic(f.id, way(f), 0), f.id + way(f)), Math.round(f.x) - 13, Math.round(f.y) - 10); q.globalAlpha = 1; for (const f of in_) q.drawImage(pondFishPic(f.id, way(f), still ? 0 : Math.floor(f.s * (3 + 4 * Math.max(0, Math.sin(f.s * .9)))) % 4), Math.round(f.x) - 14, Math.round(f.y) - 14);
     q.globalCompositeOperation = 'destination-in'; q.drawImage(water, 0, 0); g.drawImage(c, x, y); }
   if (lv > 2) pondFall(g, x, y, still ? 0 : Math.floor(clock * 9) % 90); g.drawImage(pondTop(lv), x, y);
   for (const o of L) { if (o.leap < 0) continue; const f = o.leap / PONDLEAP, px = Math.round(o.x), py = Math.round(o.y), up = Math.round(Math.sin(Math.min(1, f / .75) * Math.PI) * 13), X = Math.round(px + o.w * Math.min(1, f / .75) * 9), ring = (cx, k) => { if (k <= 0 || k >= 1) return; g.globalAlpha = 1 - k; const r = 2 + Math.round(k * 6); blk(cx - r, py, 2, 1, '#e8fcff'); blk(cx + r - 1, py, 2, 1, '#e8fcff'); blk(cx - r + 2, py - 2, r, 1, '#e8fcff'); blk(cx - r + 2 + (r >> 1), py + 2, r, 1, '#e8fcff'); if (k < .5) for (const s of [-1, 1]) blk(cx + s * (2 + k * 5), py - 2 - Math.sin(k * TAU) * 5, 1, 2, '#ffffff'); g.globalAlpha = 1; };
-    ring(px, f / .5); ring(X, (f - .7) / .3); if (f < .75) { g.save(); g.translate(x + X, y + py - up); if (o.w > 0) g.scale(-1, 1); g.drawImage(pondLeapPic(b.f, f < .25 ? 0 : f < .5 ? 1 : 2), -10, -12); g.restore(); } }
-  if (b.roe && b.roe[1]) { const up = Math.round(Math.sin(clock * 2.4)) - 2; blk(34, 6 + up, 20, 20, '#2a1420'); blk(35, 7 + up, 18, 18, '#fff4dc'); blk(42, 26 + up, 4, 2, '#2a1420'); blk(43, 25 + up, 2, 2, '#fff4dc'); g.drawImage(icon(b.roe[0]), x + 36 | 0, y + 8 + up | 0, 16, 16); }
+    ring(px, f / .5); ring(X, (f - .7) / .3); if (f < .75) { g.save(); g.translate(x + X, y + py - up); if (o.w > 0) g.scale(-1, 1); g.drawImage(pondLeapPic(o.id, f < .25 ? 0 : f < .5 ? 1 : 2), -10, -12); g.restore(); } }
+  const roe = [b, b.two].map(q => q && q.roe).find(r => r && r[1]); if (roe) { const up = Math.round(Math.sin(clock * 2.4)) - 2; blk(34, 6 + up, 20, 20, '#2a1420'); blk(35, 7 + up, 18, 18, '#fff4dc'); blk(42, 26 + up, 4, 2, '#2a1420'); blk(43, 25 + up, 2, 2, '#fff4dc'); g.drawImage(icon(roe[0]), x + 36 | 0, y + 8 + up | 0, 16, 16); }
 }
 const pondShade = (c, k) => spr('ponds' + k, () => { const o = mk(c.width, c.height), g = o.getContext('2d'); g.drawImage(c, 0, 0); g.globalCompositeOperation = 'source-in'; g.fillStyle = '#0a2a4a'; g.fillRect(0, 0, c.width, c.height); return o; });

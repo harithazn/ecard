@@ -18,7 +18,7 @@ function newState(o) {
     map: 'farm', x: 13 * T, y: 13 * T, dir: 0, houseLv: 0, maps: {}, blds: [], npc: {}, skills: {}, prof: {}, stats: {}, found: {}, museum: [], cooked: [], crafted: [], recipes: [], shipped: {}, restore: {}, deep: { caves: 0, temple: 0, volcano: 0 }, bosses: {}, seen: { farm: 1 }, flags: {}, city: { y: 0, q: null }, favs: {}, made: {}, mkt: {}, story: 0, ship: [], mail: [],
     pearls: 0, perks: {}, buffs: [], equip: { hat: null, charm1: null, charm2: null, boots: null }, tide: { n: 0, last: '', done: 0 }, hunt: null, board: [], ach: {}, cheat: {}, cheated: 0, spouse: null, love: null, pet: o.pet || 'cat', petName: o.petName || 'Kopi', petLove: 0, petDay: 0, feed: 0, animalId: 1, playSec: 0, town: newTown(), asks: [], helped: {}, storyV: 2,
   };
-  for (const k in SKILLS) s.skills[k] = 0; for (const k in NPCS) s.npc[k] = { p: 0, met: 0, wk: 0, gift: 0, talk: 0, sc: 0 };
+  s.plan = newPlan(); for (const k in SKILLS) s.skills[k] = 0; for (const k in NPCS) s.npc[k] = { p: 0, met: 0, wk: 0, gift: 0, talk: 0, sc: 0 };
   Object.keys(DISHES).filter(d => DISHES[d].from === 'start').forEach(d => s.recipes.push(d));
   return s;
 }

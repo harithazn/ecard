@@ -100,7 +100,7 @@ const STORY = [
   ['A Dark Lighthouse', 'Elder Henry wants to show you the Old Lighthouse at the east end of the beach. Look inside.', 'Visit the lighthouse', () => S.flags.sawLight, { g: 150, i: [['scrap_map', 1]] }],
   ['X Marks the Spot', 'You have a treasure map. Use it from your bag, study the drawing, then dig at the same place in the world.', 'Dig up 1 treasure', () => (S.stats.treasure || 0) >= 1, { g: 250, i: [['lucky_coin', 1]] }],
   ['Better Metal', 'Smelt 5 copper bars and ask Mei Lin to upgrade any tool.', 'Upgrade a tool', () => (S.stats.upgrades || 0) >= 1, { g: 300, i: [['iron_ore', 15]] }],
-  ['A Roof for Feathers', 'Ask Miles to build a coop, then buy an animal from Benny in the village hall.', 'Own an animal', () => animalsAll().length >= 1, { g: 400, i: [['kaya_pot', 1]] }],
+  ['A Roof for Feathers', 'There used to be a henhouse close to your own house. Look at the old place, ask Granny Joy about it, and let Miles build it again.', 'Own an animal', () => animalsAll().length >= 1, { g: 400, i: [['kaya_pot', 1]] }],
   ['The First Lamp Wing', 'Complete one wing of the lighthouse. Every wing changes the island.', 'Restore 1 wing', () => restoreCount() >= 1, { g: 800, p: 1 }],
   ['Good Company', 'Give gifts people enjoy. Two each week, and one on birthdays.', 'Reach 4 hearts with 3 villagers', () => heartsN(4) >= 3, { g: 500, i: [['friendship_beads', 1]] }],
   ['Preserving the Season', 'Machines turn crops into goods worth far more. Try the Preserves Crock.', 'Ship 10 artisan goods', () => (S.stats.ship_artisan || 0) >= 10, { g: 800, i: [['cordial_press', 1]] }],
