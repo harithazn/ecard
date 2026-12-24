@@ -26,5 +26,5 @@ await go('house',5,7);await E(`S.houseLv=4;getHouse();enterMap('house',12,10,0);
 ok('every catalogue piece says where and what', await E(`Object.keys(WARES).every(i=>/house/.test(wareNote(i))&&/You can|Decoration/.test(wareNote(i)))`));ok('every placeable says where', await E(`Object.values(ITEMS).filter(i=>i.place&&!i.fix).every(i=>/Place it/.test(i.d))`));
 await E(`S.gold=1e6;openCatalogue('jaya','Lights');0`);await w(400);
 await E(`S.fur={'chair/0':1,'floorlamp/2':1,'picture1/1':2,'vase/0':1,'table/1':1,'piano/1':1};openHome();0`);await w(400);
-await E(`closeUI(1);openBarber('home');0`);await w(500);await E(`lookTab='hair';closeUI(1);openBarber('home');0`);await w(500);
+await E(`closeUI(1);openBarber('home');0`);await w(500);
 ok('no page errors', !L.errs.length); await L.close(); if (bad.length) process.exitCode = 1})()

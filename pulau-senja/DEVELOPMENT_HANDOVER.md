@@ -26,6 +26,7 @@ Read this first when picking the work up again. Update it at every checkpoint.
 | `node tools/travel-check.js part parts [phone]` | save and load in every place, and 2 am in every place: never stuck, lost or dark. Run as `1 3`, `2 3`, `3 3` | PASS |
 | `node tools/monkey-check.js [seconds] [seed] [phone] [ruins]` | a player with no plan presses everything; a watcher looks for broken numbers, items, windows and saves | PASS |
 | `node tools/review-check.js` | the holes that the big review closed | PASS |
+| `node tools/mayor-check.js [dir]` | the new mayor's page and the barber (PC, narrow PC, phone), every choice and colour, and the title tune | PASS |
 | `node tools/names-check.js` | no name is used twice across files. Run after every edit | PASS |
 | `node tools/look-check.js` | no object on the ground is invisible (New Sundown's dead trees and scrap once were) | PASS |
 | `node tools/rooms-check.js` | walks into every house and shop (New Sundown at year 30, 60 and 100 too), uses the counter, checks the way out; puts down and picks up every furniture piece | PASS |
@@ -198,6 +199,11 @@ The owner compared old, Codex and new drawings and picked one for each of 850 th
 - **Wear:** `WEARS` is axe, pickaxe and hoe, copper (200 uses) and iron (400). Only a use that does something counts; a bounce (`clank`) costs nothing. A broken tool falls back to a spare or to the old one, so nobody is ever without. `TOOLCRAFTS` makes new ones once that tool has been owned. The sickle does not wear, because its first levels cut no more than the starter does.
 - **Dewa can:** never empties, and a full hold waters every tilled tile on the map. The "Never tired" cheat no longer fills cans.
 - **Coop and barn:** a different drawing at each level (`06d-houses.js`).
+
+## The dressing room and the title tune (`14p-studio.js`, `mayor-check.js`)
+- **Page:** `lookStudio(L, top)` is one page for a new mayor, the barber and the folding screen: a painted view with the player in it, arrows for skin, hair, top, below and extras, and three sliders (colour, strength, light) for whichever part is picked. It changes `L` in place, so the panel is never rebuilt. Modelled on how Stardew lays its page out, with our own art.
+- **Colours:** any hex colour is allowed for eyes, hair, clothes and shoes. Skin stays with the eight in `SKINS`.
+- **Title tune:** `musicTick` plays `title` whenever no farm is open. Browsers allow no sound before the first touch or key. `beginGame` fades it out.
 
 ## The big review
 - **Closed holes:** a dungeon floor rolled a new treasure chest at every visit, so the lift was a money machine (`chestFloor`, `downToday`: one answer a day for each floor); two bosses could be beaten in turns all day; daily shop limits came back after loading (`soldToday`, in the save); the morning save after fainting kept the outdoor position with the map "house" (`saveGame` now writes where the player stands, and `beginGame` checks the house too); a second tap on a gift button could stop the page with an error.
