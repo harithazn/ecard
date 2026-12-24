@@ -26,26 +26,16 @@ function textSprite(s, c, size = 10) { // crisp pixel text with a dark outline
 // tufts, flowers, ferns and shells that dress the ground
 const DECOR = { [G.GRASS]: ['tuft', 'tuft', 'tuft', 'daisy', 'clover', 'fern', 'pebble', 'bloom'], [G.JUNGLE]: ['fern', 'fern', 'tuft', 'shroom', 'bloom', 'bigleaf', 'bigleaf'], [G.SAND]: ['shell', 'star', 'pebble', 'beachgrass', 'beachgrass', 'drift'], [G.MUD]: ['reed', 'reed', 'pebble', 'tuft', 'root'], [G.ASH]: ['pebble', 'emberplant', 'pebble', 'crack'], [G.MIST]: ['glowtuft', 'glowtuft', 'crystalbit', 'pebble'], [G.CAVE]: ['pebble', 'pebble', 'cavemoss', 'crack'] };
 const decorSprite = (k, v, base) => spr('dc' + k + v + base, () => {
-  const p = new Px(16, 18), R = mulberry(v * 91 + strSeed(k)), by = 16, blade = (n, h, c, spread = 5) => { for (let i = 0; i < n; i++) { const x = 8 + (i - (n - 1) / 2) * spread / n * 1.6, ln = h * (.65 + R() * .5), lean = (i - (n - 1) / 2) * .8 + (R() - .5) * 2; for (let j = 0; j < ln; j++) { const t = j / ln; p.set(x + lean * t * t * 1.6, by - j, tone(c, -1.4 + t * 2.7)); if (t < .5) p.set(x + 1 + lean * t * t * 1.6, by - j, tone(c, -2 + t * 2)); } } };
+  if (DECART[k]) return decorArt(k, v, base);
+  const p = new Px(16, 18), R = mulberry(v * 91 + strSeed(k));
   switch (k) {
-    case 'tuft': blade(5 + v % 3, 6 + v % 4, base, 7); break;
-    case 'beachgrass': blade(6, 9, 'a8b85a', 7); break; case 'reed': blade(5, 13, '8a9a4a', 7); p.rect(6, by - 14, 2, 4, '7a4a2a').rect(10, by - 11, 2, 4, '7a4a2a'); break;
-    case 'glowtuft': blade(6, 8, '6adcd0', 7); p.set(5, by - 8, 'effffb').set(10, by - 9, 'effffb'); break;
-    case 'daisy': blade(3, 5, base, 6); for (const [x, y] of [[5, 9], [10, 7], [8, 12]]) { const c = ['fff', 'ffd2e4', 'ffe27a', 'd8c8ff'][v % 4]; p.set(x - 1, y, c).set(x + 1, y, c).set(x, y - 1, c).set(x, y + 1, tone(c, -1)).set(x, y, 'f7b32a'); } break;
-    case 'clover': for (const [x, y] of [[4, 13], [8, 15], [11, 12], [7, 11], [13, 15]]) p.set(x, y, tone(base, .8)).set(x + 1, y, tone(base, .3)).set(x, y + 1, tone(base, -.8)).set(x - 1, y, tone(base, .4)); break;
-    case 'fern': for (const a of [-2.7, -2.1, -1.57, -1, -.45]) { let x = 8, y = by; for (let i = 0; i < 8; i++) { x += Math.cos(a); y += Math.sin(a) + i * .09; p.set(x, y, tone(base, .6 - i * .05)); if (i % 2) p.set(x + 1, y + 1, tone(base, -.9)).set(x - 1, y + 1, tone(base, -.5)); } } break;
-    case 'bigleaf': for (const [dx, dy, l] of [[-.8, -.5, 8], [.8, -.55, 8], [-.3, -1, 9], [.4, -.95, 8]]) leafAt(p, 8, by, dx, dy, l, tone(base, .2), 2.2); break;
-    case 'shroom': p.rect(6, 12, 2, 4, 'f4e6cc').ell(6.5, 11, 3, 2, ['e8574a', 'f2a33a', 'b98ad8'][v % 3]).set(6, 10, 'fff').rect(11, 14, 1, 2, 'f4e6cc').ell(11, 13, 1.6, 1.2, ['e8574a', 'f2a33a', 'b98ad8'][v % 3]); break;
-    case 'bloom': leafAt(p, 8, by, -.8, -.5, 5, base, 1.6); leafAt(p, 8, by, .8, -.5, 5, base, 1.6); p.line(8, by, 8, 9, tone(base, -1)); flowerRing(p, 8, 7, 5, 2.4, 1.9, ['e8508a', 'f58a3a', 'b06ae0', 'f4d03a'][v % 4], .3); p.set(8, 7, 'ffe98a'); break;
     case 'pebble': p.ell(6, 14, 2.4, 1.7, 'b8b0a4').ell(10.5, 15, 1.6, 1.2, 'a49c94'); if (v % 2) p.ell(9, 12, 1.3, 1, 'c8c0b4'); break;
     case 'shell': p.ell(8, 14, 2.8, 2.2, ['ffd6c8', 'fff0dc', 'f6b8c8'][v % 3]).line(8, 12, 8, 15, tone('ffd6c8', -1.4)).line(6, 13, 7, 15, tone('ffd6c8', -1)); break;
     case 'star': for (let i = 0; i < 5; i++) p.line(8, 13, 8 + Math.cos(i * 1.257 - 1.57) * 3.6, 13 + Math.sin(i * 1.257 - 1.57) * 3.2, ['f07a4a', 'e8586a'][v % 2], 2); p.set(8, 13, 'ffd08a'); break;
-    case 'drift': p.line(3, 14, 12, 12, 'b8a288', 2).line(8, 13, 11, 9, 'a8927a', 1); break;
-    case 'root': p.line(5, 16, 5, 10, '7a5a44', 2).line(10, 16, 11, 12, '7a5a44', 2); break;
-    case 'emberplant': blade(5, 7, 'c8503a', 7); p.set(6, 8, 'ffd06a').set(10, 9, 'ffd06a'); break; case 'crack': p.line(3, 12, 7, 14, tone(base, -1.6)).line(7, 14, 12, 12, tone(base, -1.6)).line(8, 14, 9, 16, tone(base, -1.6)); return p.canvas();
+    case 'crack': p.line(3, 12, 7, 14, tone(base, -1.6)).line(7, 14, 12, 12, tone(base, -1.6)).line(8, 14, 9, 16, tone(base, -1.6)); return p.canvas();
     case 'crystalbit': p.poly([[6, 16], [5, 11], [7, 7], [9, 11], [9, 16]], 'bfe8ff', x => tone('9fd0f8', x < 7 ? 1.6 : -.4)).poly([[10, 16], [11, 12], [12, 16]], 'c8b8ff'); break;
     case 'cavemoss': for (let i = 0; i < 16; i++) p.set(3 + R() * 10, 12 + R() * 4, tone('6a9a5a', R() * 2 - .8)); return p.canvas();
-  } return (k === 'clover' ? p : p.out(-2.2)).canvas();
+  } return p.out(-2.2).canvas();
 });
 const potSprite = v => spr('pot' + v, () => { const p = new Px(18, 20), c = ['b8683a', '4a8a9a', 'a8584a'][v % 3]; p.ell(9, 12, 6.4, 6, c).rect(6, 4, 7, 3, c).ell(9, 4, 4, 1.4, tone(c, .8)).line(3, 12, 15, 12, 'f0d8a0').line(4, 14, 14, 14, tone(c, -1.4)); return p.out().canvas(); });
 const ladderSprite = up => spr('lad' + up, () => { const p = new Px(20, 26); if (up) { p.rect(5, 0, 2, 25, 'c08a50').rect(13, 0, 2, 25, 'c08a50'); for (let y = 2; y < 24; y += 4) p.rect(5, y, 10, 2, 'dca868'); return p.out().canvas(); } p.ell(10, 17, 8.6, 6, '5a4a48').ell(10, 17, 7, 4.6, '120c18', 1).rect(6, 10, 2, 11, 'c08a50').rect(12, 10, 2, 11, 'c08a50').rect(6, 12, 8, 1, 'dca868').rect(6, 15, 8, 1, 'dca868').rect(6, 18, 8, 1, 'a87440'); return p.out().canvas(); });

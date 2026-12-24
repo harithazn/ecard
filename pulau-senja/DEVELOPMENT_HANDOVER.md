@@ -216,6 +216,15 @@ The owner compared old, Codex and new drawings and picked one for each of 850 th
 - **Sound helper:** some pages stop the background sound worker without an error. `startWorker` now gives it five seconds to say anything, then `dropWorker` and the game renders its own sounds. `wakeAudio` also wakes the sound from the iPhone's 'interrupted' state.
 - **Check:** `node tools/iphone-sound-check.js`. Nobody has confirmed the cure on a real iPhone yet.
 
+## Hand-drawn small things (`05w`, `05x`, `05y`, `05z`, `plant-check.js`)
+- **Why:** the owner asked for a review of every picture against Stardew. Anything that was one shape in many colours, or did not look like its name, was drawn again. Stardew was only looked at; every picture is our own.
+- **`05w-wild-art.js`:** `WILDART`, orchard fruit, bugs and wild finds. **`05x-thing-art.js`:** `THINGART`, ore, bars, goods, monster drops, eggs and milk, rubbish, maps, tonics, bait, bombs, totems. **`05y-wear-art.js`:** `WEARART`, hats, jewellery, museum pieces. Each is one line per item id, drawn with the pen of `05i` on 24 by 24, and each file puts itself in front of `picOf`. Delete a line and the older picture comes back.
+- **Bars** share one shape on purpose; the stamp says which metal, and an alloy is two bars.
+- **`05z-ground-plants.js`:** `DECART` (grass, reeds, ferns, flowers, mushrooms, roots), `WEEDART` (six weeds, six plants) and `bananaPlant`. Blades are laid with `bladeOn`, each with its own dark side, so they never melt into a comb.
+- **Plants in the field (`05j`):** leaves use `leafBold` (clear outline, lit and dark half). Grain hangs in ears (`EARS`); ginger, sugarcane and bamboo grow as canes with leaves.
+- **Kept after the review:** trees, orchard trees, gems, fish, weapons, machines, books, tools, dishes.
+- **Check:** `plant-check.js` fails when two of these pictures have the same shape, when one is empty, or when a drawing has no item.
+
 ## Orchard pictures (`05v-orchard-art.js`, `orchard-check.js`)
 - **In the bag:** `ORCHART` draws the fruit and the two scales; `sapArt(pen, id)` draws a sapling from one line in `SAPS` (crown, leaf, bark, what hangs, colours). A new fruit tree needs a line there. Rock melon stays with the crops in `05i`, with a simpler drawing for the plant.
 - **On the tree:** `HANGS` holds five fruits that did not match the bag. They are painted at `HANGAT` over the leaves-only picture of the tree; the other trees keep the fruit in their own picture.
