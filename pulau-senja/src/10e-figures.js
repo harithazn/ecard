@@ -51,7 +51,7 @@ function meFig() {
   if (P.ride) { const c = P.mv ? 'trot' : 'ride'; return F(clipPose(c, d, clipFrame(c, clock))); }
   const a = meAct; if (a) { const C = CLIPS[a.c], i = clipFrame(a.c, a.t, C.loop ? undefined : a.dur), u = a.t / a.dur, thing = a.id && !(C.gone && u > C.gone) ? a.id : null, held = thing ? isArm(thing) ? holdTool(thing) : holdThing(thing, C.at || 'hand') : a.prop ? holdProp(a.prop, C.at || 'hand') : null, hk = thing || a.prop || ''; const pose = clipPose(a.c, d, i); if (P.mv && WALKON.has(a.c)) { const w = walkOf(Math.floor(P.gait * 8) % 8, d); return F({ k: w.k + pose.k, q: { ...w.q, L: pose.q.L, R: pose.q.R, e: pose.q.e, m: pose.q.m, o: pose.q.o, T: pose.q.T } }, held, hk); } return F(pose, held, hk); }
   const h = carried(), load = h ? CARRY[side ? 's' : 'f'] : null, hold = h ? holdThing(h.id, 'over') : null, hk = h ? h.id : ''; if (P.mv) return F(walkOf(Math.floor(P.gait * 8) % 8, d, load), hold, hk);
-  const low = S.energy < maxEN() * .12 || S.time > 1440; let k = 0; if (d === 0) { let b = null, bd = 46; for (const n of npcs) { const q = dist(n.x, n.y, P.x, P.y); if (q < bd && Math.abs(n.x - P.x) > 10) { bd = q; b = n; } } if (petObj && dist(petObj.x, petObj.y, P.x, P.y) < 30 && Math.abs(petObj.x - P.x) > 8) b = petObj; if (b) k = Math.sign(b.x - P.x); } return F(standOf(0, { e: low ? 5 : 0, k, load }), hold, hk);
+  const low = S.energy < maxEN() * .12 || S.time > 1440; let k = 0; if (d === 0) { let b = null, bd = 46; for (const n of npcs) { const q = dist(n.x, n.y, P.x, P.y); if (q < bd && Math.abs(n.x - P.x) > 10) { bd = q; b = n; } } if (petObj && dist(petObj.x, petObj.y, P.x, P.y) < 30 && Math.abs(petObj.x - P.x) > 8) b = petObj; if (b) k = Math.sign(b.x - P.x); else if (mouse.on) { if (gaze.x !== mouse.sx || gaze.y !== mouse.sy) { gaze.x = mouse.sx; gaze.y = mouse.sy; gaze.t = clock; } if (clock - gaze.t < 2.5 && Math.abs(mouse.wx - P.x) > 26) k = Math.sign(mouse.wx - P.x); } } return F(standOf(0, { e: low ? 5 : 0, k, load }), hold, hk);
 }
 // what the body does by itself when nobody asks anything of it
 function meIdle(dt) {
@@ -59,5 +59,6 @@ function meIdle(dt) {
   if (P.mv || P.swing > 0 || P.charge >= 0 || fishing || uiOpen || P.ride || meAct && !meAct.idle) { idleFor = 0; nextRest = rnd(7, 11); return; } idleFor += dt; if (stillLife() || meAct || idleFor < nextRest || carried()) return;
   if (idleFor > 45 && outdoor()) { meDo('ground', { idle: 1, dur: 9 }); idleFor = 46; nextRest = 46.1; return; } const t = idleFor, c = onStorm() && outdoor() && chance(.6) ? 'shiver' : S.time > 1290 && chance(.6) ? 'yawn' : S.energy < maxEN() * .25 && chance(.7) ? 'wipe' : pick(['look', 'stretch', 'scratch', 'tap', 'look']); meDo(c, { idle: 1, dur: CLIPS[c].loop ? 1.6 : undefined }); idleFor = t; nextRest = t + rnd(6, 11);
 }
+const gaze = { x: 0, y: 0, t: -9 }; // your eyes go to the pointer for a moment
 let abed = null; // set while you are getting into bed, lying in it, or getting out of it
 const inputNow = () => input.mx || input.my || input.a || input.aNew;
