@@ -48,7 +48,7 @@ const spr = (key, fn) => sprCache[key] || (sprCache[key] = fn());
 const hex6 = c => c.length === 3 ? c[0] + c[0] + c[1] + c[1] + c[2] + c[2] : c;
 const placedCanvas = (id, st) => { const it = ITEMS[id]; if (it.fix) return fixCv(id); const w = wart('m/' + id); if (w) return w; const pk = pieceOf(it), q = pk && FINISHES.home[st === undefined ? 2 : st]; if (pk) return pieceSprite(pk, { a: hex6(q[1]), b: st === undefined || st === 2 ? 'c8483a' : hex6(q[2]) }); const f = st !== undefined && it.fin && FINISHES[it.fin][st]; return spr('pl_' + id + (f ? '#' + st : ''), () => placedSprite(f ? { ...it, id: id + '#' + st, art: [it.art[0], f[1], f[2]] } : it).canvas()); };
 const saplingSprite = s => spr('sap' + s, () => { const p = new Px(20, 28); p.line(10, 27, 10, 20 - s * 5, '965', 1 + (s > 1)); for (let i = 0; i < 2 + s * 2; i++) leafAt(p, 10, 22 - i * 3, i % 2 ? .85 : -.85, -.5, 4 + s, '5b4', 1.6); return p.out().canvas(); });
-const weedSprite = v => spr('weed' + v, () => weedArt(v));
+const weedSprite = (v, land = '') => spr('weed' + v + (WEEDLAND[land] ? land : ''), () => weedArt(v, land));
 const bushSprite = v => spr('bush' + v, () => { const q = leafy(28, 23, [[8, 14, 7], [19, 14, 7], [13, 9, 8], [13, 15, 7]], TREECOL.fruit, v * 5 + 1, ['ff4a80', 'ffb81a', 'ffffff', 'd86af0'][v % 4]); return q.canvas(); });
 // ---------- farm animals and pets, two frames, facing right ----------
 const ANIMALS = {

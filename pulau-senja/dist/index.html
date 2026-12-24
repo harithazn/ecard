@@ -2839,7 +2839,7 @@ const spr = (key, fn) => sprCache[key] || (sprCache[key] = fn());
 const hex6 = c => c.length === 3 ? c[0] + c[0] + c[1] + c[1] + c[2] + c[2] : c;
 const placedCanvas = (id, st) => { const it = ITEMS[id]; if (it.fix) return fixCv(id); const w = wart('m/' + id); if (w) return w; const pk = pieceOf(it), q = pk && FINISHES.home[st === undefined ? 2 : st]; if (pk) return pieceSprite(pk, { a: hex6(q[1]), b: st === undefined || st === 2 ? 'c8483a' : hex6(q[2]) }); const f = st !== undefined && it.fin && FINISHES[it.fin][st]; return spr('pl_' + id + (f ? '#' + st : ''), () => placedSprite(f ? { ...it, id: id + '#' + st, art: [it.art[0], f[1], f[2]] } : it).canvas()); };
 const saplingSprite = s => spr('sap' + s, () => { const p = new Px(20, 28); p.line(10, 27, 10, 20 - s * 5, '965', 1 + (s > 1)); for (let i = 0; i < 2 + s * 2; i++) leafAt(p, 10, 22 - i * 3, i % 2 ? .85 : -.85, -.5, 4 + s, '5b4', 1.6); return p.out().canvas(); });
-const weedSprite = v => spr('weed' + v, () => weedArt(v));
+const weedSprite = (v, land = '') => spr('weed' + v + (WEEDLAND[land] ? land : ''), () => weedArt(v, land));
 const bushSprite = v => spr('bush' + v, () => { const q = leafy(28, 23, [[8, 14, 7], [19, 14, 7], [13, 9, 8], [13, 15, 7]], TREECOL.fruit, v * 5 + 1, ['ff4a80', 'ffb81a', 'ffffff', 'd86af0'][v % 4]); return q.canvas(); });
 // ---------- farm animals and pets, two frames, facing right ----------
 const ANIMALS = {
@@ -5005,7 +5005,9 @@ const WEEDART = [
   (p, a) => { for (const [g, l, b, m] of [[-2.9, 9, .1, -.5], [-.24, 9, -.1, -.7], [-2.3, 11, -.02, 0], [-.85, 11, .02, -.2]]) { let x = 9, y = 17, an = g; for (let i = 0; i < l; i++) { x += Math.cos(an); y += Math.sin(an); an += b * .3; p.set(x, y, tone('b06a4a', m)); if (i > 2 && i % 2) for (const s of [-1.3, 1.3]) for (let j = 1; j < 4; j++) p.set(x + Math.cos(an + s) * j, y + Math.sin(an + s) * j, tone('5ab44a', m + (s < 0 ? .7 : -.6))); } } for (const [x, y] of [[9, 5], [4, 9], [14, 10]]) { p.line(9, 16, x, y + 2, '7a9a4a'); a.o(x, y, 2.4, 2.3, 'f07ac0'); for (const [u, w] of [[-1, -2], [1, -2], [-2, 0], [2, 1], [0, 0], [-1, 2]]) p.set(x + u, y + w, 'ffd0ec'); } },
   (p, a) => { for (const [g, l, m] of [[-2.95, 7, -.7], [-.2, 7, -.9], [-2.5, 6, .2], [-.6, 6, 0]]) a.b(9, 17, g, l, 1.6, tone('58a83a', m), 'z', g < UP ? -.3 : .3); const curl = ['.####.', '#....#', '#.##.#', '#.#..#', '#..##.', '#.....']; for (const [x, y, f] of [[10, 2, 1], [1, 6, 0]]) { curl.forEach((r, k) => { for (let i = 0; i < 6; i++) if (r[i] === '#') p.set(x + (f ? i : 5 - i), y + k, k < 2 ? 'd4f488' : '9cd850'); }); const X = x + (f ? 0 : 5); for (let k = y + 5; k < 17; k++) { const q = Math.round(X + (8 - X) * ((k - y - 5) / (12 - y)) ** 2); p.set(q, k, 'a8dc58').set(q + 1, k, '5a9a2c'); } } }
 ];
-const weedArt = v => { const p = new Px(18, 20); WEEDART[v % 6](p, new Pen(p)); return (v % 6 ? p.out(-2.8) : p).canvas(); };
+// leaves take the colour of the land: scorched on the volcano, pale blue in the mist
+const WEEDLAND = { ember: 'a0483a', mist: '4a9cb0' };
+const weedArt = (v, land) => { const p = new Px(18, 20), c = WEEDLAND[land]; WEEDART[v % 6](p, new Pen(p)); if (c) for (let y = 0; y < 20; y++) for (let x = 0; x < 18; x++) { const q = p.get(x, y); if (q === -1) continue; const [h, k, l] = hsv(q); if (h > 60 && h < 175 && k > .25) p.set(x, y, tone(c, (l > 1 ? l / 100 : l) * 6 - 3.4)); } return (v % 6 ? p.out(-2.8) : p).canvas(); };
 // ---------- the banana plant: a thick green stem in brown sheaths, torn leaves as long as a boat, one heavy bunch and its purple bud ----------
 function bananaLeaf(p, x, y, g, len, wd, c, m, fall, tears) {
   let vx = Math.cos(g), vy = Math.sin(g); const pts = []; for (let i = 0; i < len; i++) { x += vx; y += vy; vy += fall * (i / len + .3); const n = Math.hypot(vx, vy); vx /= n; vy /= n; pts.push([x, y, vx, vy]); }
@@ -9154,7 +9156,7 @@ function render(dt) {
       case 'scrap': put(y * T + 14, () => { shadow(x * T + 8, y * T + 14, 22, .3); g.drawImage(scrapSprite(o.v), x * T - 4 - camX + wob, y * T - 10 - camY); }); break;
       case 'big': { const c = bigSprite(o.k, h * 97 | 0); put(y * T + 28, () => { shadow(x * T + 16, y * T + 29, 34, .3); g.drawImage(c, x * T + 16 - (c.width >> 1) - camX + wob, y * T + 33 - c.height - camY); if (o.k === 'meteor' && chance(.06)) sparkle(x * T + rnd(4, 28), y * T + rnd(2, 20)); }); if (o.k === 'meteor') addLight(x * T + 16, y * T + 14, 40, '9ab8ff', .7); break; }
       case 'twig': put(y * T + 13, () => { shadow(x * T + 8, y * T + 12, 13, .2); g.drawImage(twigSprite(o.v % 3), x * T - 2 - camX + wob, y * T - 1 - camY); }); break;
-      case 'weed': put(y * T + 13, () => leanDraw(g, weedSprite(o.v), x * T - 1 - camX, y * T - 2 - camY, leanAt(x * T, y * T, .9, 2.2))); break;
+      case 'weed': put(y * T + 13, () => leanDraw(g, weedSprite(o.v, MAP.id), x * T - 1 - camX, y * T - 2 - camY, leanAt(x * T, y * T, .9, 2.2))); break;
       case 'bush': put(y * T + 14, () => { shadow(x * T + 8, y * T + 14, 28); leanDraw(g, bushSprite(o.v), x * T - 6 - camX + wob, y * T - 6 - camY, leanAt(x * T, y * T, .7, 1.5)); }); break;
       case 'forage': { const c = icon(o.id, 1); put(y * T + 12, () => { shadow(x * T + 8, y * T + 13, 11); g.drawImage(c, x * T - camX, y * T - 2 - camY); if ((clock + h * 6) % 4 < .3) sparkle(x * T + 3 + h * 10, y * T + 1); }); break; }
       case 'dig': { const w = Math.sin(clock * 7 + h * 9) * 1.6; g.fillStyle = '#5a3826'; for (let i = 0; i < 3; i++) { const hh = 4 + Math.round(Math.sin(clock * 6 + i * 2) * 1.6); g.fillRect(px + 4 + i * 3 + Math.round(w * (i - 1) * .5), py + 11 - hh, 1, hh); } g.fillStyle = '#7a4e34'; g.fillRect(px + 2, py + 11, 12, 1); g.fillRect(px + 4, py + 13, 8, 1); break; }
