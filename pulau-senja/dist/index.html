@@ -11017,6 +11017,7 @@ function stageView(g, L, dir, t, hop) { // a morning by the creek, a little wide
 }
 // { el, names: a block for the top right, or null }
 function lookStudio(L, top) {
+  for (const [k, c] of [['eye', '4a2c22'], ['hair', '2a1c1a'], ['shirt', 'e8574a'], ['trim', 'f4e8c8'], ['pants', '3a6ad8'], ['shoe', '7a4a30']]) L[k] = L[k] || c; // a farm from before may lack some
   let turn = 0, part = 'hair', hopT = 0, hopping = 0, dirty = 1; const hsv = {}, cv_ = h('canvas', { class: 'px', width: STAGEW, height: STAGEH, role: 'img', 'aria-label': 'You' }), g = cv_.getContext('2d'), face = h('canvas', { class: 'px sface', role: 'img', 'aria-label': 'Your face' });
   const now = k => { const c = L[k], q = hsv[k]; if (q && q.c === c) return q; const [a, b, d] = hsvOf(c); return hsv[k] = { c, v: [a, b, d] }; };
   const setPart = (k, c) => { L[k] = c; if (k === 'hair' && L.beard) L.beard = c; dirty = 1; };

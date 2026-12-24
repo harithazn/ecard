@@ -205,6 +205,7 @@ The owner compared old, Codex and new drawings and picked one for each of 850 th
 - **Page:** `lookStudio(L, top)` is one page for a new mayor, the barber and the folding screen: a painted view with the player in it, arrows for skin, hair, top, below and extras, and three sliders (colour, strength, light) for whichever part is picked. It changes `L` in place, so the panel is never rebuilt. Modelled on how Stardew lays its page out, with our own art.
 - **Colours:** any hex colour is allowed for eyes, hair, clothes and shoes. Skin stays with the eight in `SKINS`.
 - **Title tune:** `musicTick` plays `title` whenever no farm is open. Browsers allow no sound before the first touch or key. `beginGame` fades it out.
+- **Old looks:** `lookStudio` fills in any colour an old farm lacks before it draws; without that the barber's mirror stopped with an error. `mayor-check.js` opens the barber with such a look.
 
 ## The big review
 - **Closed holes:** a dungeon floor rolled a new treasure chest at every visit, so the lift was a money machine (`chestFloor`, `downToday`: one answer a day for each floor); two bosses could be beaten in turns all day; daily shop limits came back after loading (`soldToday`, in the save); the morning save after fainting kept the outdoor position with the map "house" (`saveGame` now writes where the player stands, and `beginGame` checks the house too); a second tap on a gift button could stop the page with an error.
