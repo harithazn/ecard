@@ -16,7 +16,7 @@ function luckGift(id) { // null on most days, else { id, n, tier 0 to 3 }
 }
 function takeLuck(id) { const g = luckGift(id); S.npc[id].lg = S.days; if (!g) return null; S.stats.luckgifts = (S.stats.luckgifts || 0) + 1; return { ...g, line: GIFTLINES[g.tier][strSeed(id + S.days) % GIFTLINES[g.tier].length] }; }
 // ---- favours: bring me this, or carry this to somebody. They wait a few days and then the person sorts it out alone
-const ASKMAX = 6, askPlaces = id => NPCS[id].home[2] || 'village', askNear = id => id !== 'teo' && S.seen[askPlaces(id)] && S.spouse !== id;
+const ASKMAX = 6, askPlaces = id => livesIn().work[id] ? livesIn().work[id][0].split(':')[1] : NPCS[id].home[2] || 'village', askNear = id => id !== 'teo' && S.seen[askPlaces(id)] && S.spouse !== id;
 const PARCELS = ['a jar wrapped in newspaper', 'a letter with too many stamps', 'a very small, very heavy box', 'a tin of biscuits, sealed twice', 'a borrowed umbrella', 'a book with a flower pressed in it', 'a bundle that smells of cloves', 'a clock that is only right in the rain', 'a pair of mended sandals', 'a basket with a lid that moves'];
 const askMine = () => (S.asks || []).filter(a => a.on), askFrom = id => (S.asks || []).find(a => a.who === id && !a.on), askReady = id => (S.asks || []).find(a => a.on && (a.to ? a.to === id : a.who === id && countInv(a.id) >= a.n));
 function dawnAsks() {

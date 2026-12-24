@@ -75,7 +75,7 @@ function buildRoom(id) {
   const f = (k, x, y, o = {}) => { if (o.hide) return; const P_ = PIECE[k], q = { a: ca, b: cb, v: 0, ...o }; if (!q.ic && /^(goods|bin|display|case|dining|sushibar|mannequin)$/.test(k)) q.ic = plan === 'museum' && !S.museum.length ? [] : k === 'mannequin' && home ? [] : ic; const e = { k: 'fit', pk: k, o: q, x, y, w: q.w || P_[0], d: P_[1] }; if (o.act) { e.act = b.act; e.lab = o.lab; } else if (LOOKAT[k] && LOOKAT[k].length) e.look = LOOKAT[k][(x + y + seed) % LOOKAT[k].length]; if (WALLFIT.has(k)) { e.layer = 'wall'; m.blds.push(e); } else if (FLATFIT.has(k)) { e.layer = 'flat'; m.blds.push(e); } else m.bld(e); };
   const r = { counter(x, y, n, jar = 1) { f('counter', x, y, { w: n, act: 1, lab: city ? 'Ask' : { museum: 'Curator', library: 'Books', clock: 'Ask', cafe: 'Order', noodle: 'Order' }[plan] || 'Buy', jar, till: 5 }); r.keep(x + (n >> 1), y - 1); }, keep(x, y) { m.post = [x, y]; }, at(x, y) { m.seats.push([x, y]); } };
   if (home) planHome(m, f, r, who, seed, tent); else D.go(f, r);
-  if (!m.seats.length) for (let y = h - 3; y > 6; y--) for (const x of [d - 1, d + 1, d - 2, d + 2]) if (m.seats.length < 4 && !m.solidSet.has(K(x, y)) && m.at(x, y) === G.FLOOR) m.seats.push([x, y]); if (m.post && !home) { const H_ = HELPERS[seed % HELPERS.length], lk = helperLook(seed + 7); m.blds.push({ k: 'folk', id: 'helper' + seed, lk, x: m.post[0], y: m.post[1], w: 1, d: 1, look: `${H_[0]}: "${city ? 'Welcome. Mind the wet paint.' : H_[1]}"`, cond: () => !m.keeper || !npcs.some(n => n.id === m.keeper) }); }
+  if (!m.seats.length) for (let y = h - 3; y > 6; y--) for (const x of [d - 1, d + 1, d - 2, d + 2]) if (m.seats.length < 4 && !m.solidSet.has(K(x, y)) && m.at(x, y) === G.FLOOR) m.seats.push([x, y]); if (m.post && !home) { const H_ = HELPERS[seed % HELPERS.length], lk = helperLook(seed + 7); m.blds.push({ k: 'folk', id: 'helper' + seed, lk, x: m.post[0], y: m.post[1], w: 1, d: 1, look: `${H_[0]}: "${city ? 'Welcome. Mind the wet paint.' : H_[1]}"`, cond: () => !m.keeper }); }
   if (city && home) m.blds.push({ k: 'folk', id: 'folk' + seed, lk: helperLook(seed + 3), x: m.seats[0][0], y: m.seats[0][1], w: 1, d: 1, look: 'They wave you in and point at the kettle.' });
   return m;
 }
@@ -83,14 +83,22 @@ const homeTitle = who => { const L = who.map(i => NPCS[i].n); return `Home of ${
 const roomOK = id => { try { return typeof id === 'string' && /^(in|dev):/.test(id) && !!getMap(id); } catch (e) { return false; } };
 // ---- who lives and works where, read once from the maps themselves
 let LIVES = null; function livesIn() {
-  if (LIVES) return LIVES; const home = {}, work = {}, inn = {}, door = {}; for (const pm of ['village', 'beach', 'jungle', 'mountain', 'bandar', 'stilt', 'highland', 'padang']) for (const b of MAPDEFS[pm]().blds) { if (!planOf(b, pm)) continue; const id = `in:${pm}:${b.k}`, X = b.x + b.door; door[id] = [X, b.y + 1]; for (const n in NPCS) { const h = NPCS[n].home; if ((h[2] || 'village') === pm && Math.abs(h[0] - X) < 2 && Math.abs(h[1] - b.y) < 3) { home[n] = id; (inn[id] = inn[id] || []).push(n); } } const k = keeperOf(b.act); if (k && NPCS[k] && NPCS[k].s[0][1] === pm) work[k] = [id, b.act]; }
+  if (LIVES) return LIVES; const home = {}, work = {}, inn = {}, door = {}; for (const pm of ['village', 'beach', 'jungle', 'mountain', 'bandar', 'stilt', 'highland', 'padang']) for (const b of MAPDEFS[pm]().blds) { if (!planOf(b, pm)) continue; const id = `in:${pm}:${b.k}`, X = b.x + b.door; door[id] = [X, b.y + 1]; for (const n in NPCS) { const h = NPCS[n].home; if ((h[2] || 'village') === pm && Math.abs(h[0] - X) < 2 && Math.abs(h[1] - b.y) < 3) { home[n] = id; (inn[id] = inn[id] || []).push(n); } } const k = keeperOf(b.act); if (k && NPCS[k] && (NPCS[k].s[0][1] === pm || SHOPHOURS.includes(b.act))) work[k] = [id, b.act]; }
   return LIVES = { home, work, inn, door };
 }
 const residents = id => livesIn().inn[id] || [], seatIn = (rid, id) => { if (!MAP || MAP.id !== rid) return [rid, 0, 0]; if (MAP.keeper === id && MAP.post) return [rid, ...MAP.post]; const L = residents(rid), i = L.includes(id) ? L.indexOf(id) : Object.keys(NPCS).indexOf(id); return [rid, ...MAP.seats[i % MAP.seats.length]]; };
 const shopHours = a => ['cafe', 'noodle'].includes(a) ? [8, 23] : [8, 20], homeOpen = () => S.time >= 420 && S.time < 1320;
-{ const plain = npcPlan; npcPlan = id => { // anybody with a roof to be under is really under it
+// While a shop is open, the one who owns it is behind the counter. When they cannot be, the shop is shut and says why
+function shopAway(a) { // why the owner is out today, or nothing
+  const k = keeperOf(a), w = k && livesIn().work[k]; if (!w || !SHOPHOURS.includes(a)) return ''; const f = festToday(); if (f && S.time >= 540 && S.time < 1380 && w[0].startsWith('in:village:')) return `Closed for the ${f.n}. ${NPCS[k].n} is in the village square.`;
+  const L = love(); return mine(k) && L.date && L.date.day === S.days && S.time >= 1020 && S.time <= 1380 ? `Closed early tonight. ${NPCS[k].n} has gone out to meet you.` : '';
+}
+function onDuty(id) { const w = livesIn().work[id]; if (!w || !SHOPHOURS.includes(w[1])) return false; const h = S.time / 60, [o, c] = shopHours(w[1]); return h >= o && h < c && !shopAway(w[1]) && !(shutToday(w[1]) && !ruined(w[0].split(':')[2])); }
+NPCS.kumbang.s = [[19, 'stilt', 13, 35], [27, 'home']]; // beside the stall for as long as it is open
+const ISLESHOPS = { kai: 'in:coral:cshop', tariq: 'in:ember:eshop' };
+{ const plain = npcPlan; npcPlan = id => { if (onDuty(id)) return seatIn(livesIn().work[id][0], id); if (ISLESHOPS[id] && MAP && MAP.id === ISLESHOPS[id]) return seatIn(MAP.id, id); // anybody with a roof to be under is really under it
   const p = plain(id), h = S.time / 60, L = livesIn(); if (id === 'teo' || S.spouse === id) return p; if (!p) { const r = L.home[id]; return r ? seatIn(r, id) : null; } if (p.length > 3) return p;
-  const w = L.work[id], s0 = NPCS[id].s[0], o = w && shopHours(w[1]); if (w && p[0] === s0[1] && p[1] === s0[2] && p[2] === s0[3] && h >= o[0] && h < o[1]) return seatIn(w[0], id); if (p[0] === 'village' && p[1] === 48 && p[2] === 18) return seatIn('in:village:cafe', id); return p; }; }
+  const w = L.work[id], s0 = NPCS[id].s[0], o = w && shopHours(w[1]); if (w && !SHOPHOURS.includes(w[1]) && p[0] === s0[1] && p[1] === s0[2] && p[2] === s0[3] && h >= o[0] && h < o[1]) return seatIn(w[0], id); if (p[0] === 'village' && p[1] === 48 && p[2] === 18) return seatIn('in:village:cafe', id); return p; }; }
 // ---- through the door, and over the counter
 let atCounter = null;
 function useDoor(b) {

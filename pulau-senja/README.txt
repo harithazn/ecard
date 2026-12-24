@@ -67,7 +67,7 @@ Walk             W A S D or arrow keys        stick on the left
 Do things        Space or click               red button on the right
 Choose a tool    1 to 0, wheel, Q and R       tap it in the bar
 Menu             E or Escape                  Menu button, top right
-Fishing          hold to cast further, then keep the ring snug on the circle
+Fishing          hold to cast further, then keep the ring right around the circle
 Moving things    whack a lamp or fence with an axe, or hold the button on a bed
                  or crate. Miles the carpenter moves whole buildings overnight
 

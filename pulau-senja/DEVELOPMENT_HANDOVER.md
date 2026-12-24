@@ -173,6 +173,16 @@ The owner compared old, Codex and new drawings and picked one for each of 850 th
 - **Marriage is with women only:** `suits(id)` and `MEN` in `08c-courtship.js`. The men keep their stories and stay friends. A save already married to a man keeps that marriage.
 - **Check:** `node tools/controls-check.js` (add `p` for the phone size, which also tests the pinch).
 
+### Shop owners, talk, panes, pet, ring (keepers-check)
+
+- **Owners:** `onDuty(id)` in `09c-rooms.js` puts the owner of every shop in `SHOPHOURS` behind the counter for all its open hours, before any schedule, date or marriage. When the owner cannot be there (`shopAway`: a village festival, or a date with the player) the shop is shut and says why. The stand-in clerk is only for rooms without an owner. Kai and Tariq keep the two island shops and are there whenever the player is.
+- **Talk:** `talkTo` runs stories, then the friendship scene, then favours, and `talkOn` goes on to `chat` by itself. `chat` is one window: OK brings the next line. The cross ends everything.
+- **Panes:** a panel whose last part is made by `split2` gets the class `panes`: list and description scroll alone, and the list keeps its place. Keep `touch-action: pan-x pan-y` there, because an upright phone plays sideways.
+- **Ring:** green only from touching to a small gap outside (`RINGROOM`). Where the circle comes out past the ring it is red. `RINGPACE` is slower than before so that a fish is about as hard to land as it was.
+- **Pet:** comes to the player until it has been petted that day.
+- **Skin:** `litSkin` lightens the small map bodies only. Faces and the player are as they were.
+- **Check:** `node tools/keepers-check.js` (add `p` for the phone, `s` for a narrow window).
+
 ## Playing on a phone from a PC, and sound on an iPhone
 - **Same wifi:** `phone/Play on my phone.bat` runs `phone/phone-server.ps1` (plain Windows PowerShell, nothing to install). It hands out the game page only, answers only home addresses, and shows the address to type. It goes into the zip. Tested with PowerShell 7 on Linux, not yet on a real Windows PC.
 - **Sound helper:** some pages stop the background sound worker without an error. `startWorker` now gives it five seconds to say anything, then `dropWorker` and the game renders its own sounds. `wakeAudio` also wakes the sound from the iPhone's 'interrupted' state.

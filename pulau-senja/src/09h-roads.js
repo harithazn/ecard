@@ -23,11 +23,11 @@ function blockOf(m) { if (m.block) return m.block; const b = m.block = new Map()
 // ---- shop days. Every shop keeps one day for itself, and all of them are open together on Monday, Wednesday and Saturday only
 const SHUTDAY = { store: 4, smith: 5, carpenter: 2, dewi: 0, cafe: 2, fishshop: 0, lodge: 2, museum: 4, market: 0, garage: 5, jewel: 2, bakery: 4, sushi: 0, noodle: 5, perfume: 2, library: 0, lab: 4, floatshop: 5, teahouse: 4, camp: 2, gym: 0, mill: 5, barber: 4 }, DAYNAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const shutToday = a => SHUTDAY[a] === S.days % 7 && !(S.cheat && S.cheat.shops), shutLine = a => `Closed on ${DAYNAMES[SHUTDAY[a]]}s. Open tomorrow from 8 am.`;
-{ const plain = buildingAct; buildingAct = a => { if (SHOPHOURS.includes(a) && shutToday(a) && !(typeof ruined === 'function' && ruined(a))) { toast(shutLine(a), 'lucky_coin'); sfx('no'); return; } return plain(a); }; }
+{ const plain = buildingAct; buildingAct = a => { if (SHOPHOURS.includes(a) && shutToday(a) && !(typeof ruined === 'function' && ruined(a))) { toast(shutLine(a), 'lucky_coin'); sfx('no'); return; } if (shopAway(a)) { toast(shopAway(a), 'lucky_coin'); sfx('no'); return; } return plain(a); }; }
 // ---- a home with nobody in it is still somebody's home
 const TRUST = 3, someoneIn = id => residents(id).some(n => { const p = npcPlan(n); return p && p[0] === id; }), trusted = id => { const L = residents(id); return !L.length || S.cheat.shops || L.some(n => hearts(n) >= TRUST || S.spouse === n); };
 function doorTalk(b) { // a line when the door stays shut, or nothing
-  const id = roomId(b); if (SHOPHOURS.includes(b.act) && shutToday(b.act)) return shutLine(b.act); if (!/^home\d?$/.test(b.act) || !homeOpen() || someoneIn(id) || trusted(id)) return ''; const n = NPCS[pick(residents(id))].n; return `Nobody is home. When ${n} knows you better (${TRUST} hearts), you may let yourself in.`;
+  const id = roomId(b); if (SHOPHOURS.includes(b.act) && shutToday(b.act)) return shutLine(b.act); if (shopAway(b.act)) return shopAway(b.act); if (!/^home\d?$/.test(b.act) || !homeOpen() || someoneIn(id) || trusted(id)) return ''; const n = NPCS[pick(residents(id))].n; return `Nobody is home. When ${n} knows you better (${TRUST} hearts), you may let yourself in.`;
 }
 // ---- nothing is asked for that lives behind a closed road
 { const plain = canStart, where = t => t.maps || (t.maps = [...new Set(t.steps.flatMap(s => [s.at && s.at.split('.')[0], s.map, s.who && NPCS[s.who] && (NPCS[s.who].home[2] || 'village')]).filter(m => m && ROADS[m]))]); canStart = t => plain(t) && where(t).every(mapOpen); }
