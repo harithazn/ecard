@@ -23,6 +23,7 @@ Read this first when picking the work up again. Update it at every checkpoint.
 | `node tools/wiki-build.js` | writes `dist/wiki.html` out of the running game (about a minute, needs python3 with Pillow). `--page` repeats only the last step | OK |
 | `node tools/wiki-check.js [quick]` | every item, person, place and rule has a page; all 2,376 pages open and fit on a PC and a phone; no broken link or picture | PASS |
 | `node tools/pond-wear-check.js` | fish pond, roe, caviar, water and wear bars, tools that break and are made again, the Dewa rain (PC and phone) | PASS |
+| `node tools/lang-check.js words`, `pc`, `phone` | every line in the code and every name put together while it runs has Malay; 61 pages open in Malay with no English left and no text out of its box; the switch works both ways; typed names and saves are untouched | PASS |
 | `node tools/storm-check.js` | puddles (never on grass, tilled soil or buildings; grow, stay overnight, dry) and lightning (where it lands, harms nothing, at most three flashes a second, what it costs), PC and phone | PASS |
 | `node tools/tap-check.js [phone\|pc] [guard\|exits\|jobs]` | the press that opens a window never clicks inside it; walking stops when you enter a map; a tap does the job of the thing in your hand | PASS |
 | `node tools/menu-speed-check.js` | choosing an item in Craft, the kitchen and the item book changes the pane beside the list and nothing else, also on a chip four times slower | PASS |
@@ -306,3 +307,14 @@ The owner compared old, Codex and new drawings and picked one for each of 850 th
 - Choosing an item must not rebuild the page. `pickOnly(key, about)` changes the pane on the right and moves the mark. Use it for every new page with a list and a pane.
 - Never call `hasAll` or `countAll` for each item of a list: each call walks through the bag and every chest. `canList()` looks once and answers for all.
 - `usesOf` remembers its answers. Item pictures are drawn ahead, one at a time, at the end of `14w-touch-guard.js`.
+
+## Languages (`01c-lang.js`, `14x-language.js`, `lang/ms/`, `lang-check.js`)
+- The game is written in English. `tr(text)` turns it into the chosen language on the way to the screen. Pages, buttons, labels and the text drawn on the canvas all pass through it, so nothing else in the code needs to know about languages. In English `tr` gives the text back untouched.
+- The Malay lists are `lang/ms/*.txt`: one line each, English, a tab, Malay. `build.js` packs them into the page as `#lang-ms`. `{0}` and `{1}` are blanks ("Sells for {0}"), and the blank is translated too. Edit the lists by hand; the last file to name a line wins.
+- `do:Water` is the deed on the round button (Siram), `Water` is the thing (Air). Use `trDo` for a button that names an action.
+- Names of people, the name of the game and everything that a player types stay as they are (`trOwn`, `ownNames`). The flower is called Jasmine Flower because Jasmine is also a woman in the village.
+- The style is everyday spoken Malay (awak, tak, dah, nak), complete, with no textbook words. Kitchen and farm words are the ones used at home: kangkung, petai, sambal, pasar malam.
+- New text needs a Malay line. `node tools/lang-check.js words` names every line that has none. `LAB_MISS=file` in front of any browser check writes down every text it met that has no Malay.
+- To add a language: a new folder in `lang/`, its line in `LANGS`, its days in `WEEKWORDS`, and a second list in the page.
+- Still English: the wiki, `voice-script.html`, the Windows starter window for the phone server, and the readme.
+- Never compare text on the screen in the code: compare ids. The screen may be in Malay.

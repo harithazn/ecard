@@ -1,6 +1,6 @@
 // ---------- the great wind: which places it broke, what each one needs, and who pays whom ----------
 // materials are gathered, money pays people. Every place asks for things you can make or find, and for the crew's wage
-const HARDNESS = ['', 'Easy', 'Some work', 'Hard', 'Very hard', 'The big one'];
+const HARDNESS = ['', 'Easy', 'Some work', 'Hard work', 'Very hard', 'The big one'];
 const SITES = {
   home1: { map: 'village', name: 'The long house', who: 'budi', tier: 1, mats: 'wood*40,stone*20,plant_fiber*30', wage: 150, nights: 1, pay: 40, old: 'The wind took the roof and left the buffalo. Benny says that the wind chose wisely.', new_: 'Four people, four beds, one door that shuts. Minister put her head through the window to check.', gift: [['buffalo_milk', 2]] },
   home2: { map: 'village', name: 'The surf house', who: 'kai', tier: 1, mats: 'wood*60,stone*40,clay*10', wage: 250, nights: 1, pay: 40, old: 'The tornado moved Kai\'s kitchen into the sea. He has surfed over it twice.', new_: 'Kai carried you round the house on his shoulders. Slim had to bend under his own new door, and thanked it.', gift: [['worm_bait', 20]] },

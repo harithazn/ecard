@@ -1,6 +1,7 @@
 // What things are called and what the names mean. Item ids never change, because saves hold them: only the name that people read is set here.
-for (const i of Object.values(ITEMS)) { i.n = i.n.replace('of Senja', 'of Sundown').replace('Gunung Api', 'Mount Ember'); i.d = i.d.replace(/of senja/gi, 'of Sundown').replace(/gunung api/gi, 'Mount Ember'); }
+for (const i of Object.values(ITEMS)) { i.n = i.n.replace('of Senja', 'of Sundown').replace('Gunung Api', 'Mount Ember'); i.d = i.d.replace(/of senja/gi, 'of Sundown').replace(/gunung api/gi, 'Mount Ember'); if (i.src) i.src = i.src.replace(/of Senja/g, 'of Sundown'); }
 for (const c of Object.values(CROPS)) if (c.n) c.n = c.n.replace('of Senja', 'of Sundown');
+ITEMS.jasmine.n = CROPS.jasmine.n = 'Jasmine Flower'; // Jasmine is also a woman in the village
 // one line for every dish and every pantry good. The first words say in plain English what it is
 const TASTE = `
 steamed_rice|Plain white rice, soft and hot. Everything else on the island is built on it.

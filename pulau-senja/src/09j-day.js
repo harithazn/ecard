@@ -9,7 +9,7 @@ function dayRecap() {
   if (n = got('asks') + got('board')) add('royal_seal', `Did ${many(n, 'favour')} for people`); if (n = Object.values(S.npc).filter(q => q.talk).length) add('jamu_tonic', `Talked to ${many(n, 'person', 'people')}`); if (D.gifts) add('shell_pendant', `Gave ${many(D.gifts, 'present')}`);
   const nw = Object.keys(S.found).filter(k => !D.found.includes(k) && ITEMS[k]); if (nw.length) add(nw[0], nw.length === 1 ? `Found something new: ${ITEMS[nw[0]].n}` : `Found ${nw.length} things for the first time`); for (const k in D.lv) if (lvl(k) > D.lv[k]) add('book_' + k, `${SKILLS[k]} is now level ${lvl(k)}`);
   if (n = got('spent')) add('lucky_coin', `Spent ${many(n, 'coin')}`); if (n = got('earned')) add('lucky_coin', `Earned ${many(n, 'coin')} by hand`);
-  return { list: L, at: D.at.filter(id => MAPNAMES[id]), title: `${WEEK[S.days % 7]}, ${SEASONS[S.season]} ${S.day}` };
+  return { list: L, at: D.at.filter(id => MAPNAMES[id]), title: `${weekDay()}, ${SEASONS[S.season]} ${S.day}` };
 }
 // what was sold, in the same few heaps every night
 const HEAPS = { 'Farming': ['veg', 'fruit', 'flower', 'grain', 'spice', 'special', 'seed'], 'Animals and goods': ['animal', 'artisan'], 'Cooking': ['dish'], 'Fishing': ['fish', 'bug'], 'Foraging': ['forage'], 'Mining and materials': ['gem', 'material', 'artifact'] };

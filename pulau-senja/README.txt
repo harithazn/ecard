@@ -34,6 +34,11 @@ The apps and the web page are the same game. The apps fit themselves to the
 whole screen, keep clear of a phone's camera hole, and keep each farm as a
 file of its own.
 
+LANGUAGE
+The game speaks English and Malay. Press "Bahasa Melayu" on the first page,
+or open Menu, Options, Language. You can change it at any time and your farm
+stays the same. The wiki is in English.
+
 The game is always played wide. If your phone is upright, or its screen
 rotation is locked, just turn the phone on its side.
 

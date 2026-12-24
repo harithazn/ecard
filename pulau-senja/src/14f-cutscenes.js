@@ -9,7 +9,7 @@ function playCut(name, shots, done) {
     el.querySelectorAll('.btn').forEach(b => b.addEventListener('click', e => e.stopPropagation())); const r = $('#panel'); r.replaceChildren(el); r.className = 'on cutting'; document.body.classList.add('open'); el.querySelector('.main').focus({ preventScroll: true });
     cut = { el, g, W, shots, i: -1, t: 0, ps: [], say, end: 0 }; panelClose = () => { cut = null; if (done) done(); }; nextShot(); });
 }
-function nextShot() { const c = cut; if (!c) return; c.i++; const s = c.shots[c.i]; if (!s) { closeUI(); return; } c.t = 0; c.ps.length = 0; c.mem = {}; c.long = Math.max(s.t || 4, (s.say || '').length * .056 + 1.6); c.say.textContent = s.say || ''; c.say.className = 'cutsay' + (s.say ? ' on' : ''); if (s.sfx) sfx(s.sfx); if (s.once) s.once(c); }
+function nextShot() { const c = cut; if (!c) return; c.i++; const s = c.shots[c.i]; if (!s) { closeUI(); return; } c.t = 0; c.ps.length = 0; c.mem = {}; c.long = Math.max(s.t || 4, (s.say || '').length * .056 + 1.6); c.say.textContent = tr(s.say || ''); c.say.className = 'cutsay' + (s.say ? ' on' : ''); if (s.sfx) sfx(s.sfx); if (s.once) s.once(c); }
 function cutTick(dt) {
   if (!cut) return; if (!cut.el.isConnected) { cut = null; return; } const c = cut, s = c.shots[c.i], g = c.g; c.t += dt; if (c.t > c.long) { nextShot(); return; } g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
   try { s.draw(g, c.t, c.W, CUTH, dt); } catch (e) { console.error(e); closeUI(); return; } cutBits(g, dt); const f = Math.min(1, c.t * 2.6, (c.long - c.t) * 2.6); if (f < 1) { g.globalAlpha = 1 - f; g.fillStyle = '#140c14'; g.fillRect(0, 0, c.W, CUTH); g.globalAlpha = 1; }
