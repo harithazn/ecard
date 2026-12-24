@@ -26,6 +26,7 @@ Read this first when picking the work up again. Update it at every checkpoint.
 | `node tools/travel-check.js part parts [phone]` | save and load in every place, and 2 am in every place: never stuck, lost or dark. Run as `1 3`, `2 3`, `3 3` | PASS |
 | `node tools/monkey-check.js [seconds] [seed] [phone] [ruins]` | a player with no plan presses everything; a watcher looks for broken numbers, items, windows and saves | PASS |
 | `node tools/review-check.js` | the holes that the big review closed | PASS |
+| `node tools/orchard-check.js [dir]` | every fruit, scale, sapling and young tree has its own picture; a sapling can be planted and a tree picked (PC and phone) | PASS |
 | `node tools/mayor-check.js [dir]` | the new mayor's page and the barber (PC, narrow PC, phone), every choice and colour, and the title tune | PASS |
 | `node tools/names-check.js` | no name is used twice across files. Run after every edit | PASS |
 | `node tools/look-check.js` | no object on the ground is invisible (New Sundown's dead trees and scrap once were) | PASS |
@@ -214,6 +215,11 @@ The owner compared old, Codex and new drawings and picked one for each of 850 th
 - **Same wifi:** `phone/Play on my phone.bat` runs `phone/phone-server.ps1` (plain Windows PowerShell, nothing to install). It hands out the game page only, answers only home addresses, and shows the address to type. It goes into the zip. Tested with PowerShell 7 on Linux, not yet on a real Windows PC.
 - **Sound helper:** some pages stop the background sound worker without an error. `startWorker` now gives it five seconds to say anything, then `dropWorker` and the game renders its own sounds. `wakeAudio` also wakes the sound from the iPhone's 'interrupted' state.
 - **Check:** `node tools/iphone-sound-check.js`. Nobody has confirmed the cure on a real iPhone yet.
+
+## Orchard pictures (`05v-orchard-art.js`, `orchard-check.js`)
+- **In the bag:** `ORCHART` draws the fruit and the two scales; `sapArt(pen, id)` draws a sapling from one line in `SAPS` (crown, leaf, bark, what hangs, colours). A new fruit tree needs a line there. Rock melon stays with the crops in `05i`, with a simpler drawing for the plant.
+- **On the tree:** `HANGS` holds five fruits that did not match the bag. They are painted at `HANGAT` over the leaves-only picture of the tree; the other trees keep the fruit in their own picture.
+- **In the ground:** `youngTree(id, step)` gives each kind its own young tree; `youngStep(days)` picks the step. Wild saplings still use `saplingSprite`.
 
 ## The wiki
 - **What it is:** `dist/wiki.html`, one offline page with 2,376 pages in it. It goes into the zip as "Banana Creek Wiki.html", and the phone server gives it at `/wiki`.

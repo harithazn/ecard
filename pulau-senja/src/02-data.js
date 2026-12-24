@@ -61,7 +61,7 @@ Pineapple|F|pineapple|fb3|3a4|S|12|5|180|130|spiky|s|Wears a crown because it ea
 Watermelon|F|melon|3a4|263|S|12|0|120|320|vine|s|Listen for the hollow knock.
 Golden Watermelon|F|melon|eb3|b82|S|14|0|260|640|vine|c|Bright yellow, honey sweet and seldom shared.
 Honeydew|F|round|cea|9c8|S|11|0|100|250|vine|s|Pale green sunshine.
-Rock Melon|F|round|dba|b96|SH|11|0|110|265|vine|s|The netting is prettier than most hats.
+Rock Melon|F|round|cc7|b96|SH|11|0|110|265|vine|s|The netting is prettier than most hats.
 Strawberry|F|strawberry|e34|3a3|B|8|4|110|90|leafy|s|Highland cousins, lowland attitude.
 Passion Fruit|F|round|638|fc5|SM|10|3|140|88|vine|s|Ugly wrinkles mean it is ready.
 Red Dragon Fruit|F|dragon|e37|7b4|MH|13|4|230|165|cactus|s|Blooms for one night, then fruits like fireworks.
