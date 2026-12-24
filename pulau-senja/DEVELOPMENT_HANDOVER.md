@@ -180,6 +180,8 @@ The owner compared old, Codex and new drawings and picked one for each of 850 th
 - **Panes:** a panel whose last part is made by `split2` gets the class `panes`: list and description scroll alone, and the list keeps its place. Keep `touch-action: pan-x pan-y` there, because an upright phone plays sideways.
 - **Ring:** green only from touching to a small gap outside (`RINGROOM`). Where the circle comes out past the ring it is red. `RINGPACE` is slower than before so that a fish is about as hard to land as it was.
 - **Pet:** comes to the player until it has been petted that day.
+- **Storage box:** `homeBox` in `09d-decor.js` puts one free chest in the house the first time the player walks in, in old saves too (`S.flags.homeBox`).
+- **To do box:** its title folds and opens it (`OPT.todo`, remembered), and its list opens the journal.
 - **Skin:** `litSkin` lightens the small map bodies only. Faces and the player are as they were.
 - **Check:** `node tools/keepers-check.js` (add `p` for the phone, `s` for a narrow window).
 

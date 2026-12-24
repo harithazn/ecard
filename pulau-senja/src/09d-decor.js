@@ -15,7 +15,12 @@ function fitHouse() {
   for (const k of Object.keys(O)) { const o = O[k]; if (!o || o.t !== 'p' && o.t !== 'd' || isHung(o) || o.t === 'p' && !ITEMS[o.id]) continue; const [x, y] = unK(k), sz = spanOf(o), T_ = tilesOf(x, y, sz); if (!MAP.solidSet.has(k) && T_.every(([a, b]) => a === x && b === y || O[K(a, b)] && O[K(a, b)].r === k)) continue;
     clearSpan(O, x, y); let at = freeFor(x, y, sz) ? [x, y] : null; for (let r = 1; r < 12 && !at; r++) for (let b = -r; b <= r && !at; b++) for (let a = -r; a <= r && !at; a++) if (Math.max(Math.abs(a), Math.abs(b)) === r && MAP.at(x + a, y + b) === G.FLOOR && freeFor(x + a, y + b, sz)) at = [x + a, y + b]; if (at) setSpan(O, ...at, o); else O[k] = o; }
 }
-{ const plain = enterMap; enterMap = function (id, x, y, d) { stopDeco(1); plain(id, x, y, d); if (id === 'house') { fitHouse(); const p = tileP(); if (solid(...p)) { const q = openNear(...p) || MAP.door; P.x = q[0] * T + 8; P.y = q[1] * T + 12; } } }; }
+// every home comes with one storage box, once, also a home that was there before this rule. It stands by a side wall, and it is the player's to move
+function homeBox() {
+  if (S.flags.homeBox || MAP.id !== 'house') return; const spots = []; for (let y = 6; y < MAP.h - 2; y++) for (let x = MAP.w - 2; x > 0; x--) if (MAP.at(x, y) === G.FLOOR && Math.abs(x - MAP.door[0]) > 1 && freeFor(x, y, [1, 1], 1)) spots.push([(x === MAP.w - 2 || x === 1 ? 0 : 50) + y, x, y]);
+  if (!spots.length) return; const [, x, y] = spots.sort((a, b) => a[0] - b[0])[0]; setSpan(objs(), x, y, { t: 'p', id: 'storage_chest', inv: Array(36).fill(null) }); S.flags.homeBox = 1; note('storage_chest'); toast('A storage box comes with the house. It holds 36 kinds of things.', 'storage_chest');
+}
+{ const plain = enterMap; enterMap = function (id, x, y, d) { stopDeco(1); plain(id, x, y, d); if (id === 'house') { fitHouse(); homeBox(); const p = tileP(); if (solid(...p)) { const q = openNear(...p) || MAP.door; P.x = q[0] * T + 8; P.y = q[1] * T + 12; } } }; }
 // ---- decorating
 let deco = null; // { hold: [id, range] or null }
 const startDeco = hold => { deco = { hold }; hudDirty = 1; decoBar(); }, stopDeco = quiet => { if (!deco) return; deco = null; decoBar(); hudDirty = 1; if (!quiet) sfx('ui'); };
