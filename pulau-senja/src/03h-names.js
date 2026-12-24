@@ -165,6 +165,8 @@ rice_flour|Fine white flour for cakes and noodles.
 tofu|Soft white blocks made from soybean milk.
 tempeh|Whole soybeans, fermented into a firm, nutty cake.
 soy_sauce|Dark, salty and brewed from soybeans for a long time.
+salted_roe|Salt, time and a small spoon. Good on hot rice.
+caviar|Tiny black pearls that taste of the whole river. People lower their voices around it.
 fish_sauce|Salty amber drops of fish and time. Do not smell the barrel.
 shrimp_paste|Belacan. A strong brick of dried shrimp. A little is plenty.
 charcoal_block|Burns longer and hotter than wood.

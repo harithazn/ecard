@@ -22,6 +22,6 @@ function machineBlocks(m) {
 }
 const HOLDAREA = ['1 by 1', '1 by 3', '1 by 5', '3 by 3', '3 by 5', '5 by 5', '7 by 7', '7 by 9', '9 by 11', '11 by 14', '15 by 18'], CANW = [40, 55, 75, 95, 120, 160, 240, 400, 900, 2500, 0];
 function toolBlocks(it) {
-  const k = it.tool, t = it.tier, B = [['h', `Every level of the ${TOOLS[k][0].toLowerCase()}`]], say = u => k === 'hoe' ? `Hold it: ${HOLDAREA[u]} squares` : k === 'can' ? `Hold it: ${HOLDAREA[u]} squares. ${CANW[u] ? `Holds ${num(CANW[u])}` : 'Never empty'}` : k === 'rod' ? `Throws ${Math.min(9, 5 + (u >> 1))} squares` : k === 'net' || k === 'sickle' ? `Level ${u}` : `${Math.round((1 + u * .95) * 10) / 10} strength a swing`;
+  const k = it.tool, t = it.tier, B = [['h', `Every level of the ${TOOLS[k][0].toLowerCase()}`]], say = u => k === 'hoe' ? `Hold it: ${HOLDAREA[u]} squares` : k === 'can' ? `Hold it: ${HOLDAREA[u]} squares. ${CANW[u] ? `Holds ${num(CANW[u])}` : 'Never empty, and a full hold rains on every plant around you'}` : k === 'rod' ? `Throws ${Math.min(9, 5 + (u >> 1))} squares` : k === 'net' || k === 'sickle' ? `Level ${u}` : `${Math.round((1 + u * .95) * 10) / 10} strength a swing`;
   B.push(table(['Level', 'Tool', 'What it can do', 'Takes'], Array.from({ length: 11 }, (_, u) => [String(u), IP(`${k}_${u}`), say(u), u ? `${matText(matsOf(TOOLMATS[u]))}` : 'In your bag on day 1'])), `Prices and places are on the ${LK('upgrades', 'upgrades page')}.`); return B;
 }

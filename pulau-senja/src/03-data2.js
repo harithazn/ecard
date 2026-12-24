@@ -139,6 +139,8 @@ const MACHNAMES = { hoe: ['Rotary Tiller', 'Tractor Plough', 'Field Titan', 'Dew
 const TOOLMATS = { 1: ['copper_bar*5', 'plank*4'], 2: ['iron_bar*6', 'bronze_bar*3', 'plank*6'], 3: ['gold_bar*6', 'silver_bar*3', 'hardwood_beam*3'], 4: ['cobalt_bar*8', 'steel_bar*5', 'spider_cord*2'], 5: ['orichalcum_bar*8', 'moonsilver_bar*2', 'cut_amethyst*2'], 6: ['starmetal_bar*8', 'naga_steel_bar*2', 'cut_topaz*2'], 7: ['engine*1', 'steel_frame*3', 'orichalcum_bar*10'], 8: ['engine*4', 'steel_frame*10', 'starmetal_bar*12'], 9: ['golem_motor*3', 'naga_steel_bar*8', 'molten_heart*1'], 10: ['sky_engine*1', 'skymetal_bar*10', 'naga_gold_horn*1'] }, MACHYEAR = { 7: 5, 8: 20, 9: 50, 10: 90 };
 const TOOLS = { hoe: ['Hoe', 'Tills soil and digs up buried things.'], can: ['Watering Can', 'Waters crops. Refill at any water.'], axe: ['Axe', 'Fells trees and splits stumps.'], pick: ['Pickaxe', 'Breaks rocks and ore.'], sickle: ['Sickle', 'Clears weeds and grass at no energy cost.'], rod: ['Fishing Rod', 'Cast into any water and hold on.'], net: ['Bug Net', 'Catches butterflies, beetles and crabs.'] };
 for (const t in TOOLS) TIERS.forEach((tr, i) => item(i > 6 ? MACHNAMES[t][i - 7] : `${tr[0]} ${TOOLS[t][0]}`, 'tool', 1, ['tool_' + t, tr[1], tr[2], i], TOOLS[t][1] + (i > 6 ? ' ' + { axe: 'Fells everything in a wide path.', pick: 'Breaks every rock in a wide path.', hoe: 'Ploughs a whole field at once.', can: 'Waters a whole field at once.', sickle: 'Harvests and clears a wide path.', rod: 'Bites come fast and nothing slips off.', net: 'Pulls in every wing nearby.' }[t] : i ? ` Level ${i}: ${t === 'can' || t === 'hoe' || t === 'sickle' ? 'hold to cover more tiles.' : 'stronger and less tiring.'}` : ''), { id: t + '_' + i, tool: t, tier: i, noSell: 1, src: i > 6 ? `Heavy Works garage in Merbau Port, New Sundown year ${MACHYEAR[i]}` : i ? 'Mei Lin\'s forge upgrade' : 'Starting kit' }));
+ITEMS.can_10.d = 'Dewa means god. Hold it to the end, and rain falls on every plant around you, near and far. It never runs dry.'; ITEMS.can_9.d = 'Waters a whole field at once. It holds 2,500 squares of water, and then it must be filled.';
+for (const t of ['axe', 'pick', 'hoe', 'sickle']) for (const l of [1, 2]) ITEMS[`${t}_${l}`].d += ` It wears out after ${l * 200} uses, and you can make a new one yourself.`;
 // ---------- weapons: Name|type|tier|c1|c2|source|power|what it does. Every weapon has a power no other weapon has. Raw damage is not a reason to exist: any of them can be tempered at the forge ----------
 rows(`
 Bamboo Stick|spear|0|bc6|7a4|s|poke|Long reach. Also knocks coconuts and ripe fruit out of a tree without hurting it.
@@ -358,7 +360,7 @@ const ingName = i => WILDNAMES[i] || ITEMS[i].n;
 function process(m, id) {
   const it = ITEMS[id]; if (!it) return null; const o = (out, mins, n = 1, use = 1, extra) => out ? { out, mins, n, use, extra } : null, H = 60, D = 1200;
   switch (m) {
-    case 'preserves_crock': return o(it.jam, 2 * D);
+    case 'preserves_crock': return id === 'fish_roe' ? o('salted_roe', D) : id === 'black_roe' ? o('caviar', 3 * D) : o(it.jam, 2 * D);
     case 'cordial_press': return o(it.juice, 3 * D);
     case 'drying_rack': return o(it.chips, D);
     case 'essence_still': return o(it.oil, 3 * D);

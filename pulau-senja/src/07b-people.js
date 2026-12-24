@@ -107,7 +107,7 @@ melati|Marisol|Street sweeper who knows everything|3,13|teh_tarik,marigold,trade
 4 Marisol shows you her shelf of lost things: gloves, a glass eye, one love letter. "Never opened it," she says. "Much."
 8 On Marisol's birthday the plaza is spotless before dawn. Somebody got up earlier than she did. The whole port is hiding behind the fountain with brooms.
 ? plant_fiber*30 ~ My broom is bald. Thirty bundles of fibre and she lives again. ~ Whoosh. Hear that? That is the sound of respect.
-kenji|Kenji|Quiet cook of raw fish|0,11|sushi_boat,bluefin_tuna,wild_ginger_flower|fish,grain|artisan|10 sushi,22 home|marry:1 skin:f4d2b0 hair:1a1a26 hs:topknot face:diamond eyes:narrow eye:3a3a4a beauty:1 shirt:2a3a5a trim:f0f0f0 out:robe mouth:flat brow:firm pants:2a2a3a
+kenji|Kenji|Quiet cook of raw fish|0,11|sushi_boat,caviar,bluefin_tuna,wild_ginger_flower|fish,grain|artisan|10 sushi,22 home|marry:1 skin:f4d2b0 hair:1a1a26 hs:topknot face:diamond eyes:narrow eye:3a3a4a beauty:1 shirt:2a3a5a trim:f0f0f0 out:robe mouth:flat brow:firm pants:2a2a3a
 > ...|Fresh.|You came back.
 + My teacher said I talk too much. That is a joke. I practised it.|Rice first. Then knife. Then fish. Then, much later, words.
 * I left home because I said one wrong thing. So I stopped saying things.
@@ -170,7 +170,7 @@ anis|Violet|Perfume maker with no sense of smell|2,6|jasmine,agarwood_chip,hibis
 4 Violet lines up nine little bottles: rain, rice, ink, her father's coat. "My whole collection," she says. "Tell me if they are still right."
 8 Violet stops in the middle of the lane and grabs your arm. "Smoke," she says. "And oranges." It lasts four seconds. She writes your name on the tenth bottle.
 ? frangipani*6 ~ Six frangipani, picked in the evening. Describe the evening too. ~ Warm, you said, with a dog barking far away. I can work with that.
-kasim|Gus|Grumpiest cat owner alive|3,28|smoked_fish,salted_fish_crisps,wool_cloth|fish,animal|flower,dish|8 pier,15 market,20 home|skin:c98d5e hair:8a8a8a hs:balding face:pear eyes:droop nose:potato mouth:frown brow:angry beard:9a9a9a bs:goatee shirt:6a6a5a out:hood ex:jowls+bags+unibrow+bigears+wrinkles age:1 body:big
+kasim|Gus|Grumpiest cat owner alive|3,28|smoked_fish,salted_roe,salted_fish_crisps,wool_cloth|fish,animal|flower,dish|8 pier,15 market,20 home|skin:c98d5e hair:8a8a8a hs:balding face:pear eyes:droop nose:potato mouth:frown brow:angry beard:9a9a9a bs:goatee shirt:6a6a5a out:hood ex:jowls+bags+unibrow+bigears+wrinkles age:1 body:big
 > What.|I do not like people. I do not like you. Sit down, you are blocking the cat's sun.|Eleven cats. I never wanted one.
 + That one is called Trouble. That one is also called Trouble. It saves time.|If you die in those caves I am not feeding your animals. I would. But I would complain.
 * First one turned up the week my boy left. I told it to go away. Every day, for fourteen years, I told it to go away.

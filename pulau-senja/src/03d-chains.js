@@ -100,6 +100,7 @@ packing_table|Beach Mosaic Kit|artisan|box|f0d8a8|5ac0c0|mosaic_tile*3,@shell*2,
 pigment_mortar|Ochre Glaze|material|jar|c86a3a|f8b060|@ore*2,clay*1|2|2|1.25||Rock, ground until it remembers being fire.
 alloy_crucible|Glazed Jar|artisan|vase|3a8aa0|f0c060|brick*2,ochre_glaze*1,coloured_glass*1|2|5|1.3||The crooked ones sell first.
 packing_table|Canned Sardines|artisan|can|d0d8e0|d84a3a|tin_bar*1,@fish*4,vinegar*1|4|3|1.3|70|Opens with a key. The key is always missing.
+packing_table|Caviar Gift Box|artisan|box|2c3048|f0c040|caviar*2,country_loaf*1,paper*1|1|3|1.3||For somebody who already has everything, except this.
 packing_table|Bath Set|artisan|hamper|f0c8d8|f0d880|sea_sponge*1,lotus_soap*1,spice_balm*1,paper*1|1|3|1.3||For anyone who has been near the durians.
 cabinet_bench|Dusk Window|artisan|pane|f07a5a|8a4ab0|coloured_glass*3,mosaic_tile*2,hardwood_beam*1|1|8|1.28||The same sunset, any time you like.
 jewellers_bench|Gem Lamp|artisan|lamp|b088f0|fff0a0|gem_grit*3,silver_bar*1,coloured_glass*1|1|10|1.28||It throws a small, private aurora on the ceiling.

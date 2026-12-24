@@ -675,6 +675,7 @@ Wool Bundle|cotton|eed|cba|300|0|Sheep
 Silk Cocoon|egg|ffe|dcb|280|0|Silkworm
 Rabbit Charm Foot|sock|fed|cba|420|0|Rabbit
 `).forEach(([n, shape, c1, c2, p, e, a]) => item(n, 'animal', +p, [shape, c1, c2], `From your ${a.toLowerCase()}s.`, { e: +e, src: `Raise a ${a}` }));
+[['Fish Roe', 'f88a28', 'ffc070', 55, 20, 'Soft orange eggs. They pop between your teeth.', 'worth less than 150'], ['Black Roe', '34384e', '8a92b8', 235, 34, 'Dark, shiny and shy. Salt turns it into something grand.', 'worth 150 or more']].forEach(([n, a, b, p, e, d, w]) => item(n, 'animal', p, ['roe', a, b], d, { e, src: `A Fish Pond on your farm, with fish ${w}` }));
 rows(`
 Honey|jar|fb3|e92|110|30|Beehive Box
 Jungle Honey|jar|c72|fa4|220|45|Beehive Box with a flower planted nearby
@@ -704,6 +705,8 @@ Tofu|cheese|fff|eee|130|30|Bean Vat with soybeans
 Tempeh|cheese|cb9|a97|110|35|Bean Vat with mung beans
 Soy Sauce|bottle|321|643|85|0|Bean Vat with peanuts, or the store
 Fish Sauce|bottle|b62|e95|120|0|Ferment Barrel with a small fish
+Salted Roe|roetin|f08a30|e0b060|125|45|Preserves Crock with fish roe
+Caviar|roetin|2c3048|f0c040|520|90|Preserves Crock with black roe
 Shrimp Paste|jar|a56|c78|130|0|Ferment Barrel with shrimp or prawns, or the store
 Charcoal Block|rock|223|445|30|0|Charcoal Kiln with wood
 Sugar|sack|fff|fde|40|10|Store

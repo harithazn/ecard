@@ -1,5 +1,7 @@
 // icons for workshop goods
 Object.assign(ICON, {
+  roe(p, a, b) { for (const [x, y] of [[5, 5], [9, 4], [3, 8], [7, 8], [11, 7], [4, 11], [8, 12], [11, 11]]) p.rect(x - 1, y - 1, 4, 4, tone(a, -.9)).rect(x - 1, y - 1, 3, 3, a).set(x, y - 1, b).set(x - 1, y - 1, tone(b, 1)).set(x + 2, y + 2, -1); },
+  roetin(p, a, b) { p.rect(1, 7, 14, 6, tone(b, -.4)).rect(2, 13, 12, 1, tone(b, -1.4)).rect(1, 7, 2, 6, tone(b, 1)).rect(13, 7, 2, 6, tone(b, -1.2)).rect(2, 5, 12, 3, tone(b, .8)).rect(3, 4, 10, 4, a); for (let i = 0; i < 9; i++) p.set(3 + i, 4 + i % 3, tone(a, i % 2 ? 1.6 : -.8)); p.rect(5, 9, 6, 3, 'fbe9c0').rect(6, 10, 4, 1, a); },
   plank(p, a, b) { [[2, 10], [1, 7], [3, 4]].forEach(([x, y], i) => { p.rect(x, y, 12, 3, tone(a, i * .5)).rect(x, y + 2, 12, 1, tone(a, -1.3)).rect(x + 11, y, 1, 3, b).set(x + 4, y + 1, tone(a, -1.2)).set(x + 5, y + 1, tone(a, -1.2)); }); },
   beam(p, a, b) { p.poly([[1, 11], [10, 2], [14, 5], [5, 14]], a).poly([[1, 11], [5, 14], [4, 15], [1, 13]], b).line(4, 11, 11, 4, tone(a, -1.2)).ell(3, 12.5, 1.4, 1.2, tone(b, 1)); },
   pane(p, a, b) { p.rect(2, 2, 12, 12, a).rect(2, 2, 12, 1, b).rect(2, 2, 1, 12, b).line(5, 10, 10, 5, 'fff').line(7, 11, 11, 7, 'fff').rect(2, 13, 12, 1, tone(a, -1.5)); },
