@@ -134,7 +134,7 @@ function dungeonFloor(id, f) {
   if (boss) { m.boss = 1; return m; }
   const lv = D.lv(f), nr = Math.floor(open.length * .13), rc = D.rock[ti];
   for (let i = 0; i < nr && open.length; i++) { const [x, y] = open.pop(); m.objs[K(x, y)] = dungeonRock(id, f, lv, rc); }
-  if (chance(.16 + luck() * .012)) { const p = open.pop(); m.objs[K(...p)] = { t: 'dchest', tier: clamp(Math.floor(lv / 20 + rnd(-.4, 1)), 0, 5) }; }
+  if (chestFloor(id, f)) { const p = open.pop(); m.objs[K(...p)] = { t: 'dchest', tier: clamp(Math.floor(lv / 20 + rnd(-.4, 1)), 0, 5) }; }
   for (let i = 0; i < 4; i++) if (chance(.4)) { const p = open.pop(); m.objs[K(...p)] = { t: 'pot', v: ri(0, 2) }; }
   if (chance(.35)) { const p = open.pop(); m.objs[K(...p)] = { t: 'dig' }; }
   if (id === 'caves' && chance(.5)) { const p = open.pop(); m.objs[K(...p)] = { t: 'forage', id: pick(['cave_moss', 'straw_mushroom', 'cave_moss']) }; }

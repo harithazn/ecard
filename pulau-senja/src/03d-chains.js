@@ -200,6 +200,8 @@ Wasabi Sashimi|@fish*2,wasabi,soy_sauce|plate|f08a7a|8ab868|fsh4
 Saffron Rice|saffron,rice*3,butter|bowl|f0b030|c33|far4
 Reaper Hot Wings|carolina_reaper*2,egg,tapioca_flour|plate|d83a1a|fa4|atk6
 Island High Tea|dried_tea*2,chocolate_cake,jam_pastry*2|plate|a86a4a|fce|frn3
+Fish Roe Curry|fish_roe*2,coconut_milk,curry_powder|bowl|e8962a|fc6|fsh3
+Black Roe Rice Bites|black_roe,rice*2,nori_weed|plate|2c3048|fff|lck4
 `).forEach(r => defDish(r.concat('')));
 // every step reads the same way to machines: { out, n, mins, need: [[id or group, count], ...] }
 const chainsUsing = id => CHAINS.filter(c => c.need.some(([w]) => isWild(w, id)));

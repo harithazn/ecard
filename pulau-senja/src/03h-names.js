@@ -124,6 +124,8 @@ guardian_broth|A bone-coloured broth that makes you stand up straighter.
 tidecaller_stew|Stir it one way and the tide seems to notice.
 rainbow_feast|Seven colours on seven little plates.
 feast_of_senja|Everything the island does best, on one long table.
+fish_roe_curry|Gold gravy full of tiny pops. Make more rice than you think you need.
+black_roe_rice_bites|Four small bites. Nobody at the table talks until they are gone.
 cheese_toast|Toast, cheese, fire. Some things need no help.
 roti_with_dhal|Flaky flatbread to tear up and dip in lentil curry.
 sambal_bread_bowl|A round loaf filled with sambal, a hot chili paste. Eat the bowl.
@@ -297,6 +299,8 @@ vanilla_custard|milk, egg yolks, sugar and vanilla
 explorers_ration|hard biscuit, nuts and dried fruit
 miners_stew|potato, carrot, onion and whatever meat there is
 farmers_lunchbox|rice, vegetables, and egg or fish
+fish_roe_curry|fish roe, coconut milk, curry powder, okra and curry leaves
+black_roe_rice_bites|vinegared rice, dried seaweed and fish roe
 hunters_jerky|thin strips of lean meat, salt and pepper
 lucky_dumplings|a wheat wrapper, minced pork, cabbage, ginger and spring onion
 cheese_toast|bread, cheese and butter

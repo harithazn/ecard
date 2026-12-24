@@ -27,7 +27,7 @@ const objs = () => MAP.dun || MAP.room ? MAP.objs : objsOf(MAP.id), soil = () =>
 const abs = () => S.days * 1440 + S.time;
 // ---------- saving ----------
 function saveGame(quiet) {
-  if (!S) return false; if (dropsOf === S) stashDrops(); const c = Object.assign({}, S);
+  if (!S) return false; if (dropsOf === S) stashDrops(); const c = Object.assign({}, S); if (MAP && !MAP.dun && MAP.id === S.map && typeof P !== 'undefined' && Number.isFinite(P.x)) { c.x = P.x; c.y = P.y; c.dir = P.dir; } // where you stand now, even while a window is open
   if (MAP && MAP.dun) { const h = DUN[MAP.dun].home; c.map = h[0]; c.x = h[1] * T + 8; c.y = (h[2] + 1) * T; }
   if (typeof lift !== 'undefined' && lift) [c.map, c.x, c.y, c.dir] = lift.back;
   const text = JSON.stringify(c), old = loadSlot(S.slot, 1); if (old && old.days !== c.days) { try { localStorage.setItem('senja_back_' + S.slot, JSON.stringify(old)); } catch (e) { /* no room for a second copy, the farm itself comes first */ } } // yesterday's farm, kept beside today's

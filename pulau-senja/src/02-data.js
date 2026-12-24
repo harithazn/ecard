@@ -692,9 +692,9 @@ Royal Batik|cloth|735|fc5|1150|0|Batik Dye Table with silk cloth
 Ground Coffee|bag|532|864|140|0|Roaster with coffee beans
 Dried Tea|bag|564|8a6|150|0|Roaster with tea leaves
 Cocoa Powder|bag|743|a65|300|0|Roaster with cacao
-Smoked Fish|plate|b74|864|75|60|Smokehouse with a fish worth under 150
-Fine Smoked Fish|plate|c63|fa6|220|80|Smokehouse with a fish worth 150 or more
-Royal Smoked Fish|plate|d52|fd5|720|120|Smokehouse with a fish worth 600 or more
+Smoked Fish|plate|b74|864|75|60|Smokehouse with a fish worth under 90
+Fine Smoked Fish|plate|c63|fa6|220|80|Smokehouse with a fish worth 90 or more
+Royal Smoked Fish|plate|d52|fd5|720|120|Smokehouse with a fish worth 330 or more
 Coconut Milk|milk|fff|864|88|30|Coconut Mill with coconut
 Coconut Oil|bottle|fe9|ffc|100|0|Oil Press with coconut
 Peanut Oil|bottle|ec6|fea|85|0|Oil Press with peanuts

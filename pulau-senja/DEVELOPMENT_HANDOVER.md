@@ -20,7 +20,12 @@ Read this first when picking the work up again. Update it at every checkpoint.
 | `node tools/rebuild-check.js`, `roads-check.js` | broken places in all five villages, lessons, tool table; closed roads, shop days, trust | PASS |
 | `node tools/sheets-check.js [dir] [pc\|phone]` | every item sheet says how to get it and what it is for | PASS |
 | `node tools/wiki-build.js` | writes `dist/wiki.html` out of the running game (about a minute, needs python3 with Pillow). `--page` repeats only the last step | OK |
-| `node tools/wiki-check.js [quick]` | every item, person, place and rule has a page; all 2,368 pages open and fit on a PC and a phone; no broken link or picture | PASS |
+| `node tools/wiki-check.js [quick]` | every item, person, place and rule has a page; all 2,376 pages open and fit on a PC and a phone; no broken link or picture | PASS |
+| `node tools/pond-wear-check.js` | fish pond, roe, caviar, water and wear bars, tools that break and are made again, the Dewa rain (PC and phone) | PASS |
+| `node tools/order-check.js [v]` | dead ends: from the ruined start, every road, house, lighthouse wing, city year, well step, craft and dish opens in some order | PASS |
+| `node tools/travel-check.js part parts [phone]` | save and load in every place, and 2 am in every place: never stuck, lost or dark. Run as `1 3`, `2 3`, `3 3` | PASS |
+| `node tools/monkey-check.js [seconds] [seed] [phone] [ruins]` | a player with no plan presses everything; a watcher looks for broken numbers, items, windows and saves | PASS |
+| `node tools/review-check.js` | the holes that the big review closed | PASS |
 | `node tools/names-check.js` | no name is used twice across files. Run after every edit | PASS |
 | `node tools/look-check.js` | no object on the ground is invisible (New Sundown's dead trees and scrap once were) | PASS |
 | `node tools/rooms-check.js` | walks into every house and shop (New Sundown at year 30, 60 and 100 too), uses the counter, checks the way out; puts down and picks up every furniture piece | PASS |
@@ -126,7 +131,8 @@ Nothing on the original plan is open. **Next:** what the owner and family report
 - Many checks print FAIL but still exit 0. Always search their output for FAIL.
 - No human play-test. Real phones and Safari untested.
 - Balance after day 28 is modelled only. Catalogue prices are a guess and are not in the money model.
-- The coop, barn and shed on the farm still open a list instead of a room. The night seed stall in Driftwood Village is an open stall.
+- The sickle gains nothing at copper and iron, and the axe, pickaxe, rod and net only get stronger. The owner has been asked whether to give each level something new.
+- The coop, barn, shed and pond on the farm still open a list instead of a room. The night seed stall in Driftwood Village is an open stall.
 
 ## Crop and dish pictures
 - `src/05i-plant-art.js`: `CROPART`, one 24 by 24 drawing of what each crop gives. `a.cut(...)` marks parts shown only in the bag (cut halves).
@@ -186,13 +192,25 @@ The owner compared old, Codex and new drawings and picked one for each of 850 th
 - **Skin:** `litSkin` lightens the small map bodies only. Faces and the player are as they were.
 - **Check:** `node tools/keepers-check.js` (add `p` for the phone, `s` for a narrow window).
 
+## Fish pond, bars, tools that break (`06i-pond.js`, `pond-wear-check.js`)
+- **Pond:** `BUILDS.pond`, three levels, 4 fish a level, one kind at a time. Two or more fish have young; the pond makes roe each morning (`dawnPonds`), black roe from fish worth 150 or more. Preserves Crock: salted roe and caviar. Roe also goes into Fish Roe Curry and Black Roe Rice Bites, so that no raw good has a single use.
+- **Bars:** `gaugeOf` and `slotBar` in `12-ui-core.js`. Blue is water in the can, green to red is what a tool can still take.
+- **Wear:** `WEARS` is axe, pickaxe and hoe, copper (200 uses) and iron (400). Only a use that does something counts; a bounce (`clank`) costs nothing. A broken tool falls back to a spare or to the old one, so nobody is ever without. `TOOLCRAFTS` makes new ones once that tool has been owned. The sickle does not wear, because its first levels cut no more than the starter does.
+- **Dewa can:** never empties, and a full hold waters every tilled tile on the map. The "Never tired" cheat no longer fills cans.
+- **Coop and barn:** a different drawing at each level (`06d-houses.js`).
+
+## The big review
+- **Closed holes:** a dungeon floor rolled a new treasure chest at every visit, so the lift was a money machine (`chestFloor`, `downToday`: one answer a day for each floor); two bosses could be beaten in turns all day; daily shop limits came back after loading (`soldToday`, in the save); the morning save after fainting kept the outdoor position with the map "house" (`saveGame` now writes where the player stands, and `beginGame` checks the house too); a second tap on a gift button could stop the page with an error.
+- **Made sensible:** hives and mushroom logs can be picked up while they work; a second dose of fertilizer says why not; smoked fish notes name the real prices; waiting times say "in 3 days", not a bare day number.
+- **Looked at and sound:** no item can be bought, made and sold for an endless profit at normal prices.
+
 ## Playing on a phone from a PC, and sound on an iPhone
 - **Same wifi:** `phone/Play on my phone.bat` runs `phone/phone-server.ps1` (plain Windows PowerShell, nothing to install). It hands out the game page only, answers only home addresses, and shows the address to type. It goes into the zip. Tested with PowerShell 7 on Linux, not yet on a real Windows PC.
 - **Sound helper:** some pages stop the background sound worker without an error. `startWorker` now gives it five seconds to say anything, then `dropWorker` and the game renders its own sounds. `wakeAudio` also wakes the sound from the iPhone's 'interrupted' state.
 - **Check:** `node tools/iphone-sound-check.js`. Nobody has confirmed the cure on a real iPhone yet.
 
 ## The wiki
-- **What it is:** `dist/wiki.html`, one offline page with 2,368 pages in it. It goes into the zip as "Banana Creek Wiki.html", and the phone server gives it at `/wiki`.
+- **What it is:** `dist/wiki.html`, one offline page with 2,376 pages in it. It goes into the zip as "Banana Creek Wiki.html", and the phone server gives it at `/wiki`.
 - **Who writes it:** the game. `tools/wiki/NN-*.js` run inside the real game (one after another, in one scope), so numbers, names and pictures come from the game's own tables. Only guide sentences are typed by hand (`50` to `90`); check those when a rule changes.
 - **When the game changes:** `node build.js`, `node tools/wiki-build.js`, `node build.js`. `build.js` prints a NOTE when the wiki is older than the game.
 - **Order of files:** `00-kit` (helpers, block kinds), `05-parts`, `10-items`, `20-people`, `30-stages`, `40-places`, `50-odd`, `60-home`, `70-year`, `80-how`, `90-start`, `95-end` (front page, menus, names that become links).
