@@ -5,7 +5,7 @@ const jobNew = () => S && S.job && S.job.i === undefined && S.job.k !== 'home' ?
 const jobAt = (x, y) => { const J = jobNew(); if (!J) return false; const B = BUILDS[J.k]; return x >= J.x && x < J.x + B.w && y <= J.y && y > J.y - B.d; }, jobOn = b => S.job && S.job.i !== undefined && S.blds[S.job.i] === b ? S.job : null;
 { const plain = lotAt; lotAt = (x, y) => jobAt(x, y) ? 'job' : plain(x, y); }
 const jobBusy = () => S.job ? `${CREWNAME} is at ${jobName(S.job)}, ${nightsN(jobLeft(S.job))} to go` : null;
-function jobPlot(k, x, y) { const B = BUILDS[k], O = objsOf('farm'), So = S.maps.farm.soil; for (let b = y - B.d - 1; b <= y + 1; b++) for (let a = x - 1; a <= x + B.w; a++) { delete O[K(a, b)]; if (a >= x && a < x + B.w && b <= y && b > y - B.d) delete So[K(a, b)]; } }
+function jobPlot(k, x, y) { const B = BUILDS[k], O = objsOf('farm'), So = S.maps.farm.soil; for (let b = y - B.d - 1; b <= y + 1; b++) for (let a = x - 1; a <= x + B.w; a++) { if (O[K(a, b)] && !YOURS.has(O[K(a, b)].t)) delete O[K(a, b)]; if (a >= x && a < x + B.w && b <= y && b > y - B.d) delete So[K(a, b)]; } }
 function jobStart(k, x, y) { const L = S.plan.lots[k]; S.job = { k, x, y, p: 0, need: NIGHTS[k] || 2 }; jobPlot(k, x, y); if (L && L.x === x && L.y === y) L.gone = 1; hudDirty = 1; return S.job; }
 function jobRaise(b) { S.job = { k: b.k, x: b.x, y: b.y, p: 0, need: UPNIGHTS, i: S.blds.indexOf(b) }; hudDirty = 1; return S.job; }
 function jobHome() { S.job = { k: 'home', p: 0, need: HOMENIGHTS[S.houseLv] || 3 }; hudDirty = 1; return S.job; }

@@ -25,7 +25,7 @@ function dawnOil(was) { // once each morning; returns lines for the morning page
   }
   return out;
 }
-const redraw = id => { delete MAPS[id]; if (!S.maps[id]) return; const m = getMap(id), O = objsOf(id); for (const k in O) if (m.solidSet.has(k)) delete O[k]; };
+const redraw = id => { delete MAPS[id]; if (!S.maps[id]) return; const m = getMap(id), O = objsOf(id); for (const k in O) if (m.solidSet.has(k) && !YOURS.has(O[k].t)) delete O[k]; settle(id); };
 function serviceWell() { const m = [['gear', 2], ['coconut_oil', 1]]; if (!hasAll(m)) { toast('It wants 2 gears and a bottle of coconut oil.', 'gear'); return false; } takeMats(m); useEnergy(15); S.time += 40; oil().wear = 0; sfx('clank'); toast('Every bolt is tight. It nods more quietly now.', 'gear'); return true; }
 function cleanSpill() { const m = [['plant_fiber', 40]]; if (!hasAll(m)) { toast('It takes 40 plant fibre to soak it up.', 'plant_fiber'); return false; } takeMats(m); useEnergy(35); S.time += 120; const o = oil(); o.leak = 0; o.wear = Math.min(o.wear, 40); befriend('cempaka', 30); sfx('water'); toast('Two hours on your knees with Magnolia. It is clean. She checks twice, and nods.', 'plant_fiber'); return true; }
 // ---- the drill: a conversation with a gauge. Listening costs time, mud costs strength, and greed costs the pocket

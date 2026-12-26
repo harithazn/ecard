@@ -15,7 +15,13 @@ Read this first when picking the work up again. Update it at every checkpoint.
 | `node tools/play-check.js [desktop\|phone]` | first days with real input | PASS on both |
 | `node tools/hearts-check.js` | all relationships | PASS |
 | `node tools/strain-check.js` | speed, memory, saves, reachable doors | PASS |
-| `node tools/obtain-check.js` | every item has a source | PASS |
+| `node tools/source-check.js` | every item really comes out of the game's own functions (rod, net, hoe, pickaxe, chests, monsters, shops with a door, letters, ponds), and every craft, dish, workshop good, house, road and project uses only such things. Texts are not believed | PASS, 1,736 of 1,736 |
+| `node tools/shelf-check.js` | walks in at every shop door through the year; whatever an item sheet calls always on sale is on that shelf | PASS |
+| `node tools/crawl-check.js ruins\|mid\|rich [part parts] [phone]` | goes in at every door, talks to everybody, opens every machine and building, and presses every button three pages deep, on a new, a middle and a late farm. Each press must change something | PASS |
+| `node tools/slots-check.js` | a farm started after another farm in the same window is the same as in a clean window | PASS |
+| `node tools/use-check.js 0`, `1`, `2` | holds every item and presses the button on the ground, at the water, at home and in a cave | PASS |
+| `node tools/make-check.js craft`, `machine`, `build` | makes every craft, dish, tool, workshop good, farm building, house size and city year with the real buttons | PASS |
+| `node tools/parade-check.js [ms]` | Jasmine's letter, from the letter box to first place in the Flower Parade | PASS |
 | `node tools/tales-check.js parts`, `year 1`, `year 2`, `year 3` | every tale, and a simulated year | PASS |
 | `node tools/oil-check.js` | builds and runs the well under all three pacts | PASS |
 | `node tools/rebuild-check.js`, `roads-check.js` | broken places in all five villages, lessons, tool table; closed roads, shop days, trust | PASS |
@@ -320,3 +326,11 @@ The owner compared old, Codex and new drawings and picked one for each of 850 th
 - To add a language: a new folder in `lang/`, its line in `LANGS`, its days in `WEEKWORDS`, and a second list in the page.
 - Still English: the wiki, `voice-script.html`, the Windows starter window for the phone server, and the readme.
 - Never compare text on the screen in the code: compare ids. The screen may be in Malay.
+
+## When the ground changes under the player's things (`09m-settle.js`)
+- `YOURS` names the kinds of object that belong to the player: placed things, chests, machines, fruit trees. Never `delete` one of these because a map or a building changed. Call `settle(mapId)` after the map is rebuilt: it carries each covered thing, and each covered plant, to the nearest open tile, with everything that is in it.
+- `enterMap` calls it too, so an older farm repairs itself after a map is redrawn in a new version.
+- `raise` and `jobPlot` clear wild things round a new farm building and leave `YOURS` alone.
+- `mystTile(x, y)` marks the Dry Spring and the cellar door. No building may stand there, nor right under another door.
+- Quest items (`noSell`) and tools cannot be thrown away, and they stay on the ground for ever if somebody puts them down.
+- `askUntil` gives a request for a crop at least the days that the crop needs, unless the player has it or grows it already.

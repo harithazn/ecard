@@ -24,7 +24,7 @@ function dawnAsks() {
   while (k-- > 0 && S.asks.length - askMine().length < ASKMAX && who.length) {
     const fresh = who.filter(i => !(S.helped || {})[i]), id = pick(fresh.length && chance(.75) ? fresh : who); who.splice(who.indexOf(id), 1); const others = who.filter(i => S.npc[i].met), far = chance(.5) ? others.filter(i => askPlaces(i) !== askPlaces(id)) : others.filter(i => askPlaces(i) === askPlaces(id));
     if (chance(.4) && far.length) { const to = pick(far), away = askPlaces(to) !== askPlaces(id); S.asks.push({ who: id, to, p: ri(0, PARCELS.length - 1), g: Math.round((away ? 190 : 80) * (1 + Math.min(3, S.year - 1) * .5) * (ef('haggle') ? 1.25 : 1) / 10) * 10, exp: S.days + (away ? 4 : 2) }); }
-    else { const it = ITEMS[wanted()], n = it.p < 10 ? ri(8, 20) : it.p < 60 ? ri(1, 4) : 1; S.asks.push({ who: id, id: it.id, n, g: Math.round((it.p * n * 1.4 + 55) * (ef('haggle') ? 1.25 : 1) / 10) * 10, exp: S.days + ri(3, 6) }); }
+    else { const it = ITEMS[wanted()], n = it.p < 10 ? ri(8, 20) : it.p < 60 ? ri(1, 4) : 1; S.asks.push({ who: id, id: it.id, n, g: Math.round((it.p * n * 1.4 + 55) * (ef('haggle') ? 1.25 : 1) / 10) * 10, exp: askUntil(it.id, ri(3, 6)) }); }
   }
 }
 function askDone(a) { if (a.id) { if (countInv(a.id) < a.n) return false; takeFrom(S.inv, a.id, a.n); } S.asks = S.asks.filter(q => q !== a); earn(a.g); S.helped = S.helped || {}; S.helped[a.who] = (S.helped[a.who] || 0) + 1; befriend(a.who, 35); if (a.to) befriend(a.to, 15); S.stats.asks = (S.stats.asks || 0) + 1; hudDirty = 1; return true; }

@@ -24,5 +24,6 @@ const huntLost = H => { const m = getMap(H.map); for (let a = -1; a <= 1; a++) f
 { const plain = newDay; newDay = frac => {
   const rep = plain(frac); if (S.season === 0 && S.day >= 2 && S.day <= 4 && !S.flags.jasmine) { S.flags.jasmine = 1; S.mail.push({ t: 'Jasmine', x: JASMINE, i: [['anthurium_seeds', 2]] }); }
   if (S.hunt && huntLost(S.hunt)) { const H = S.hunt; S.hunt = null; if (startHunt(H.tier)) (rep.moved = rep.moved || []).push('Something stands on the cross of your treasure map now. Look at the map again: there is another cross on the back.'); else S.hunt = H; }
+  for (const r of S.tale ? S.tale.on : []) { const s = r.on && r.sp && TALES[r.id] && stepOf(r); if (s && s.at && huntLost({ map: r.sp[0], x: r.sp[1], y: r.sp[2] })) r.sp = openSpot(placeOf(s.at)); }
   return rep;
 }; }

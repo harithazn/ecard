@@ -1989,6 +1989,7 @@ It stands there already.	Ia memang dah di situ.
 It needs dry, open ground.	Ia perlu tanah lapang yang kering.
 Something is in the way.	Ada sesuatu yang menghalang.
 That would block the road.	Itu akan menghalang jalan.
+That would block a door.	Nanti pintu terhalang.
 Miles will move {0} tonight.	Miles akan pindahkan {0} malam ini.
 Miles could not move {0}. Something is standing between the pegs. Clear it and it will be done tomorrow, or choose another spot at the workshop.	Miles tak dapat pindahkan {0}. Ada sesuatu di antara pancang. Bersihkan dan esok ia siap, atau pilih tempat lain di kedainya.
 Miles's crew came in the night. {0} {1}.	Pekerja Miles datang malam tadi. {0} {1}.
@@ -2521,7 +2522,7 @@ Wriggling ground, chests that come up on a fishing line, and bottles on the beac
 Go deep	Pergi lebih dalam
 Chests in Mount Ember, and presents from nagas.	Peti di Gunung Bara, dan hadiah daripada naga.
 Shake a palm	Goncang pokok kelapa
-Very rarely, a palm drops one while you chop it.	Sangat jarang, pokok kelapa jatuhkan satu semasa awak menebangnya.
+Very rarely, a palm drops one while you chop it. The more coconuts you knock down without one, the better your chances.	Sangat jarang, pokok kelapa jatuhkan satu semasa awak menebangnya. Makin banyak kelapa awak jatuhkan tanpa dapat satu, makin besar peluang awak.
 Earn it	Layakkan diri
 Captain Bala keeps one for you, once you and your sweetheart have reached nine hearts. He writes to tell you.	Kapten Bala simpankan satu untuk awak, bila awak dan kekasih dah sampai sembilan hati. Dia akan tulis surat.
 Reach six hearts with Benny.	Capai enam hati dengan Benny.
@@ -4033,3 +4034,10 @@ Hello, neighbour. I am Jasmine. I grow flowers, and I would like to see new face
 Here are two anthurium seeds. Plant them in the next day or two and water them every day. They open in nine days.	Ini dua biji benih anturium. Tanam dalam sehari dua ini dan siram setiap hari. Bunganya kembang dalam sembilan hari.
 On day 13 take your best flower to the notice board in the village, before 10 at night. The village gives a prize to the finest one.	Pada hari ke-13, bawa bunga terbaik awak ke papan notis di kampung, sebelum pukul 10 malam. Kampung beri hadiah untuk bunga yang paling cantik.
 Something stands on the cross of your treasure map now. Look at the map again: there is another cross on the back.	Ada benda dah berdiri atas tanda pangkah di peta harta awak. Tengok peta itu semula: ada satu lagi tanda di belakangnya.
+Seeds go into dug soil on your farm.	Benih kena tanam dalam tanah yang dah dicangkul di ladang awak.
+Just keep it in your bag. It works by itself when you fish.	Simpan saja dalam beg. Ia berfungsi sendiri bila awak memancing.
+Pick it in your bag to see what it is for.	Pilih benda ini dalam beg untuk tengok kegunaannya.
+Some of your things stood in the way here. They were carried to open ground close by.	Beberapa barang awak menghalang di sini. Barang itu sudah dialihkan ke tempat lapang berdekatan.
+The builders in New Sundown carried {0} of your things to open ground, so that the work could go on.	Pekerja di Senja Baru alihkan {0} barang awak ke tempat lapang supaya kerja boleh diteruskan.
+The builders in New Sundown carried something of yours to open ground, so that the work could go on.	Pekerja di Senja Baru alihkan satu barang awak ke tempat lapang supaya kerja boleh diteruskan.
+Too precious to leave in a cave.	Terlalu berharga untuk ditinggalkan dalam gua.

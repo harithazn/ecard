@@ -37,6 +37,8 @@ function layLot(k, fresh) {
  
   LOTJUNK[k].forEach((row, j) => [...row].forEach((c, i) => { const X = x + i, Y = y - d + 2 + j, v = (i * 3 + j * 5) % 6; if (c === 'w') O[K(X, Y)] = { t: 'weed', v }; if (c === 't') O[K(X, Y)] = { t: 'twig', v, hp: 1 }; if (c === 'r') O[K(X, Y)] = { t: 'rock', c: '9a9a94', v, hp: 2 }; if (LOTBIG[c]) { for (const [a, b] of [[1, 0], [0, 1], [1, 1]]) O[K(X + a, Y + b)] = { t: 'bigp', x: X, y: Y }; O[K(X, Y)] = { t: 'big', k: LOTBIG[c], hp: BIG[LOTBIG[c]].hp }; } })); return true;
 }
+// the two odd things on the farm keep their own ground and the step in front of them. No building may stand there
+const mystTile = (x, y) => Object.keys(S.myst || {}).some(i => { const a = MYST[i] && MYST[i].map === 'farm' && S.myst[i].at; return a && (x === a[0] || x === a[0] + 1) && (y === a[1] || y === a[1] + 1); });
 const MYSTFARM = m => { for (const i in S.myst) if (S.myst[i] === m) return MYST[i] && MYST[i].map === 'farm'; return false; };
 function planReady() { // once for every farm. A new one gets the whole plan, an older one gets what it has not built yet, where there is room
   const p = S.plan; if (p.v) return; p.v = 1; const fresh = S.days < 2 && !S.blds.length; for (const k of PLANFRONT) if (!planDone(k)) layLot(k, fresh);

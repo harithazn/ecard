@@ -7,7 +7,7 @@ Grades: **Satisfactory**, **Partly**, **Deficient**, **Not built**.
 | # | Area | Grade | Evidence | What changed or remains |
 |---|---|---|---|---|
 | 1 | Core enjoyment | Partly | Till, plant, water, harvest, ship, fish, fight and shop all work by keys and by touch (`play-check.js`). | Fixed: quick taps were dropped, and the pet stole the button from the watering can. Feel needs people. |
-| 2 | Feature bloat | Satisfactory | 195 functional items, each with its own use (`purpose-audit.js`). No dead-end raw goods in 180 workshop recipes (`chain-audit.js`). Every one of 1,710 items has a source (`obtain-check.js`). | No new item types unless they do something new. |
+| 2 | Feature bloat | Satisfactory | 195 functional items, each with its own use (`purpose-audit.js`). No dead-end raw goods in 180 workshop recipes (`chain-audit.js`). Every one of 1,710 items has a source (`source-check.js`). | No new item types unless they do something new. |
 | 3 | Emotional attachment | Partly | 100 people with their own tastes, scenes at 4 and 8 hearts, and a personal favour. 47 adults can be courted, each with a married life of their own. | Whether the writing moves anybody needs people. |
 | 4 | Freedom | Satisfactory | Daily tasks are never forced. Friendship no longer fades when ignored. Tales can be declined. | None. |
 | 5 | Pacing and variety | Partly | One simulated real year at three island days a day: 73% quiet days, longest calm 7 days, 17 to 24 new things every month, mystery ends on real day 354 (seed 1; seeds 2 and 3 also pass). | A simulated schedule is not a felt one. Needs people. |

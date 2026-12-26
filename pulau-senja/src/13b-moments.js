@@ -9,6 +9,7 @@ function showCatch(id, n, q, first, more = []) {
   ], foot: btn('Wonderful', () => closeUI(), 'main') }); });
 }
 // ---- no room: the player says what stays behind. Nothing is ever lost by closing the window
+const dear = it => !!(it.noSell || it.cat === 'fixture'); // there is only one of these, and a cave keeps nothing
 const leaveDay = {}, OFTEN = new Set(['crop', 'forage', 'flower', 'fruit', 'material', 'bug']);
 function spill(id, n, q = 0) {
   if (OFTEN.has(ITEMS[id].cat) && leaveDay[id] === S.days) { layDown(id, n, q); return; }
@@ -21,7 +22,7 @@ function openSpill() {
   const swap = i => { const s = S.inv[i]; if (done || !s) return; done = 1; S.inv[i] = null; const r = addTo(S.inv, o.id, o.n, o.q); layDown(s.id, s.n, s.q || 0); if (r) layDown(o.id, r, o.q); sfx('place_soft'); next(); };
   const w = calmPanel({ title: 'Your bag is full', cls: 'spill', onclose: leave, body: [
     h('div', { class: 'gotrow' }, ico(o.id, 64), h('div', null, h('h3', null, `${ITEMS[o.id].n}${o.n > 1 ? ` x${o.n}` : ''}`), h('p', null, 'There is no room for this. Tap something in your bag to put it down instead.'))),
-    h('div', { class: 'grid' }, S.inv.map((s, i) => slotBtn(s, { k: 'sp' + i, dim: s && ITEMS[s.id].cat === 'tool', on: () => { if (!S.inv[i]) return; if (ITEMS[S.inv[i].id].cat === 'tool') { toast('You need your tools.', S.inv[i].id); return; } swap(i); } }))),
+    h('div', { class: 'grid' }, S.inv.map((s, i) => slotBtn(s, { k: 'sp' + i, dim: s && ITEMS[s.id].cat === 'tool', on: () => { if (!S.inv[i]) return; if (ITEMS[S.inv[i].id].cat === 'tool') { toast('You need your tools.', S.inv[i].id); return; } if (MAP.dun && dear(ITEMS[S.inv[i].id])) { toast('Too precious to leave in a cave.', S.inv[i].id); sfx('no'); return; } swap(i); } }))),
     h('p', { class: 'mut' }, MAP.dun ? 'What you leave in a cave is gone when you go to another floor.' : 'What you put down stays there until the next morning.'),
   ], foot: btn(`Leave the ${ITEMS[o.id].n}`, leave, 'main') }); return w;
 }
