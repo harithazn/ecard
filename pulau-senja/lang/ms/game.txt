@@ -39,7 +39,7 @@ Seeds: {0}the Grand Pasar Malam (Monsoon 16, 3 rare seeds each year), deep dunge
 one as a story gift,	satu sebagai hadiah cerita,
 Seeds: Merbau Market	Benih: Pasar Merbau
 Seeds: Dash, Driftwood Village jetty after dark	Benih: Dash, jeti Kampung Kayu Hanyut selepas gelap
-Seeds: the New Sundown seed lab	Benih: makmal benih Senja Baru
+Seeds: Priya's laboratory in Merbau Port	Benih: makmal Priya di Pelabuhan Merbau
 Grow it in	Tanam pada
 Grow it in {0}. {1}	Tanam pada {0}. {1}
 Starter	Permulaan
@@ -686,7 +686,7 @@ Fishing chests more often	Lebih kerap dapat peti semasa memancing
 Lure Maker	Pembuat Umpan
 Bites come 30% faster	Ikan makan umpan 30% lebih cepat
 Calm Hands	Tangan Tenang
-Catch zone 15% larger	Ruang tangkapan 15% lebih besar
+The ring stays green 15% more easily	Gelang kekal hijau 15% lebih mudah
 Legend Seeker	Pencari Lagenda
 Rare fish more often	Lebih kerap dapat ikan jarang jumpa
 Fighter	Pejuang
@@ -1133,6 +1133,7 @@ Four shards became a Sea Pearl!	Empat serpihan menjadi satu Mutiara Laut!
 New!	Baru!
 Not enough coins.	Syiling tak cukup.
 You are worn out. Eat something or go to bed.	Awak dah penat sangat. Makan sesuatu atau pergi tidur.
+You cannot place this drawing yet. Try it again on another day.	Awak belum kenal tempat dalam lukisan ini. Cuba lagi hari lain.
 You collapsed from exhaustion.	Awak rebah kerana terlalu penat.
 That is not food.	Itu bukan makanan.
 {0} boosted.	{0} meningkat.
@@ -1758,7 +1759,7 @@ Get back on dry land first.	Naik ke darat dulu.
 Your bag is full.	Beg awak dah penuh.
 A perfect catch.	Tangkapan sempurna.
 Two Sea Pearls came up with it.	Dua Mutiara Laut naik sekali dengannya.
-It winks and swims off. You keep a photo.	Ia kenyit mata dan berenang pergi. Awak simpan gambarnya.
+It winks at you. It does not mind coming along.	Dia kenyit mata dekat awak. Nampaknya dia suka ikut awak balik.
 The sea rewards you with 3 Sea Pearls.	Laut beri awak 3 Mutiara Laut.
 The floor is quiet. A ladder appears.	Tingkat ini dah sunyi. Tangga muncul.
 Second Wind!	Nafas Kedua!
@@ -2267,6 +2268,7 @@ Throw away {0}{1}? It will not come back.	Buang {0}{1}? Ia takkan kembali.
 Throw it away	Buang saja
 {0} of {1} pockets used	{0} daripada {1} ruang diguna
 Sort	Susun
+Everything is in its place already.	Semuanya dah tersusun.
 All	Semua
 Machines	Mesin
 Field	Ladang
@@ -2426,6 +2428,7 @@ Inside	Di dalam
 Your bag	Beg awak
 Tap a stack to move it across.	Tekan barang untuk pindahkannya ke sebelah.
 Put away what matches	Simpan yang sama jenis
+Nothing in your bag matches what is in here.	Tiada apa dalam beg yang sama dengan isi peti ini.
 Shipping crate	Peti jualan
 Tap a stack to put it in the crate. It is sold overnight.	Tekan barang untuk masukkan ke dalam peti. Ia dijual pada waktu malam.
 Nobody will buy that.	Tiada siapa nak beli itu.
@@ -2532,7 +2535,10 @@ In {0}. Ripe in {1} day{2} if it is watered{3}. {4} The Glasshouse and Coral Isl
 Grow the tree	Tanam pokoknya
 Plant the sapling with one clear tile all round. It fruits in {0}, and the fruit gets better as the tree gets older.	Tanam anak pokok dengan satu petak kosong di sekelilingnya. Ia berbuah dalam {0}, dan buahnya makin elok bila pokok makin tua.
 Find it	Cari
-Nobody sells it openly. Look in rare chests, at the end of treasure maps, and behind dungeon bosses.	Tiada siapa jual secara terbuka. Cari dalam peti jarang jumpa, di hujung peta harta, dan di belakang ketua raksasa.
+Chests in the dungeons and at the end of treasure maps have some too.	Peti dalam gua dan di hujung peta harta pun ada.
+The Grand Pasar Malam on Monsoon 16 has three rare seeds each year. Deep dungeon chests, bosses, and Smugglers, Royal and Naga Maps can have one too.	Pasar Malam Besar pada Tengkujuh 16 ada tiga benih jarang jumpa setiap tahun. Peti dalam gua yang dalam, ketua raksasa, dan peta Penyeludup, Diraja dan Naga pun boleh ada satu.
+Wait for the crate	Tunggu peti baru
+Auntie Rosie does not have it yet. It comes when you have harvested {0} crops.	Mak Cik Rosie belum ada. Ia sampai bila awak dah tuai {0} tanaman.
 Make more	Buat lagi
 Put a ripe one through a Seed Extractor.	Masukkan yang dah masak ke dalam Pengeluar Benih.
 Pick it up	Kutip
@@ -2566,7 +2572,9 @@ Cook it	Masak
 {0} Cook in any kitchen.	{0} Masak di mana-mana dapur.
 You already know how.	Awak dah tahu caranya.
 {0} teaches you at {1} hearts.	{0} ajar awak bila sampai {1} hati.
-The recipe has to be found or bought.	Resipinya perlu dijumpai atau dibeli.
+The recipe has to be bought.	Resipinya perlu dibeli.
+You know how.	Awak dah tahu caranya.
+{0}, about {1} coins. Four recipes are for sale there at a time, the cheapest first.	{0}, lebih kurang {1} syiling. Empat resipi dijual di situ pada satu masa, yang paling murah dulu.
 Learn the recipe	Belajar resipi
 In your Craft page{0}. {1}	Di halaman Buat{0}. {1}
 , {0} at a time	, {0} sekali buat
@@ -4021,3 +4029,7 @@ Got it	Faham
 Something went wrong. Your farm is saved. Please {0}.	Ada yang tak kena. Ladang awak dah disimpan. Sila {0}.
 close the game and start it again	tutup permainan dan buka semula
 reload the page	muat semula halaman ini
+Hello, neighbour. I am Jasmine. I grow flowers, and I would like to see new faces at the Flower Parade.	Helo, jiran. Saya Jasmine. Saya tanam bunga, dan saya teringin nak tengok muka baru di Perarakan Bunga.
+Here are two anthurium seeds. Plant them in the next day or two and water them every day. They open in nine days.	Ini dua biji benih anturium. Tanam dalam sehari dua ini dan siram setiap hari. Bunganya kembang dalam sembilan hari.
+On day 13 take your best flower to the notice board in the village, before 10 at night. The village gives a prize to the finest one.	Pada hari ke-13, bawa bunga terbaik awak ke papan notis di kampung, sebelum pukul 10 malam. Kampung beri hadiah untuk bunga yang paling cantik.
+Something stands on the cross of your treasure map now. Look at the map again: there is another cross on the back.	Ada benda dah berdiri atas tanda pangkah di peta harta awak. Tengok peta itu semula: ada satu lagi tanda di belakangnya.

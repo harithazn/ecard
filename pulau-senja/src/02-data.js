@@ -167,7 +167,7 @@ Tree of Senja|X|star|ff9a5a|ffe8a0|BSMH|28|10|15000|12000|stalk|x|It is always s
 `).forEach(r => {
   const [n, kind, shape, c1, c2, seas, days, re, sc, sell, form, src, d, rk, req] = r, id = slug(n), rank = rk || ({ x: 'Mythic', e: 'Fantasy' })[src] || (+days > 11 || src === 'c' ? 'Uncommon' : 'Common');
   const catN = { V: 'veg', F: 'fruit', L: 'flower', G: 'grain', S: 'spice', X: 'special' }[kind];
-  const srcTxt = { s: 'Seeds: Auntie Rosie\'s store', c: 'Seeds: Coral Isle trader', e: 'Seeds: Ember Isle trader', x: `Seeds: ${id === 'first_seed_fruit' ? 'one as a story gift, ' : ''}the Grand Pasar Malam (Monsoon 16, 3 rare seeds each year), deep dungeon chests, bosses, and Smugglers, Royal or Naga Maps`, m: 'Seeds: Merbau Market', k: 'Seeds: Dash, Driftwood Village jetty after dark', y: 'Seeds: the New Sundown seed lab' }[src];
+  const srcTxt = { s: 'Seeds: Auntie Rosie\'s store', c: 'Seeds: Coral Isle trader', e: 'Seeds: Ember Isle trader', x: `Seeds: ${id === 'first_seed_fruit' ? 'one as a story gift, ' : ''}the Grand Pasar Malam (Monsoon 16, 3 rare seeds each year), deep dungeon chests, bosses, and Smugglers, Royal or Naga Maps`, m: 'Seeds: Merbau Market', k: 'Seeds: Dash, Driftwood Village jetty after dark', y: 'Seeds: Priya\'s laboratory in Merbau Port' }[src];
   item(n, catN, ECON.crop(+sell, +days, +sc), [shape, c1, c2], d + (req ? ' ' + REQ[req][0] : ''), { crop: 1, rank, src: 'Grow it in ' + seasonNames(seas) + '. ' + srcTxt, e: kind === 'L' ? 0 : Math.round(8 + Math.pow(sell, .82) * .5) });
   const seed = item(n + (['tuber', 'ginger', 'bulb'].includes(shape) ? ' Starter' : ' Seeds'), 'seed', sc / 2.2, ['seed', c1, c2, shape], `Plant in ${seasonNames(seas)}. Ripe in ${days} days${+re ? `, then again every ${re} days` : ''}.${req ? ' ' + REQ[req][0] : ''}`, { rank, grows: id, src: srcTxt, id: id + '_seeds' });
   CROPS[id] = { id, n, kind, seas, days: +days, re: +re, cost: +sc, sell: ECON.crop(+sell, +days, +sc), form, src, c1, c2, shape, seed: seed.id, rank, req };
@@ -710,7 +710,7 @@ Caviar|roetin|2c3048|f0c040|520|90|Preserves Crock with black roe
 Shrimp Paste|jar|a56|c78|130|0|Ferment Barrel with shrimp or prawns, or the store
 Charcoal Block|rock|223|445|30|0|Charcoal Kiln with wood
 Sugar|sack|fff|fde|40|10|Store
-Sea Salt|sack|eef|cdf|30|0|Store, or Salt Pan
+Sea Salt|sack|eef|cdf|30|0|Store
 Rice Noodles|noodle|fff|eed|60|15|Store
 Egg Noodles|noodle|fd7|eb5|70|15|Store
 Cooking Oil|bottle|fe8|fd5|50|0|Store

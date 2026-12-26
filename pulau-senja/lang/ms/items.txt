@@ -1030,7 +1030,6 @@ White sugar, boiled down from cane.	Gula putih, dimasak daripada tebu.
 Store	Kedai
 Sea Salt	Garam Laut
 Sea water, sunshine and waiting.	Air laut, cahaya matahari dan kesabaran.
-Store, or Salt Pan	Kedai, atau Petak Garam
 Rice Noodles	Mi Beras
 White noodles that soak up any soup.	Mi putih yang menyerap apa saja sup.
 Egg Noodles	Mi Telur

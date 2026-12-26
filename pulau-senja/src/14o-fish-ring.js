@@ -5,12 +5,12 @@ let reel = null; const RINGROOM = 1.1, RINGPACE = .58, ringGap = r => r.r - r.c;
 function ringSetup(F, sk, tk, tier) { // sizes are in picture pixels, speeds in pixels a second
   const d = F.diff; return {
     v: RINGPACE * (9 + d * 1.75) * { easy: .8, normal: 1, hard: 1.18 }[S.diff] * (tk === 'lead_sinker' ? .78 : 1) * (1 - Math.min(.3, sk * .012)),
-    tol: (3.3 - Math.min(1, d * .07) + Math.min(1, sk * .045) + tier * .06 + (tk === 'cork_bobber' ? .9 : 0)) * RINGROOM,
+    tol: (3.3 - Math.min(1, d * .07) + Math.min(1, sk * .045) + tier * .06 + (tk === 'cork_bobber' ? .9 : 0)) * RINGROOM * (prof('calm') ? 1.15 : 1),
     fill: .85 * (3.8 + d * .3) / (1 + sk * .02 + tier * .05), drain: Math.max(4.2, 9 - d * .35) / (tk === 'naga_hook' ? .3 : 1),
   };
 }
 function startReel(id, f) {
-  const F = FISH[id], sk = skb('fishing'), tk = f.tackle || (S.inv.find(s => s && ITEMS[s.id].kind === 'tackle') || {}).id; f.st = 'reel'; const chest = chance((.09 + sk * .004) * (tk === 'treasure_lure' ? 2 : 1));
+  const F = FISH[id], sk = skb('fishing'), tk = f.tackle || (S.inv.find(s => s && ITEMS[s.id].kind === 'tackle') || {}).id; f.st = 'reel'; const chest = chance((.09 + sk * .004) * (tk === 'treasure_lure' ? 2 : 1) * (prof('chestf') ? 2 : 1));
   reel = { id, F, ...ringSetup(F, sk, tk, f.tool.tier), c: 15, goal: 15, wait: .8, r: 8, rv: 0, p: .3, t: 0, off: 0, met: 0, fit: 0, chest: chest ? rnd(.55, .85) : 0, got: 0, snd: 0 };
   sfx('reel'); input.a = 0; if (!S.flags.ringTip) { S.flags.ringTip = 1; toast('Hold to make the ring bigger, let go to make it smaller. Green: it fits right around the circle. Red: the ring is too small.', f.tool.id); }
 }
