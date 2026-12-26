@@ -137,11 +137,11 @@ lad('Shipper', 'Ship # different items', () => Object.keys(S.shipped).length, [3
 // ---------- festivals [season, day] ----------
 const FESTS = [
   { s: 0, d: 13, n: 'Flower Parade', t: 'contest', cat: ['flower'], text: 'Bring your finest flower. The village judges by beauty, and by quality.' },
-  { s: 0, d: 24, n: 'Coconut Scramble', t: 'scramble', icon: 'coconut', need: 18, text: 'Forty golden husks are hidden around the village. You have one minute. Finn has been training.' },
+  { s: 0, d: 24, n: 'Coconut Scramble', t: 'scramble', icon: 'coconut', text: 'Golden coconuts are hidden all over the village: behind things, up in the trees and inside the bushes. You have one minute, and so has everybody else. Finn has been training.' },
   { s: 1, d: 11, n: 'Sundown Regatta Derby', t: 'contest', cat: ['fish'], text: 'One fish. Your best one. Captain Bala holds the scales and a grudge.' },
   { s: 1, d: 26, n: 'Lantern Drift', t: 'lantern', text: 'Every family sets a lantern on the tide with one wish. Yours is ready.' },
   { s: 2, d: 16, n: 'Grand Pasar Malam', t: 'market', text: 'The night market has filled the plaza. Rare stalls, rarer smells.' },
-  { s: 2, d: 27, n: 'Toyol Night', t: 'scramble', icon: 'toyol_sock', need: 14, moving: 1, text: 'The toyols have stolen everybody\'s left sandals. Catch as many as you can in one minute.' },
+  { s: 2, d: 27, n: 'Toyol Night', t: 'scramble', icon: 'toyol_sock', moving: 1, text: 'The toyols have stolen everybody\'s left sandals. The whole village runs after them for one minute. Catch more than anybody else.' },
   { s: 3, d: 10, n: 'Kampung Cook-Off', t: 'contest', cat: ['dish'], text: 'One dish, five judges, no mercy. Ravi has sharpened his spoon.' },
   { s: 3, d: 25, n: 'Feast of Stars', t: 'lantern', text: 'The whole island eats at one long table. Sit anywhere. Stay late.' },
 ];

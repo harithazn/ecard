@@ -885,7 +885,7 @@ Grow {0} fruit trees	Tanam {0} pokok buah
 Flower Parade	Perarakan Bunga
 Bring your finest flower. The village judges by beauty, and by quality.	Bawa bunga awak yang paling cantik. Orang kampung menilai kecantikan dan mutunya.
 Coconut Scramble	Rebutan Kelapa
-Forty golden husks are hidden around the village. You have one minute. Finn has been training.	Empat puluh kelapa emas disorok di sekitar kampung. Awak ada satu minit. Finn sudah lama berlatih.
+Golden coconuts are hidden all over the village: behind things, up in the trees and inside the bushes. You have one minute, and so has everybody else. Finn has been training.	Kelapa emas disorok di seluruh kampung: di belakang barang, di atas pokok dan dalam semak. Awak ada satu minit, orang lain pun sama. Finn sudah lama berlatih.
 Sundown Regatta Derby	Pertandingan Memancing Senja
 One fish. Your best one. Captain Bala holds the scales and a grudge.	Seekor ikan. Yang terbaik. Kapten Bala pegang penimbang, dan dia masih berdendam.
 Lantern Drift	Lampu Terapung
@@ -893,7 +893,7 @@ Every family sets a lantern on the tide with one wish. Yours is ready.	Setiap ke
 Grand Pasar Malam	Pasar Malam Besar
 The night market has filled the plaza. Rare stalls, rarer smells.	Pasar malam memenuhi dataran. Gerai jarang jumpa, bau yang lagi jarang jumpa.
 Toyol Night	Malam Toyol
-The toyols have stolen everybody's left sandals. Catch as many as you can in one minute.	Toyol curi semua selipar sebelah kiri. Tangkap seberapa banyak dalam satu minit.
+The toyols have stolen everybody's left sandals. The whole village runs after them for one minute. Catch more than anybody else.	Toyol curi semua selipar sebelah kiri. Satu kampung kejar mereka selama satu minit. Tangkap lebih banyak daripada orang lain.
 Kampung Cook-Off	Pertandingan Masak Kampung
 One dish, five judges, no mercy. Ravi has sharpened his spoon.	Satu hidangan, lima juri, tiada belas kasihan. Ravi sudah asah sudunya.
 Feast of Stars	Kenduri Bintang
@@ -1772,8 +1772,6 @@ It is midnight. Get to bed before 2 am.	Dah tengah malam. Pergi tidur sebelum 2 
 You fell asleep on your feet at 2 am.	Awak tertidur sambil berdiri pada pukul 2 pagi.
 Your bag is full. It stays here for now.	Beg awak dah penuh. Ia tinggal di sini dulu.
 Achievement: {0}. +{1} Sea Pearl{2}	Pencapaian: {0}. +{1} Mutiara Laut{2}
-Bump into toyols to catch them!	Langgar toyol untuk menangkapnya!
-Run over the husks!	Lari atas kelapa itu!
 You caught {0}. You needed {1} to win.	Awak tangkap {0}. Awak perlu {1} untuk menang.
 Finished!	Dah siap!
 The Moonglass Keris rings once and falls to pieces.	Keris Kaca Bulan berdenting sekali dan berkecai.
@@ -2232,7 +2230,6 @@ Act	Buat
 Space:	Space:
 Space: {0}	Space: {0}
 Ready...	Sedia...
-{0} seconds, {1} of {2}	{0} saat, {1} daripada {2}
 {0} {1} min	{0} {1} min
 To do, {0}	Perlu buat, {0}
 To do	Perlu buat
@@ -3311,7 +3308,8 @@ Rocks	Batu
 Big things	Benda besar
 Weeds, twigs, bushes, pots and chests	Semak, ranting, belukar, pasu dan peti
 Weed	Semak
-Twig	Ranting
+Small branch	Ranting
+Twig	Twig
 Bush	Belukar
 Pot	Pasu
 Treasure chest, tier {0}	Peti harta, peringkat {0}
@@ -4041,3 +4039,34 @@ Some of your things stood in the way here. They were carried to open ground clos
 The builders in New Sundown carried {0} of your things to open ground, so that the work could go on.	Pekerja di Senja Baru alihkan {0} barang awak ke tempat lapang supaya kerja boleh diteruskan.
 The builders in New Sundown carried something of yours to open ground, so that the work could go on.	Pekerja di Senja Baru alihkan satu barang awak ke tempat lapang supaya kerja boleh diteruskan.
 Too precious to leave in a cave.	Terlalu berharga untuk ditinggalkan dalam gua.
+Shake a tree that has one, and any bush that trembles. Near the end the King Coconut rolls across the square, and it counts as three.	Goncang pokok yang ada kelapa emas, dan mana-mana semak yang bergegar. Hampir tamat nanti Raja Kelapa akan bergolek di dataran, dan ia dikira tiga.
+Run into them to catch them.	Langgar mereka untuk menangkap.
+{0} seconds	{0} saat
+Go!	Mula!
+Time!	Masa tamat!
+Mine!	Aku punya!
+Too slow!	Lambatnya!
+Easy!	Senang je!
+Got one!	Dapat satu!
+Here!	Sini ada!
+Hey!	Eh!
+Missed!	Terlepas!
+Grab	Tangkap
+{0} has the King Coconut!	{0} dapat Raja Kelapa!
+You have the King Coconut!	Awak dapat Raja Kelapa!
+The King Coconut is in the square!	Raja Kelapa ada di dataran!
+The doors stay shut until the game is over.	Semua pintu tutup sampai permainan habis.
+You found {0}.	Awak jumpa {0}.
+You caught {0}.	Awak tangkap {0}.
+You found {0}, more than anybody.	Awak jumpa {0}, paling banyak sekali.
+You caught {0}, more than anybody.	Awak tangkap {0}, paling banyak sekali.
+{0} found {1}.	{0} jumpa {1}.
+{0} caught {1}.	{0} tangkap {1}.
+{0} found {1} and wins.	{0} jumpa {1} dan menang.
+{0} caught {1} and wins.	{0} tangkap {1} dan menang.
+You found {0}, and that is second place.	Awak jumpa {0}, tempat kedua.
+You caught {0}, and that is second place.	Awak tangkap {0}, tempat kedua.
+The whole square shouts your name.	Satu dataran laung nama awak.
+You and {0} both found {1}.	Awak dan {0} sama-sama jumpa {1}.
+You and {0} both caught {1}.	Awak dan {0} sama-sama tangkap {1}.
+The judges give it to you.	Hakim beri kemenangan kepada awak.

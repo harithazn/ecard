@@ -334,3 +334,13 @@ The owner compared old, Codex and new drawings and picked one for each of 850 th
 - `mystTile(x, y)` marks the Dry Spring and the cellar door. No building may stand there, nor right under another door.
 - Quest items (`noSell`) and tools cannot be thrown away, and they stay on the ground for ever if somebody puts them down.
 - `askUntil` gives a request for a crop at least the days that the crop needs, unless the player has it or grows it already.
+
+## The two hunts (Coconut Scramble, Toyol Night)
+
+All of it is in `src/14y-hunt.js`. Until December 2026 the game removed every villager for the minute that it ran (`npcs = []`) and dropped 40 full-size coconuts on random open ground. Now:
+
+- Nobody leaves. `huntPeople` picks nine players: Finn, then the children who are there, then younger adults who change every year. The others stand in the square and clap when somebody near them finds one.
+- `hideouts` lists every place that can hide a coconut: behind trees and props (`peek`), in weeds (`grass`), behind tall things (`back`, with a glint), up in a tree (`crown`), inside a bush (`leaf`, it trembles). `HUNTMIX` says how many of each. A coconut is 9 pixels wide. A place counts only if a foot can reach it (`huntGround`).
+- The one with the most wins. Finn's speed and nose grow with the years and on hard. `nose` is the chance that a runner goes where there really is a coconut, `look` the seconds they search.
+- While it runs `interactInfo`, `primary`, `tapWork`, `inTheWay`, `solid`, `useDoor` and `npcMark` are answered by this file. All of them hand over to the plain version when `scramble` is null.
+- `node tools/hunt-check.js pc|phone` plays both hunts, in year 1 and year 6.

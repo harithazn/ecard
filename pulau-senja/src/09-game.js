@@ -432,9 +432,6 @@ function checkGoals() {
   for (const a of ACH) if (!S.ach[a.id] && a.fn() >= a.need) { S.ach[a.id] = 1; S.pearls += a.p; toast(`Achievement: ${a.n}. +${a.p} Sea Pearl${a.p > 1 ? 's' : ''}`, 'golden_pearl'); sfx('level'); break; }
   if (S.pendProf && S.pendProf.length && !MAP.dun) { openProf(S.pendProf[0]); }
 }
-// ---------- scramble mini game ----------
-function startScramble(f) { fade(() => { enterMap('village', 37, 30, 3); npcs = []; scramble = { f, t: 60, n: 0, items: [], go: 3 }; for (let i = 0; i < 40; i++) { let x, y; do { x = ri(4, 69); y = ri(4, 47); } while (solid(x, y)); scramble.items.push({ x: x * T + 8, y: y * T + 10, vx: 0, vy: 0 }); } toast(f.moving ? 'Bump into toyols to catch them!' : 'Run over the husks!', f.icon); }); }
-function updateScramble(dt) { const s = scramble; if (s.go > 0) { s.go -= dt; return; } s.t -= dt; npcs = []; hudDirty = 1; s.items = s.items.filter(i => { if (s.f.moving) { const d = dist(i.x, i.y, P.x, P.y); if (d < 60) { const a = Math.atan2(i.y - P.y, i.x - P.x); i.vx = Math.cos(a) * .85; i.vy = Math.sin(a) * .85; } else if (chance(dt)) { i.vx = rnd(-.6, .6); i.vy = rnd(-.6, .6); } if (!moveBody(i, i.vx * dt * 60, i.vy * dt * 60, 4)) { i.vx = -i.vx + rnd(-.5, .5); i.vy = -i.vy; } } if (dist(i.x, i.y, P.x, P.y) < 14) { s.n++; sfx('pop'); fx.burst(i.x, i.y, ['#fd6', '#fff'], 8); return false; } return true; }); if (s.t <= 0 || !s.items.length) { const win = s.n >= s.f.need; scramble = null; S.time = Math.max(S.time, 1080); spawnNPCs(); festResult(s.f, win ? 1 : 0, `You caught ${s.n}. You needed ${s.f.need} to win.`); } }
 // ---------- sleeping and the new day ----------
 function refreshLights() { lightCache = null; } let lightCache = null;
 let dozing = 0; // news that comes while you sleep is kept until you are up
