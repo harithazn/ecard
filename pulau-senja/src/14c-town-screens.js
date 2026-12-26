@@ -21,6 +21,8 @@ function tentTrade(k) {
   const go = (t, fn) => [t, () => { const [o, c] = shopHours(k === 'bigtent' ? 'camp' : k), hr = S.time / 60; if (hr < o || hr >= c) { toast(`Nobody is selling now. Come back at ${o} am.`, 'lucky_coin'); sfx('no'); return; } fn(); }];
   return k === 'smith' ? go('Mei Lin\'s lessons', () => openLessons()) : ['cafe', 'noodle', 'bakery', 'teahouse', 'floatshop'].includes(k) ? go('Buy a recipe', () => openShop(k)) : k === 'bigtent' ? go('Buy wool and milk', () => openShop('camp')) : k === 'clinic' ? go('Buy medicine', () => openShop('clinic')) : k === 'fishshop' ? go('Buy bait', () => openShop('fishshop')) : k === 'dewi' ? go('Buy cloth', () => openShop('dewi')) : k === 'hall' ? go('Benny\'s hens', () => openHall()) : null;
 }
+// the owner of a broken shop sells the same things when you talk to them
+const tentDeal = id => { const k = S.town.old ? null : Object.keys(SITES).find(k => SITES[k].who === id && ruined(k)), t = k && tentTrade(k); return t ? btn(t[0], t[1]) : null; };
 // ---- a village that stands whole again charges its mayor less
 const REGIONSHOPS = { stilt: ['floatshop', 'nightseeds'], highland: ['teahouse'], bandar: ['market', 'jewel', 'noodle', 'bakery', 'sushi', 'perfume', 'library', 'lab'], padang: ['camp'] };
 for (const r in REGIONSHOPS) for (const k of REGIONSHOPS[r]) if (SHOPS[k]) { const plain = SHOPS[k][2]; SHOPS[k][2] = () => { const L = plain(); return regionWhole(r) ? L.map(([n, g]) => [n, g.map(q => q.g ? { ...q, g: Math.max(1, Math.round(q.g * .85)) } : q)]) : L; }; }
