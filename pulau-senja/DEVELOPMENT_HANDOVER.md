@@ -23,6 +23,7 @@ Read this first when picking the work up again. Update it at every checkpoint.
 | `node tools/wiki-build.js` | writes `dist/wiki.html` out of the running game (about a minute, needs python3 with Pillow). `--page` repeats only the last step | OK |
 | `node tools/wiki-check.js [quick]` | every item, person, place and rule has a page; all 2,376 pages open and fit on a PC and a phone; no broken link or picture | PASS |
 | `node tools/pond-wear-check.js` | fish pond, roe, caviar, water and wear bars, tools that break and are made again, the Dewa rain (PC and phone) | PASS |
+| `node tools/buttons-check.js 0`, `1`, `2` | presses every button on 60 pages, a third each, and wants something to happen; Miles sells clay on the first day | PASS |
 | `node tools/fest-check.js pc`, `phone` | the three festivals with judges: the answer shows at once, one entry and one prize, an empty bag does not use up the day | PASS |
 | `node tools/lang-check.js words`, `pc`, `phone` | every line in the code and every name put together while it runs has Malay; 61 pages open in Malay with no English left and no text out of its box; the switch works both ways; typed names and saves are untouched | PASS |
 | `node tools/storm-check.js` | puddles (never on grass, tilled soil or buildings; grow, stay overnight, dry) and lightning (where it lands, harms nothing, at most three flashes a second, what it costs), PC and phone | PASS |
