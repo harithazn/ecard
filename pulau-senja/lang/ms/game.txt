@@ -2640,7 +2640,8 @@ It is yours to keep.	Ini untuk awak simpan.
 Put it in the crate by your house.	Masukkan ke dalam peti di sebelah rumah awak.
 Tree	Pokok
 Wood with leaves on it. The stump stays behind, and comes out with a few more swings.	Kayu yang ada daun. Tunggulnya tinggal, dan tercabut dengan beberapa hayunan lagi.
-Nearly everywhere. Trees in the wild grow back.	Hampir di mana-mana. Pokok di hutan tumbuh semula.
+Nearly everywhere. Trees grow back in the wild, and on farm ground that you leave alone.	Hampir di mana-mana. Pokok tumbuh semula di hutan, dan di tanah ladang yang dibiarkan.
+Saplings are coming up on your farm. Ground that you leave alone grows back: grass first, trees later. Nothing comes up close to your crops, paths, fences or buildings.	Anak pokok mula tumbuh di ladang. Tanah yang dibiarkan akan hidup semula: rumput dulu, pokok kemudian. Tiada apa tumbuh dekat dengan tanaman, laluan, pagar atau bangunan.
 Wood 6 to 10. Sometimes resin, and once in a while a honeycomb.	Kayu 6 hingga 10. Kadang-kadang damar, dan sesekali sarang madu.
 Old Jungle Tree	Pokok Rimba Tua
 About half of the big trees in the jungle are hardwood. A plain axe bounces off.	Lebih kurang separuh pokok besar di rimba ialah kayu keras. Kapak biasa melantun balik.

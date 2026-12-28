@@ -341,6 +341,14 @@ The owner compared old, Codex and new drawings and picked one for each of 850 th
 - `livesIn` ties a person to a house by the door: `home` must be the door's own column, or that person has no room indoors. Only Teo has none, on purpose.
 - **Check:** `node tools/soil-check.js`, `node tools/box-check.js phone|small|upright|pc|narrow`.
 
+### The farm grows back (`09o-regrow.js`)
+
+- Every night `regrowFarm()` puts up to 8 tufts and 2 saplings on farm ground (half as many again in rain), up to 160 tufts and 110 trees. All numbers are in `LEFTALONE` and `REGROW`.
+- `farmReach` measures how far each square is from anything that belongs to the player: tilled soil, anything placed, fruit trees, buildings. Grass needs 2 squares, trees 4. No tree on the farm road, in the yard, in a gate or beside another tree.
+- `S.bare` remembers patches of 4 by 4 squares where the player worked, and the day. Such a patch rests 5 nights before grass and 12 before a sapling. Entries older than that are dropped, so the save stays small.
+- The other places are unchanged: `dailySpawn` brings up to 6 saplings a night until their usual number is back.
+- **Check:** `node tools/regrow-check.js pc|phone [picture]`.
+
 ### Paddy planting (`09n-paddy.js`)
 - `WETCROP` lists the water plants: rice, black and red rice, taro, lotus root, pink lotus, water chestnut. The rare ones (hill, starlight and naga rice, snow and eternal lotus) are left out on purpose: they are meant to be stubborn.
 - `paddyOf(mapId)` runs the water: it starts at every water plant beside open water or a working fish pond and goes on into the next water plant that touches it side by side. Empty soil and other crops stop it. That was asked for: the pond must keep its shape until the right seeds are in the ground. `wet` holds the plants that stand in water, `next` the empty squares where one would stand in water if it were planted now.

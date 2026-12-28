@@ -3514,7 +3514,8 @@ al5ozw	Ini untuk awak simpan.
 1lpm05s	Masukkan ke dalam peti di sebelah rumah awak.
 1tyhj3p	Pokok	ue7a39
 1chatpv	Kayu yang ada daun. Tunggulnya tinggal, dan tercabut dengan beberapa hayunan lagi.
-by7irv	Hampir di mana-mana. Pokok di hutan tumbuh semula.
+1dk5ocq	Hampir di mana-mana. Pokok tumbuh semula di hutan, dan di tanah ladang yang dibiarkan.
+mwjh0t	Anak pokok mula tumbuh di ladang. Tanah yang dibiarkan akan hidup semula: rumput dulu, pokok kemudian. Tiada apa tumbuh dekat dengan tanaman, laluan, pagar atau bangunan.
 1x200w1	Kayu 6 hingga 10. Kadang-kadang damar, dan sesekali sarang madu.
 9eukxx	Pokok Rimba Tua	5wrf51
 11ifnlc	Lebih kurang separuh pokok besar di rimba ialah kayu keras. Kapak biasa melantun balik.
@@ -17880,7 +17881,7 @@ function dailySpawn(id, mul = 1) {
   if (chance(id === 'mist' ? .25 : .05 + luck() * .004) && !n('spark')) scatter(id, 1, () => ({ t: 'spark' }));
   if (['mountain', 'ember', 'farm', 'coral', 'highland'].includes(id) && n('rock') < (id === 'farm' ? 40 : 16)) scatter(id, id === 'farm' ? 1 : 4, () => ({ t: 'rock', c: id === 'ember' ? '6a5a58' : '9a9a94', v: ri(0, 5), hp: 2, ore: id === 'ember' && chance(.12) ? 'orichalcum_ore' : id === 'mountain' && chance(.2) ? 'copper_ore' : undefined }), [G.GRASS, G.ASH, G.SAND]);
   const want = { farm: 0, village: 34, beach: 14, jungle: 220, mountain: 90, mangrove: 60, coral: 30, ember: 40, mist: 50, bandar: 20, stilt: 10, highland: 70, padang: 30, city: Math.min(60, cityYear() * 2) }[id]; if (n('tree') + n('sap') < want) scatter(id, 6, (x, y, m) => nearDoor(m, x, y) || inYard(m, x, y) || m.at(x, y) === G.DIRT ? null : { t: 'sap', k: pick(TREEK[id]), g: 0 }, id === 'beach' ? [G.GRASS] : undefined);
-  if (n('weed') < 24) scatter(id, 4, () => ({ t: 'weed', v: ri(0, 5) }), [G.GRASS, G.JUNGLE]);
+  if (id !== 'farm' && n('weed') < 24) scatter(id, 4, () => ({ t: 'weed', v: ri(0, 5) }), [G.GRASS, G.JUNGLE]);
 }
 // ---------- entering maps ----------
 function enterMap(id, tx, ty, dir) {
@@ -18289,7 +18290,7 @@ function newDay(frac) {
   const cf = Math.min(80, comfort()); S.hp = Math.round(maxHP() * Math.max(frac, .5)); S.energy = Math.round((maxEN() + cf * .5) * (frac - late)); S.tired = 0; const rain = S.weather === 'rain' || S.weather === 'storm', dead = {}; let wild = 0; // empty soil goes back to ground: one to three nights if nothing ever grew in it (s.n counts them), three after a harvest (s.u), so that there is time to buy seeds
   for (const id of Object.keys(S.maps)) {
     const M = S.maps[id], out = !underRoof(id), pad = paddyOf(id);
-    for (const k in M.soil) { const s = M.soil[k], inWater = pad.wet.has(k); if (inWater) s.w = 1; if (s.c) { const c = CROPS[s.c]; if (!c) { delete s.c; continue; } if (!inSeason(c, id) && !domed(M, ...unK(k)) && s.f === 'star_fertilizer') { delete s.f; s.kept = S.season; } if (!inSeason(c, id) && s.kept !== S.season && !domed(M, ...unK(k))) { delete M.soil[k]; dead[c.id] = (dead[c.id] || 0) + 1; continue; } if (c.req === 'thirst' && !s.w && s.g > 0 && !S.cheat.grow) { delete s.c; s.g = 0; dead[c.id] = (dead[c.id] || 0) + 1; continue; } if (reqOK(M, k, s, c, was) && (s.w || S.cheat.grow)) { const b = (s.f === 'growth_tonic' ? .25 : 0) + (prof('grow') ? .1 : 0) + (chance((S.perks.early || 0) * .05) ? 1 : 0) + (inWater ? WETGROW : 0); s.g += (1 + b) * (TWEAK.growSpeed || 1); if (S.cheat.grow) s.g = c.days; } graftDay(s); } s.w = out && rain || inWater ? 1 : s.f === 'moisture_moss' && s.w && chance(.65) ? 1 : 0; if (s.c) { s.u = 1; delete s.n; } else if (out && !s.f && !ef('keeps')) { s.n = (s.n || 0) + 1; if (chance(s.u && s.n < 3 ? 0 : 1 / (4 - s.n))) { delete M.soil[k]; wild++; } } }
+    for (const k in M.soil) { const s = M.soil[k], inWater = pad.wet.has(k); if (inWater) s.w = 1; if (s.c) { const c = CROPS[s.c]; if (!c) { delete s.c; continue; } if (!inSeason(c, id) && !domed(M, ...unK(k)) && s.f === 'star_fertilizer') { delete s.f; s.kept = S.season; } if (!inSeason(c, id) && s.kept !== S.season && !domed(M, ...unK(k))) { delete M.soil[k]; if (id === 'farm') restFrom(k); dead[c.id] = (dead[c.id] || 0) + 1; continue; } if (c.req === 'thirst' && !s.w && s.g > 0 && !S.cheat.grow) { delete s.c; s.g = 0; dead[c.id] = (dead[c.id] || 0) + 1; continue; } if (reqOK(M, k, s, c, was) && (s.w || S.cheat.grow)) { const b = (s.f === 'growth_tonic' ? .25 : 0) + (prof('grow') ? .1 : 0) + (chance((S.perks.early || 0) * .05) ? 1 : 0) + (inWater ? WETGROW : 0); s.g += (1 + b) * (TWEAK.growSpeed || 1); if (S.cheat.grow) s.g = c.days; } graftDay(s); } s.w = out && rain || inWater ? 1 : s.f === 'moisture_moss' && s.w && chance(.65) ? 1 : 0; if (s.c) { s.u = 1; delete s.n; } else if (out && !s.f && !ef('keeps')) { s.n = (s.n || 0) + 1; if (chance(s.u && s.n < 3 ? 0 : 1 / (4 - s.n))) { delete M.soil[k]; if (id === 'farm') restFrom(k); wild++; } } }
     for (const k in M.objs) { const o = M.objs[k], [x, y] = unK(k); if (o.t === 'p' && ITEMS[o.id] && ITEMS[o.id].kind === 'sprinkler') { const r = ITEMS[o.id].rad; for (let a = -Math.max(1, r); a <= Math.max(1, r); a++) for (let b = -Math.max(1, r); b <= Math.max(1, r); b++) { if (r === 0 && Math.abs(a) + Math.abs(b) !== 1) continue; const s = M.soil[K(x + a, y + b)]; if (s) s.w = 1; } } else if (o.t === 'sap') { if (chance(ef('regrow') && id !== 'farm' ? .6 : .3)) o.g++; if (o.g > 4) M.objs[k] = { t: 'tree', k: o.k, v: ri(0, 5), hp: o.k === 'jungle' && id === 'jungle' ? 14 : 8, hard: id === 'jungle' && chance(.5) ? 1 : 0 }; } else if (o.t === 'ftree') { const t = TREES[o.id]; o.g++; if (o.g >= 20 && (id === 'coral' || t.seas.includes(SCODE[S.season]))) o.fr = Math.max(o.fr, Math.min(ef('orchard') ? 5 : 3, o.fr + 1)); if (S.cheat.grow) { o.g = Math.max(o.g, 20); o.fr = 3; } } else if (o.cc) delete o.cc; else if (o.t === 'forage' && chance(.12) && out) delete M.objs[k]; else if (o.t === 'forage' && FORAGE[o.id] && !FORAGE[o.id].seas.includes(SCODE[S.season])) delete M.objs[k]; }
     if (TREEK[id]) dailySpawn(id);
   }
@@ -18299,6 +18300,7 @@ function newDay(frac) {
   const silo = S.blds.some(b => b.k === 'silo'); let hungry = 0; for (const b of S.blds) for (const a of b.an || []) { const fed = silo || a.fed || S.cheat.grow; if (!fed && S.feed > 0) S.feed--; else if (!fed) { hungry++; a.love = Math.max(0, a.love - 12); a.pet = 0; continue; } a.fed = 0; a.age++; a.love = Math.max(0, a.love + (a.pet ? 0 : -4)); a.pet = 0; if (a.age >= 3 && !a.prod && a.age % ANIMALS[a.k].every === 0) a.prod = 1; }
   dawnPonds(); tidyWear(); const farmNews = [...dawnShelf(), ...dawnWorks(was), ...dawnBarns(), ...dawnSite()];
   if (wild && !S.wildSaid) { S.wildSaid = 1; farmNews.push('Some of your empty tilled soil is plain ground again. It stays tilled while something grows in it. With nothing in it, it lasts one to three nights.'); }
+  if (grewLast && grewLast.tree && !S.grewSaid) { S.grewSaid = 1; farmNews.push('Saplings are coming up on your farm. Ground that you leave alone grows back: grass first, trees later. Nothing comes up close to your crops, paths, fences or buildings.'); }
   if (S.blds.some(b => b.k === 'statuegold') && S.days % 7 === 0) give('sea_pearl_shard', 1, 0, 1);
   for (const id in S.npc) { const n = S.npc[id]; n.talk = 0; n.gift = 0; if (S.days % 7 === 0) { n.wk = 0; n.wp = n.p; } if (S.day === 1 && n.had) for (const k in n.had) if (!(n.had[k] = n.had[k] >> 1)) delete n.had[k]; const b = NPCS[id].b; if (b[0] === S.season && b[1] === S.day) S.bdayToday = id; } if (S.bdayToday && (NPCS[S.bdayToday].b[0] !== S.season || NPCS[S.bdayToday].b[1] !== S.day)) S.bdayToday = null;
   const loveNews = dawnLove();
@@ -19053,6 +19055,29 @@ function drawPaddy(g, x, y, px, py, h) {
 }
 // one sentence for the item page and the wiki
 const wetText = c => WETCROP.has(c.id) ? `Likes to stand in water. Beside a pond, or in a row of water plants that starts at the pond: ripe in ${wetDays(c)} days, no watering. On dry ground: ${c.days} days, water it daily.` : '';
+
+// ---------- the farm grows back where you leave it alone: grass first, saplings a week later ----------
+const LEFTALONE = { grass: 5, tree: 12 }, REGROW = { grass: [8, 160], tree: [2, 110] }; // nights a square must be left alone; how many a night and how many there may be
+const NATURE = new Set(['tree', 'sap', 'stump', 'bush', 'weed', 'twig', 'rock', 'dead', 'scrap', 'big', 'bigp', 'forage', 'dig', 'spark']);
+// Work on one square wakes the whole patch of four by four around it, so land you have just cleared stays clear between the old stumps too.
+const patchOf = k => { const [x, y] = unK(k); return (y >> 2) * 64 + (x >> 2); }, restFrom = k => { (S.bare = S.bare || {})[patchOf(k)] = S.days; }, rested = (k, n) => { const d = S.bare && S.bare[patchOf(k)]; return d === undefined || !S.bare || S.days - d >= n; };
+{ const plain = hitObj; hitObj = (x, y, tool, pow) => { const F = MAP.id === 'farm' && S.maps.farm.objs, k = K(x, y), was = F && F[k], r = plain(x, y, tool, pow); if (was && F[k] !== was) restFrom(k); return r; }; }
+// how far every square is from the nearest thing that is yours: a crop, tilled soil, a building, a fence, a path, anything you put down. 0 to 3, 9 is further
+function farmReach(m) {
+  const W = m.w, D = new Uint8Array(W * m.h).fill(9), mark = (x, y) => { for (let b = -3; b <= 3; b++) for (let a = -3; a <= 3; a++) { const X = x + a, Y = y + b; if (X < 0 || Y < 0 || X >= W || Y >= m.h) continue; const d = Math.max(Math.abs(a), Math.abs(b)), i = Y * W + X; if (d < D[i]) D[i] = d; } }, F = S.maps.farm;
+  for (const k in F.soil) mark(...unK(k)); for (const k in F.objs) if (!NATURE.has(F.objs[k].t)) mark(...unK(k)); const box = (x, y, w, d) => { for (let i = 0; i < w; i++) for (let j = 0; j < d + 2; j++) mark(x + i, y - d + 1 + j); };
+  for (const b of S.blds) box(b.x, b.y, BUILDS[b.k].w, BUILDS[b.k].d); for (const b of m.blds) box(b.x, b.y, b.w, b.d); return D;
+}
+const farmRoad = (m, x, y) => m.at(x, y) === G.DIRT && (Math.abs(x - 35) < 2 || y > 23 && y < 27 && x > 35), farmYard = (x, y) => x > 7 && x < 34 && y > 11 && y < 19 || dist(x, y, 12, 13) < 6;
+function regrowFarm() {
+  const m = getMap('farm'), O = objsOf('farm'), D = farmReach(m), n = t => Object.values(O).filter(o => o.t === t).length, wet = S.weather === 'rain' || S.weather === 'storm' ? 1.5 : 1, open = (x, y) => TILLABLE.has(m.at(x, y)) && !farmRoad(m, x, y), out = { grass: 0, tree: 0 };
+  for (const k in S.bare || {}) if (S.days - S.bare[k] >= LEFTALONE.tree) delete S.bare[k];
+  if (n('weed') < REGROW.grass[1]) out.grass = scatter('farm', Math.round(REGROW.grass[0] * wet), (x, y) => open(x, y) && D[y * m.w + x] > 1 && rested(K(x, y), LEFTALONE.grass) ? { t: 'weed', v: ri(0, 5) } : null);
+  if (n('tree') + n('sap') < REGROW.tree[1]) out.tree = scatter('farm', Math.round(REGROW.tree[0] * wet), (x, y) => { if (!open(x, y) || farmYard(x, y) || D[y * m.w + x] < 9 || !rested(K(x, y), LEFTALONE.tree) || nearDoor(m, x, y) || inYard(m, x, y)) return null; for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) if (['tree', 'sap', 'stump'].includes((O[K(x + a, y + b)] || {}).t)) return null; return { t: 'sap', k: pick(TREEK.farm), g: 0 }; });
+  return out;
+}
+{ const plain = dailySpawn; dailySpawn = (id, mul = 1) => { plain(id, mul); if (id === 'farm' && mul === 1) grewLast = regrowFarm(); }; }
+let grewLast = null;
 
 // ---------- renderer: a low resolution canvas scaled by whole pixels ----------
 let cv, cx2, VW = 480, VH = 270, ZOOM = 3, DPR = 1, camX = 0, camY = 0, clock = 0, lightCv, lcx, RS = 1, viewW = 480, viewH = 270;
@@ -20139,7 +20164,7 @@ function waysOut(id) {
 }
 // ---- things in the wild that are not items: how hard they are, which tool, and how many swings
 const WILD = {
-  tree: { n: 'Tree', pic: () => treeSprite('fruit', 1), tool: 'axe', tier: 0, hp: 10, hp2: 5, d: 'Wood with leaves on it. The stump stays behind, and comes out with a few more swings.', where: 'Nearly everywhere. Trees in the wild grow back.', drop: 'Wood 6 to 10. Sometimes resin, and once in a while a honeycomb.', out: ['wood', 'damar_resin', 'wild_honeycomb'] },
+  tree: { n: 'Tree', pic: () => treeSprite('fruit', 1), tool: 'axe', tier: 0, hp: 10, hp2: 5, d: 'Wood with leaves on it. The stump stays behind, and comes out with a few more swings.', where: 'Nearly everywhere. Trees grow back in the wild, and on farm ground that you leave alone.', drop: 'Wood 6 to 10. Sometimes resin, and once in a while a honeycomb.', out: ['wood', 'damar_resin', 'wild_honeycomb'] },
   hardtree: { n: 'Old Jungle Tree', pic: () => treeSprite('jungle', 1), tool: 'axe', tier: 1, hp: 16, d: 'About half of the big trees in the jungle are hardwood. A plain axe bounces off.', where: 'Greenveil Jungle.', drop: 'Wood 6 to 10, Hardwood 1 to 3.', out: ['wood', 'hardwood'] },
   rock: { n: 'Rock', pic: () => rockSprite('9a9a94', 2, ''), tool: 'pick', tier: 0, hp: 2, d: 'Small and grey, and it is in the way. Rock underground is harder the deeper you go.', where: 'Your farm, the hills and every cave.', drop: 'Stone 1 to 3. Now and then Coal, a geode or a plain gem.', out: ['stone', 'coal', 'mossy_geode'] },
   ore: { n: 'Ore Rock', pic: () => rockSprite('9a9a94', 1, ITEMS.copper_ore.art[1]), tool: 'pick', tier: 0, hp: 5, d: 'The colour of the specks tells you what is inside. Each metal wants the pickaxe just below it: copper and tin any pickaxe, iron and silver a Copper one, gold an Iron one, and so on.', where: 'Echo Caves, the Sunken Temple and Mount Ember.', drop: 'Ore 1 to 3.', out: ['copper_ore', 'tin_ore', 'iron_ore', 'silver_ore', 'gold_ore', 'cobalt_ore', 'orichalcum_ore', 'starmetal_ore'] },
