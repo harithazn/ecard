@@ -26,8 +26,10 @@ Read this first when picking the work up again. Update it at every checkpoint.
 | `node tools/oil-check.js` | builds and runs the well under all three pacts | PASS |
 | `node tools/rebuild-check.js`, `roads-check.js` | broken places in all five villages, lessons, tool table; closed roads, shop days, trust | PASS |
 | `node tools/sheets-check.js [dir] [pc\|phone]` | every item sheet says how to get it and what it is for | PASS |
-| `node tools/wiki-build.js` | writes `dist/wiki.html` out of the running game (about a minute, needs python3 with Pillow). `--page` repeats only the last step | OK |
+| `node tools/wiki-build.js` | writes `dist/wiki.html` out of the running game (about a minute, needs python3 with Pillow). `--page` repeats only the last step, `--words` writes only the Malay again | OK |
 | `node tools/wiki-check.js [quick]` | every item, person, place and rule has a page; all 2,376 pages open and fit on a PC and a phone; no broken link or picture | PASS |
+| `node tools/wiki-malay-check.js [quick]` | every text of the wiki has Malay, no English word is left in it, all pages open in Malay, and the language button works by thumb and by keyboard | PASS |
+| `node tools/old-save-check.js <commit> [phone]` | takes the game out of an older commit, makes a rich farm in it, opens that farm in this version: nothing is lost, and nothing after twelve more nights | PASS |
 | `node tools/pond-wear-check.js` | fish pond, roe, caviar, water and wear bars, tools that break and are made again, the Dewa rain (PC and phone) | PASS |
 | `node tools/buttons-check.js 0`, `1`, `2` | presses every button on 60 pages, a third each, and wants something to happen; Miles sells clay on the first day | PASS |
 | `node tools/fest-check.js pc`, `phone` | the three festivals with judges: the answer shows at once, one entry and one prize, an empty bag does not use up the day | PASS |
@@ -242,6 +244,8 @@ The owner compared old, Codex and new drawings and picked one for each of 850 th
 ## Orchard pictures (`05v-orchard-art.js`, `orchard-check.js`)
 - **In the bag:** `ORCHART` draws the fruit and the two scales; `sapArt(pen, id)` draws a sapling from one line in `SAPS` (crown, leaf, bark, what hangs, colours). A new fruit tree needs a line there. Rock melon stays with the crops in `05i`, with a simpler drawing for the plant.
 - **On the tree:** `HANGS` holds five fruits that did not match the bag. They are painted at `HANGAT` over the leaves-only picture of the tree; the other trees keep the fruit in their own picture.
+- **Every leaf drawn:** all 36 fruit trees and the 24 wild trees are painted by `art/draw/trees.js` and packed by `node tools/draw-trees.js` into `trees`, `woods` and `hangs` in `art/world`. `t/ID/l` is the whole tree, `t/ID/f` and `t/ID/b` only the fruit and the flowers, laid over it by `05zz-tall-trees.js`. That file also holds where a tree stands (`treeX`, `treeY`) and how far its crown reaches (`crownBox`, `behindTree`). The earlier painted set is in `art/base` and still gives the exact fruit: the owner wants new trees and the old fruit.
+- **Crops** are drawn by `05zz-crops.js`: ribs, a light and a dark half, teeth, lobes, stalks and curls (`cropCut`, `cropHand`, `CROPTONE`). It sorts after the older painters and replaces them kind by kind; twelve crops stayed as they were because they were good. What you pick keeps its picture.
 - **In the ground:** `youngTree(id, step)` gives each kind its own young tree; `youngStep(days)` picks the step. Wild saplings still use `saplingSprite`.
 
 ## The wiki
@@ -251,7 +255,10 @@ The owner compared old, Codex and new drawings and picked one for each of 850 th
 - **Order of files:** `00-kit` (helpers, block kinds), `05-parts`, `10-items`, `20-people`, `30-stages`, `40-places`, `50-odd`, `60-home`, `70-year`, `80-how`, `90-start`, `95-end` (front page, menus, names that become links).
 - **The page itself:** `tools/wiki/page/`. Data is packed with deflate and opened by a small unpacker, so old iPhones can read it. Art is on sheets and drawn on small canvases; maps are WebP.
 - **Try without building:** `node tools/wiki-try.js page-id` prints one page as data.
-- **Size:** 14.5 MB, and 16 MB is the limit for a private web page. The maps take 12 MB of it; their quality is set in `tools/wiki-pics.py`.
+- **Size:** 15.7 MB, and 16 MB is the limit for a private web page (`wiki-check.js` stops at 15.9). The maps take 12 MB of it; their quality is set in `tools/wiki-pics.py`.
+- **Malay:** `tools/wiki-malay.js` opens the game and lets `trBit` translate every text of the book, with the lines of `lang/wiki-ms.txt` added (words that only the wiki says; they win over the game's own when a word means something else here, like Crop, Strength or Leaves). The result is a second list in the page, `#malay`: one entry for each different text, in the order in which `eachText` (`tools/wiki/page/words.js`) meets them, 0 where nothing changes. The build and the page share that file, so the order cannot drift. The page's own words are in `MS` in `page.js`.
+- **After a new sentence in the wiki:** the build says how many texts are "without Malay" and names eight of them. Add lines to `lang/wiki-ms.txt`, then `node tools/wiki-build.js --words`.
+- **Two meanings:** one English text gets one Malay text on all pages. If a word needs two, change the English in one place ("Daytime" for the hours, "Day" for the date).
 
 ## How everybody moves (`05q-rig`, `05q-rigclips`, `05q-righold`, `05qp-props`, `10e-figures`, `10e-habits`, `14q-doing`, `10f-animals`)
 - **One body with joints.** `bodyPx(look, dir, pose, held)` in `05q-rig.js` draws hips, chest, arms, hands, feet, head, eyes and mouth from a pose. Standing still it is pixel for pixel the old body.
@@ -324,7 +331,7 @@ The owner compared old, Codex and new drawings and picked one for each of 850 th
 - The style is everyday spoken Malay (awak, tak, dah, nak), complete, with no textbook words. Kitchen and farm words are the ones used at home: kangkung, petai, sambal, pasar malam.
 - New text needs a Malay line. `node tools/lang-check.js words` names every line that has none. `LAB_MISS=file` in front of any browser check writes down every text it met that has no Malay.
 - To add a language: a new folder in `lang/`, its line in `LANGS`, its days in `WEEKWORDS`, and a second list in the page.
-- Still English: the wiki, `voice-script.html`, the Windows starter window for the phone server, and the readme.
+- Still English: `voice-script.html`, the Windows starter window for the phone server, and the readme.
 - Never compare text on the screen in the code: compare ids. The screen may be in Malay.
 
 ## When the ground changes under the player's things (`09m-settle.js`)

@@ -37,7 +37,7 @@ file of its own.
 LANGUAGE
 The game speaks English and Malay. Press "Bahasa Melayu" on the first page,
 or open Menu, Options, Language. You can change it at any time and your farm
-stays the same. The wiki is in English.
+stays the same.
 
 The game is always played wide. If your phone is upright, or its screen
 rotation is locked, just turn the phone on its side.
@@ -46,8 +46,8 @@ THE WIKI
 "Banana Creek Wiki.html" is a whole book about the game: every item, person,
 place, quest, monster, season, number and cheat, with pictures. Open it like
 the game. It needs no internet either. Answers and endings stay hidden until
-you tap them. On an iPhone, start "Play on my phone" and add /wiki to the
-address.
+you tap them. The button at the top changes it to Malay and back. On an
+iPhone, start "Play on my phone" and add /wiki to the address.
 
 YOUR JOB
 You are the new mayor of Banana Creek. A great wind broke nearly every roof.

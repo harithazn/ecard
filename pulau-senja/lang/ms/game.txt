@@ -4082,7 +4082,7 @@ Likes to stand in water. Beside a pond, or in a row of water plants that starts 
 Sea Pearls	Mutiara Laut
 Koi, already swimming	Koi, sudah berenang
 Wheat, already in the hopper	Gandum, sudah ada dalam corong
-Brightness	Cerah
+Shade	Cerah
 Worn	Haus
 A favour for {0}	Pertolongan untuk {0}
 {0} days.	{0} hari.
