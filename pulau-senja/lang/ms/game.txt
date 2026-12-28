@@ -1642,7 +1642,7 @@ It is still working.	Ia masih berjalan.
 A ladder down!	Ada tangga ke bawah!
 Burning hot!	Sangat panas!
 Hot	Panas
-Warm	Suam
+Warm	Hangat
 Cool	Sejuk
 Watering can filled.	Penyiram dah penuh.
 Your {0} is nearly worn out.	{0} awak hampir rosak.
@@ -2560,7 +2560,7 @@ Chests, and now and then a broken rock, in {0}.	Peti, dan sesekali batu yang dip
 Use a hoe where the ground wriggles in {0}. Treasure maps find them too.	Guna cangkul di tempat tanah bergerak-gerak di {0}. Peta harta pun boleh jumpa.
 from floor {0}	dari tingkat {0}
 {0}, {1} floor {2}	{0}, {1} tingkat {2}
-Win it	Menang
+Win it	Menangi
 Keep animals	Bela haiwan
 A {0} gives one {1} while it is fed. It lives in a {2} and costs {3} coins.	Seekor {0} beri satu {1} selagi ia diberi makan. Ia tinggal di {2} dan harganya {3} syiling.
 every {0} days	setiap {0} hari
@@ -3772,7 +3772,7 @@ Your own	Pilihan sendiri
 {0}: the next one	{0}: yang seterusnya
 Colour	Warna
 Strength	Pekat
-Light	Cerah
+Light	Cahaya
 You,	Awak,
 You, {0}	Awak, {0}
 Surprise me	Buat kejutan
@@ -4079,3 +4079,10 @@ In {0}. Ripe in {1} days if it is watered, then again every {2} days. The Glassh
 In {0}. Ripe in {1} days if it is watered, then again every {2} day. The Glasshouse and Coral Isle grow it all year.	Pada {0}. Masak dalam {1} hari kalau disiram, kemudian setiap hari. Rumah Kaca dan Pulau Karang boleh tanam sepanjang tahun.
 {0} on dry ground: {1} days, water it daily. Beside a pond, or beside plants that stand in water: {2} days, no watering.	{0} di tanah kering: {1} hari, siram setiap hari. Tepi kolam, atau sebelah tanaman yang berdiri dalam air: {2} hari, tak payah siram.
 Likes to stand in water. Beside a pond, or in a row of water plants that starts at the pond: ripe in {0} days, no watering. On dry ground: {1} days, water it daily.	Suka berdiri dalam air. Tepi kolam, atau dalam barisan tanaman air yang bermula di kolam: masak dalam {0} hari, tak payah siram. Di tanah kering: {1} hari, siram setiap hari.
+Sea Pearls	Mutiara Laut
+Koi, already swimming	Koi, sudah berenang
+Wheat, already in the hopper	Gandum, sudah ada dalam corong
+Brightness	Cerah
+Worn	Haus
+A favour for {0}	Pertolongan untuk {0}
+{0} days.	{0} hari.

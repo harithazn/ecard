@@ -1,0 +1,2567 @@
+# the words that only the wiki uses: English, a tab, Malay. The game has its own lists in lang/ms
+Your first week	Minggu pertama awak
+You are the new mayor of a village without roofs.	Awak ketua kampung baru di sebuah kampung tanpa bumbung.
+This is a good way to begin.	Ini cara yang baik untuk bermula.
+Your farm on the first morning	Ladang awak pada pagi pertama
+Chop three trees with the {0}.	Tebang tiga pokok dengan {0}.
+That is your first goal, {0} wood.	Itu tugas pertama awak, {0} kayu.
+The goal gives you {0} {1}.	Tugas itu beri awak {0} {1}.
+Till a small patch near your door with the {0}, plant, and water it.	Gembur sebidang tanah kecil dekat pintu dengan {0}, tanam, dan siram.
+Keep going until your energy is nearly gone.	Teruskan sampai tenaga awak hampir habis.
+Then go to bed.	Lepas itu pergi tidur.
+Do not spend all of them today.	Jangan habiskan semuanya hari ini.
+Day {0} and {1}	Hari {0} dan {1}
+Water first, always.	Siram dulu, setiap hari.
+Walk east to {0} and talk to everybody you see.	Jalan ke timur ke {0} dan cakap dengan semua orang yang awak nampak.
+Five people make the next goal.	Lima orang jadi tugas seterusnya.
+On the second morning there is a letter in the box by your house.	Pada pagi kedua ada surat dalam peti di tepi rumah awak.
+{0} sends two flower seeds.	{0} hantar dua biji benih bunga.
+Plant them at once: they can win the Flower Parade on day {0}.	Tanam terus: bunga itu boleh menang Perarakan Bunga pada hari {0}.
+Buy more seeds from {0}.	Beli lagi benih daripada {0}.
+She is shut on Thursdays.	Kedainya tutup hari Khamis.
+Pick up everything that lies on the ground, and put what you do not need into the crate by your door.	Ambil semua benda yang ada di tanah, dan masukkan yang awak tak perlu ke dalam peti jualan dekat pintu.
+There is a page from your grandfather on the second morning.	Ada sehelai halaman daripada datuk awak pada pagi kedua.
+Look at the old stones on {0}.	Tengok batu lama di {0}.
+They are the start of {0}.	Itulah permulaan {0}.
+Day {0} to {1}	Hari {0} hingga {1}
+Rebuild your first roof.	Bina semula bumbung pertama awak.
+{0} needs {1} {2}, {3} {4}, {5} {6} and {7} coins.	{0} perlu {1} {2}, {3} {4}, {5} {6} dan {7} syiling.
+That opens {0}.	Itu membuka {0}.
+Take food with you, and go down to floor {0} of {1}.	Bawa makanan, dan turun ke tingkat {0} di {1}.
+Fish for an hour at {0}.	Memancing sejam di {0}.
+Fish cost nothing.	Ikan tak perlu modal.
+On the fourth morning the clock in your house does something strange.	Pada pagi keempat jam di rumah awak buat sesuatu yang pelik.
+Good habits	Tabiat yang baik
+Sell a few of many things and not many of one.	Jual sedikit daripada banyak jenis barang, bukan banyak daripada satu jenis.
+Keep one of everything.	Simpan satu daripada setiap benda.
+Somebody will want it.	Nanti ada orang yang mahu.
+Tap "Full sheet" on any item to see where it comes from and what it is for.	Tekan "Maklumat penuh" pada mana-mana barang untuk tengok dari mana ia datang dan apa gunanya.
+Nothing in this game runs out.	Tak ada apa yang akan habis dalam permainan ini.
+If you miss a tale, another one comes.	Kalau awak terlepas satu kisah, kisah lain akan datang.
+Tips that the game gives you	Petua yang permainan beri kepada awak
+On a computer, a phone and a tablet.	Di komputer, telefon dan tablet.
+To do this	Untuk buat ini
+Computer	Komputer
+Phone	Telefon
+Fold the To do box	Lipat kotak Perlu buat
+Click its title	Klik tajuknya
+Tap its title	Tekan tajuknya
+W A S D, or the arrow keys	W A S D, atau kekunci anak panah
+Do something	Buat sesuatu
+Space, or click	Space, atau klik
+The red button on the right	Butang merah di sebelah kanan
+Do a bigger one	Buat yang lebih besar
+Hold Space or the mouse	Tahan Space atau tetikus
+Hold the red button	Tahan butang merah
+{0} to {1}, the wheel, or Q and R	{0} hingga {1}, roda tetikus, atau Q dan R
+In the Menu	Dalam Menu
+Come closer or go back	Dekatkan atau jauhkan
+Two fingers	Dua jari
+Play in Malay	Main dalam bahasa Melayu
+"Bahasa Melayu" on the first page, or Options, Language	"Bahasa Melayu" pada halaman pertama, atau Tetapan, Bahasa
+The same	Sama
+Other ways to walk	Cara lain untuk berjalan
+In Menu, Controls you can choose to tap a spot and go there, or to press on yourself and pull.	Dalam Menu, Kawalan, awak boleh pilih untuk tekan satu tempat dan pergi ke situ, atau tekan pada diri awak dan tarik.
+Hit a lamp post or a fence with an axe and it is in your bag.	Pukul tiang lampu atau pagar dengan kapak dan ia masuk ke dalam beg awak.
+Hold the button on a bed or a crate to lift it.	Tahan butang pada katil atau peti untuk mengangkatnya.
+{0} moves whole buildings.	{0} pindahkan bangunan.
+On a phone	Di telefon
+The game is always played wide.	Permainan ini sentiasa dimain secara melintang.
+If your screen does not turn, just hold the phone sideways.	Kalau skrin awak tak berpusing, pegang saja telefon secara melintang.
+With the right tool	Dengan alat yang betul
+Trees want an axe, rocks a pickaxe, and soil a hoe.	Pokok perlu kapak, batu perlu beliung, dan tanah perlu cangkul.
+Hold the right one in your hand, or nothing happens.	Pegang alat yang betul di tangan, kalau tidak tak jadi apa-apa.
+The menu, page by page	Menu, satu halaman demi satu halaman
+{0} pages behind one button.	{0} halaman di sebalik satu butang.
+What is on it	Apa yang ada di situ
+What you carry, what you wear, and how much money you have.	Apa yang awak bawa, apa yang awak pakai, dan berapa duit awak.
+Everything that you can make with your hands.	Semua yang awak boleh buat dengan tangan.
+Your goal, tales, Big Questions, odd things, roads and how near you are to {0}%.	Tugas awak, kisah, Soalan Besar, benda pelik, jalan dan berapa dekat awak dengan {0}%.
+Everybody you have met, with hearts, birthdays and what they love.	Semua orang yang awak dah jumpa, dengan hati, hari jadi dan apa yang mereka suka.
+Six skills, professions and achievements.	Enam kemahiran, kerjaya dan pencapaian.
+Everything that you have found.	Semua yang awak dah jumpa.
+Tap one for its full sheet.	Tekan satu untuk maklumat penuhnya.
+The place where you are, and the whole island.	Tempat awak berada, dan seluruh pulau.
+Three ways to walk.	Tiga cara berjalan.
+Sound, zoom, length of the day, save codes, pictures and Developer mode.	Bunyi, zum, panjang hari, kod simpanan, gambar dan Mod pembangun.
+Cheats, travel, any item, weather and mods.	Tipu, bergerak ke mana saja, apa-apa barang, cuaca dan mod.
+Only there when Developer mode is on.	Hanya ada bila Mod pembangun dihidupkan.
+Saving, and playing on another device	Menyimpan, dan main di peranti lain
+Sleep saves the game.	Tidur akan simpan permainan.
+A copy in a file takes it anywhere.	Satu salinan dalam fail boleh dibawa ke mana saja.
+The game saves when you go to bed.	Permainan disimpan bila awak pergi tidur.
+There are three places, so three people can share one device.	Ada tiga tempat, jadi tiga orang boleh kongsi satu peranti.
+In the Windows and Android apps the farm is a file on the device.	Dalam aplikasi Windows dan Android, ladang ialah satu fail di peranti.
+In a browser it lives in that one browser.	Dalam pelayar web, ia tinggal dalam pelayar itu saja.
+If you clear the browser's data, or move the game file, it is gone.	Kalau awak padam data pelayar, atau pindahkan fail permainan, ia hilang.
+Take it with you	Bawa bersama awak
+Where the farm is now: Menu, Options, "Save a copy to a file".	Di tempat ladang berada sekarang: Menu, Tetapan, "Simpan salinan ke fail".
+Send that file to the other device.	Hantar fail itu ke peranti yang lain.
+There: "Bring a farm here" on the first screen, and open the file.	Di sana: "Bawa ladang ke sini" pada skrin pertama, dan buka fail itu.
+This is also how a farm moves from the browser to an app.	Begini juga cara ladang berpindah dari pelayar ke aplikasi.
+A save code does the same as text.	Kod simpanan buat perkara yang sama dalam bentuk teks.
+Do it now and then, just to be safe, and always before you remove the phone app.	Buatlah sekali-sekala supaya selamat, dan pastikan sebelum awak buang aplikasi telefon.
+The Windows app	Aplikasi Windows
+Open "Windows app" in the folder and double-click "{0}".	Buka "Windows app" dalam folder dan klik dua kali "{0}".
+F{0} or Options changes between full screen and a window.	F{0} atau Tetapan menukar antara skrin penuh dengan tetingkap.
+Farms are in %APPDATA%\{0}\saves.	Ladang disimpan dalam %APPDATA%\{0}\saves.
+The Android app	Aplikasi Android
+The Back button asks if you want a break.	Butang Kembali tanya sama ada awak nak berehat.
+Playing on an iPhone or iPad	Main di iPhone atau iPad
+Apple only lets apps in through its own shop, so an iPhone plays the web page.	Apple hanya benarkan aplikasi melalui kedainya sendiri, jadi iPhone main versi halaman web.
+On a Windows PC, open the "phone" folder and double-click "Play on my phone".	Di PC Windows, buka folder "phone" dan klik dua kali "Play on my phone".
+If it asks about the network, choose private networks only.	Kalau ia tanya pasal rangkaian, pilih rangkaian persendirian saja.
+On the phone, open Safari and type the green address.	Di telefon, buka Safari dan taip alamat yang berwarna hijau.
+This wiki is there, too: put /wiki after it.	Wiki ini pun ada di situ: tambah /wiki di hujungnya.
+Share, Add to Home Screen, for the full screen.	Share, Add to Home Screen, untuk skrin penuh.
+The PC and the phone have to be on the same router.	PC dan telefon mesti guna router yang sama.
+The PC may use a cable.	PC boleh guna kabel.
+Close the black window to stop it.	Tutup tetingkap hitam untuk berhenti.
+In a browser	Dalam pelayar web
+Three ways to play	Tiga cara main
+You choose one when you make your mayor.	Awak pilih satu masa buat ketua kampung awak.
+Monsters' health	Kesihatan raksasa
+Monsters' hits	Pukulan raksasa
+Work tires you	Kerja memenatkan awak
+Slower days	Hari yang lebih panjang
+In Options a day can last {0}, {1} or {2} minutes.	Dalam Tetapan, sehari boleh jadi {0}, {1} atau {2} minit.
+That is the best help of all.	Itulah bantuan yang paling baik.
+Cheats and the developer room	Tipu dan bilik pembangun
+Nobody will judge you.	Tak ada siapa akan mengata awak.
+How to turn them on	Cara menghidupkannya
+Open Menu, then Options.	Buka Menu, kemudian Tetapan.
+Turn on Developer mode.	Hidupkan Mod pembangun.
+A new page appears in the menu: Developer.	Satu halaman baru muncul dalam menu: Pembangun.
+They change only the farm that you are playing.	Ia hanya mengubah ladang yang awak sedang main.
+Switches	Suis
+Buttons	Butang
+Travel to any place	Pergi ke mana-mana tempat
+Any item: type its name and tap it	Apa-apa barang: taip namanya dan tekan
+Tap the Developer tab ten times, quickly.	Tekan tab Pembangun sepuluh kali, cepat-cepat.
+It is a hall with every item, animal, building, tree, monster and person of the game, all in one place.	Ia dewan dengan setiap barang, haiwan, bangunan, pokok, raksasa dan orang dalam permainan, semuanya di satu tempat.
+A small text file that changes the game.	Fail teks kecil yang mengubah permainan.
+Open the Developer page, and choose "Add a mod file".	Buka halaman Pembangun, dan pilih "Tambah fail mod".
+Three examples, in the "mods" folder	Tiga contoh, dalam folder "mods"
+What a mod can change	Apa yang mod boleh ubah
+What goes in it	Apa yang ditulis di dalamnya
+rules	rules
+energyMult, dayLength, growSpeed, moveSpeed, sellMult.	energyMult, dayLength, growSpeed, moveSpeed, sellMult.
+{0} is normal.	{0} ialah biasa.
+name, days, regrow, price, seedPrice, seasons (B, S, M, H), looksLike, about	name, days, regrow, price, seedPrice, seasons (B, S, M, H), looksLike, about
+items	items
+name, category, price, energy, looksLike, about	name, category, price, energy, looksLike, about
+letters	letters
+Lines for quiet mornings	Ayat untuk pagi yang sunyi
+Only add mods from people you trust.	Hanya tambah mod daripada orang yang awak percaya.
+When you are stuck	Bila awak tersekat
+Short answers to things that happen to everybody.	Jawapan ringkas untuk perkara yang berlaku kepada semua orang.
+The door will not open	Pintu tak mahu terbuka
+Shops open from {0} am to {1} pm and are shut one day a week.	Kedai buka dari {0} pagi sampai {1} malam dan tutup sehari seminggu.
+Homes open for friends: {0} hearts, or somebody has to be in.	Rumah terbuka untuk kawan: {0} hati, atau mesti ada orang di dalam.
+Everything opens with a cheat.	Semuanya terbuka kalau guna tipu.
+The tool does nothing	Alat tak buat apa-apa
+You need the right tool in your hand, and sometimes a better one.	Awak perlu alat yang betul di tangan, dan kadang-kadang yang lebih baik.
+{0} says which.	{0} beritahu yang mana.
+My crops are dead	Tanaman saya mati
+A new season began.	Musim baru dah bermula.
+Crops have seasons, except in the {0}.	Tanaman ada musimnya, kecuali di {0}.
+A road is shut	Jalan tertutup
+{0} says what each one wants.	{0} beritahu apa yang setiap satu perlukan.
+My bag is full	Beg saya penuh
+One {0} already stands in your house, for free.	Satu {0} dah ada di rumah awak, percuma.
+Put things into it, make more, or buy a bigger bag from {0}.	Simpan barang di dalamnya, buat lagi, atau beli beg lebih besar daripada {0}.
+The kitchen and the craft page can use what is in your chests.	Dapur dan halaman membuat barang boleh guna apa yang ada dalam peti awak.
+I cannot find somebody	Saya tak jumpa seseorang
+Every person page has a day plan.	Setiap halaman orang ada jadual hariannya.
+They are all on {0}.	Semuanya ada di {0}.
+Nothing happens in the story	Cerita tak bergerak
+The {0} takes its time, about a week between two parts.	{0} ambil masanya sendiri, lebih kurang seminggu antara dua bahagian.
+Meanwhile there are {0}.	Sementara itu ada {0}.
+I cannot see anything on the map	Peta saya gelap
+Walk there.	Pergi ke situ.
+The dark goes away.	Gelapnya hilang.
+No sound on an iPhone	Tak ada bunyi di iPhone
+Look at the silent switch on the side of the phone.	Tengok suis senyap di tepi telefon.
+Start here	Mula di sini
+How to begin, and how to play	Cara bermula, dan cara main
+{0} by {1}	{0} kali {1}
+{0}, or {1} with the lesson	{0}, atau {1} selepas belajar
+Levels {0} to {1}	Tahap {0} hingga {1}
+Then do it better.	Lepas itu buat dengan lebih baik.
+A small field in {0}	Sebidang ladang kecil di {0}
+From seed to basket	Dari benih ke bakul
+Till the ground with the {0}.	Gembur tanah dengan {0}.
+Any open ground on {0} will do.	Mana-mana tanah lapang di {0} boleh.
+Hold the button with a better hoe to do more squares at once.	Tahan butang dengan cangkul yang lebih baik untuk buat lebih banyak petak sekali gus.
+Hold a packet of seeds and use it on the tilled soil.	Pegang sebungkus benih dan guna pada tanah yang digembur.
+Water it with the {0}.	Siram dengan {0}.
+Do it every day, or let the rain do it.	Buat setiap hari, atau biar hujan yang buat.
+A plant only grows on a day when it was watered.	Tanaman hanya tumbuh pada hari ia disiram.
+When it is ripe, pick it with your bare hands.	Bila dah masak, petik dengan tangan kosong.
+Some plants give again and again.	Ada tanaman yang beri hasil berulang kali.
+Good things sell for a quarter more, fine for half more, and perfect for twice as much.	Yang baik dijual suku lebih mahal, yang bagus separuh lebih, dan yang sempurna dua kali ganda.
+A higher farming level gives better crops.	Tahap bertani yang lebih tinggi beri hasil lebih baik.
+Fertiliser helps: {0} a little, and the dear ones a lot.	Baja membantu: {0} sedikit, dan yang mahal banyak.
+Things to know	Perkara yang perlu tahu
+Crops that do not grow in the new season die on its first morning.	Tanaman yang tak tumbuh dalam musim baru akan mati pada pagi pertamanya.
+In {0} and on {1} everything grows all year.	Di {0} dan di {1} semuanya tumbuh sepanjang tahun.
+Berries, beans and grain give one extra four times out of ten.	Beri, kacang dan bijirin beri satu lebih, empat kali daripada sepuluh.
+Farm ground that you leave alone grows back.	Tanah ladang yang awak biarkan akan tumbuh semula.
+A few tufts of grass come up every night, and one to three saplings.	Beberapa rumpun rumput tumbuh setiap malam, dan satu hingga tiga anak pokok.
+A sapling needs about {0} nights to become a tree.	Anak pokok perlu lebih kurang {0} malam untuk jadi pokok.
+They keep two squares away from your crops and things (trees keep four), and a patch you have just cleared rests first: five nights without grass, twelve without a sapling.	Ia tumbuh sekurang-kurangnya dua petak dari tanaman dan barang awak (pokok empat petak), dan tanah yang baru awak bersihkan berehat dulu: lima malam tanpa rumput, dua belas tanpa anak pokok.
+Paths, fences and crops keep land clear.	Laluan, pagar dan tanaman memastikan tanah kekal bersih.
+There are never more than about {0} wild trees and {1} tufts.	Tak akan ada lebih daripada kira-kira {0} pokok liar dan {1} rumpun rumput.
+Empty tilled soil turns back into ground by itself.	Tanah digembur yang kosong jadi tanah biasa semula dengan sendirinya.
+If nothing ever grew in it, that takes one to three nights.	Kalau tak pernah ada apa-apa tumbuh di situ, ia ambil satu hingga tiga malam.
+After a harvest it lasts three nights, so you have time to buy seeds.	Selepas menuai ia tahan tiga malam, jadi awak sempat beli benih.
+Soil with fertilizer on it stays, and so does all your soil once you have read {0}.	Tanah yang ada baja kekal, dan semua tanah awak juga kekal selepas awak baca {0}.
+A pickaxe turns an empty square back at once.	Beliung menukar petak kosong jadi tanah biasa serta-merta.
+Water plants: {0}.	Tanaman air: {0}.
+They grow anywhere if you water them every day.	Ia tumbuh di mana-mana kalau awak siram setiap hari.
+They like it better in water: plant them right beside a pond, and the water comes in.	Ia lebih suka dalam air: tanam betul-betul di tepi kolam, dan air akan masuk.
+The next one beside it stands in water too, and so on, however long the row is.	Yang di sebelahnya pun berdiri dalam air, dan seterusnya, walau sepanjang mana barisnya.
+Then they need no watering and are ripe about two days sooner.	Lepas itu ia tak perlu disiram dan masak lebih kurang dua hari lebih awal.
+Water never goes into empty soil or into other crops, so a gap in the row stops it, and squares that only touch at a corner do not count.	Air tak pernah masuk ke tanah kosong atau ke tanaman lain, jadi satu petak kosong dalam baris akan menghentikannya, dan petak yang bersentuh di bucu saja tak dikira.
+With more than {0} crops, birds may eat some at night.	Kalau ada lebih daripada {0} tanaman, burung mungkin makan sebahagian waktu malam.
+A {0} keeps nine squares safe on every side.	Satu {0} menjaga sembilan petak di setiap arah.
+Birds leave plants that stand in water alone.	Burung tak kacau tanaman yang berdiri dalam air.
+Fruit trees need a clear ring of ground, and give fruit from day {0}.	Pokok buah perlu tanah kosong di sekelilingnya, dan mula berbuah pada hari {0}.
+You can also farm in {0}.	Awak juga boleh bertani di {0}.
+How much one swing does	Berapa banyak satu hayunan buat
+Tool level	Tahap alat
+Hoe and can	Cangkul dan penyiram
+The can holds	Isi penyiram
+It never runs dry	Tak pernah kering
+The blue bar under the can shows how much water is left.	Bar biru di bawah penyiram tunjuk berapa banyak air yang tinggal.
+Fill it at any water, or at your own {0}.	Isi di mana-mana air, atau di {0} awak sendiri.
+The Dewa can is different from all the others: hold it to the end, and it rains on every plant around you.	Penyiram Dewa tak sama dengan yang lain: tahan sampai habis, dan hujan turun pada setiap tanaman di sekeliling awak.
+Tools that wear out	Alat yang haus
+The copper axe, pickaxe and hoe break after {0} uses.	Kapak, beliung dan cangkul tembaga patah selepas {0} kali guna.
+The iron ones break after {0}.	Yang besi patah selepas {0}.
+The bar under the tool shows how much it can still take.	Bar di bawah alat tunjuk berapa lama lagi ia tahan.
+Only a use that does something counts, so a tool that bounces off is not worn.	Hanya hayunan yang menjadi dikira, jadi alat yang melantun tak haus.
+The old tools never break, and nothing from gold up breaks.	Alat lama tak pernah patah, dan alat dari emas ke atas pun tak patah.
+The can, the sickle, the rod and the net never break.	Penyiram, sabit, joran dan jaring tak pernah patah.
+If you have a spare, you take it out by itself.	Kalau ada alat ganti, awak keluarkannya sendiri.
+If you have none, you get the old tool back.	Kalau tak ada, awak dapat balik alat lama.
+{0} makes your first one.	{0} buat yang pertama untuk awak.
+After that you make your own on the Craft page.	Lepas itu awak buat sendiri di halaman Buat.
+Sprinklers and machines save you the most work.	Perenjis dan mesin paling banyak jimatkan kerja awak.
+They are on {0}.	Semuanya ada di {0}.
+Hold to throw, wait for the bite, and keep the ring right around the circle.	Tahan untuk lontar, tunggu ikan makan, dan pastikan gelang betul-betul di sekeliling bulatan.
+The ring, over your head	Gelang di atas kepala awak
+How to catch one	Cara menangkap ikan
+Hold the {0} and stand near water.	Pegang {0} dan berdiri dekat air.
+Hold the button to throw.	Tahan butang untuk melontar.
+The longer you hold, the further it goes.	Lagi lama ditahan, lagi jauh lontarannya.
+Far out there are better fish.	Di tempat yang jauh ada ikan yang lebih baik.
+When there is a sign over your head, press.	Bila ada tanda di atas kepala awak, tekan.
+Now the ring: hold the button and it grows, let go and it shrinks.	Sekarang gelang pula: tahan butang dan ia membesar, lepaskan dan ia mengecil.
+Keep it right around the outside of the circle.	Pastikan ia betul-betul di sekeliling bulatan.
+Green means that it fits.	Hijau maksudnya muat.
+When the ring is too small, the part of the circle that sticks out turns red.	Bila gelang terlalu kecil, bahagian bulatan yang terkeluar jadi merah.
+While it is green the catch fills up.	Selagi hijau, tangkapan terisi.
+When it is full, the fish is yours.	Bila penuh, ikan itu milik awak.
+You do not see which fish it is until it is out of the water.	Awak tak nampak ikan apa sampai ia keluar dari air.
+What makes it hard or easy	Apa yang buat ia susah atau senang
+A difficult fish makes the ring move faster and leaves less room.	Ikan yang susah buat gelang bergerak lebih laju dan ruangnya lebih sempit.
+A higher fishing level makes the ring slower and the room bigger.	Tahap memancing yang lebih tinggi buat gelang lebih perlahan dan ruangnya lebih luas.
+A better rod makes the room bigger, too.	Joran yang lebih baik juga meluaskan ruangnya.
+In the first second and a half you cannot lose anything.	Dalam satu setengah saat pertama awak tak boleh kalah.
+A catch that never slips is perfect, and gives {0}% more experience.	Tangkapan yang tak pernah tergelincir ialah sempurna, dan beri {0}% lebih pengalaman.
+Bait and hooks	Umpan dan mata kail
+Where and when	Di mana dan bila
+Every water has its own fish.	Setiap perairan ada ikannya sendiri.
+Night fish start at {0} pm.	Ikan malam mula ada pukul {0} malam.
+Bubbles in the water mean quicker bites, and no trash.	Buih dalam air maksudnya ikan makan lebih cepat, dan tak ada sampah.
+Now and then there is a treasure chest on the line.	Sekali-sekala ada peti harta di hujung tali.
+A {0} doubles the chance.	{0} menggandakan peluang itu.
+Some things never bite.	Ada yang tak pernah makan umpan.
+Put a {0} in the water for those.	Letak {0} dalam air untuk yang itu.
+{0} fish are legends, and each gives {1} {2} the first time.	{0} ikan ialah lagenda, dan setiap satu beri {1} {2} pada kali pertama.
+Fighting	Bertarung
+Five shapes of weapon, and a snack in the bag.	Lima bentuk senjata, dan makanan dalam beg.
+In Echo Caves	Dalam Gua Gema
+The five shapes	Lima bentuk senjata
+Reach	Jarak
+Good for	Sesuai untuk
+Middle	Sederhana
+Many quick hits.	Banyak pukulan cepat.
+One in six is a lucky one	Satu daripada enam ialah pukulan bertuah
+Long	Jauh
+Keeping away from teeth	Jauhkan diri daripada gigi
+As far as you hold	Sejauh lama awak tahan
+Things that fly	Benda yang terbang
+Slow, hard monsters	Raksasa yang perlahan dan keras
+Lucky hits	Pukulan bertuah
+One hit in twenty is a lucky one, and does more than double.	Satu daripada dua puluh pukulan ialah pukulan bertuah, dan kesannya lebih daripada dua kali ganda.
+Making a weapon stronger	Menguatkan senjata
+Every weapon has a power of its own, so choose the one that you like and keep it.	Setiap senjata ada kuasanya sendiri, jadi pilih yang awak suka dan simpan.
+{0} can temper it, level by level.	{0} boleh menempanya, setahap demi setahap.
+Staying alive	Supaya terus hidup
+Eat in the middle of a fight.	Makan di tengah pertarungan.
+Food heals.	Makanan menyembuhkan.
+Your health is {0}, and {1} more for every combat level.	Kesihatan awak {0}, dan {1} lagi untuk setiap tahap bertarung.
+Every combat level also adds {0}% to your damage.	Setiap tahap bertarung juga tambah {0}% pada pukulan awak.
+Wear {0}.	Pakai {0}.
+If you fall, you wake up at home with {0}% of your health and {1}% of your coins above {2} gone, {3} at the most.	Kalau awak rebah, awak bangun di rumah dengan {0}% kesihatan, dan {1}% daripada syiling melebihi {2} hilang, paling banyak {3}.
+A monster that has not seen you is an easy one.	Raksasa yang belum nampak awak ialah raksasa yang senang.
+Practice	Berlatih
+{0} gives experience once a day, for {1} energy.	{0} beri pengalaman sekali sehari, dengan {1} tenaga.
+All monsters are on {0}, and all weapons on {1}.	Semua raksasa ada di {0}, dan semua senjata ada di {1}.
+Skills and professions	Kemahiran dan kerjaya
+Six skills, {0} levels each.	Enam kemahiran, {0} tahap setiap satu.
+Everything that you do makes you better at it.	Semua yang awak buat menjadikan awak lebih pandai buatnya.
+What each one gives	Apa yang setiap satu beri
+Farming: better crops and animals.	Bertani: tanaman dan haiwan lebih baik.
+Foraging: fewer swings at a tree, better wild finds, a wider net.	Mencari hasil hutan: kurang hayunan pada pokok, hasil liar lebih baik, jaring lebih lebar.
+Mining: fewer swings at a rock.	Melombong: kurang hayunan pada batu.
+Fishing: a slower ring with more room, and rarer fish.	Memancing: gelang lebih perlahan dan lebih luas, dan ikan yang lebih jarang jumpa.
+Combat: {0} health and {1}% damage for each level.	Bertarung: {0} kesihatan dan {1}% pukulan untuk setiap tahap.
+Cooking: better dishes.	Memasak: hidangan lebih baik.
+Every level except combat also gives about {0} energy.	Setiap tahap, kecuali bertarung, juga beri lebih kurang {0} tenaga.
+New things to craft come with the levels.	Barang baru untuk dibuat datang bersama tahap.
+Professions	Kerjaya
+At levels {0}, {1} and {2} you choose one of two.	Pada tahap {0}, {1} dan {2} awak pilih satu daripada dua.
+One	Yang ini
+Or the other	Atau yang ini
+How much experience	Berapa banyak pengalaman
+Experience in total	Jumlah pengalaman
+You start with {0} of each.	Awak bermula dengan {0} setiap satu.
+Every swing costs some.	Setiap hayunan guna sedikit.
+A higher skill makes it cheaper to live with, because it adds to your energy.	Kemahiran yang lebih tinggi menambah tenaga awak, jadi hidup lebih senang.
+Eat, soak in {0}, or sleep.	Makan, berendam di {0}, atau tidur.
+A comfortable home gives up to {0} more in the morning.	Rumah yang selesa beri sampai {0} lagi waktu pagi.
+The day begins at {0} am.	Hari bermula pukul {0} pagi.
+Go to bed whenever you like.	Pergilah tidur bila-bila awak suka.
+At midnight you are warned.	Tengah malam awak diberi amaran.
+At {0} am you fall over.	Pukul {0} pagi awak rebah.
+Staying up very late costs {0}% of the next day's energy.	Berjaga lewat sangat menghabiskan {0}% tenaga hari esoknya.
+Going to bed saves the game.	Pergi tidur akan simpan permainan.
+Food that does more	Makanan yang buat lebih
+Some food gives a buff for a while:	Ada makanan yang beri kelebihan untuk seketika:
+Food	Makanan
+Machines and workshops	Mesin dan bengkel
+They work while you sleep.	Ia bekerja semasa awak tidur.
+How they work	Cara ia bekerja
+Make one from the Craft page, or buy it.	Buat satu dari halaman Buat, atau beli.
+Put it in the right place.	Letak di tempat yang betul.
+Hot ones stand outside, and casks like a dark basement.	Yang panas di luar, dan tong peram suka bilik bawah tanah yang gelap.
+Hold what goes in, and press.	Pegang apa yang nak dimasukkan, dan tekan.
+Come back later and collect.	Datang balik kemudian dan kutip.
+All machines	Semua mesin
+Machine	Mesin
+Faster	Lebih cepat
+A Processing Shed on {0}: {1}%.	Bangsal Kerja di {0}: {1}%.
+The blessing Clever Hands: {0}% for each level.	Restu Tangan Cekap: {0}% untuk setiap tahap.
+Together never more than {0}%.	Semuanya sekali tak lebih daripada {0}%.
+From one thing to the next	Dari satu barang ke barang lain
+Many things go through two or three machines, and every step makes them worth more.	Banyak barang melalui dua atau tiga mesin, dan setiap langkah menaikkan harganya.
+All of them are on {0}.	Semuanya ada di {0}.
+By hand	Dengan tangan
+The first time that you make anything you make it by hand: cut, tap, drag and stir.	Kali pertama awak buat sesuatu, awak buat dengan tangan: potong, tekan, seret dan kacau.
+There is no clock.	Tak ada had masa.
+After that it is one press.	Lepas itu sekali tekan saja.
+{0} dishes, one stove.	{0} hidangan, satu dapur.
+Learn a recipe.	Belajar satu resipi.
+Some you know, some people teach you, and some are sold in shops.	Ada yang awak dah tahu, ada yang orang ajar, dan ada yang dijual di kedai.
+Go to a kitchen.	Pergi ke dapur.
+There is one in {0}.	Ada satu di {0}.
+Pick a dish.	Pilih satu hidangan.
+Things in your chests count, too.	Barang dalam peti awak pun dikira.
+Who teaches what	Siapa ajar apa
+Hearts	Hati
+Everything else about them is on {0}.	Yang lain-lain tentang mereka ada di {0}.
+Upgrading tools	Menaik taraf alat
+From stone to a machine that eats hillsides.	Dari batu sampai ke mesin yang makan bukit.
+Pay {0} for the lesson.	Bayar {0} untuk belajar.
+One lesson is good for every tool.	Sekali belajar cukup untuk semua alat.
+Lay the tool and the materials on your {0}, and wait a few nights.	Letak alat dan bahannya di {0} awak, dan tunggu beberapa malam.
+Or take it to {0}, once it is rebuilt.	Atau bawa ke {0}, selepas ia dibina semula.
+That is quicker, and costs half once you know the lesson.	Itu lebih cepat, dan separuh harga kalau awak dah belajar.
+Metal	Logam
+Lesson	Belajar
+At your table	Di meja awak
+Only the {0} in {1} can do this, and only once {2} is old enough.	Hanya {0} di {1} boleh buat ini, dan hanya bila {2} dah cukup umur.
+Year of the city	Tahun bandar
+All of them	Semuanya
+Which one first?	Yang mana dulu?
+The copper axe also opens the way to {0}.	Kapak tembaga juga membuka jalan ke {0}.
+Money	Duit
+How to earn it, and what it is for.	Cara mendapatkannya, dan apa gunanya.
+Selling	Menjual
+Put things into the crate by your door.	Masukkan barang ke dalam peti jualan dekat pintu.
+You are paid while you sleep.	Awak dibayar semasa tidur.
+Price times quality: good {0}.	Harga darab mutu: baik {0}.
+If you sell very much of one thing in a few days (more than {0} coins of it), its price falls, down to {1}%.	Kalau awak jual banyak sangat satu jenis barang dalam beberapa hari (lebih {0} syiling), harganya turun, sampai {1}%.
+It comes back by a quarter a day.	Ia naik balik suku setiap hari.
+So sell different things.	Jadi juallah barang yang berlainan.
+On Relaxed everything sells for {0}% more, and on Seasoned for {1}% less.	Pada Santai semuanya dijual {0}% lebih, dan pada Berpengalaman {1}% kurang.
+Better ways to earn	Cara yang lebih baik untuk dapat duit
+Make something out of it first.	Buat jadi barang lain dulu.
+Grow what earns most in a day.	Tanam yang paling untung sehari.
+Requests on the {0} pay half as much again.	Permintaan di {0} bayar separuh lebih.
+Rebuilt houses pay you every Monday.	Rumah yang dibina semula bayar awak setiap Isnin.
+{0} pays rent every day, more each year.	{0} bayar sewa setiap hari, lebih banyak setiap tahun.
+The dearest things	Barang yang paling mahal
+Treasure hunts	Memburu harta karun
+X marks the spot, more or less.	X tunjuk tempatnya, lebih kurang.
+Find a map.	Cari peta.
+{0} come out of wriggling spots in the ground.	{0} keluar dari tanah yang bergerak-gerak.
+Read it.	Baca.
+It shows you a place on the island.	Ia tunjuk satu tempat di pulau.
+Go there.	Pergi ke situ.
+The map tells you if you are cool, warm, hot or burning.	Peta beritahu sama ada awak sejuk, suam, panas atau membara.
+Dig with the hoe.	Gali dengan cangkul.
+The maps	Peta-petanya
+What is in a chest	Apa ada dalam peti
+A better chest has twice as many as the one before.	Peti yang lebih baik ada dua kali ganda daripada yang sebelumnya.
+Now and then a weapon, a charm, boots, gems, a book, another map or rare seeds.	Sekali-sekala ada senjata, azimat, but, permata, buku, peta lain atau benih jarang jumpa.
+Half of the time a hunt gives a {0} as well.	Separuh daripada masa, memburu harta juga beri {0}.
+Other things in the ground	Benda lain di dalam tanah
+Wriggling spots: dig them with the hoe for {0}, maps, books and {1}.	Tanah yang bergerak-gerak: gali dengan cangkul untuk dapat {0}, peta, buku dan {1}.
+Bins: sometimes something good.	Tong sampah: kadang-kadang ada benda elok.
+If somebody sees you, they like you less.	Kalau ada orang nampak, dia kurang suka awak.
+Bushes: shake one, and there may be berries.	Semak: goyangkan, dan mungkin ada beri.
+Requests, luck and small favours	Permintaan, tuah dan pertolongan kecil
+The notice board, the naga, and people who stop you in the street.	Papan notis, naga, dan orang yang menahan awak di jalan.
+It is in the middle of {0}, with up to three requests.	Ia di tengah {0}, dengan sampai tiga permintaan.
+Each pays one and a half times the price, {0} coins, and {1} friendship points.	Setiap satu bayar satu setengah kali harganya, {0} syiling, dan {1} mata persahabatan.
+Take one on and it stays in your list until its last day.	Ambil satu dan ia kekal dalam senarai awak sampai hari akhirnya.
+{0} start here, too.	{0} pun bermula di sini.
+People who ask	Orang yang minta tolong
+Now and then somebody wants something from you, up to six at a time.	Sekali-sekala ada orang nak sesuatu daripada awak, paling banyak enam orang serentak.
+Each is worth {0} friendship points.	Setiap satu bernilai {0} mata persahabatan.
+The naga statue	Patung naga
+One wish a day.	Satu hajat sehari.
+One time in three it makes you luckier until you sleep.	Sekali daripada tiga, ia buat awak lebih bertuah sampai awak tidur.
+Presents for you	Hadiah untuk awak
+Good friends sometimes hand you something when you talk to them.	Kawan baik kadang-kadang beri awak sesuatu bila awak bercakap dengan mereka.
+The more hearts, the more often.	Lagi banyak hati, lagi kerap.
+Getting around	Bergerak ke sana sini
+On foot, by buffalo, by trishaw and by boat.	Berjalan kaki, naik kerbau, naik beca dan naik perahu.
+On foot	Berjalan kaki
+Every map is black until you have walked there.	Setiap peta gelap sampai awak pergi ke situ.
+Walk with the stick, or tap a spot and you go there, or press on yourself and pull.	Berjalan dengan kayu bedik, atau tekan satu tempat dan awak pergi ke situ, atau tekan pada diri awak dan tarik.
+Choose in Menu, Controls.	Pilih dalam Menu, Kawalan.
+With taps you also do the work: hold the axe and tap a tree, and you go there and chop it down.	Dengan tekan, awak juga buat kerja: pegang kapak dan tekan pokok, dan awak pergi ke situ dan menebangnya.
+Hold your finger down to only walk.	Tahan jari untuk berjalan saja.
+{0}, food and blessings make you faster.	{0}, makanan dan restu buat awak lebih laju.
+{0} gives you the {1} at {2} hearts.	{0} beri awak {1} pada {2} hati.
+The trishaw	Beca
+{0} gives it wheels.	{0} pasangkan rodanya.
+It stops at {0}, if you have been there before.	Ia berhenti di {0}, kalau awak pernah ke situ.
+Boats	Perahu
+{0}'s boat has to be mended first.	Perahu {0} perlu dibaiki dulu.
+She sails to {0}, each after one wing of the lighthouse, but not in a storm.	Dia belayar ke {0}, setiap satu selepas satu sayap rumah api, tetapi tidak semasa ribut.
+An {0} takes you across from any shore, for one {1}.	{0} bawa awak menyeberang dari mana-mana pantai, dengan satu {1}.
+Totems	Tiang totem
+Words	Perkataan
+Names from this part of the world, in one line each.	Nama-nama dari rantau ini, satu baris setiap satu.
+Music and sounds	Muzik dan bunyi
+{0} tunes and {1} sounds, all made inside the game.	{0} lagu dan {1} bunyi, semuanya dibuat di dalam permainan.
+Tunes	Lagu
+Tune	Lagu
+Style	Gaya
+The first screen	Skrin pertama
+Rainy days, and {0}	Hari hujan, dan {0}
+Every place, from ten to seven in the evening until the morning	Setiap tempat, dari pukul sepuluh ke tujuh malam sampai pagi
+Gamelan	Gamelan
+When a boss is in the room	Bila ada ketua raksasa di dalam bilik
+Festival days	Hari perayaan
+In a shop	Di dalam kedai
+{0}, from year {1}	{0}, dari tahun {1}
+{0}, before year {1}	{0}, sebelum tahun {1}
+At {0}%	Pada {0}%
+Sounds all around you	Bunyi di sekeliling awak
+Sea	Laut
+Rain roof	Hujan atas bumbung
+Cicadas	Riang-riang
+Cave air	Udara gua
+Lava	Lava
+Fire	Api
+Mist hum	Dengung kabus
+Wasteland	Tanah gersang
+Machine: bubble	Mesin: menggelegak
+Machine: grind	Mesin: mengisar
+Machine: loom	Mesin: menenun
+Machine: tick	Mesin: berdetik
+Machine: saw	Mesin: menggergaji
+Machine: drip	Mesin: menitis
+Machine: engine	Mesin: enjin
+Mill	Kincir
+Stream	Anak sungai
+Lapping	Air beralun
+Crickets	Cengkerik
+Jungle night	Malam di hutan
+Bees	Lebah
+Flies	Lalat
+Crowd	Orang ramai
+Every single sound	Setiap satu bunyi
+Footstep on grass	Tapak kaki atas rumput
+Footstep on sand	Tapak kaki atas pasir
+Footstep on dirt	Tapak kaki atas tanah
+Footstep on stone	Tapak kaki atas batu
+Footstep on mud	Tapak kaki atas lumpur
+Footstep on ash	Tapak kaki atas abu
+Footstep on road	Tapak kaki atas jalan
+Swish	Desing
+Snap	Patah
+Fall	Jatuh
+Clank	Dentang
+Break	Pecah
+{0} tool	Alat {0}
+Reel	Gulung tali
+Net	Jaring
+Splash	Kecipak
+Plip	Titik air
+Drip	Titis
+Catch	Dapat ikan
+Snapline	Tali putus
+Pop	Pop
+Gempick	Kutip permata
+Orepick	Kutip bijih
+Flop	Menggelepar
+Place stone	Letak batu
+Place metal	Letak logam
+Place soft	Letak benda lembut
+Drink	Minum
+Page	Halaman
+Ui	Butang
+Chest	Peti
+Chest shut	Peti ditutup
+Door shop	Pintu kedai
+Door heavy	Pintu berat
+Trishaw	Beca
+Ladder	Tangga
+Quest	Tugas
+Secret	Rahsia
+Achieve	Pencapaian
+Wake	Bangun
+Ko	Rebah
+Gift	Hadiah
+Giftbad	Hadiah salah
+Win	Menang
+Built	Siap dibina
+Wedding	Majlis kahwin
+Bell	Loceng
+Gong	Gong
+Hit	Pukulan
+Crit	Pukulan bertuah
+Kill	Raksasa tewas
+Boom	Letupan
+Stomp	Hentakan
+Explosive fuse	Sumbu bom
+Monster: slime	Raksasa: lendir
+Monster: bat	Raksasa: kelawar
+Monster: ghost	Raksasa: hantu
+Monster: spider	Raksasa: labah-labah
+Monster: frog	Raksasa: katak
+Monster: mushroom	Raksasa: cendawan
+Monster: fire	Raksasa: api
+Monster: imp	Raksasa: jin kecil
+Monster: mummy	Raksasa: mumia
+Monster: naga	Raksasa: naga
+Monster: lion	Raksasa: singa
+Monster: dragon	Raksasa: naga api
+Monster: lizard	Raksasa: cicak besar
+Monster: jelly	Raksasa: ubur-ubur
+Monster: mimic	Raksasa: peti palsu
+Monster: default	Raksasa: lain-lain
+Animal: quail	Haiwan: puyuh
+Animal: rabbit	Haiwan: arnab
+Wild songbird	Burung penyanyi liar
+Wild mynah	Tiong liar
+Wild dove	Merbuk liar
+Wild hornbill	Enggang liar
+Wild koel	Tahu liar
+Wild gibbon	Ungka liar
+Wild gull	Camar liar
+Wild gecko	Tokek liar
+Wild cicak	Cicak liar
+Wild owl	Burung hantu liar
+Wild treefrog	Katak pokok liar
+Wild bullfrog	Katak lembu liar
+Wild eagle	Helang liar
+Wild whale	Ikan paus liar
+Wild chime	Loceng angin
+Wild crystal	Kristal
+Wild groan	Keriut
+Wild horn	Hon
+Wild tractor	Traktor
+Flap	Kepak
+Scuttle	Berlari kecil
+Thunder	Guruh
+Creak	Berkeriut
+Rope	Tali
+Bounce	Melantun
+Voice kid	Suara budak
+Voice woman	Suara perempuan
+Voice elder w	Suara nenek
+Voice man	Suara lelaki
+Voice elder m	Suara datuk
+Voice deep	Suara garau
+Animal: chicken	Haiwan: ayam
+Animal: duck	Haiwan: itik
+Animal: peafowl	Haiwan: merak
+Animal: goat	Haiwan: kambing
+Animal: sheep	Haiwan: biri-biri
+Animal: cow	Haiwan: lembu
+Animal: buffalo	Haiwan: kerbau
+Animal: cat	Haiwan: kucing
+Animal: dog	Haiwan: anjing
+Animal: monkey	Haiwan: monyet
+Animal: parrot	Haiwan: kakak tua
+Animal: rooster	Haiwan: ayam jantan
+Animal: civet	Haiwan: musang
+Animal: fox	Haiwan: rubah
+Animal: silkworm	Haiwan: ulat sutera
+Footstep on wood	Tapak kaki atas kayu
+Footstep on water	Tapak kaki atas air
+Wild rubble	Batu runtuh
+Monster: golem	Raksasa: golem
+Monster: snake	Raksasa: ular
+Monster: skeleton	Raksasa: rangka
+Bite	Gigitan
+Coins big	Syiling banyak
+Bin	Tong sampah
+Shot	Tembakan
+Kompang	Kompang
+Anvil	Andas
+The rules and the numbers behind them	Peraturan dan nombor di sebaliknya
+Doors {0} to {1}	Pintu {0} hingga {1}
+{0} {1}, a Saturday.	{0} {1}, hari Sabtu.
+{0} {1}, a Wednesday.	{0} {1}, hari Rabu.
+{0} {1}, a Thursday.	{0} {1}, hari Khamis.
+The calendar	Kalendar
+Four seasons, {0} days each, {1} days in a year.	Empat musim, {0} hari setiap satu, {1} hari setahun.
+Festival	Perayaan
+Every week	Setiap minggu
+Monday: the rebuilt shops pay the mayor.	Isnin: kedai yang dibina semula bayar ketua kampung.
+Friday and Sunday: {0} is in the village.	Jumaat dan Ahad: {0} ada di kampung.
+Sleep and real time	Tidur dan masa sebenar
+One day takes {0} minutes.	Sehari ambil {0} minit.
+In Options you can make it {0} or {1}.	Dalam Tetapan awak boleh jadikannya {0} atau {1}.
+One season is about six and a half hours of play, and one year about {0}.	Satu musim lebih kurang enam jam setengah main, dan setahun lebih kurang {0}.
+{0} days on which nobody works.	{0} hari yang tak ada siapa bekerja.
+It is always sunny on a festival day.	Hari perayaan sentiasa cerah.
+Go to the notice board in {0} from {1} in the morning.	Pergi ke papan notis di {0} dari pukul {1} pagi.
+Bring your finest flower.	Bawa bunga awak yang paling cantik.
+The village judges by beauty, and by quality.	Orang kampung menilai kecantikan dan mutunya.
+Enter one flower before {0} pm.	Masukkan satu bunga sebelum pukul {0} malam.
+The judges look at its price times its quality.	Hakim tengok harganya darab mutunya.
+First place needs more than {0}, and {1} more for every year that you have lived here.	Tempat pertama perlu lebih daripada {0}, dan {1} lagi untuk setiap tahun awak tinggal di sini.
+Second place needs a bit less than half of that.	Tempat kedua perlu kurang sikit daripada separuhnya.
+Bring one perfect thing and not ten plain ones.	Bawa satu yang sempurna, bukan sepuluh yang biasa.
+{0} sends you two {1} on day {2} of {3}.	{0} hantar awak dua {1} pada hari {2} {3}.
+Plant them by day {0} and water them every day, and you have a winner in your first year.	Tanam sebelum hari {0} dan siram setiap hari, dan awak boleh menang pada tahun pertama.
+Golden coconuts are hidden all over the village: behind things, up in the trees and inside the bushes.	Kelapa emas disorok di seluruh kampung: di belakang barang, di atas pokok dan di dalam semak.
+You have one minute, and so has everybody else.	Awak ada seminit, dan semua orang lain pun sama.
+{0} has been training.	{0} dah berlatih.
+The whole village stays, and nine people play against you.	Seluruh kampung ikut serta, dan sembilan orang bertanding dengan awak.
+The one with the most wins, and the second gets a small prize.	Yang paling banyak menang, dan yang kedua dapat hadiah kecil.
+Some coconuts peek out from behind trees, benches and crates.	Ada kelapa yang menjenguk dari belakang pokok, bangku dan peti.
+Run over them.	Lari di atasnya.
+Some hang up in the trees.	Ada yang tergantung di atas pokok.
+Stand at the foot of the tree and shake it.	Berdiri di pangkal pokok dan goyangkan.
+Some are inside a bush.	Ada yang di dalam semak.
+That bush trembles now and then.	Semak itu bergegar sekali-sekala.
+Shake it.	Goyangkan.
+Seventeen seconds before the end the King {0} rolls across the square.	Tujuh belas saat sebelum tamat, Raja {0} bergolek melintasi dataran.
+It counts as three.	Ia dikira tiga.
+{0} gets a little faster every year.	{0} makin laju sikit setiap tahun.
+Coffee and other quick food help you as much as on any other day.	Kopi dan makanan lain yang melajukan awak membantu seperti hari biasa.
+One fish.	Seekor ikan.
+Your best one.	Yang terbaik.
+{0} holds the scales and a grudge.	{0} pegang penimbang dan simpan dendam.
+Enter one fish before {0} pm.	Masukkan seekor ikan sebelum pukul {0} petang.
+{0} {1}, a Friday.	{0} {1}, hari Jumaat.
+Every family sets a lantern on the tide with one wish.	Setiap keluarga hanyutkan satu tanglung dengan satu hajat.
+Yours is ready.	Tanglung awak dah siap.
+Choose one wish.	Pilih satu hajat.
+For the harvest: {0} experience in farming, and a lucky day.	Untuk hasil tuaian: {0} pengalaman bertani, dan hari yang bertuah.
+For my neighbours: everybody you have met likes you a little more ({0} points).	Untuk jiran-jiran saya: semua orang yang awak dah jumpa makin suka awak ({0} mata).
+For whoever is still out there: {0} more {1}.	Untuk sesiapa yang masih di luar sana: {0} lagi {1}.
+{0} {1}, a Tuesday.	{0} {1}, hari Selasa.
+The night market has filled the plaza.	Pasar malam dah memenuhi dataran.
+Rare stalls, rarer smells.	Gerai jarang jumpa, bau yang lagi jarang jumpa.
+Eight rare stalls, five snacks, and three seeds that nobody else has.	Lapan gerai istimewa, lima makanan ringan, dan tiga benih yang tak ada orang lain punya.
+Bring money.	Bawa duit.
+A rare seed costs {0} coins or more.	Benih jarang jumpa berharga {0} syiling atau lebih.
+The stalls are new every year.	Gerainya baru setiap tahun.
+The market is open all day, and you can buy one of each thing.	Pasar buka sepanjang hari, dan awak boleh beli satu daripada setiap barang.
+The rare seeds it can have	Benih jarang jumpa yang mungkin ada
+Price there	Harga di sana
+The toyols have stolen everybody's left sandals.	Toyol dah curi selipar kiri semua orang.
+The whole village runs after them for one minute.	Seluruh kampung kejar mereka selama seminit.
+Catch more than anybody else.	Tangkap lebih banyak daripada orang lain.
+They run away from you and from everybody else.	Mereka lari daripada awak dan daripada semua orang.
+Cut them off at the corners.	Potong jalan mereka di penjuru.
+The Grab button makes a short jump forward.	Butang Tangkap buat satu lompatan pendek ke depan.
+The others miss a lot.	Yang lain banyak tersasar.
+{0} does not.	{0} tidak.
+One dish, five judges, no mercy.	Satu hidangan, lima hakim, tiada belas kasihan.
+{0} has sharpened his spoon.	{0} dah asah sudunya.
+Enter one dish before {0} pm.	Masukkan satu hidangan sebelum pukul {0} malam.
+The whole island eats at one long table.	Seluruh pulau makan di satu meja panjang.
+Sit anywhere.	Duduklah di mana saja.
+Stay late.	Tinggallah sampai lewat.
+Prizes	Hadiah
+First place: {0} {1} and {2} coins for every year that you have lived here, up to {3}.	Tempat pertama: {0} {1} dan {2} syiling untuk setiap tahun awak tinggal di sini, sampai {3}.
+The first time also an {0}.	Kali pertama juga dapat {0}.
+Second place: one shard, and {0} coins for every year, up to {1}.	Tempat kedua: satu serpihan, dan {0} syiling untuk setiap tahun, sampai {1}.
+Everybody you have met likes you a little more, whatever happens.	Semua orang yang awak dah jumpa makin suka awak sikit, walau apa pun jadi.
+The moons	Bulan
+Every {0} real days a new moon changes something small.	Setiap {0} hari sebenar, bulan baru mengubah sesuatu yang kecil.
+They follow real days, not game days.	Ia ikut hari sebenar, bukan hari permainan.
+After the twelfth, the first comes back.	Selepas yang kedua belas, yang pertama datang semula.
+Real days	Hari sebenar
+{0}% faster on foot	{0}% lebih laju berjalan
+Things sell for {0}% more	Barang dijual {0}% lebih mahal
+Health comes back slowly	Kesihatan pulih perlahan-lahan
++{0}% experience	+{0}% pengalaman
+Weather	Cuaca
+{0}, wind, rain and storms.	{0}, angin, hujan dan ribut.
+Of that, storms	Daripada itu, ribut
+What it changes	Apa yang ia ubah
+Rain and storms water every crop outside.	Hujan dan ribut menyiram semua tanaman di luar.
+In a storm the boats stay in.	Semasa ribut, perahu tak keluar.
+Close the sea valve on {0}.	Tutup injap laut di {0}.
+Wind turns {0} and plays {1}.	Angin memusingkan {0} dan memainkan {1}.
+Some tales and some fish wait for rain.	Ada kisah dan ikan yang menunggu hujan.
+Rain leaves puddles on bare ground, and a storm leaves big ones.	Hujan tinggalkan lopak di tanah kosong, dan ribut tinggalkan lopak besar.
+They are still there the next morning and dry by the afternoon.	Ia masih ada esok paginya dan kering menjelang petang.
+They never lie on grass, on your beds or on a building.	Ia tak pernah ada di atas rumput, di atas batas awak atau di atas bangunan.
+Lightning looks for a storm mast first, then a tree, then open ground.	Kilat cari tiang ribut dulu, lepas itu pokok, lepas itu tanah lapang.
+It never hurts you, your crops or your buildings.	Ia tak pernah mencederakan awak, tanaman atau bangunan awak.
+To turn the light off, open Menu, then Options, and switch off Shaking and flashes.	Untuk matikan cahayanya, buka Menu, kemudian Tetapan, dan matikan Gegaran dan kilat.
+A festival day is never wet.	Hari perayaan tak pernah hujan.
+Changing it	Mengubahnya
+A {0} makes tomorrow wet.	{0} buat esok hujan.
+{0} does the same, once a week.	{0} pun sama, sekali seminggu.
+The news in the morning tells you what comes tomorrow.	Berita waktu pagi beritahu awak cuaca esok.
+{0} little doors, one for every real day that you come by.	{0} pintu kecil, satu untuk setiap hari sebenar awak singgah.
+It hangs in {0}.	Ia tergantung di {0}.
+Miss a day and nothing is lost: the next door waits.	Kalau terlepas sehari, tak hilang apa-apa: pintu seterusnya menunggu.
+What is behind each door is the same for everybody.	Apa di sebalik setiap pintu sama untuk semua orang.
+Door	Pintu
+{0}%, inside that	{0}%, di dalamnya
+Your farm in {0}	Ladang awak dalam {0}
+{0} wild finds	{0} hasil liar
+Only in {0}	Hanya dalam {0}
+Birthday: {0}	Hari jadi: {0}
+Everything wakes up.	Semuanya bangun.
+Soft days, some rain, and the best time to begin.	Hari yang lembut, sedikit hujan, dan masa terbaik untuk bermula.
+Days	Hari
+Storms	Ribut
+Wind	Angin
+Festivals	Perayaan
+Day by day	Hari demi hari
+What is on	Apa yang ada
+Birthdays: {0}	Hari jadi: {0}
+Best crops to plant	Tanaman terbaik untuk ditanam
+By what one square earns in a day, plain and raw, with the seeds paid for.	Ikut untung satu petak sehari, biasa dan mentah, selepas tolak harga benih.
+The full list is on {0}.	Senarai penuh ada di {0}.
+Everything that grows now	Semua yang tumbuh sekarang
+Wild finds and bugs	Hasil liar dan serangga
+Before it ends	Sebelum ia tamat
+Crops that do not grow in the next season die on the first morning of it.	Tanaman yang tak tumbuh dalam musim seterusnya mati pada pagi pertamanya.
+Pick them on day {0}.	Petik pada hari {0}.
+Hot, dry and bright.	Panas, kering dan terang.
+Bring water, and go to the sea.	Bawa air, dan pergi ke laut.
+It rains every second day.	Hujan setiap dua hari.
+The crops drink by themselves, and the mushrooms are happy.	Tanaman minum sendiri, dan cendawan gembira.
+Gold grass, big pumpkins and the last warm evenings.	Rumput emas, labu besar dan petang hangat yang terakhir.
+The year	Tahun
+Seasons, festivals, birthdays and weather	Musim, perayaan, hari jadi dan cuaca
+{0} (legend)	{0} (lagenda)
+{0}, {1} hearts	{0}, {1} hati
+{0} crops and {1} fruit trees, from water spinach to the first seed of the island.	{0} tanaman dan {1} pokok buah, dari kangkung sampai benih pertama pulau ini.
+Tap a heading to sort.	Tekan tajuk untuk menyusun.
+"A day" is what one square earns on average over a season, with the seeds paid for, sold raw and plain.	"Sehari" ialah untung purata satu petak sepanjang musim, selepas tolak harga benih, dijual mentah dan biasa.
+How to plant, water and get better quality is on the {0}.	Cara menanam, menyiram dan dapat mutu lebih baik ada di {0}.
+Again	Berbuah lagi
+Sells	Harga
+What the ranks mean	Maksud setiap pangkat
+Crops with a rule of their own	Tanaman yang ada peraturan sendiri
+Everything that goes into the ground.	Semua yang ditanam di dalam tanah.
+Grows	Jadi
+Workshop goods	Barang bengkel
+Things that a machine makes out of other things.	Barang yang mesin buat daripada barang lain.
+Nearly always worth more than what went in.	Hampir selalu lebih mahal daripada apa yang dimasukkan.
+How the machines work is on the {0}.	Cara mesin bekerja ada di {0}.
+Thing	Barang
+What it is	Apa bendanya
+{0} fish and other wet things.	{0} ikan dan hidupan air yang lain.
+{0} of them are legends.	{0} daripadanya lagenda.
+When	Bila
+Night	Malam
+Day	Hari
+In a trap	Dalam bubu
+All of them want a net.	Semuanya perlu jaring.
+Wild finds	Hasil liar
+Things that lie about and belong to whoever bends down.	Benda yang ada di merata tempat dan milik sesiapa yang tunduk mengambilnya.
+New ones appear every morning.	Yang baru muncul setiap pagi.
+The far places share their wild things with the place that they look like.	Tempat jauh berkongsi hasil liar dengan tempat yang serupa dengannya.
+Find	Hasil
+{0}, stone, metal and everything else that holds a village up.	{0}, batu, logam dan semua yang menegakkan sebuah kampung.
+Material	Bahan
+Which pickaxe for which metal	Beliung mana untuk logam mana
+Gems	Permata
+{0} gems.	{0} permata.
+The deeper you go, the better they get.	Lagi dalam awak turun, lagi baik.
+Gem	Permata
+From depth	Dari kedalaman
+Anywhere	Mana-mana saja
+Depth is not the same as the floor.	Kedalaman tak sama dengan tingkat.
+The Sunken Temple starts at depth {0} and Mount Ember at depth {1}, and each floor adds about half a step.	Kuil Tenggelam bermula pada kedalaman {0} dan Gunung Bara pada kedalaman {1}, dan setiap tingkat tambah lebih kurang setengah langkah.
+{0} old things.	{0} benda lama.
+The {0} wants one of each.	{0} nak satu daripada setiap satu.
+Artifact	Artifak
+What a monster leaves behind.	Apa yang raksasa tinggalkan.
+Good things from good animals.	Barang baik daripada haiwan yang baik.
+Who gives what is on the {0}.	Haiwan mana beri apa ada di {0}.
+The sea gives back what people threw in.	Laut pulangkan apa yang orang buang ke dalamnya.
+A {0} turns it into something useful.	{0} menukarnya jadi sesuatu yang berguna.
+{0} are known from the first day.	{0} dah diketahui dari hari pertama.
+How cooking works is on the {0}.	Cara memasak ada di {0}.
+Dish	Hidangan
+Made of	Dibuat daripada
+Recipe from	Resipi daripada
+Known	Dah tahu
+Shops or chests	Kedai atau peti
+{0} tools, and {1} levels of each.	{0} alat, dan {1} tahap setiap satu.
+The last one is a machine that a god would borrow.	Yang terakhir ialah mesin yang dewa pun nak pinjam.
+Upgrading is explained on the {0}.	Menaik taraf diterangkan di {0}.
+{0} weapons in five shapes.	{0} senjata dalam lima bentuk.
+Every one of them does something that no other one does.	Setiap satu buat sesuatu yang senjata lain tak buat.
+Weapon	Senjata
+Shape	Bentuk
+What it does	Apa yang ia buat
+How fighting works is on the {0}.	Cara bertarung ada di {0}.
+One hat, one charm and one pair of boots at a time.	Satu topi, satu azimat dan sepasang but pada satu masa.
+Boot	But
+Read once for a skill that stays with you for life.	Baca sekali untuk kemahiran yang kekal seumur hidup.
+Book	Buku
+What it teaches	Apa yang ia ajar
+Machines and crafts	Mesin dan barang kraf
+{0} things that you make with your own two hands.	{0} barang yang awak buat dengan tangan sendiri.
+Learned at	Dipelajari pada
+Maps and treasure	Peta dan harta karun
+Maps, chests, geodes and the very rare things.	Peta, peti, geod dan benda yang sangat jarang jumpa.
+How to follow a map is on the {0}.	Cara mengikut peta ada di {0}.
+Any of these	Mana-mana satu
+When a recipe says "any flower", this is what counts.	Bila resipi kata "mana-mana bunga", inilah yang dikira.
+Furniture and things for the house	Perabot dan barang rumah
+{0} pieces in {1} colours each, {2} wallpapers and {3} floors.	{0} barang dalam {1} warna setiap satu, {2} kertas dinding dan {3} lantai.
+How to decorate	Cara menghias
+Buy pieces from {0} (seats, tables, beds, storage, household things, lights and floors) or {1} (rugs, walls, plants, ornaments and wallpaper).	Beli barang daripada {0} (kerusi, meja, katil, almari, barang rumah, lampu dan lantai) atau {1} (permaidani, hiasan dinding, pokok hiasan, perhiasan dan kertas dinding).
+Open the {0} in your house.	Buka {0} di rumah awak.
+Pick a piece and put it down.	Pilih satu barang dan letakkan.
+Pick it up again as often as you like: nothing is lost.	Angkat semula seberapa kerap yang awak suka: tak ada apa yang hilang.
+Small things may stand on tables and shelves.	Barang kecil boleh diletak di atas meja dan rak.
+Rugs lie under everything.	Permaidani terletak di bawah semuanya.
+Four colours can be bought at first, and a new one comes in every season.	Empat warna boleh dibeli pada mulanya, dan satu yang baru datang setiap musim.
+The colours	Warna-warnanya
+Furniture that does something	Perabot yang ada gunanya
+{0} also sells these, and a {1} makes them.	{0} juga jual yang ini, dan {1} boleh membuatnya.
+You can put them on the farm, too.	Awak boleh letak di ladang juga.
+Piece	Barang
+They come in {0} styles: Bamboo ({1}), Rattan ({2}), Teak ({3}), Seashell ({4}), Batik ({5}), Coral ({6}), Volcanic ({7}), Royal Sundown ({8}).	Ada {0} gaya: Buluh ({1}), Rotan ({2}), Jati ({3}), Cangkerang ({4}), Batik ({5}), Karang ({6}), Gunung Berapi ({7}), Senja Diraja ({8}).
+Hold the material and touch the piece to change it.	Pegang bahannya dan sentuh barang itu untuk menukarnya.
+The more comfortable your home is, the better you wake up: up to {0} energy extra in the morning.	Lagi selesa rumah awak, lagi segar awak bangun: sampai {0} tenaga tambahan waktu pagi.
+Things that were here already	Barang yang memang dah ada di sini
+Some recipes do not mind which one you use.	Ada resipi yang tak kisah awak guna yang mana.
+{0} things count as any egg.	{0} barang dikira sebagai mana-mana telur.
+Used in	Digunakan dalam
+{0} things count as any fish.	{0} barang dikira sebagai mana-mana ikan.
+{0} things count as any milk.	{0} barang dikira sebagai mana-mana susu.
+{0} things count as any vegetable.	{0} barang dikira sebagai mana-mana sayur.
+{0} things count as any fruit.	{0} barang dikira sebagai mana-mana buah.
+{0} things count as any mushroom.	{0} barang dikira sebagai mana-mana cendawan.
+{0} things count as any flower.	{0} barang dikira sebagai mana-mana bunga.
+{0} things count as any grain.	{0} barang dikira sebagai mana-mana bijirin.
+{0} things count as any herb or spice.	{0} barang dikira sebagai mana-mana herba atau rempah.
+{0} things count as any wonder crop.	{0} barang dikira sebagai mana-mana tanaman ajaib.
+{0} things count as any crop.	{0} barang dikira sebagai mana-mana tanaman.
+Nothing at the moment.	Buat masa ini tak ada.
+{0} things count as any shell.	{0} barang dikira sebagai mana-mana cangkerang.
+{0} things count as any coral.	{0} barang dikira sebagai mana-mana karang.
+{0} things count as any wild plant.	{0} barang dikira sebagai mana-mana tumbuhan liar.
+{0} things count as any winged bug.	{0} barang dikira sebagai mana-mana serangga bersayap.
+{0} things count as any beetle.	{0} barang dikira sebagai mana-mana kumbang.
+{0} things count as any small crawler.	{0} barang dikira sebagai mana-mana serangga kecil yang merayap.
+{0} things count as any jam.	{0} barang dikira sebagai mana-mana jem.
+{0} things count as any cordial.	{0} barang dikira sebagai mana-mana kordial.
+{0} things count as any pickle.	{0} barang dikira sebagai mana-mana jeruk.
+{0} things count as any crisps.	{0} barang dikira sebagai mana-mana kerepek.
+{0} things count as any flower essence.	{0} barang dikira sebagai mana-mana pati bunga.
+{0} things count as any garland.	{0} barang dikira sebagai mana-mana kalungan bunga.
+{0} things count as any smoked fish.	{0} barang dikira sebagai mana-mana ikan salai.
+{0} things count as any cheese or curd.	{0} barang dikira sebagai mana-mana keju atau dadih.
+{0} things count as any honey.	{0} barang dikira sebagai mana-mana madu.
+{0} things count as any flour.	{0} barang dikira sebagai mana-mana tepung.
+{0} things count as any dye.	{0} barang dikira sebagai mana-mana pewarna.
+{0} things count as any uncut gem.	{0} barang dikira sebagai mana-mana permata belum dipotong.
+{0} things count as any pearl.	{0} barang dikira sebagai mana-mana mutiara.
+{0} things count as any gem worth {1} or more.	{0} barang dikira sebagai mana-mana permata berharga {1} atau lebih.
+{0} things count as any ore.	{0} barang dikira sebagai mana-mana bijih.
+{0} things count as any bug.	{0} barang dikira sebagai mana-mana serangga.
+{0} things count as any small cut gem.	{0} barang dikira sebagai mana-mana permata potongan kecil.
+{0} things count as any fine cut gem.	{0} barang dikira sebagai mana-mana permata potongan halus.
+{0} things count as any grand cut gem.	{0} barang dikira sebagai mana-mana permata potongan besar.
+{0} things count as any monster drop.	{0} barang dikira sebagai mana-mana barang raksasa.
+{0} things count as any boss trophy.	{0} barang dikira sebagai mana-mana trofi ketua raksasa.
+{0} things count as any artifact.	{0} barang dikira sebagai mana-mana artifak.
+Takes {0} hours.	Ambil {0} jam.
+In an {0}.	Dalam {0}.
+Takes {0} days.	Ambil {0} hari.
+Takes {0} days and gives {1}.	Ambil {0} hari dan beri {1}.
+What it makes	Apa yang ia buat
+Goes in	Masuk
+Comes out	Keluar
+Time	Masa
+Worth	Nilai
+Where it stands	Tempat letaknya
+How it works	Cara ia bekerja
+It gives {0} every {1} days, all by itself.	Ia beri {0} setiap {1} hari, dengan sendirinya.
+Plant a flower close by, and it gives {0} instead.	Tanam bunga dekat dengannya, dan ia beri {0} pula.
+It also makes	Ia juga buat
+Put in one of any crop, and two of its seeds come out after an hour.	Masukkan satu mana-mana tanaman, dan dua biji benihnya keluar selepas sejam.
+It works for crops that no shop sells seeds for.	Ia boleh untuk tanaman yang benihnya tak dijual di mana-mana kedai.
+Put in any {0}.	Masukkan apa-apa {0}.
+An hour later you get {0} to {1} of one of these, by luck:	Sejam kemudian awak dapat {0} hingga {1} daripada salah satu ini, ikut nasib:
+It grows a second one of any gem that is worth less than {0} coins.	Ia tumbuhkan satu lagi daripada mana-mana permata yang berharga kurang daripada {0} syiling.
+A cheap gem takes half a day, and a dear one up to {0} days.	Permata murah ambil setengah hari, dan yang mahal sampai {0} hari.
+It grows mushrooms by itself, every {0} days.	Ia tumbuhkan cendawan dengan sendirinya, setiap {0} hari.
+Put in any bait.	Masukkan apa-apa umpan.
+After {0} hours there is something in it that you cannot catch with a rod:	Selepas {0} jam ada sesuatu di dalamnya yang awak tak boleh tangkap dengan joran:
+Put in {0} of the same {1}.	Masukkan {0} {1} yang sama.
+Two days later you get a charm, by luck:	Dua hari kemudian awak dapat azimat, ikut nasib:
+One plain {0} sells for {1}.	Satu {0} biasa dijual {1}.
+Left over after paying for seeds: about {0} coins, plain quality, sold raw.	Baki selepas tolak harga benih: lebih kurang {0} syiling, mutu biasa, dijual mentah.
+Seed price: {0} coins.	Harga benih: {0} syiling.
+{0} people like it	{0} orang suka
+It is ripe after {0} watered days.	Ia masak selepas {0} hari disiram.
+From day {0}	Dari hari {0}
+Harvests that fit: {0}.	Berapa kali sempat menuai: {0}.
+Plant it in {0} in {1}.	Tanam di {0} dalam {1}.
+Seed price: {0} coins at the Grand Pasar Malam.	Harga benih: {0} syiling di Pasar Malam Besar.
+Where to find {0} seeds	Di mana nak cari benih {0}
+It costs {0} coins there.	Di sana harganya {0} syiling.
+Fruits in {0}.	Berbuah dalam {0}.
+After that it gives again every {0} days, until its season ends.	Lepas itu ia berbuah lagi setiap {0} hari, sampai musimnya tamat.
+Day {0}	Hari {0}
+Left over after paying for seeds: about -{0} coins, plain quality, sold raw.	Baki selepas tolak harga benih: lebih kurang -{0} syiling, mutu biasa, dijual mentah.
+Kind	Jenis
+Rank	Pangkat
+Sells, plain	Harga, biasa
+Sells, good	Harga, baik
+Sells, fine	Harga, bagus
+Sells, perfect	Harga, sempurna
+Seasons	Musim
+All year	Sepanjang tahun
+Ripe in	Masak dalam
+How it grows	Cara ia tumbuh
+Planted	Baru ditanam
+Ripe	Masak
+Plant it in {0} in any season.	Tanam di {0} dalam mana-mana musim.
+A dry day does not count.	Hari yang tak disiram tak dikira.
+It gives once, and then the soil is free again.	Ia beri hasil sekali saja, dan lepas itu tanahnya kosong semula.
+The {0} grow it all year.	{0} menumbuhkannya sepanjang tahun.
+What one square earns in a season of {0} days	Untung satu petak dalam satu musim {0} hari
+Tales	Kisah
+Do a favour	Buat pertolongan
+As a gift	Sebagai hadiah
+It also counts as	Ia juga dikira sebagai
+Again every	Berbuah lagi setiap
+They hate it	Mereka benci
+Build {0}	Bina {0}
+They love it	Mereka sangat suka
+Four times out of ten you pick one extra.	Empat kali daripada sepuluh awak petik satu lebih.
+{0} {1}, at the notice board in {2}.	{0} {1}, di papan notis di {2}.
+It has {0} of the {1} rare seeds each year, picked at random, so about one year in {2} it has this one.	Setiap tahun ada {0} daripada {1} benih jarang jumpa, dipilih secara rawak, jadi lebih kurang setahun dalam {2} yang ini ada.
+Good treasure chests: chests deep in the {0}, strong bosses, and {1} with a {2}.	Peti harta yang baik: peti jauh di dalam {0}, ketua raksasa yang kuat, dan {1} dengan {2}.
+About {0} in {1} of these has a rare seed, and it can be any of the {2}.	Lebih kurang {0} daripada {1} peti ini ada benih jarang jumpa, dan ia boleh jadi mana-mana daripada {2} itu.
+Treasure from fishing, when your fishing is very good.	Harta semasa memancing, bila awak dah sangat pandai memancing.
+{0} person likes it	{0} orang suka
+One is a gift in the story, for your first visit to {0}.	Satu ialah hadiah dalam cerita, untuk lawatan pertama awak ke {0}.
+Day {0}, grown	Hari {0}, dah besar
+In flower	Sedang berbunga
+In fruit	Sedang berbuah
+Fruits in every season.	Berbuah dalam setiap musim.
+On {0} it fruits all year.	Di {0} ia berbuah sepanjang tahun.
+The first fruit comes when the tree is {0} days old.	Buah pertama keluar bila pokok berumur {0} hari.
+Up to three fruit wait on the tree.	Sampai tiga biji buah menunggu di atas pokok.
+Pick them all at once.	Petik semuanya sekali gus.
+A tree gives better fruit as it gets older: one step up in quality for every {0} days.	Pokok beri buah lebih baik bila ia makin tua: mutu naik setahap setiap {0} hari.
+Makes you	Buat awak
+Spider, Echo Caves from floor {0}.	Labah-labah, Gua Gema dari tingkat {0}.
+Mummy, the Sunken Temple from floor {0}.	Mumia, Kuil Tenggelam dari tingkat {0}.
+Fire, Mount Ember from floor {0}.	Api, Gunung Bara dari tingkat {0}.
+Slime, Echo Caves.	Lendir, Gua Gema.
+Slime, Echo Caves from floor {0}.	Lendir, Gua Gema dari tingkat {0}.
+Bat, Echo Caves.	Kelawar, Gua Gema.
+Bat, Echo Caves from floor {0}.	Kelawar, Gua Gema dari tingkat {0}.
+Crab, Echo Caves from floor {0}.	Ketam, Gua Gema dari tingkat {0}.
+Mushroom, Echo Caves from floor {0}.	Cendawan, Gua Gema dari tingkat {0}.
+Skeleton, Echo Caves from floor {0}.	Rangka, Gua Gema dari tingkat {0}.
+Skeleton, Mount Ember from floor {0}.	Rangka, Gunung Bara dari tingkat {0}.
+Snake, Echo Caves from floor {0}.	Ular, Gua Gema dari tingkat {0}.
+Snake, the Sunken Temple from floor {0}.	Ular, Kuil Tenggelam dari tingkat {0}.
+Ghost, the Sunken Temple from floor {0}.	Hantu, Kuil Tenggelam dari tingkat {0}.
+Golem, Echo Caves from floor {0}.	Golem, Gua Gema dari tingkat {0}.
+Golem, the Sunken Temple from floor {0}.	Golem, Kuil Tenggelam dari tingkat {0}.
+Golem, Mount Ember from floor {0}.	Golem, Gunung Bara dari tingkat {0}.
+Lizard, Mount Ember.	Cicak besar, Gunung Bara.
+Ghost, Echo Caves from floor {0}.	Hantu, Gua Gema dari tingkat {0}.
+Frog, Echo Caves from floor {0}.	Katak, Gua Gema dari tingkat {0}.
+Frog, the Sunken Temple.	Katak, Kuil Tenggelam.
+Jelly, the Sunken Temple.	Ubur-ubur, Kuil Tenggelam.
+Imp, Echo Caves from floor {0}.	Jin kecil, Gua Gema dari tingkat {0}.
+Imp, Mount Ember from floor {0}.	Jin kecil, Gunung Bara dari tingkat {0}.
+Bat, Mount Ember from floor {0}.	Kelawar, Gunung Bara dari tingkat {0}.
+Barong Cub, Mount Ember from floor {0}.	Anak Barong, Gunung Bara dari tingkat {0}.
+Slime, Mount Ember.	Lendir, Gunung Bara.
+Snake, Mount Ember from floor {0}.	Ular, Gunung Bara dari tingkat {0}.
+Toyol, the Sunken Temple from floor {0}.	Toyol, Kuil Tenggelam dari tingkat {0}.
+Mimic, Echo Caves from floor {0}.	Peti palsu, Gua Gema dari tingkat {0}.
+Mimic, the Sunken Temple from floor {0}.	Peti palsu, Kuil Tenggelam dari tingkat {0}.
+Season: {0}.	Musim: {0}.
+Difficulty: {0} out of {1}.	Kesukaran: {0} daripada {1}.
+See {0}.	Tengok {0}.
+Catching it	Cara menangkapnya
+When: day and night.	Bila: siang dan malam.
+Season: All year.	Musim: Sepanjang tahun.
+The ring closes slowly.	Gelang mengecil perlahan-lahan.
+When: at night, from {0} pm.	Bila: waktu malam, dari pukul {0} malam.
+The ring closes at a good pace.	Gelang mengecil sederhana laju.
+When: by day, until {0} pm.	Bila: waktu siang, sampai pukul {0} petang.
+The ring closes fast.	Gelang mengecil dengan laju.
+It comes in a {0}, not on a line.	Ia masuk {0}, bukan kena pancing.
+It is a legend.	Ini ikan lagenda.
+The first one also gives {0} {1}.	Yang pertama juga beri {0} {1}.
+Comfort	Keselesaan
+Items	Barang
+Every single thing that fits in a bag	Setiap benda yang muat dalam beg
+Takes {0} hours and gives {1}.	Ambil {0} jam dan beri {1}.
+Open a road	Buka jalan
+The oil well	Telaga minyak
+Takes {0} hour.	Ambil {0} jam.
+Takes {0} day.	Ambil {0} hari.
+Sell it, or give it to somebody.	Jual, atau beri kepada seseorang.
+Rosie's Store, in {0}, about {1} coins.	Kedai Rosie, dalam {0}, lebih kurang {1} syiling.
+{0} trader, in {1}, about {2} coins.	Peniaga {0}, dalam {1}, lebih kurang {2} syiling.
+Merbau Market, in {0}, about {1} coins.	Pasar Merbau, dalam {0}, lebih kurang {1} syiling.
+What comes up	Apa yang tumbuh
+Growing	Sedang membesar
+Given to you for	Diberi kepada awak kerana
+Hold it: {0} by {1} squares	Tahan: {0} kali {1} petak
+Hold it: {0} by {1} squares.	Tahan: {0} kali {1} petak.
+Holds {0}	Muat {0}
+{0} strength a swing	{0} kekuatan setiap hayunan
+Throws {0} squares	Lontaran {0} petak
+Cannot be sold	Tak boleh dijual
+Level	Tahap
+Every level of the hoe	Setiap tahap cangkul
+Tool	Alat
+What it can do	Apa yang ia boleh buat
+Takes	Perlu
+In your bag on day {0}	Ada dalam beg awak pada hari {0}
+Prices and places are on the {0}.	Harga dan tempatnya ada di {0}.
+Every level of the watering can	Setiap tahap penyiram
+Never empty, and a full hold rains on every plant around you	Tak pernah kosong, dan kalau ditahan sampai penuh hujan turun pada setiap tanaman di sekeliling awak
+Every level of the axe	Setiap tahap kapak
+Every level of the pickaxe	Setiap tahap beliung
+Every level of the sickle	Setiap tahap sabit
+Every level of the fishing rod	Setiap tahap joran
+Every level of the bug net	Setiap tahap jaring serangga
+This one starts at level {0}.	Yang ini bermula pada tahap {0}.
+Costs	Kos
+Damage	Pukulan
+Type	Jenis
+Spear	Lembing
+It is a spear.	Ia sebatang lembing.
+Its power	Kuasanya
+It hits far away.	Pukulannya sampai jauh.
+Poke a palm and a coconut falls {0} times out of {1}, once for each palm.	Cucuk pokok kelapa dan sebiji kelapa jatuh {0} kali daripada {1}, sekali untuk setiap pokok.
+Poke a fruit tree and every ripe fruit drops.	Cucuk pokok buah dan semua buah yang masak akan gugur.
+Making it stronger	Menguatkannya
+The forge can temper any weapon, so you may keep the one whose power you like.	Bengkel besi boleh menempa mana-mana senjata, jadi awak boleh terus simpan yang kuasanya awak suka.
+Price	Harga
+Bars	Jongkong
+Sword	Pedang
+It is a sword.	Ia sebilah pedang.
+It cuts weeds and twigs on three squares at once while you fight.	Ia menebas rumpai dan ranting pada tiga petak sekali gus semasa awak bertarung.
+Sling	Lastik
+It is a sling.	Ia sebatang lastik.
+A shot also breaks pots and weeds.	Tembakannya juga memecahkan tempayan dan rumpai.
+Hammer	Tukul
+It is a hammer.	Ia sebatang tukul.
+About one hit in three knocks a monster silly for a moment.	Lebih kurang satu daripada tiga pukulan buat raksasa pening sekejap.
+Dagger	Belati
+It is a dagger.	Ia sebilah belati.
+The wound keeps hurting for {0} seconds, with {1}% of the hit every second.	Lukanya terus sakit selama {0} saat, dengan {1}% daripada pukulan setiap saat.
+A monster that has not seen you falls asleep for {0} seconds.	Raksasa yang belum nampak awak akan tertidur selama {0} saat.
+A boss only nods off for a moment.	Ketua raksasa cuma terlelap sekejap.
+It breaks rocks and pots on three squares at once, so you can leave the pickaxe in the bag.	Ia memecahkan batu dan tempayan pada tiga petak sekali gus, jadi beliung boleh tinggal dalam beg.
+Three times the damage to a monster that is dazed or has not seen you.	Tiga kali ganda pukulan pada raksasa yang pening atau belum nampak awak.
+You leap forward with the point first, and nothing can hurt you on the way.	Awak melompat ke depan dengan matanya dulu, dan tak ada apa boleh mencederakan awak sepanjang lompatan.
+Every third swing rings.	Setiap hayunan ketiga berdering.
+Everything close by stands still for nearly {0} seconds.	Semua yang dekat kaku hampir {0} saat.
+Half as much damage again after {0} pm.	Pukulan tambah separuh lagi selepas pukul {0} malam.
+The first hit on each monster shakes some coins out of it.	Pukulan pertama pada setiap raksasa menggugurkan beberapa syiling.
+You throw it, and it flies back to your hand.	Awak melemparnya, dan ia terbang balik ke tangan awak.
+It hits on the way out and on the way home.	Ia kena semasa pergi dan semasa balik.
+Three shells at once, each with half the damage.	Tiga cangkerang sekali gus, setiap satu separuh kuatnya.
+It pulls the monster towards you.	Ia menarik raksasa ke arah awak.
+Swing at a flying shot, and it goes back where it came from.	Hayun pada tembakan yang datang, dan ia berpatah balik.
+Poison for {0} seconds, with {1}% of the hit every second.	Racun selama {0} saat, dengan {1}% daripada pukulan setiap saat.
+When a sick monster falls, those close by catch it.	Bila raksasa yang sakit rebah, yang dekat dengannya dijangkiti.
+You step through the shadow and stand behind the monster.	Awak menembusi bayang dan berdiri di belakang raksasa.
+Every swing also sends a wave through everything in front of you, for {0}% of the damage.	Setiap hayunan juga menghantar gelombang melalui semua yang di depan awak, dengan {0}% kekuatan.
+Lightning jumps to three more monsters close by, for {0}% of the damage.	Kilat melompat ke tiga lagi raksasa yang dekat, dengan {0}% kekuatan.
+The ground under the monster burns for three and a half seconds.	Tanah di bawah raksasa terbakar selama tiga saat setengah.
+Every hit blows up.	Setiap pukulan meletup.
+Monsters close by take half, and rocks break too.	Raksasa yang dekat kena separuh, dan batu pun pecah.
+When a monster falls, nobody can see you for {0} seconds.	Bila raksasa rebah, tak ada siapa nampak awak selama {0} saat.
+The star turns in the air and finds the nearest monster by itself.	Bintangnya berpusing di udara dan cari sendiri raksasa yang paling dekat.
+It fights by itself.	Ia bertarung sendiri.
+Even from inside your bag it flies out at a monster that has seen you, every second or so.	Dari dalam beg awak pun ia terbang ke arah raksasa yang dah nampak awak, lebih kurang setiap saat.
+It cannot get any stronger.	Ia tak boleh jadi lebih kuat lagi.
+This is the top.	Inilah yang paling tinggi.
+You heal by a twentieth of the damage, up to {0} at a time.	Awak pulih satu perdua puluh daripada pukulan, sampai {0} sekali.
+Twice the damage to ghosts and mummies.	Dua kali ganda pukulan pada hantu dan mumia.
+Darts fall on every monster in sight, for {0}% of the damage.	Damak jatuh pada setiap raksasa yang nampak, dengan {0}% kekuatan.
+The ground shakes.	Tanah bergegar.
+Rocks two squares round break, and monsters stand still for a moment.	Batu dalam dua petak sekeliling pecah, dan raksasa kaku sekejap.
+Three times the damage, but it is made of glass.	Tiga kali ganda pukulan, tetapi ia dibuat daripada kaca.
+After {0} hits it breaks for good.	Selepas {0} pukulan ia pecah terus.
+Level {0}, {1} animals	Tahap {0}, {1} haiwan
+You give {0} {1}, {2} {3}, {4} {5}	Awak beri {0} {1}, {2} {3}, {4} {5}
+After {0} nights	Selepas {0} malam
+All shops	Semua kedai
+Who sells what, when they open, and the one day they do not.	Siapa jual apa, bila mereka buka, dan satu hari yang mereka tutup.
+Every shop is open on Monday, Wednesday and Saturday.	Semua kedai buka pada hari Isnin, Rabu dan Sabtu.
+A shop that is still a ruin still sells a few things: talk to the owner after {0} am, or look at the ruin.	Kedai yang masih roboh tetap jual beberapa barang: cakap dengan tuannya selepas pukul {0} pagi, atau tengok robohannya.
+The owner is always at the counter while the shop is open.	Tuan kedai sentiasa di kaunter semasa kedai buka.
+During a festival, from {0} am to {1} pm, the shops of {2} are shut, because everybody is in the square.	Semasa perayaan, dari pukul {0} pagi sampai {1} malam, kedai-kedai {2} tutup, sebab semua orang ada di dataran.
+Hours	Waktu
+Prices	Harga
+Seeds cost the same all year.	Harga benih sama sepanjang tahun.
+Things on the odd shelves change every morning.	Barang di rak pelik bertukar setiap pagi.
+Finish a whole far village, and every shop there takes {0}% off for you.	Siapkan satu kampung jauh sampai habis, dan setiap kedai di sana beri awak potongan {0}%.
+A whole {0} pays you, but does not make things cheaper.	{0} yang siap semuanya bayar awak, tetapi harga barang tak jadi murah.
+The whole island	Seluruh pulau
+Every place and how they hang together.	Setiap tempat dan bagaimana ia bersambung.
+What is next to what	Apa di sebelah apa
+Shut until	Tutup sampai
+By {0}	Dengan {0}
+More about boats and the trishaw is on the {0}.	Lagi tentang perahu dan beca ada di {0}.
+Farm buildings and a bigger house	Bangunan ladang dan rumah yang lebih besar
+{0} places to own: the house, the glasshouse, six old places and four work houses.	{0} tempat untuk dimiliki: rumah, rumah kaca, enam tempat lama dan empat rumah kerja.
+Step	Langkah
+A bigger house has more floor and a better bed.	Rumah yang lebih besar ada lantai lebih luas dan katil lebih baik.
+Grandfather's plan	Pelan datuk
+Walk about on {0}.	Berjalanlah di {0}.
+In six places there are old stones, and each of them was a building once.	Di enam tempat ada batu lama, dan setiap satu dulunya sebuah bangunan.
+Press Look.	Tekan Tengok.
+Under one of the stones there is a drawing of the whole farm.	Di bawah salah satu batu ada lukisan seluruh ladang.
+Ask the person who remembers it.	Tanya orang yang ingat tentangnya.
+The plan tells you who.	Pelan itu beritahu awak siapa.
+Do what they ask, and clear the ground.	Buat apa yang mereka minta, dan bersihkan tanahnya.
+Weeds want the sickle, wood the axe, stone the pickaxe.	Rumpai perlu sabit, kayu perlu kapak, batu perlu beliung.
+Then {0} can build it, and somebody moves in.	Lepas itu {0} boleh membinanya, dan ada yang berpindah masuk.
+Two buildings on the front open the back of the plan, with four work houses on it.	Dua bangunan di depan membuka bahagian belakang pelan, dengan empat rumah kerja.
+The plan is in your journal too.	Pelan itu juga ada dalam jurnal awak.
+A farm from before the plan keeps everything that it had.	Ladang yang dibuat sebelum ada pelan tetap simpan semua yang ada.
+First	Dulu
+Nothing else	Tak ada yang lain
+While it is being built	Semasa ia dibina
+The first day	Hari pertama
+After {0} night	Selepas {0} malam
+The plot is marked out as soon as you pay, and grows a step every night.	Tapaknya ditanda sebaik saja awak bayar, dan naik setahap setiap malam.
+Two people in yellow hats work there from {0} am to {1} pm, and have lunch at noon.	Dua orang bertopi kuning bekerja di situ dari pukul {0} pagi sampai {1} petang, dan makan tengah hari pukul dua belas.
+Press Look at the plot to see how many nights are left.	Tekan Tengok di tapak untuk tahu berapa malam lagi.
+Lend a hand there once for every building.	Tolonglah di situ sekali untuk setiap bangunan.
+It costs {0} energy, and saves a night.	Ia guna {0} tenaga, dan jimat satu malam.
+{0} builds one thing at a time on {1}.	{0} bina satu benda pada satu masa di {1}.
+A building that is made bigger stays open, and so does your house.	Bangunan yang sedang dibesarkan tetap buka, dan rumah awak pun sama.
+Build it	Bina
+When it stands: {0}'s hen moves in.	Bila ia siap: ayam betina {0} berpindah masuk.
+When it stands: Two fish from {0}.	Bila ia siap: Dua ekor ikan daripada {0}.
+How it works: {0}.	Cara ia bekerja: {0}.
+When it stands: {0} brings you a young cow.	Bila ia siap: {0} bawakan awak seekor anak lembu.
+It feeds every animal by itself in the morning.	Ia beri makan semua haiwan sendiri waktu pagi.
+When it stands: {0} adds {1} feed.	Bila ia siap: {0} tambah {1} makanan haiwan.
+When it stands: A box of gears from {0}.	Bila ia siap: Sekotak gear daripada {0}.
+When it stands: Sea {0} Shards.	Bila ia siap: {0} Serpihan Laut.
+{0} jars, one vegetable in each.	{0} tempayan, satu jenis sayur setiap satu.
+Ready after {0} days.	Siap selepas {0} hari.
+Every {0} days more, a jar gets one star better, up to Perfect.	Setiap {0} hari lagi, satu tempayan naik satu bintang, sampai Sempurna.
+Only vegetables.	Sayur saja.
+Fruit still goes into the {0}.	Buah tetap masuk {0}.
+When it stands: Two jars to start with.	Bila ia siap: Dua tempayan untuk bermula.
+{0} hooks.	{0} cangkuk.
+Hang up the fish, light the fire, and come back in the morning.	Gantung ikan, nyalakan api, dan datang balik esok pagi.
+{0} wood keeps the fish as good as it was.	{0} kayu mengekalkan mutu ikan.
+{0} hardwood makes it one star better.	{0} kayu keras menaikkannya satu bintang.
+When it stands: {0} for the first fires.	Bila ia siap: {0} untuk api yang pertama.
+Every morning it takes the milk from your barns and makes cheese, or butter and cream, or nothing: you choose.	Setiap pagi ia ambil susu dari kandang awak dan buat keju, atau mentega dan krim, atau tak buat apa-apa: awak yang pilih.
+You still have to pet the animals.	Awak tetap perlu usap haiwan.
+A happy one gives better milk, and better milk makes better cheese.	Haiwan yang gembira beri susu lebih baik, dan susu lebih baik jadi keju lebih baik.
+When it stands: The first cheese.	Bila ia siap: Keju yang pertama.
+The hopper holds {0}.	Corongnya muat {0}.
+It grinds rice, wheat and cassava, and presses coconuts and peanuts.	Ia mengisar padi, gandum dan ubi kayu, dan memerah kelapa dan kacang tanah.
+The wind decides how much is done in one night: {0} when the air is still, {1} in the rain, and everything when it is windy or stormy.	Angin tentukan berapa banyak siap dalam satu malam: {0} bila tak ada angin, {1} bila hujan, dan semuanya bila berangin atau ribut.
+On a windy night you get one more for every two.	Pada malam berangin awak dapat satu lebih untuk setiap dua.
+Look at tomorrow's weather, and fill it on the right day.	Tengok cuaca esok, dan isikan pada hari yang betul.
+When it stands: A sack of wheat from {0}.	Bila ia siap: Seguni gandum daripada {0}.
+Moving things	Memindahkan bangunan
+{0} moves your house and any farm building.	{0} pindahkan rumah awak dan mana-mana bangunan ladang.
+It is free, and takes one night.	Percuma, dan ambil satu malam.
+You can have more than one coop and barn.	Awak boleh ada lebih daripada satu reban dan kandang.
+A sapling, a crop or a big rock in the way has to go first.	Anak pokok, tanaman atau batu besar yang menghalang perlu dibuang dulu.
+A hundred floors under {0}.	Seratus tingkat di bawah {0}.
+Somebody is singing at the bottom.	Ada orang menyanyi di dasarnya.
+Bosses	Ketua raksasa
+Finding the way down	Mencari jalan turun
+The ladder is under one of the rocks, and any other rock hides one now and then, too.	Tangga ada di bawah salah satu batu, dan sekali-sekala batu lain pun ada menyorokkannya.
+Beat every monster on the floor, and a ladder shows itself.	Kalahkan semua raksasa di tingkat itu, dan tangga akan muncul.
+Every fifth floor has a lift stop.	Setiap tingkat kelima ada hentian lif.
+You can start there next time.	Lain kali awak boleh mula dari situ.
+If you are knocked out you wake up at home, and lose {0}% of your coins above {1}.	Kalau awak pengsan, awak bangun di rumah, dan hilang {0}% syiling melebihi {1}.
+From floor	Dari tingkat
+On any floor you meet the newest six kinds.	Di setiap tingkat awak jumpa enam jenis yang terbaru.
+Old things in the ground	Benda lama di dalam tanah
+Fish in the pools	Ikan di dalam kolam
+Sixty floors, half of them under water.	Enam puluh tingkat, separuhnya di bawah air.
+The doors were shut from the inside.	Pintunya ditutup dari dalam.
+A hundred floors of fire, and somebody lonely.	Seratus tingkat api, dan seseorang yang kesunyian.
+Places and shops	Tempat dan kedai
+Every map, cave, shop and building	Setiap peta, gua, kedai dan bangunan
+Shops, workshops and homes	Kedai, bengkel dan rumah
+Home of {0}, on an ordinary morning	Rumah {0}, pada pagi biasa
+{0} am to {1} pm, to friends	{0} pagi sampai {1} malam, untuk kawan
+You can walk in when somebody is at home, or when you have {0} hearts with one of them.	Awak boleh masuk bila ada orang di rumah, atau bila awak ada {0} hati dengan salah seorang daripada mereka.
+{0} by {1} squares	{0} kali {1} petak
+{0} on a summer morning, with every roof mended	{0} pada pagi musim panas, dengan semua bumbung dah dibaiki
+{0} on a summer morning	{0} pada pagi musim panas
+Size	Saiz
+Your farm on a summer morning, with every roof mended	Ladang awak pada pagi musim panas, dengan semua bumbung dah dibaiki
+Ways out	Jalan keluar
+Any open ground can be tilled.	Mana-mana tanah lapang boleh digembur.
+{0} can move your house and every farm building.	{0} boleh pindahkan rumah awak dan semua bangunan ladang.
+The broken {0} is mended by the lighthouse.	{0} yang rosak dibaiki oleh rumah api.
+The day you arrive	Hari awak tiba
+On the sea bed	Di dasar laut
+With a {0}, once a day:	Dengan {0}, sekali sehari:
+The way here is shut at first.	Jalan ke sini tertutup pada mulanya.
+Under the ground	Di bawah tanah
+The Mangrove on a summer morning, with every roof mended	Paya Bakau pada pagi musim panas, dengan semua bumbung dah dibaiki
+Year {0}: Dead Land	Tahun {0}: Tanah Mati
+Year {0}: Restored Soil	Tahun {0}: Tanah Pulih
+Year {0}: Kampung	Tahun {0}: Kampung
+Year {0}: Town	Tahun {0}: Pekan
+Year {0}: City	Tahun {0}: Bandar
+Year {0}: Metropolis	Tahun {0}: Kota Besar
+What to do here	Apa yang boleh dibuat di sini
+Heal it, one year a night.	Pulihkan ia, setahun semalam.
+You can farm here, too.	Awak juga boleh bertani di sini.
+You can till, plant and build here, and every crop grows in every season.	Awak boleh menggembur, menanam dan membina di sini, dan setiap tanaman tumbuh dalam setiap musim.
+The altar	Altar
+The first time you touch the Altar of the First Tide it gives {0} {1}.	Kali pertama awak sentuh Altar Pasang Pertama, ia beri {0} {1}.
+The Aurora Platform on a summer morning, with every roof mended	Pelantar Aurora pada pagi musim panas, dengan semua bumbung dah dibaiki
+Yours.	Milik awak.
+A bed, a stove, and a clock that has stopped.	Sebuah katil, sebuah dapur, dan sebuah jam yang dah berhenti.
+Making it bigger	Membesarkannya
+What is inside	Apa yang ada di dalam
+Your bed.	Katil awak.
+Going to sleep saves the game.	Pergi tidur akan simpan permainan.
+The {0}, with a present for every real day.	{0}, dengan hadiah untuk setiap hari sebenar.
+A hatch to the basement, where it is cool and dark: the right place for casks, barrels and cheese.	Pintu ke bilik bawah tanah yang sejuk dan gelap: tempat yang betul untuk tong peram, tong dan keju.
+A wall clock that has stopped.	Jam dinding yang dah berhenti.
+Glass, warmth and no seasons.	Kaca, kehangatan dan tiada musim.
+Every crop grows here in every season.	Setiap tanaman tumbuh di sini dalam setiap musim.
+No rain gets in, so water it yourself.	Hujan tak masuk, jadi siramlah sendiri.
+The {0} of the lighthouse mends it.	{0} rumah api yang membaikinya.
+{0} things that can turn up	{0} benda yang boleh muncul
+A house in {0}.	Sebuah rumah di {0}.
+{0} am to {1} pm	{0} pagi sampai {1} malam
+Open: {0} am to {1} pm.	Buka: {0} pagi sampai {1} malam.
+{0} Trader, on an ordinary morning	Peniaga {0}, pada pagi biasa
+The first shop of every farmer: seeds, feed and bigger bags.	Kedai pertama setiap petani: benih, makanan haiwan dan beg lebih besar.
+Shut on	Tutup pada
+Bags: {0} pockets for {1} coins, then {2} for {3}, then {4} for {5}.	Beg: {0} poket untuk {1} syiling, lepas itu {2} untuk {3}, lepas itu {4} untuk {5}.
+Animal feed is here, too.	Makanan haiwan pun ada di sini.
+On the first day she has only a few seeds.	Pada hari pertama dia cuma ada beberapa benih.
+A new crate comes in the night when you have harvested {0}, {1}, {2}, {3}, {4}, {5}, {6} and {7} crops.	Peti baru sampai waktu malam bila awak dah menuai {0}, {1}, {2}, {3}, {4}, {5}, {6} dan {7} tanaman.
+The shop shows you what the next crate looks like.	Kedai tunjuk kepada awak rupa peti yang seterusnya.
+Rosie's Store, on an ordinary morning	Kedai Rosie, pada pagi biasa
+Who lives here	Siapa tinggal di sini
+Opening hours	Waktu buka
+Shut on: Thursday.	Tutup pada: Khamis.
+Behind the counter: {0}.	Di belakang kaunter: {0}.
+Always on the shelf	Sentiasa ada di rak
+Season	Musim
+Doctor Anjali.	Doktor Anjali.
+She does not judge.	Dia tak mengata orang.
+Out loud.	Kuat-kuat.
+Never	Tak pernah
+Rebuild it	Bina semula
+Clinic, on an ordinary morning	Klinik, pada pagi biasa
+Shut on: Never.	Tutup pada: Tak pernah.
+{0} puts one of each find on a shelf.	{0} letak satu daripada setiap jumpaan di atas rak.
+Museum, on an ordinary morning	Muzium, pada pagi biasa
+{0}'s Kitchen, on an ordinary morning	Dapur {0}, pada pagi biasa
+Shut on: Tuesday.	Tutup pada: Selasa.
+Some days	Ada hari-harinya
+These come and go.	Yang ini datang dan pergi.
+Look in again tomorrow.	Singgah lagi esok.
+Recipe	Resipi
+Metal lessons, tools, stronger weapons, and things that will not open by themselves.	Pelajaran logam, alat, senjata lebih kuat, dan benda yang tak mahu terbuka sendiri.
+She breaks open {0} and sealed chests for {1} coins each.	Dia pecahkan {0} dan peti berkunci dengan {1} syiling setiap satu.
+{0}'s Forge, on an ordinary morning	Bengkel Besi {0}, pada pagi biasa
+{0} builds houses, barns and furniture.	{0} bina rumah, kandang dan perabot.
+He moves your house and any farm building for nothing.	Dia pindahkan rumah awak dan mana-mana bangunan ladang secara percuma.
+It takes one night.	Ia ambil satu malam.
+{0} Carpentry, on an ordinary morning	Kedai Kayu {0}, pada pagi biasa
+Hats, rugs, plants and things for the wall.	Topi, permaidani, pokok hiasan dan barang untuk dinding.
+{0}'s Weaving House, on an ordinary morning	Rumah Tenun {0}, pada pagi biasa
+Shut on: Sunday.	Tutup pada: Ahad.
+{0} keeps his animals here, and it is your office.	{0} letak haiwannya di sini, dan ini juga pejabat awak.
+Every {0} is for sale here.	Setiap {0} ada dijual di sini.
+While the hall is a ruin he only has the two cheapest.	Selagi balai masih roboh, dia cuma ada dua yang paling murah.
+Village Hall, on an ordinary morning	Balai Raya, pada pagi biasa
+{0}'s Boathouse, on an ordinary morning	Rumah Bot {0}, pada pagi biasa
+Eight wings, waiting.	Lapan sayap, sedang menunggu.
+Old Lighthouse, on an ordinary morning	Rumah Api Lama, pada pagi biasa
+{0} trades with the sea.	{0} berniaga dengan laut.
+He turns {0}.	Dia menukar {0}.
+{0}'s Hut, on an ordinary morning	Pondok {0}, pada pagi biasa
+Weapons, boots and good advice.	Senjata, but dan nasihat yang baik.
+Adventurers' Lodge, on an ordinary morning	Rumah Pengembara, pada pagi biasa
+Harbour Office, on an ordinary morning	Pejabat Pelabuhan, pada pagi biasa
+Harbour Library, on an ordinary morning	Perpustakaan Pelabuhan, pada pagi biasa
+Three books a day that you have not read yet.	Tiga buku sehari yang awak belum baca.
+{0} holds the pads.	{0} pegang pad tumbukan.
+Once a day: {0} energy and one hour, for experience in combat.	Sekali sehari: {0} tenaga dan sejam, untuk pengalaman bertarung.
+{0}'s Gym, on an ordinary morning	Gim {0}, pada pagi biasa
+{0} Clockworks, on an ordinary morning	Kedai Jam {0}, pada pagi biasa
+{0}'s Fireworks, on an ordinary morning	Kedai Bunga Api {0}, pada pagi biasa
+{0} Jewels, on an ordinary morning	Kedai Permata {0}, pada pagi biasa
+Six stones a day, and two charms a week.	Enam batu permata sehari, dan dua azimat seminggu.
+The better the lighthouse, the better the charms.	Lagi baik rumah api, lagi baik azimatnya.
+Merbau Market, on an ordinary morning	Pasar Merbau, pada pagi biasa
+Six odd things a day: materials, gems, workshop goods and animal goods.	Enam barang pelik sehari: bahan, permata, barang bengkel dan hasil haiwan.
+Baba's Noodles, on an ordinary morning	Mi Baba, pada pagi biasa
+Shut on: Friday.	Tutup pada: Jumaat.
+{0}'s Bakery, on an ordinary morning	Kedai Roti {0}, pada pagi biasa
+{0} coins for a new look: hair, face and clothes, as often as you like.	{0} syiling untuk rupa baru: rambut, muka dan baju, seberapa kerap yang awak suka.
+{0}'s {1}, on an ordinary morning	{1} {0}, pada pagi biasa
+{0}'s Counter, on an ordinary morning	Kaunter {0}, pada pagi biasa
+House of {0}, on an ordinary morning	Rumah {0}, pada pagi biasa
+Five flowers and four bottled things a day.	Lima bunga dan empat barang berbotol sehari.
+Tears, fans and one live chicken.	Air mata, kipas dan seekor ayam hidup.
+The show begins at {0} pm and costs {1} coins.	Persembahan bermula pukul {0} malam dan harganya {1} syiling.
+You leave with energy and a little luck for the day.	Awak pulang dengan tenaga dan sedikit tuah untuk hari itu.
+Merbau Stage, on an ordinary morning	Pentas Merbau, pada pagi biasa
+The only place that can build tools of level {0} and more.	Satu-satunya tempat yang boleh buat alat tahap {0} dan ke atas.
+Heavy Works Garage, on an ordinary morning	Bengkel Jentera Berat, pada pagi biasa
+{0}'s Floating Market, on an ordinary morning	Pasar Terapung {0}, pada pagi biasa
+{0}'s Tea House, on an ordinary morning	Rumah Teh {0}, pada pagi biasa
+It grinds when there is wind.	Ia mengisar bila ada angin.
+Five of any one grain become fifteen animal feed.	Lima daripada satu jenis bijirin jadi lima belas makanan haiwan.
+On every second sunny day there is no wind.	Setiap dua hari cerah, sehari tak ada angin.
+{0}'s Windmill, on an ordinary morning	Kincir Angin {0}, pada pagi biasa
+The Red Tents, on an ordinary morning	Khemah Merah, pada pagi biasa
+Four rare things a day: charms, artifacts and books.	Empat barang jarang jumpa sehari: azimat, artifak dan buku.
+After seven, friend.	Selepas pukul tujuh, kawan.
+{0} pm to {1} am	{0} malam sampai {1} pagi
+Open: {0} pm to {1} am.	Buka: {0} malam sampai {1} pagi.
+Three things a day that you should not ask about: treasure and monster drops.	Tiga barang sehari yang awak tak patut tanya: harta karun dan barang raksasa.
+A cart, a hat, and a price that was lower yesterday.	Sebuah kereta tolak, sebuah topi, dan harga yang semalam lebih murah.
+Fridays and Sundays	Jumaat dan Ahad
+Open: Fridays and Sundays.	Buka: Jumaat dan Ahad.
+Eight odd things a day, and never the same eight: charms, artifacts, gems, books, monster drops, materials and workshop goods.	Lapan barang pelik sehari, dan tak pernah lapan yang sama: azimat, artifak, permata, buku, barang raksasa, bahan dan barang bengkel.
+Bat, floor {0}	Kelawar, tingkat {0}
+Snake, floor {0}	Ular, tingkat {0}
+Level {0}, room for {1}	Tahap {0}, muat {1}
+Slime, floor {0}	Lendir, tingkat {0}
+Frog, floor {0}	Katak, tingkat {0}
+Spider, floor {0}	Labah-labah, tingkat {0}
+Golem, floor {0}	Golem, tingkat {0}
+Mimic, floor {0}	Peti palsu, tingkat {0}
+Ghost, floor {0}	Hantu, tingkat {0}
+Imp, floor {0}	Jin kecil, tingkat {0}
+Mummy, floor {0}	Mumia, tingkat {0}
+Fire, floor {0}	Api, tingkat {0}
+Trees, rocks and giants	Pokok, batu dan yang besar-besar
+Things that stand in the way until you own a better axe.	Benda yang menghalang jalan sampai awak ada kapak yang lebih baik.
+Monsters and bosses	Raksasa dan ketua raksasa
+{0} kinds of monster and {1} bosses, in three deep places.	{0} jenis raksasa dan {1} ketua raksasa, di tiga tempat yang dalam.
+Mushroom, floor {0}	Cendawan, tingkat {0}
+Skeleton, floor {0}	Rangka, tingkat {0}
+Jelly, floor {0}	Ubur-ubur, tingkat {0}
+Lizard, floor {0}	Cicak besar, tingkat {0}
+The numbers are for Normal.	Nombor ini untuk Biasa.
+Monsters have more health on Hard and less on Easy.	Raksasa ada lebih banyak kesihatan pada Susah dan kurang pada Senang.
+{0} kinds, and {1} says "adopt", not "buy".	{0} jenis, dan {1} kata "ambil jadi keluarga", bukan "beli".
+Animal	Haiwan
+Every	Setiap
+Pet each one once.	Usap setiap satu sekali sehari.
+It loves you a little more, and a day without petting costs a little.	Ia makin sayang awak sikit, dan sehari tak diusap kurang sikit.
+Each eats one feed a day.	Setiap satu makan satu makanan haiwan sehari.
+{0} sells it, and {1} grinds it: five grain make fifteen.	{0} jual, dan {1} mengisar: lima bijirin jadi lima belas.
+A {0} Store feeds them all by itself.	{0} beri mereka makan semuanya sendiri.
+A hungry animal gives nothing that day, and likes you less.	Haiwan yang lapar tak beri apa-apa hari itu, dan kurang suka awak.
+They start to give when they are {0} days old.	Mereka mula beri hasil bila berumur {0} hari.
+Love and quality	Kasih sayang dan mutu
+Love goes from {0} to {1}.	Kasih sayang dari {0} sampai {1}.
+Above {0} you get good things, above {1} fine ones, above {2} perfect ones.	Lebih {0} awak dapat yang baik, lebih {1} yang bagus, lebih {2} yang sempurna.
+Above {0} there are sometimes two.	Lebih {0} kadang-kadang ada dua.
+Where to buy	Di mana nak beli
+At {0}.	Di {0}.
+While it is a ruin, {0} only has the two cheapest.	Selagi ia roboh, {0} cuma ada dua yang paling murah.
+One friend who asks for nothing.	Seekor kawan yang tak minta apa-apa.
+You choose a pet when you make your mayor.	Awak pilih haiwan peliharaan masa buat ketua kampung awak.
+It lives on {0} for good, and never needs food.	Ia tinggal di {0} selamanya, dan tak perlu makanan.
+In the morning it runs to you.	Waktu pagi ia berlari kepada awak.
+Pet it once, and then it leaves you alone until the next day.	Usap sekali, dan lepas itu ia tak kacau awak sampai esok.
+Orange cat	Kucing oren
+Brown dog	Anjing coklat
+Monkey	Monyet
+The fish pond, roe and caviar	Kolam ikan, telur ikan dan kaviar
+Put in two fish, and look again in the morning.	Masukkan dua ekor ikan, dan tengok semula esok pagi.
+At level {0} the pond waters every crop within {1} steps in the morning.	Pada tahap {0} kolam menyiram setiap tanaman dalam {1} langkah waktu pagi.
+At level {0} it has room for a second kind of fish.	Pada tahap {0} ia ada ruang untuk jenis ikan kedua.
+{0} on {1}.	{0} di {1}.
+Stand at the edge and press Open.	Berdiri di tepinya dan tekan Buka.
+Put in one kind of fish.	Masukkan satu jenis ikan.
+Put in one more of the same kind.	Masukkan seekor lagi daripada jenis yang sama.
+Two or more have young: one every {0} days, or every {1} days for fish worth {2} or more.	Dua ekor atau lebih akan beranak: seekor setiap {0} hari, atau setiap {1} hari untuk ikan berharga {2} atau lebih.
+In the morning a small picture over the pond tells you that there is roe.	Waktu pagi satu gambar kecil di atas kolam beritahu awak ada telur ikan.
+A full pond has more, and more often.	Kolam yang penuh ada lebih banyak, dan lebih kerap.
+Up to {0} wait in the pond, so do not leave them for a whole season.	Sampai {0} menunggu di dalam kolam, jadi jangan tinggalkan semusim.
+The fish need no feed.	Ikan tak perlu diberi makan.
+You can take a fish out at any time.	Awak boleh keluarkan ikan bila-bila masa.
+An empty pond can take another kind.	Kolam yang kosong boleh terima jenis lain.
+You can fill your watering can at the pond.	Awak boleh isi penyiram di kolam.
+From roe to caviar	Dari telur ikan ke kaviar
+Roe	Telur ikan
+In the {0}	Dalam {0}
+Fish worth less than {0}	Ikan berharga kurang daripada {0}
+Fish worth {0} or more	Ikan berharga {0} atau lebih
+Fish that leave black roe	Ikan yang tinggalkan telur ikan hitam
+Fish that leave fish roe	Ikan yang tinggalkan telur ikan
+Fish that cannot live in a pond	Ikan yang tak boleh hidup dalam kolam
+In about {0} days, sold plain	Dalam lebih kurang {0} hari, dijual biasa
+Every {0} days	Setiap {0} hari
+Lives in a coop and gives egg.	Tinggal di reban dan beri telur.
+How often	Berapa kerap
+Every day	Setiap hari
+Pays for itself	Balik modal
+How it moves	Cara ia bergerak
+Looking after it	Menjaganya
+Lives in a coop and gives duck egg.	Tinggal di reban dan beri telur itik.
+Lives in a coop and gives quail egg.	Tinggal di reban dan beri telur puyuh.
+Lives in a coop and gives peacock feather.	Tinggal di reban dan beri bulu merak.
+Lives in a coop and gives rabbit charm foot.	Tinggal di reban dan beri kaki arnab azimat.
+Lives in a coop and gives silk cocoon.	Tinggal di reban dan beri kepompong sutera.
+Lives in a barn and gives goat milk.	Tinggal di kandang dan beri susu kambing.
+Lives in a barn and gives cow milk.	Tinggal di kandang dan beri susu lembu.
+Lives in a barn and gives buffalo milk.	Tinggal di kandang dan beri susu kerbau.
+Lives in a barn and gives wool bundle.	Tinggal di kandang dan beri seberkas bulu biri-biri.
+Waits on floor {0} of Echo Caves.	Menunggu di tingkat {0} Gua Gema.
+Waits on floor {0} of the Sunken Temple.	Menunggu di tingkat {0} Kuil Tenggelam.
+Waits on floor {0} of Mount Ember.	Menunggu di tingkat {0} Gunung Bara.
+A treasure chest.	Sebuah peti harta.
+The first time, {0} {1}.	Kali pertama, {0} {1}.
+It comes back on another day.	Ia datang semula pada hari lain.
+Before you go in	Sebelum awak masuk
+Eat something that makes you strong, and carry more to eat.	Makan sesuatu yang menguatkan awak, dan bawa bekal lagi.
+Bring your weapon to the forge first.	Bawa senjata awak ke bengkel besi dulu.
+The room has no other monsters, and no rocks to hide behind.	Bilik itu tak ada raksasa lain, dan tak ada batu untuk berlindung.
+It is long, and patient, and it fills the room.	Ia panjang, sabar, dan memenuhi seluruh bilik.
+{0} to {1}	{0} hingga {1}
+Slime (Echo Caves, floor {0})	Lendir (Gua Gema, tingkat {0})
+Bat (Echo Caves, floor {0})	Kelawar (Gua Gema, tingkat {0})
+Spider (Echo Caves, floor {0})	Labah-labah (Gua Gema, tingkat {0})
+Mummy (Sunken Temple, floor {0})	Mumia (Kuil Tenggelam, tingkat {0})
+Fire (Mount Ember, floor {0})	Api (Gunung Bara, tingkat {0})
+Lives in Echo Caves.	Tinggal di Gua Gema.
+It hops at you, slowly.	Ia melompat ke arah awak, perlahan-lahan.
+Hits for	Pukulannya
+Experience	Pengalaman
+Drops	Menjatuhkan
+How it fights	Cara ia bertarung
+What it leaves	Apa yang ia tinggalkan
+About four times out of ten.	Lebih kurang empat kali daripada sepuluh.
+There are coins half of the time, and very rarely a sealed chest or a pearl shard.	Separuh daripada masa ada syiling, dan jarang sekali ada peti berkunci atau serpihan mutiara.
+The others of its kind	Yang lain sejenis dengannya
+It flies fast and never in a straight line.	Ia terbang laju dan tak pernah lurus.
+Mushroom	Cendawan
+It is slow.	Ia perlahan.
+Keep moving.	Teruslah bergerak.
+It walks sideways and pinches.	Ia berjalan mengiring dan menyepit.
+Frog (Echo Caves)	Katak (Gua Gema)
+It jumps.	Ia melompat.
+It is quick.	Ia pantas.
+Keep your back to a wall.	Rapatkan belakang awak ke dinding.
+Golem (Echo Caves)	Golem (Gua Gema)
+It is slow, and as strong as it looks.	Ia perlahan, dan sekuat rupanya.
+Skeleton (Echo Caves)	Rangka (Gua Gema)
+It throws things.	Ia melontar benda.
+Keep moving, or come close.	Teruslah bergerak, atau datang dekat.
+Snake (Echo Caves)	Ular (Gua Gema)
+It is fast in a straight line.	Ia laju bila bergerak lurus.
+Mimic (Echo Caves)	Peti palsu (Gua Gema)
+It looks like a chest and does not move, until you are close.	Ia nampak macam peti dan tak bergerak, sampai awak dekat.
+Ghost (Echo Caves)	Hantu (Gua Gema)
+It goes through walls.	Ia menembusi dinding.
+Imp (Echo Caves)	Jin kecil (Gua Gema)
+It is the fastest thing down here.	Ia yang paling laju di bawah sini.
+Frog (Sunken Temple)	Katak (Kuil Tenggelam)
+Lives in the Sunken Temple.	Tinggal di Kuil Tenggelam.
+Jelly	Ubur-ubur
+It floats, slowly.	Ia terapung perlahan-lahan.
+Snake (Sunken Temple)	Ular (Kuil Tenggelam)
+It never hurries and it never stops.	Ia tak pernah tergesa-gesa dan tak pernah berhenti.
+Golem (Sunken Temple)	Golem (Kuil Tenggelam)
+Mimic (Sunken Temple)	Peti palsu (Kuil Tenggelam)
+Ghost (Sunken Temple)	Hantu (Kuil Tenggelam)
+Lizard	Cicak besar
+Lives in Mount Ember.	Tinggal di Gunung Bara.
+It walks up and bites.	Ia datang dekat dan menggigit.
+Slime (Mount Ember)	Lendir (Gunung Bara)
+Bat (Mount Ember)	Kelawar (Gunung Bara)
+It burns whatever it touches.	Ia membakar apa saja yang disentuhnya.
+Golem (Mount Ember)	Golem (Gunung Bara)
+Imp (Mount Ember)	Jin kecil (Gunung Bara)
+Skeleton (Mount Ember)	Rangka (Gunung Bara)
+Snake (Mount Ember)	Ular (Gunung Bara)
+It is big, fast and proud.	Ia besar, laju dan sombong.
+Animals and monsters	Haiwan dan raksasa
+The kind ones, the wild ones and the angry ones	Yang baik, yang liar dan yang marah
+Animals	Haiwan
+What it gives	Apa yang ia beri
+With no skill in Foraging.	Tanpa kemahiran Mencari hasil hutan.
+Every level makes it a little less.	Setiap tahap mengurangkannya sikit.
+Swings	Hayunan
+{0} or better	{0} atau lebih baik
+It bounces off	Ia melantun
+With no skill in Mining.	Tanpa kemahiran Melombong.
+Everybody	Semua orang
+{0} people live on the island.	{0} orang tinggal di pulau ini.
+Each one has a home, a job, a birthday, a favour to ask and a story to tell.	Setiap seorang ada rumah, kerja, hari jadi, pertolongan yang nak diminta dan cerita untuk dikongsi.
+Presents for everybody	Hadiah untuk semua orang
+Who loves what, all in one list.	Siapa suka apa, semuanya dalam satu senarai.
+Everybody also likes any garland, and nobody likes trash.	Semua orang juga suka apa-apa kalungan bunga, dan tak ada siapa suka sampah.
+Person	Orang
+Birthdays	Hari jadi
+A present on a birthday counts four times.	Hadiah pada hari jadi dikira empat kali ganda.
+Weekday	Hari dalam minggu
+Love and marriage	Cinta dan perkahwinan
+Who you can marry, and everything between hello and the wedding.	Siapa yang awak boleh kahwini, dan semuanya dari helo sampai majlis kahwin.
+Step by step	Langkah demi langkah
+Become friends.	Jadi kawan.
+{0} hearts are {1} points: presents, talks, favours and requests.	{0} hati ialah {1} mata: hadiah, berbual, pertolongan dan permintaan.
+Hold any garland, talk to her, and ask her to walk out with you.	Pegang apa-apa kalungan bunga, cakap dengan dia, dan ajak dia keluar bersama.
+You can have one sweetheart at a time.	Awak boleh ada seorang kekasih saja pada satu masa.
+There must be three days between two evenings.	Mesti ada tiga hari antara dua malam keluar bersama.
+Be at the place between five and eleven.	Sampai di tempatnya antara pukul lima dan sebelas.
+If you do not come, she waits, and it hurts.	Kalau awak tak datang, dia menunggu, dan dia terluka.
+Go out often enough: twice for a bold nature, three times for most, four times for a shy one.	Keluarlah cukup kerap: dua kali untuk yang berani, tiga kali untuk kebanyakan orang, empat kali untuk yang pemalu.
+Do her favour, and hear the story she tells at {0} hearts.	Buat pertolongannya, dan dengar cerita yang dia kongsi pada {0} hati.
+At {0} hearts {1} writes to you.	Pada {0} hati {1} tulis surat kepada awak.
+He sells the {0} for {1} coins at his boat shed.	Dia jual {0} dengan harga {1} syiling di bangsal perahunya.
+Hold the pendant and talk to her.	Pegang loket itu dan cakap dengan dia.
+If the answer is yes, the wedding is three days later in the village square.	Kalau jawapannya ya, majlis kahwin tiga hari kemudian di dataran kampung.
+It can go the other way, too.	Boleh juga terjadi sebaliknya.
+Somebody who admires you may confess first, or hold out a pendant of her own after a few more evenings.	Orang yang meminati awak mungkin meluahkan dulu, atau hulurkan loketnya sendiri selepas beberapa malam lagi.
+Who you can marry	Siapa yang awak boleh kahwini
+Evenings	Malam bersama
+Favourite place	Tempat kegemaran
+Admires	Mengagumi
+Your farmer is always a boy, and marries a woman.	Petani awak sentiasa lelaki, dan berkahwin dengan perempuan.
+The single men stay good friends.	Lelaki yang bujang kekal jadi kawan baik.
+What to say on a date	Apa nak cakap semasa keluar bersama
+Shy: quiet	Pemalu: tenang
+Dreamy: quiet or brave	Suka berangan: tenang atau berani
+Warm: funny or quiet	Mesra: kelakar atau tenang
+Dry humour: funny	Suka menyindir: kelakar
+Bold: brave	Berani: berani
+The right kind of answer gives {0} friendship points and any other gives {1}.	Jawapan yang kena beri {0} mata persahabatan dan jawapan lain beri {1}.
+Her favourite place adds {0}.	Tempat kegemarannya tambah {0}.
+The places	Tempat-tempatnya
+Married life	Hidup berumah tangga
+She moves in, and says something new every day.	Dia pindah masuk, dan cakap sesuatu yang baru setiap hari.
+If she runs a shop, she still works there while it is open.	Kalau dia ada kedai, dia tetap bekerja di situ semasa kedai buka.
+She is home in the evening, and on the morning of the day the shop is shut.	Dia ada di rumah waktu petang, dan pada pagi hari kedainya tutup.
+Many mornings she has already done something: watered up to {0} plants, petted every animal, found you something, or left food on the table.	Banyak pagi dia dah buat sesuatu: menyiram sampai {0} tanaman, mengusap semua haiwan, jumpa sesuatu untuk awak, atau tinggalkan makanan di atas meja.
+Stay a while once a day: it gives {0} energy and {1} health.	Duduk sekejap bersamanya sekali sehari: dapat {0} tenaga dan {1} kesihatan.
+Talk to her every day.	Cakap dengan dia setiap hari.
+The warmer it is between you, the more often she helps.	Lagi mesra hubungan awak berdua, lagi kerap dia menolong.
+Every {0} days is your anniversary, with {1} {2}.	Setiap {0} hari ialah ulang tahun perkahwinan awak, dengan {1} {2}.
+What she leaves on the table	Apa yang dia tinggalkan di atas meja
+Shy: {0}	Pemalu: {0}
+Bold: {0}	Berani: {0}
+Dry humour: {0}	Suka menyindir: {0}
+Dreamy: {0}	Suka berangan: {0}
+Breaking up	Berpisah
+You can go back to being friends before the wedding.	Awak boleh kembali jadi kawan sebelum majlis kahwin.
+It costs three hearts, but never leaves you below five.	Awak hilang tiga hati, tetapi tak pernah kurang daripada lima.
+Making friends	Berkawan
+{0} points make one heart, and ten hearts are the most.	{0} mata jadi satu hati, dan sepuluh hati ialah yang paling banyak.
+What a present is worth	Nilai sebuah hadiah
+They	Mereka
+Points	Mata
+Love it	Sangat suka
+Like it	Suka
+Do not mind it	Tak kisah
+Do not like it	Tak suka
+Hate it	Benci
+On a birthday it counts four times.	Pada hari jadi ia dikira empat kali ganda.
+Better quality counts more: {0}% for each step.	Mutu yang lebih baik dikira lebih: {0}% setiap langkah.
+The same thing again counts less: {0}%, {1}%, then {2}%.	Benda yang sama lagi dikira kurang: {0}%, {1}%, lepas itu {2}%.
+That fades with the season.	Itu pudar bersama musim.
+Other ways	Cara lain
+Talk to them every day.	Cakap dengan mereka setiap hari.
+A request from the notice board: {0} points and money.	Permintaan dari papan notis: {0} mata dan duit.
+Something that they ask you for in person: {0} points.	Sesuatu yang mereka minta sendiri daripada awak: {0} mata.
+Their favour: {0} points.	Pertolongan mereka: {0} mata.
+Many tales give points, too.	Banyak kisah pun beri mata.
+What hearts open	Apa yang hati buka
+{0} heart: they ask for their favour.	{0} hati: mereka minta pertolongan.
+{0} hearts: you may walk into their home when they are out.	{0} hati: awak boleh masuk rumah mereka walaupun mereka tak ada.
+{0} hearts: the first part of their story.	{0} hati: bahagian pertama cerita mereka.
+{0} hearts: the rest of it, once their favour is done.	{0} hati: selebihnya, selepas pertolongan mereka selesai.
+{0} and more: most people teach you a recipe.	{0} dan lebih: kebanyakan orang ajar awak satu resipi.
+{0} hearts with {1}: the {2}.	{0} hati dengan {1}: {2}.
+What costs hearts	Apa yang mengurangkan hati
+Being seen with your arm in a bin: {0} points.	Dilihat menyeluk tong sampah: {0} mata.
+Missing a date: {0} points.	Tak datang bila dah berjanji: {0} mata.
+All {0} of them	Kesemua {0} orang
+You get {0} friendship points with {1}, {2} coins.	Awak dapat {0} mata persahabatan dengan {1}, {2} syiling.
+{0} is single.	{0} belum berkahwin.
+{0} runs {1} and is at the counter for as long as it is open, {2} am to {3} pm.	{0} jaga {1} dan ada di kaunter sepanjang kedai buka, {2} pagi sampai {3} malam.
+{0} stays a good friend.	{0} kekal jadi kawan baik.
+At one heart they ask you for something: {0} {1}.	Pada satu hati mereka minta sesuatu daripada awak: {0} {1}.
+{0}, near home of {1}	{0}, dekat rumah {1}
+Favourite place for an evening: {0}.	Tempat kegemaran untuk waktu petang: {0}.
+{0}{1}, at {2} hearts	{0}{1}, pada {2} hati
+They need {0} evenings together before a proposal.	Perlu {0} malam bersama sebelum lamaran.
+Birthday	Hari jadi
+Lives in	Tinggal di
+Faces	Raut muka
+Calm	Tenang
+Happy	Gembira
+Glad	Senang hati
+Sad	Sedih
+Guilty	Rasa bersalah
+Wistful	Rindu
+From the front	Dari depan
+From the side	Dari tepi
+From the back	Dari belakang
+Where to find them	Di mana nak cari mereka
+From	Dari
+{0}, near the naga statue	{0}, dekat patung naga
+{0}, at Notice board	{0}, di papan notis
+At {0}	Pukul {0}
+Rain, festivals and dates can change this.	Hujan, perayaan dan janji temu boleh mengubahnya.
+Any garland, too.	Apa-apa kalungan bunga pun.
+Does not like	Tak suka
+Hates	Benci
+What a present is worth is on the {0}.	Nilai sebuah hadiah ada di {0}.
+Their favour	Pertolongan mereka
+At one heart they ask you for something: {0}.	Pada satu hati mereka minta sesuatu daripada awak: {0}.
+What they say when you bring it	Apa yang mereka cakap bila awak bawa
+Their story	Cerita mereka
+At {0} hearts	Pada {0} hati
+At {0} hearts, once their favour is done	Pada {0} hati, selepas pertolongan mereka selesai
+Recipes they teach you	Resipi yang mereka ajar
+What the wind broke	Apa yang angin rosakkan
+Tales they are in	Kisah yang ada mereka
+Things they say	Apa yang mereka cakap
+From the first day	Dari hari pertama
+As friends	Sebagai kawan
+As close friends	Sebagai kawan rapat
+Scolding	Memarahi
+Proud	Bangga
+{0}, near Rosie's Store	{0}, dekat Kedai Rosie
+At home	Di rumah
+The table is for the rest of the time, and for the day it is shut: Thursday.	Jadual ini untuk masa selebihnya, dan untuk hari kedai tutup: Khamis.
+Their shop	Kedai mereka
+Amused	Terhibur
+Mysterious	Penuh rahsia
+{0}, near {1}'s Hut	{0}, dekat Pondok {1}
+Grave	Serius
+Boasting	Bercakap besar
+{0}, near {1}'s Boathouse	{0}, dekat Rumah Bot {1}
+{0}, near {1}'s boat	{0}, dekat perahu {1}
+The table is for the rest of the time, and for the day it is shut: Sunday.	Jadual ini untuk masa selebihnya, dan untuk hari kedai tutup: Ahad.
+Yes, you can marry her	Ya, awak boleh kahwini dia
+Nature	Sifat
+Bold	Berani
+Embarrassed	Segan
+Focused	Tekun
+Fond	Sayang
+{0}, near {1}'s Forge	{0}, dekat Bengkel Besi {1}
+{0}, near Trishaw stop	{0}, dekat hentian beca
+The table is for the rest of the time, and for the day it is shut: Friday.	Jadual ini untuk masa selebihnya, dan untuk hari kedai tutup: Jumaat.
+Falling in love	Jatuh cinta
+How it all works is on the {0}.	Cara semuanya berjalan ada di {0}.
+Nature: bold.	Sifat: berani.
+They admire people who are good at mining.	Mereka mengagumi orang yang pandai melombong.
+On a date, a brave answer goes down best.	Semasa keluar bersama, jawapan yang berani paling baik.
+What they say as your sweetheart	Apa yang mereka cakap sebagai kekasih awak
+What they say once you are married	Apa yang mereka cakap selepas awak berkahwin
+Yes, but only a friend	Ya, tetapi cuma kawan
+Shy	Pemalu
+Bashful	Malu-malu
+Thinking	Berfikir
+{0}, near {1} Carpentry	{0}, dekat Kedai Kayu {1}
+The table is for the rest of the time, and for the day it is shut: Tuesday.	Jadual ini untuk masa selebihnya, dan untuk hari kedai tutup: Selasa.
+Friends	Kawan
+Your farmer is a man who marries a woman.	Petani awak lelaki dan berkahwin dengan perempuan.
+Concerned	Prihatin
+Exhausted	Keletihan
+{0}, near Clinic	{0}, dekat Klinik
+The table is for the rest of the time, and for the day it is shut: Never.	Jadual ini untuk masa selebihnya, dan untuk hari kedai tutup: Tak pernah.
+Inspired	Dapat ilham
+Flustered	Gelabah
+{0}, near {1}'s Kitchen	{0}, dekat Dapur {1}
+Dreamy	Suka berangan
+Astonished	Terperanjat
+Moved	Terharu
+{0}, near Museum	{0}, dekat Muzium
+Nature: dreamy.	Sifat: suka berangan.
+On a date, a quiet or brave answer goes down best.	Semasa keluar bersama, jawapan yang tenang atau berani paling baik.
+Nervous	Gementar
+Daring	Berani mencuba
+Listening	Mendengar
+Tender	Lembut
+{0}, near Notice board	{0}, dekat papan notis
+{0}, at the naga statue	{0}, di patung naga
+They admire people who are good at foraging.	Mereka mengagumi orang yang pandai mencari hasil hutan.
+Teasing	Mengusik
+Blushing	Merah muka
+{0}, near {1}'s Weaving House	{0}, dekat Rumah Tenun {1}
+Nature: warm.	Sifat: mesra.
+They admire people who are good at farming.	Mereka mengagumi orang yang pandai bertani.
+On a date, a funny or quiet answer goes down best.	Semasa keluar bersama, jawapan yang kelakar atau tenang paling baik.
+Dry humour	Suka menyindir
+Enchanted	Terpesona
+Deadpan	Muka selamba
+{0}, at Trishaw stop	{0}, di hentian beca
+Nature: dry humour.	Sifat: suka menyindir.
+On a date, a funny answer goes down best.	Semasa keluar bersama, jawapan yang kelakar paling baik.
+Homesick	Rindu kampung
+Satisfied	Puas hati
+Something special	Sesuatu yang istimewa
+At {0} hearts {1} gives you the {2}.	Pada {0} hati {1} beri awak {2}.
+Ring it outdoors to ride a water buffalo.	Bunyikan di luar untuk menunggang kerbau.
+Impish	Nakal
+Stern	Tegas
+{0}, at home of {1}	{0}, di rumah {1}
+Secretive	Berahsia
+Hurt	Terluka
+Thrilled	Teruja
+Caught out	Tertangkap
+Sceptical	Ragu-ragu
+Triumphant	Berjaya
+Nobody knows	Tak ada siapa tahu
+Shrewd	Bijak menilai
+Wounded	Tersinggung
+{0} comes and goes.	{0} datang dan pergi.
+His cart stands in {0} on Fridays and Sundays.	Kereta tolaknya ada di {0} pada hari Jumaat dan Ahad.
+Commanding	Memberi arahan
+Grieving	Berduka
+{0}, at Harbour Office	{0}, di Pejabat Pelabuhan
+{0}, near Ferry	{0}, dekat Feri
+Queasy	Loya
+{0}, near Heavy Works Garage	{0}, dekat Bengkel Jentera Berat
+{0}, at Baba's Noodles	{0}, di Kedai Mi Baba
+Defiant	Melawan
+Unmasked	Topeng terbuka
+{0}, near Merbau Stage	{0}, dekat Pentas Merbau
+They admire people who are good at combat.	Mereka mengagumi orang yang pandai bertarung.
+Mischievous	Suka bergurau
+Remembering	Mengenang
+{0}, near Baba's Noodles	{0}, dekat Kedai Mi Baba
+Conspiring	Berpakat
+Speechless	Terkedu
+Gasping	Tercungap
+Lonely	Sunyi
+{0}, at Merbau Market	{0}, di Pasar Merbau
+Suspicious	Curiga
+Conflicted	Serba salah
+{0}, near Harbour Office	{0}, dekat Pejabat Pelabuhan
+{0}, near Merbau Market	{0}, dekat Pasar Merbau
+Panicked	Panik
+Bittersweet	Pahit manis
+{0}, at {1} Clockworks	{0}, di Kedai Jam {1}
+Unimpressed	Tak terkesan
+Vulnerable	Mudah terluka
+{0}, at {1} Jewels	{0}, di Kedai Permata {1}
+{0}, at Merbau Stage	{0}, di Pentas Merbau
+Weepy	Sebak
+Manic	Terlebih semangat
+Awed	Kagum
+{0}, at {1}'s Fireworks	{0}, di Kedai Bunga Api {1}
+Offended	Kecil hati
+Content	Senang
+Spooky	Menyeramkan
+Uneasy	Tak senang duduk
+They admire people who are good at fishing.	Mereka mengagumi orang yang pandai memancing.
+Horrified	Ngeri
+Dignified	Bermaruah
+{0}, near {1}'s {2}	{0}, dekat {2} {1}
+Knowing	Faham benar
+Touched	Tersentuh
+Surprised	Terkejut
+Almost smile	Hampir senyum
+{0}, near House of {1}	{0}, dekat Rumah {1}
+Very good.	Bagus sangat.
+Fresh.	Segar.
+Imperious	Garang
+Frightened	Takut
+Alarmed	Cemas
+Brave	Gagah
+Scheming	Merancang sesuatu
+Regretful	Menyesal
+{0}, near {1}'s Bakery	{0}, dekat Kedai Roti {1}
+Hollow	Hampa
+Flirting	Mengurat
+Bleary	Mamai
+Elated	Girang
+{0}, at Harbour Library	{0}, di Perpustakaan Pelabuhan
+Nature: shy.	Sifat: pemalu.
+On a date, a quiet answer goes down best.	Semasa keluar bersama, jawapan yang tenang paling baik.
+Mystified	Kebingungan
+Ashamed	Malu
+Tough	Keras
+Choked up	Menahan sebak
+{0}, at {1}'s Gym	{0}, di Gim {1}
+Searching	Mencari-cari
+Overwhelmed	Tak tertanggung
+Disgusted	Jijik
+Softened	Lembut hati
+What.	Apa.
+Serene	Damai
+Longing	Merindu
+Rapt	Asyik
+Crushed	Remuk hati
+Determined	Nekad
+Cantankerous	Perengus
+Radiant	Berseri
+Charming	Menawan
+Sincere	Ikhlas
+Solemn	Khusyuk
+Twinkling	Mata bersinar
+{0}, near a stall under a black cloth	{0}, dekat gerai di bawah kain hitam
+Dazed	Pening
+Wondering	Tertanya-tanya
+Terrified	Ketakutan
+Relieved	Lega
+{0}, near {1}'s Floating Market	{0}, dekat Pasar Terapung {1}
+Weary	Penat
+Apologetic	Minta maaf
+Seen	Rasa dilihat
+Competitive	Suka bersaing
+Doubting	Sangsi
+Rapturous	Terlalu gembira
+Soothing	Menenangkan
+Mourning	Berkabung
+Awestruck	Terpegun
+Disbelieved	Tak dipercayai
+Guarded	Berjaga-jaga
+Reverent	Hormat
+Strict	Tegas benar
+They admire people who are good at cooking.	Mereka mengagumi orang yang pandai memasak.
+Waiting	Menunggu
+Shrieking joy	Menjerit gembira
+Quiet grief	Sedih dalam diam
+{0}, near {1}'s Tea House	{0}, dekat Rumah Teh {1}
+Stricken	Terpukul
+Irritated	Meluat
+Remorseful	Menyesal benar
+Sly	Licik
+Haunted	Dihantui
+{0}, at {1}'s Tea House	{0}, di Rumah Teh {1}
+Exhilarated	Bersemangat
+Quiet	Senyap
+{0}, at {1}'s Windmill	{0}, di Kincir Angin {1}
+Outraged	Berang
+Undone	Hilang kawalan
+Giddy	Riang
+Sleepy	Mengantuk
+{0}, near {1}'s Windmill	{0}, dekat Kincir Angin {1}
+Hopeful	Berharap
+Overjoyed	Gembira sangat
+Worried	Risau
+Scornful	Memandang rendah
+Forced cheer	Pura-pura ceria
+Giggling	Tergelak-gelak
+Stunned	Tergamam
+Absorbed	Leka
+Fearful	Gerun
+Torn	Berbelah bagi
+Stony	Muka batu
+Humbled	Rendah hati
+Hm.	Hm.
+Alert	Berwaspada
+Helpless laughter	Ketawa tak boleh berhenti
+Thunderous	Menggelegar
+{0}, near the Red Tents	{0}, dekat Khemah Merah
+Reckless	Melulu
+Wary	Hati-hati
+{0}, near Old stones	{0}, dekat Batu lama
+Fascinated	Tertarik
+Insistent	Mendesak
+Stubborn hurt	Degil tapi terluka
+Concentrating	Menumpukan perhatian
+Electric	Bertenaga
+Intense	Bersungguh-sungguh
+Broken open	Terbuka luka
+Sorrowful	Pilu
+Earnest	Tulus
+Bellowing	Bertempik
+Hushed	Berbisik
+Bored	Bosan
+Bracing	Menyegarkan
+Delighted	Suka hati
+Withering	Menikam
+{0}, near Village Hall	{0}, dekat Balai Raya
+Courteous	Bersopan
+Caught	Kena tangkap
+Disguised	Menyamar
+Resolute	Tetap hati
+Bare	Tanpa solekan
+Heartsick	Patah hati
+Dazzled	Silau
+Timid	Takut-takut
+Amazed	Takjub
+Eureka	Dah jumpa!
+Tender grief	Duka yang lembut
+Caught caring	Tertangkap mengambil berat
+Faraway	Jauh termenung
+Cracked open	Luluh
+{0} friendship points with {1}, {2} coins	{0} mata persahabatan dengan {1}, {2} syiling
+You get {0} coins, {1}.	Awak dapat {0} syiling, {1}.
+You get {0} coins, {1} {2}.	Awak dapat {0} syiling, {1} {2}.
+Page {0}	Halaman {0}
+Letter {0}	Surat {0}
+All {0} together pay {1} coins a week.	Kesemua {0} bersama bayar {1} syiling seminggu.
+Do this: visit {0}.	Buat ini: lawat {0}.
+It is north of {0}.	Ia di utara {0}.
+It is east of {0}.	Ia di timur {0}.
+Beat {0} on floor {1} of {2}.	Kalahkan {0} di tingkat {1} {2}.
+A favour for everybody	Pertolongan untuk semua orang
+{0} people want one thing each.	{0} orang nak satu benda setiap seorang.
+Help them all for {0}.	Tolong semuanya untuk {0}.
+They ask once you know them at one heart.	Mereka minta bila awak dah kenal mereka pada satu hati.
+Bring it whenever you like.	Bawalah bila-bila awak suka.
+A favour also opens the way to the story they tell at {0} hearts.	Pertolongan juga membuka jalan ke cerita yang mereka kongsi pada {0} hati.
+Wants	Nak
+Pays	Bayar
+Story goals	Tugas cerita
+{0} goals, one after another.	{0} tugas, satu demi satu.
+The first of them teach you the game, and the last one is the whole island.	Yang awal mengajar awak permainan ini, dan yang terakhir ialah seluruh pulau.
+You always have one goal at a time.	Awak sentiasa ada satu tugas pada satu masa.
+It stands on the corner of the screen and in your notebook.	Ia ada di penjuru skrin dan dalam jurnal awak.
+Finish it whenever you like: nothing here has a last day.	Siapkan bila-bila awak suka: tak ada hari akhir di sini.
+Do this: collect {0} wood.	Buat ini: kumpul {0} kayu.
+Swing the {0} at a tree on {1}.	Hayun {0} pada pokok di {1}.
+One tree gives {0} to {1}.	Sebatang pokok beri {0} hingga {1}.
+Do this: plant {0} seeds.	Buat ini: tanam {0} benih.
+Till soil with the {0}, hold a packet of seeds, and plant.	Gembur tanah dengan {0}, pegang sebungkus benih, dan tanam.
+Do this: talk to {0} villagers.	Buat ini: cakap dengan {0} orang kampung.
+Walk east to {0}.	Jalan ke timur ke {0}.
+Do this: rebuild {0} place.	Buat ini: bina semula {0} tempat.
+The cheapest roofs are on the {0}.	Bumbung yang paling murah ada di {0}.
+Do this: ship {0} items.	Buat ini: jual {0} barang.
+Put things in the crate by your door.	Masukkan barang ke dalam peti jualan dekat pintu.
+Do this: catch {0} fish.	Buat ini: tangkap {0} ikan.
+Do this: reach floor {0} of Echo Caves.	Buat ini: sampai ke tingkat {0} Gua Gema.
+{0} are in the north west of {1}.	{0} ada di barat laut {1}.
+The road opens with your first roof.	Jalannya terbuka bersama bumbung pertama awak.
+You get {0} coins, {1}, {2} {3}.	Awak dapat {0} syiling, {1}, {2} {3}.
+Do this: visit the lighthouse.	Buat ini: lawat rumah api.
+Go in at the east end of {0}.	Masuk di hujung timur {0}.
+Do this: dig up {0} treasure.	Buat ini: gali {0} harta karun.
+Do this: rebuild {0}'s Kitchen.	Buat ini: bina semula Dapur {0}.
+Do this: upgrade a tool.	Buat ini: naik taraf satu alat.
+Do this: own an animal.	Buat ini: miliki seekor haiwan.
+Find the old henhouse near your house, ask {0} about it, clear the ground, and let {1} build it.	Cari reban lama dekat rumah awak, tanya {0} tentangnya, bersihkan tanahnya, dan biar {1} membinanya.
+A hen moves in with it.	Seekor ayam betina masuk sekali.
+Do this: restore {0} wing.	Buat ini: pulihkan {0} sayap.
+The easiest one is {0}.	Yang paling senang ialah {0}.
+Do this: rebuild {0}'s Forge.	Buat ini: bina semula Bengkel Besi {0}.
+Do this: reach {0} hearts with {1} villagers.	Buat ini: capai {0} hati dengan {1} orang kampung.
+Do this: ship {0} artisan goods.	Buat ini: jual {0} barang bengkel.
+Do this: defeat the King Crab.	Buat ini: kalahkan Raja Ketam.
+Do this: rebuild {0} places.	Buat ini: bina semula {0} tempat.
+Do this: donate {0} items.	Buat ini: derma {0} barang.
+Finish {0}, and mend {1}.	Siapkan {0}, dan baiki {1}.
+Do this: reach floor {0} of the Sunken Temple.	Buat ini: sampai ke tingkat {0} Kuil Tenggelam.
+Do this: defeat the {0} Guardian.	Buat ini: kalahkan Penjaga {0}.
+Do this: restore {0} wings.	Buat ini: pulihkan {0} sayap.
+Do this: rebuild all {0} places.	Buat ini: bina semula kesemua {0} tempat.
+Do this: rebuild {0} places outside the village.	Buat ini: bina semula {0} tempat di luar kampung.
+Do this: rebuild all {0} far places.	Buat ini: bina semula kesemua {0} tempat jauh.
+Finish {0}.	Siapkan {0}.
+Do this: defeat the Priest King.	Buat ini: kalahkan Raja Pendeta.
+Do this: reach floor {0} of Mount Ember.	Buat ini: sampai ke tingkat {0} Gunung Bara.
+Do this: defeat the Echo Queen.	Buat ini: kalahkan Ratu Gema.
+Do this: defeat the Naga of Mount Ember.	Buat ini: kalahkan Naga Gunung Bara.
+Do this: restore all {0} wings.	Buat ini: pulihkan kesemua {0} sayap.
+Do this: reach {0}% Island Harmony.	Buat ini: capai {0}% Keharmonian Pulau.
+The Long Tide	Pasang Panjang
+The big story of the island: {0} chapters, {1} parts, and one stopped clock.	Cerita besar pulau ini: {0} bab, {1} bahagian, dan sebuah jam yang berhenti.
+The first part comes on your {0}th morning.	Bahagian pertama datang pada pagi ke-{0} awak.
+After that a new part opens about every seven or eight days of real time, so the whole story lasts about a year.	Lepas itu satu bahagian baru dibuka lebih kurang setiap tujuh atau lapan hari sebenar, jadi seluruh cerita ambil lebih kurang setahun.
+A new part waits until you have finished the one before.	Bahagian baru menunggu sampai awak siapkan yang sebelumnya.
+You can never miss one.	Awak tak akan terlepas satu pun.
+It never starts on a festival day.	Ia tak pernah bermula pada hari perayaan.
+If you do not want to wait, there is a switch for it on the {0}.	Kalau awak tak nak tunggu, ada suis untuknya di {0}.
+Small tales	Kisah kecil
+{0} things that happen when they feel like it.	{0} perkara yang berlaku bila ia mahu.
+You do not look for these.	Awak tak perlu mencarinya.
+They come to you: a knock, a letter, a mark over somebody's head, or something that you did the day before.	Ia datang kepada awak: ketukan pintu, surat, tanda di atas kepala seseorang, atau sesuatu yang awak buat sehari sebelumnya.
+There are always quiet days in between, two at the least and eight at the most.	Sentiasa ada hari yang tenang di antaranya, paling sikit dua dan paling banyak lapan.
+Never more than four at once, and never two with a last day.	Tak pernah lebih empat serentak, dan tak pernah dua yang ada hari akhir.
+None of them starts on a festival day or the day before one.	Tak ada yang bermula pada hari perayaan atau sehari sebelumnya.
+Some only come after a choice that you made in another tale.	Ada yang hanya datang selepas pilihan yang awak buat dalam kisah lain.
+Tale	Kisah
+Opening the roads	Membuka jalan
+{0} ways out, and all of them are shut on the first day.	{0} jalan keluar, dan semuanya tertutup pada hari pertama.
+Way	Jalan
+Goes to	Menuju ke
+What it takes	Apa yang diperlukan
+{0}The mountain road	{0}Jalan gunung
+{0}The jungle path	{0}Denai hutan
+{0}The mangrove boardwalk	{0}Titi papan paya bakau
+{0}The gate to {1}	{0}Pintu pagar ke {1}
+{0}The road to {1}	{0}Jalan ke {1}
+{0}The pass to {1}	{0}Genting ke {1}
+{0}The rope bridge to {1}	{0}Jambatan tali ke {1}
+{0}The old road to {1}	{0}Jalan lama ke {1}
+{0}The Homeward	{0}Kapal Homeward
+Half the hillside is lying in the road.	Separuh lereng bukit terbaring di atas jalan.
+{0} will bring the crew to move it, once they have finished a first roof and remembered how.	{0} akan bawa pekerja untuk mengalihkannya, selepas mereka siapkan bumbung pertama dan ingat semula caranya.
+What happens when it opens	Apa yang berlaku bila ia terbuka
+An ironwood has come down right across the path.	Sebatang pokok kayu besi tumbang betul-betul melintangi denai.
+A stone axe only makes it laugh.	Kapak batu cuma buat ia ketawa.
+Copper might not.	Tembaga mungkin tidak.
+The boardwalk is gone for a good ten paces.	Titi papan itu hilang sejauh sepuluh langkah.
+The mud below is deep, warm and interested in your boots.	Lumpur di bawahnya dalam, suam dan berminat dengan but awak.
+It is at the east end of the mangrove.	Ia di hujung timur paya bakau.
+A rope across the walkway, and a board: FRIENDS OF KAPITAN BALA ONLY.	Seutas tali melintangi laluan, dan sekeping papan: KAWAN KAPITAN BALA SAHAJA.
+The stilt people let nobody in on their own word.	Orang rumah bertiang tak benarkan sesiapa masuk atas cakapnya sendiri.
+It is at the east end of the beach.	Ia di hujung timur pantai.
+ROAD CLOSED, says the Ministry.	JALAN DITUTUP, kata Kementerian.
+It will send a man to open it when {0} looks "like a going concern".	Mereka akan hantar orang untuk membukanya bila {0} nampak "macam tempat yang berjalan elok".
+The tea carriers will not take anybody up the pass who is afraid of the dark.	Pengangkut teh tak mahu bawa sesiapa yang takut gelap naik ke genting.
+They say it with great politeness.	Mereka cakap dengan sangat sopan.
+It is west of the jungle.	Ia di barat hutan.
+Two ropes and a good deal of air.	Dua utas tali dan banyak udara.
+On the far side a horse is looking at you with sympathy.	Di seberang sana seekor kuda memandang awak dengan simpati.
+It is west of the plains.	Ia di barat padang.
+The gate is shut with a chain and a note from {0}: "First the village.	Pintu pagar dikunci dengan rantai dan ada nota daripada {0}: "Kampung dulu.
+Then your big ideas."	Lepas itu baru idea besar awak."
+It is on {0}.	Ia di {0}.
+She is lying on her side with a hole that you could post a goat through.	Kapal itu terbaring mengiring dengan lubang yang muat seekor kambing.
+{0} has not spoken of it.	{0} tak pernah bercakap tentangnya.
+He only sands the same plank, every day.	Dia cuma mengampelas papan yang sama, setiap hari.
+A closed way asks for something only once.	Jalan yang tertutup minta sesuatu sekali saja.
+After that it is open for good.	Lepas itu ia terbuka selamanya.
+Rebuilding the island	Membina semula pulau
+The great wind took {0} roofs: {1} in {2} and {3} in the far villages.	Angin besar menerbangkan {0} bumbung: {1} di {2} dan {3} di kampung-kampung jauh.
+You are the mayor.	Awaklah ketua kampung.
+Walk up to a broken house and look at it.	Pergi ke rumah yang rosak dan tengok.
+Give what it needs.	Beri apa yang ia perlukan.
+You can bring it bit by bit, and nothing is ever taken twice.	Awak boleh bawa sikit-sikit, dan tak ada apa yang diambil dua kali.
+Pay the crew.	Bayar pekerjanya.
+They work at night, and there is one crew in every village.	Mereka bekerja waktu malam, dan ada satu pasukan di setiap kampung.
+Each builds one place at a time.	Setiap pasukan bina satu tempat pada satu masa.
+Come back when it is ready.	Datang balik bila ia siap.
+Everybody waits there for you, with a present.	Semua orang menunggu awak di situ, dengan hadiah.
+Until a shop has a roof, its keeper still sells a few things.	Sampai kedai ada bumbung, tuannya tetap jual beberapa barang.
+Talk to the keeper after {0} am, or look at the broken shop.	Cakap dengan tuannya selepas pukul {0} pagi, atau tengok kedai yang rosak itu.
+Every finished house pays you a little each week.	Setiap rumah yang siap bayar awak sikit setiap minggu.
+Needs	Perlu
+Nights	Malam
+A week	Seminggu
+When the last one stands, every shop there sells to you for {0}% less.	Bila yang terakhir siap, setiap kedai di sana jual kepada awak {0}% lebih murah.
+What they say when the last one stands	Apa yang mereka cakap bila yang terakhir siap
+Everything together	Semuanya sekali
+All the materials for all {0} places, and {1} coins for the crews	Semua bahan untuk kesemua {0} tempat, dan {1} syiling untuk pekerja
+Eight wings, and one lamp that nobody has lit for forty years.	Lapan sayap, dan satu lampu yang tak dinyalakan sesiapa selama empat puluh tahun.
+It stands at the east end of {0}.	Ia di hujung timur {0}.
+The wind did not touch it.	Angin tak menyentuhnya.
+Each wing wants a few baskets full of island things, and each full wing changes the island for good.	Setiap sayap nak beberapa bakul penuh barang pulau, dan setiap sayap yang penuh mengubah pulau selamanya.
+Everything it wants	Semua yang ia mahu
+Every full basket gives {0} Sea {1}.	Setiap bakul yang penuh beri {0} {1} Laut.
+Any quality will do.	Apa-apa mutu pun boleh.
+Keep the good ones and give the plain ones.	Simpan yang baik dan beri yang biasa.
+Things from your bag count.	Barang dari beg awak dikira.
+{0}, year by year	{0}, tahun demi tahun
+Dead land in the west, a hundred projects, and a city at the end.	Tanah mati di barat, seratus projek, dan sebuah bandar di penghujungnya.
+The road to {0} opens when six places in {1} stand again.	Jalan ke {0} terbuka bila enam tempat di {1} berdiri semula.
+Give the materials and the money, and go to bed.	Beri bahan dan duitnya, dan pergi tidur.
+Every night there is a whole year.	Setiap malam berlalu setahun penuh.
+You choose nothing and miss nothing: the projects come in a fixed order.	Awak tak perlu pilih dan tak terlepas apa-apa: projek datang mengikut turutan tetap.
+The city pays rent every morning.	Bandar bayar sewa setiap pagi.
+After year {0} it also costs a little to run.	Selepas tahun {0} ada juga sedikit kos untuk menjaganya.
+When the {0} works, a night shift can do two years in one night.	Bila {0} berjalan, syif malam boleh buat dua tahun dalam satu malam.
+It needs fuel drums and one more thing from the well.	Ia perlu tong minyak dan satu lagi benda dari telaga.
+Tools of level {0} to {1} can only be made at the Heavy Works, in years {2}, {3}, {4} and {5}.	Alat tahap {0} hingga {1} hanya boleh dibuat di Bengkel Jentera Berat, pada tahun {2}, {3}, {4} dan {5}.
+Dead Land, from year {0}	Tanah Mati, dari tahun {0}
+Project	Projek
+Rent a day	Sewa sehari
+Restored Soil, from year {0}	Tanah Pulih, dari tahun {0}
+Kampung, from year {0}	Kampung, dari tahun {0}
+Town, from year {0}	Pekan, dari tahun {0}
+City, from year {0}	Bandar, dari tahun {0}
+Metropolis, from year {0}	Kota Besar, dari tahun {0}
+What they do in the hundredth year	Apa yang mereka buat pada tahun keseratus
+All the materials for a hundred years, and {0} coins	Semua bahan untuk seratus tahun, dan {0} syiling
+The oil well and the platform	Telaga minyak dan pelantar
+Nine pieces of work, nine people who know how, and nobody in a hurry.	Sembilan kerja, sembilan orang yang tahu caranya, dan tak ada siapa yang tergesa-gesa.
+This is late in the game.	Ini di hujung permainan.
+Oil once hurt the island badly, so this time it is done with care, or not at all.	Minyak pernah merosakkan pulau dengan teruk, jadi kali ini ia dibuat dengan cermat, atau tidak langsung.
+When it starts	Bila ia bermula
+The {0} opens it.	{0} membukanya.
+When the island has voted, {0} writes to you and the board at the east gate of {1} is ready.	Bila pulau dah mengundi, {0} tulis surat kepada awak dan papan di pintu timur {1} dah sedia.
+The nine pieces	Sembilan kerja itu
+With {0}.	Dengan {0}.
+When it is finished	Bila ia siap
+First the land well has to fill {0} barrels.	Mula-mula telaga darat perlu mengisi {0} tong.
+Three ways to run it	Tiga cara menjalankannya
+In the Long Tide you choose one, for good.	Dalam Pasang Panjang awak pilih satu, untuk selamanya.
+Never above steady.	Tak pernah lebih daripada Stabil.
+Half of the care goes to the mangroves, and buyers pay a third more for clean goods.	Separuh penjagaan pergi ke paya bakau, dan pembeli bayar sepertiga lebih untuk barang yang bersih.
+The island takes one barrel in five.	Pulau ambil satu tong daripada lima.
+The crew looks after the pump, so it wears out much more slowly.	Pekerja menjaga pam, jadi ia haus jauh lebih lambat.
+Bigger pipes, one speed that the others would not allow, and builders need only half the fuel for a night shift.	Paip lebih besar, satu kelajuan yang tak dibenarkan oleh cara lain, dan pembina perlu separuh saja minyak untuk syif malam.
+It wears faster, too.	Ia juga haus lebih cepat.
+Running the pump	Menjalankan pam
+Barrels a night	Tong semalam
+Barrels a night are at full pressure.	Tong semalam dikira pada tekanan penuh.
+At half the pressure you get half as many.	Pada separuh tekanan awak dapat separuh.
+The The Watchful Well stops at Gentle and Steady.	Telaga Berjaga berhenti pada Perlahan dan Stabil.
+The The People's Well goes up to Hard, and the The Bold Well to Flat out.	Telaga Rakyat sampai Kuat, dan Telaga Berani sampai Habis-habisan.
+Pressure comes back while the pump is stopped or gentle.	Tekanan naik balik semasa pam berhenti atau perlahan.
+Over {0} wear it runs a quarter slower, and a pipe may give way at night.	Lebih daripada {0} haus ia berjalan suku lebih perlahan, dan paip mungkin pecah waktu malam.
+A service takes {0} {1} and {2} {3}, and makes the wear {4}.	Servis perlu {0} {1} dan {2} {3}, dan menjadikan haus {4}.
+If a pipe gives way the tank is lost.	Kalau paip pecah, isi tangki hilang.
+Cleaning up takes {0} {1}, {2} energy and two hours.	Membersihkannya perlu {0} {1}, {2} tenaga dan dua jam.
+If the mangroves fall below {0} the council stops the pump, until they are back at {1}.	Kalau paya bakau jatuh bawah {0}, majlis hentikan pam sampai ia naik balik ke {1}.
+The tank holds {0} barrels.	Tangki muat {0} tong.
+Two barrels make one thing in the stills.	Dua tong jadi satu barang di penyuling.
+What the stills make	Apa yang penyuling buat
+The platform in the sea	Pelantar di laut
+{0} opens with the Deck.	{0} terbuka bersama Dek.
+Take any boat there.	Naik mana-mana perahu ke sana.
+One {0} starts the drill.	Satu {0} menghidupkan gerudi.
+Drilling goes {0} to {1} metres deeper, finds {2} to {3} barrels and a little more with depth, and lets gas in.	Menggerudi turun {0} hingga {1} meter lagi, jumpa {2} hingga {3} tong dan lebih sikit bila makin dalam, dan membiarkan gas masuk.
+Listening tells you if the next bit is calm, uneasy or angry.	Mendengar beritahu awak sama ada bahagian seterusnya tenang, gelisah atau marah.
+It costs ten minutes.	Ia ambil sepuluh minit.
+Mud pushes the gas down.	Lumpur menolak gas turun.
+It costs {0} energy.	Ia guna {0} tenaga.
+When the gas reaches {0} you lose two thirds of the find, and the machine wears by {1}.	Bila gas sampai {0} awak hilang dua pertiga daripada jumpaan, dan mesin haus {1}.
+Stop in time.	Berhentilah sebelum terlambat.
+What you find flows out by itself, up to {0} barrels a night.	Apa yang awak jumpa keluar sendiri, sampai {0} tong semalam.
+Close the sea valve before a storm.	Tutup injap laut sebelum ribut.
+If it is open the machines wear by {0}.	Kalau ia terbuka, mesin haus {0}.
+Who comes to look after it	Siapa yang datang menjaganya
+From nine to four, one a day:	Dari pukul sembilan sampai empat, seorang sehari:
+{0} old puzzles lie about the island.	{0} teka-teki lama ada di merata pulau.
+Nobody sends you to them.	Tak ada siapa suruh awak ke situ.
+Walk up and look.	Pergi dekat dan tengok.
+You get one clue.	Awak dapat satu petunjuk.
+Sleep on it, and a second one comes, then a third.	Tidur semalam, dan yang kedua datang, lepas itu yang ketiga.
+Try things.	Cubalah macam-macam.
+A wrong answer costs nothing.	Jawapan salah tak rugi apa-apa.
+Each one changes the island for good.	Setiap satu mengubah pulau selamanya.
+The Journal keeps what you have noticed.	Jurnal simpan apa yang awak dah perasan.
+What it does for you	Apa yang ia beri kepada awak
+The Big Questions	Soalan Besar
+{0} things that your grandfather never finished.	{0} perkara yang datuk awak tak sempat habiskan.
+On your second morning there is a page from your grandfather.	Pada pagi kedua ada sehelai halaman daripada datuk awak.
+Open the Journal, follow one question, and its next step stays in your to do list.	Buka Jurnal, ikut satu soalan, dan langkah seterusnya kekal dalam senarai Perlu buat.
+Fill every basket in {0}.	Isi setiap bakul di {0}.
+Follow {0} to its end.	Ikut {0} sampai habis.
+Open {0} on {1}.	Buka {0} di {1}.
+Fill the baskets of {0}.	Isi bakul-bakul {0}.
+Stand on the pier at {0} after dark, and follow {1} until the sea agrees.	Berdiri di jeti {0} selepas gelap, dan ikut {1} sampai laut bersetuju.
+Open all of {0}.	Buka semua {0}.
+Solve all of {0}.	Selesaikan semua {0}.
+Build a hundred years of {0}.	Bina seratus tahun {0}.
+Beat the boss on floor {0} of {1}.	Kalahkan ketua raksasa di tingkat {0} {1}.
+Set foot on {0}.	Jejakkan kaki di {0}.
+Grandfather's notebook	Buku catatan datuk
+Twelve pages from the cellar.	Dua belas halaman dari bilik bawah tanah.
+It is behind {0}.	Ia di belakang {0}.
+You can read two pages at first, and one more for every four parts of {0}.	Awak boleh baca dua halaman dulu, dan satu lagi untuk setiap empat bahagian {0}.
+Grandfather	Datuk
+Letters in bottles	Surat dalam botol
+{0} letters that the sea brought back.	{0} surat yang laut pulangkan.
+Find a {0} on a beach and open it.	Cari {0} di pantai dan buka.
+What is inside is luck.	Apa yang ada di dalam bergantung pada nasib.
+Everything there is, counted.	Semua yang ada, dikira.
+The very last goal of the game.	Tugas paling akhir dalam permainan.
+The Journal shows how far you are.	Jurnal tunjuk sejauh mana awak dah sampai.
+Every line below counts the same, so a short list helps you as much as a long one.	Setiap baris di bawah dikira sama, jadi senarai pendek membantu sama banyak dengan senarai panjang.
+What	Apa
+How many	Berapa
+Two numbers are one smaller than you may think.	Dua nombor kurang satu daripada yang awak sangka.
+{0} favours are enough, so one person may stay cross with you.	{0} pertolongan dah cukup, jadi seorang boleh terus marah dengan awak.
+And the last story goal is this one.	Dan tugas cerita yang terakhir ialah yang ini.
+At {0}% you get {1} coins, {2} Sea Pearls and the ending.	Pada {0}% awak dapat {1} syiling, {2} Mutiara Laut dan penamatnya.
+Achievements	Pencapaian
+{0} of them, and each one pays in Sea Pearls.	{0} semuanya, dan setiap satu bayar dengan Mutiara Laut.
+Together they pay {0} {1}.	Semuanya sekali bayar {0} {1}.
+Pearls	Mutiara
+{0} takes one of each find.	{0} ambil satu daripada setiap jumpaan.
+There is room for {0}, and the last thank-you comes at {1}.	Ada ruang untuk {0}, dan tanda terima kasih yang terakhir datang pada {1}.
+The {0} has to be rebuilt first.	{0} perlu dibina semula dulu.
+It takes artifacts, gems, wild finds, bugs, fish and what monsters leave.	Ia terima artifak, permata, hasil liar, serangga, ikan dan apa yang raksasa tinggalkan.
+Every gift makes {0} like you a little more.	Setiap pemberian buat {0} makin suka awak sikit.
+Thank-yous	Tanda terima kasih
+You get	Awak dapat
+Everything that she takes	Semua yang dia terima
+Gems, {0}	Permata, {0}
+Wild finds, {0}	Hasil liar, {0}
+Sea Pearls and blessings	Mutiara Laut dan restu
+The sea remembers, and {0} can ask it for a favour.	Laut mengingat, dan {0} boleh minta tolong daripadanya.
+Take pearls to {0} in {1}.	Bawa mutiara kepada {0} di {1}.
+A blessing stays with you for good.	Restu kekal dengan awak selamanya.
+Blessings	Restu
+Blessing	Restu
+What it does, each level	Apa yang ia buat, setiap tahap
+Levels	Tahap
+All of them together cost {0} pearls.	Kesemuanya berharga {0} mutiara.
+Where pearls come from	Dari mana datangnya mutiara
+Four {0} make one pearl.	Empat {0} jadi satu mutiara.
+Every full basket in {0}: {1}.	Setiap bakul penuh di {0}: {1}.
+Every boss, the first time: {0}.	Setiap ketua raksasa, kali pertama: {0}.
+Every legendary fish, the first time: {0}.	Setiap ikan lagenda, kali pertama: {0}.
+{0}: {1} or {2} each.	{0}: {1} atau {2} setiap satu.
+{0} and some {1}.	{0} dan sebahagian {1}.
+Thank-yous from {0}.	Tanda terima kasih daripada {0}.
+Every {0}th door of {1}: {2} shards.	Setiap pintu ke-{0} {1}: {2} serpihan.
+{0}: {1} shards for first place, {2} for second.	{0}: {1} serpihan untuk tempat pertama, {2} untuk kedua.
+He also has a shelf with four charms, and it changes every week.	Dia juga ada rak dengan empat azimat, dan ia bertukar setiap minggu.
+The whole game, stage by stage	Seluruh permainan, peringkat demi peringkat
+What opens what, from the first swing of an axe to the last lamp.	Apa membuka apa, dari hayunan kapak yang pertama sampai lampu yang terakhir.
+You can do nearly everything in any order.	Awak boleh buat hampir semuanya mengikut apa-apa turutan.
+This is the order in which most things open.	Inilah turutan kebanyakan benda terbuka.
+Stage {0}, the first days	Peringkat {0}, hari-hari pertama
+Clear a little ground, plant {0}, and meet people.	Bersihkan sedikit tanah, tanam {0}, dan kenali orang.
+Follow the first {0}.	Ikut {0} yang awal.
+They teach you one thing at a time.	Ia ajar awak satu perkara pada satu masa.
+Fix the first roof.	Baiki bumbung pertama.
+That opens the way to {0}.	Itu membuka jalan ke {0}.
+Stage {0}, metal and roofs	Peringkat {0}, logam dan bumbung
+Dig in {0}, build a {1} and smelt copper.	Gali di {0}, bina {1} dan lebur tembaga.
+A copper axe opens {0}.	Kapak tembaga membuka {0}.
+Planks and boards open {0}.	Papan membuka {0}.
+Three roofs open {0}, with twelve more shops.	Tiga bumbung membuka {0}, dengan dua belas lagi kedai.
+Six open {0}.	Enam membuka {0}.
+Stage {0}, a real farm	Peringkat {0}, ladang yang sebenar
+Animals, {0}: now raw things become dear things.	Haiwan, {0}: sekarang barang mentah jadi barang mahal.
+Mend the {0} and grow anything at any time.	Baiki {0} dan tanam apa saja bila-bila masa.
+Floor {0} of the caves opens {1}.	Tingkat {0} gua membuka {1}.
+{0} and iron open {1}.	{0} dan besi membuka {1}.
+Stage {0}, across the water	Peringkat {0}, menyeberangi laut
+{0} opens {1}, the Workshop wing opens {2}, and the Observatory wing opens {3}.	{0} membuka {1}, sayap Bengkel membuka {2}, dan sayap Balai Cerap membuka {3}.
+Go down into {0}.	Turun ke {0}.
+Find somebody to share the house with.	Cari seseorang untuk berkongsi rumah.
+Stage {0}, a city out of dust	Peringkat {0}, bandar daripada debu
+Heal {0}, one year a night.	Pulihkan {0}, setahun semalam.
+Rebuild all {0} far roofs.	Bina semula kesemua {0} bumbung jauh.
+Build {0}, carefully, if the island says yes.	Bina {0} dengan cermat, kalau pulau kata ya.
+Tools of level {0} and more: see {1}.	Alat tahap {0} dan ke atas: tengok {1}.
+Stage {0}, everything	Peringkat {0}, semuanya
+Light {0}.	Nyalakan {0}.
+Finish {0}, which takes about a year of real time.	Habiskan {0}, yang ambil lebih kurang setahun masa sebenar.
+Answer {0} and solve {1}.	Jawab {0} dan selesaikan {1}.
+Reach {0}.	Capai {0}.
+Stages and quests	Peringkat dan tugas
+Every goal, tale, wing, roof and question, in order	Setiap tugas, kisah, sayap, bumbung dan soalan, mengikut turutan
+Step {0}	Langkah {0}
+Stand there after {0} pm.	Berdiri di situ selepas pukul {0} malam.
+It takes {0} days.	Ia ambil {0} hari.
+Steps	Langkah-langkah
+And	Dan
+It stands on {0}.	Ia ada di {0}.
+It finds its own clear spot, so it may be in a different corner on your island.	Ia cari sendiri tempat yang lapang, jadi mungkin ia di penjuru lain di pulau awak.
+The answer	Jawapannya
+Ask one of them to help.	Minta salah seorang daripada mereka tolong.
+It takes {0} day.	Ia ambil {0} hari.
+What happens	Apa yang berlaku
+Bring one of these:	Bawa salah satu daripada ini:
+Stand there while it rains, or in a storm.	Berdiri di situ semasa hujan, atau semasa ribut.
+When it is done	Bila ia selesai
+It stands in {0}.	Ia ada di {0}.
+{0} are here.	{0} ada di sini.
+Any cooked dish.	Apa-apa hidangan yang dimasak.
+Press them in this order:	Tekan mengikut turutan ini:
+Stand there on a windy day, or in a storm.	Berdiri di situ pada hari berangin, atau semasa ribut.
+Five flowers of one kind.	Lima kuntum bunga daripada satu jenis.
+Stand there on a clear day between {0} am and {1} pm.	Berdiri di situ pada hari cerah antara pukul {0} pagi dan {1} petang.
+Reach {0} hearts with {1}.	Capai {0} hati dengan {1}.
+Reach floor {0} of {1}.	Sampai ke tingkat {0} {1}.
+Mend one whole wing of {0}.	Baiki satu sayap penuh {0}.
+Solve the other fourteen first.	Selesaikan empat belas yang lain dulu.
+Then pay {0}'s crew {1} coins.	Lepas itu bayar pekerja {0} {1} syiling.
+{0} coins a week	{0} syiling seminggu
+{0} coins from it every week, for as long as you live here.	{0} syiling daripadanya setiap minggu, selagi awak tinggal di sini.
+A thank-you: {0} {1}.	Tanda terima kasih: {0} {1}.
+Then pay The Khan's crew {0} coins.	Lepas itu bayar pekerja Khan {0} syiling.
+They work for {0} nights.	Mereka bekerja {0} malam.
+For	Untuk
+Pay the crew	Bayar pekerja
+Pays you	Bayar awak
+After the great wind	Selepas angin besar
+With a crew on it	Dengan pekerja di atasnya
+Rebuilt	Dah dibina semula
+What it needs	Apa yang ia perlukan
+They work for {0} night.	Mereka bekerja {0} malam.
+What you get	Apa yang awak dapat
+Everybody who lives there likes you a little more ({0} points).	Semua orang yang tinggal di situ makin suka awak sikit ({0} mata).
+What happens on the first morning	Apa yang berlaku pada pagi pertama
+The finished house: {0}.	Rumah yang dah siap: {0}.
+A thank-you: {0}.	Tanda terima kasih: {0}.
+A warm tale with {0}.	Kisah mesra dengan {0}.
+Not before day {0}.	Tidak sebelum hari {0}.
+A funny tale with {0}.	Kisah kelakar dengan {0}.
+A quiet tale with {0}.	Kisah tenang dengan {0}.
+A tense tale with {0}.	Kisah mendebarkan dengan {0}.
+{0} coins, {1} friendship points with {2}, {3} {4}	{0} syiling, {1} mata persahabatan dengan {2}, {3} {4}
+{0} friendship points with {1}, {2} energy	{0} mata persahabatan dengan {1}, {2} tenaga
+You get {0} friendship points with {1}, {2} friendship points less with {3}.	Awak dapat {0} mata persahabatan dengan {1}, dan kurang {2} mata persahabatan dengan {3}.
+You get {0} {1}.	Awak dapat {0} {1}.
+Mood	Suasana
+Funny	Kelakar
+With	Dengan
+How it begins	Bagaimana ia bermula
+There is a knock at your door in the morning.	Ada ketukan di pintu awak waktu pagi.
+It can happen again after {0} days, in another way.	Ia boleh berlaku lagi selepas {0} hari, dengan cara lain.
+What they tell you	Apa yang mereka beritahu awak
+"Do not ask," he says.	"Jangan tanya," katanya.
+"It is the goose."	"Angsa itulah."
+If you miss it	Kalau awak terlepas
+What you hear afterwards	Apa yang awak dengar selepas itu
+No last day	Tak ada hari akhir
+A letter comes in the morning.	Sepucuk surat sampai waktu pagi.
+If you say no, it comes back after {0} days.	Kalau awak kata tidak, ia datang semula selepas {0} hari.
+There is a mark over their head.	Ada tanda di atas kepala mereka.
+You must have met them.	Awak mesti dah pernah jumpa mereka.
+Wonder	Takjub
+Be on {0} between {1} am and {2} pm.	Pergi ke {0} antara pukul {1} pagi dan {2} petang.
+Tense	Mendebarkan
+"Another note.	"Satu lagi nota.
+It says, GONE TO DISCOVER, THIS TIME PROPERLY."	Katanya, PERGI MENEROKA, KALI INI BETUL-BETUL."
+A strange tale with {0}.	Kisah pelik dengan {0}.
+Eerie	Menyeramkan
+"Same whale.	"Paus yang sama.
+She has brought another one."	Dia bawa seekor lagi."
+Where: {0}, the pier, before {1} am.	Di mana: {0}, jeti, sebelum pukul {1} pagi.
+It starts a day after you find {0}.	Ia bermula sehari selepas awak jumpa {0}.
+A quiet tale.	Kisah yang tenang.
+Only if you finished {0}.	Hanya kalau awak dah siapkan {0}.
+Hold {0} in your hand.	Pegang {0} di tangan awak.
+Technically it is raining on one house.	Dari segi teknikal, hujan turun atas sebuah rumah saja.
+The client is delighted.	Pelanggan gembira.
+The neighbours are confused.	Jiran-jiran keliru.
+The tale ends here.	Kisah ini tamat di sini.
+Bring {0} to {1}.	Bawa {0} kepada {1}.
+A tense tale.	Kisah yang mendebarkan.
+{0} coins, {1} {2}, {3} friendship points with {4}	{0} syiling, {1} {2}, {3} mata persahabatan dengan {4}
+Put up one {0} on {1}.	Pasang satu {0} di {1}.
+Where: {0}, the pier.	Di mana: {0}, jeti.
+A strange tale.	Kisah yang pelik.
+It can start a day after you catch any fish.	Ia boleh bermula sehari selepas awak tangkap apa-apa ikan.
+It is rare.	Ia jarang berlaku.
+Only in a storm.	Hanya semasa ribut.
+Be on {0} between {1} pm and {2} am.	Pergi ke {0} antara pukul {1} malam dan {2} pagi.
+"People are so careless.	"Orang ni cuai betul.
+I love it."	Saya suka."
+You get {0} coins, {1} {2}, {3} friendship points with {4}.	Awak dapat {0} syiling, {1} {2}, {3} mata persahabatan dengan {4}.
+You get {0}.	Awak dapat {0}.
+A funny tale.	Kisah yang kelakar.
+It starts a day after you put up {0}.	Ia bermula sehari selepas awak pasang {0}.
+It can start when you have {0} coins or more.	Ia boleh bermula bila awak ada {0} syiling atau lebih.
+"The wrong way.	"Arah yang salah.
+And I have brought my own coat."	Dan saya bawa kot saya sendiri."
+{0} coins, {1} friendship points with {2}, {3} friendship points with {4}, {5} energy	{0} syiling, {1} mata persahabatan dengan {2}, {3} mata persahabatan dengan {4}, {5} tenaga
+You get {0} friendship points with {1}, {2} experience in combat.	Awak dapat {0} mata persahabatan dengan {1}, {2} pengalaman bertarung.
+It can start a day after you beat a slime.	Ia boleh bermula sehari selepas awak kalahkan lendir.
+It can start a day after you plant something.	Ia boleh bermula sehari selepas awak tanam sesuatu.
+You get {0} friendship points with {1}, {2} friendship points with {3}, {4} friendship points with {5}.	Awak dapat {0} mata persahabatan dengan {1}, {2} mata persahabatan dengan {3}, {4} mata persahabatan dengan {5}.
+Tell her to run the crab" in {0}.	Suruh dia siarkan ketam itu" dalam {0}.
+{0} energy, {1} friendship points with {2}, {3} coins	{0} tenaga, {1} mata persahabatan dengan {2}, {3} syiling
+{0} coins, {1} friendship points with {2}, {3} {4}, {5} {6}	{0} syiling, {1} mata persahabatan dengan {2}, {3} {4}, {5} {6}
+Only when it rains.	Hanya bila hujan.
+A warm tale.	Kisah yang mesra.
+{0} energy, {1} friendship points with {2}, {3} friendship points with {4}, {5} friendship points with {6}	{0} tenaga, {1} mata persahabatan dengan {2}, {3} mata persahabatan dengan {4}, {5} mata persahabatan dengan {6}
+You need {0} people at {1} hearts or more.	Awak perlu {0} orang pada {1} hati atau lebih.
+Part {0} of {1} of the Long Tide.	Bahagian {0} daripada {1} Pasang Panjang.
+Real day {0} at the earliest	Hari sebenar ke-{0} paling awal
+{0} coins, {1} friendship points with {2}	{0} syiling, {1} mata persahabatan dengan {2}
+{0} coins, {1} friendship points with {2}, {3} friendship points with {4}	{0} syiling, {1} mata persahabatan dengan {2}, {3} mata persahabatan dengan {4}
+You get {0} friendship points with {1}, {2} friendship points with {3}.	Awak dapat {0} mata persahabatan dengan {1}, {2} mata persahabatan dengan {3}.
+You get {0} friendship points with {1}.	Awak dapat {0} mata persahabatan dengan {1}.
+{0} coins, {1} friendship points with {2}, {3} friendship points with {4}, {5} friendship points with {6}	{0} syiling, {1} mata persahabatan dengan {2}, {3} mata persahabatan dengan {4}, {5} mata persahabatan dengan {6}
+Go down to floor {0} of {1}.	Turun ke tingkat {0} {1}.
+Be on {0} between {1} pm and {2} pm.	Pergi ke {0} antara pukul {1} dan {2} petang.
+Chapter	Bab
+Part	Bahagian
+Opens	Dibuka
+Your {0}th morning	Pagi ke-{0} awak
+Starts with	Bermula dengan
+A letter	Sepucuk surat
+How it starts	Bagaimana ia bermula
+What to do	Apa nak buat
+Where: {0}, the wall.	Di mana: {0}, dinding.
+What happens then	Apa yang berlaku lepas itu
+After this: {0}.	Selepas ini: {0}.
+Long after	Lama selepas itu
+What people still say about it	Apa yang orang masih cakap tentangnya
+Before this: {0}.	Sebelum ini: {0}.
+Where: {0}, the pier, between {1} and {2} pm.	Di mana: {0}, jeti, antara pukul {1} dan {2} petang.
+You choose	Awak pilih
+What each answer does	Apa yang setiap jawapan buat
+Catch {0} fish at {1}.	Tangkap {0} ikan di {1}.
+Be on {0} between {1} am and {2} am, while it rains.	Pergi ke {0} antara pukul {1} pagi dan {2} pagi, semasa hujan.
+Where: {0}, the pier, after {1} pm.	Di mana: {0}, jeti, selepas pukul {1} malam.
+You get nothing for it.	Awak tak dapat apa-apa untuk ini.
+{0} coins, {1}, {2} friendship points with {3}, {4} friendship points with {5}, {6} friendship points with {7}	{0} syiling, {1}, {2} mata persahabatan dengan {3}, {4} mata persahabatan dengan {5}, {6} mata persahabatan dengan {7}
+This is the last part.	Inilah bahagian yang terakhir.
+Wing {0} of the Old Lighthouse.	Sayap {0} Rumah Api Lama.
+Wing	Sayap
+Baskets	Bakul
+Each basket	Setiap bakul
+What changes	Apa yang berubah
+What you hear when it is done	Apa yang awak dengar bila ia siap
+You can put things in one by one, and in any order.	Awak boleh masukkan satu per satu, mengikut apa-apa turutan.
+All eight wings are on the {0}.	Kelapan-lapan sayap ada di {0}.
+The farm {0} is repaired.	{0} ladang dah dibaiki.
+The mist parts.	Kabus menyelak.
+{0} is on the chart.	{0} dah ada pada carta.
+{0} coins a day	{0} syiling sehari
+And {0} coins.	Dan {0} syiling.
+Year	Tahun
+Work on the land	Kerja pada tanah
+Time of the city	Zaman bandar
+Rent after it	Sewa selepas itu
+The picture is a map of {0} after this year.	Gambar ini peta {0} selepas tahun ini.
+It takes one night, and in {0} one night is one year.	Ia ambil satu malam, dan di {0} satu malam ialah setahun.
+Before and after	Sebelum dan selepas
+After: {0}	Selepas: {0}
+A new building	Bangunan baru
+Upkeep after it	Kos jagaan selepas itu
+An old building made new	Bangunan lama jadi baru
+It is the new face of {0}.	Ia wajah baru {0}.
+This is the last one.	Inilah yang terakhir.
+tilled soil	tanah yang digembur
+dungeons	gua
+treasure hunts	buruan harta karun
+how fishing works	cara memancing
+upgrades page	halaman naik taraf
+monster drop	barang raksasa
+Fixture	Barang tetap
+farming page	halaman bertani
+machines page	halaman mesin
+The farm	Ladang
+Banana Creek	Banana Creek
+farm animals page	halaman haiwan ladang
+cooking page	halaman memasak
+fighting page	halaman bertarung
+treasure hunts page	halaman buruan harta karun
+friendship page	halaman berkawan
+a place of work	tempat kerjanya
+love and marriage page	halaman cinta dan perkahwinan
+who lives there	siapa yang tinggal di situ
+rebuilding page	halaman bina semula
+the farm plan	pelan ladang
+farm animals	haiwan ladang
+rebuilding	membina semula
+the Workshop wing	sayap Bengkel
+The Workshop wing	Sayap Bengkel
+the Observatory wing	sayap Balai Cerap
+The Observatory wing	Sayap Balai Cerap
+the Kitchen wing	sayap Dapur
+Kitchen wing	Sayap Dapur
+The Engine Room wing	Sayap Bilik Enjin
+cheats page	halaman tipu
+lighthouse page	halaman rumah api
+oil well	telaga minyak
+upgrades	naik taraf
+Long Tide	Pasang Panjang
+How the museum works	Cara muzium berjalan
+Making weapons stronger	Menguatkan senjata
+geodes	geod
+farm animal	haiwan ladang
+What it wants	Apa yang ia mahu
+Sea Pearls into blessings	Mutiara Laut jadi restu
+Naga statue	Patung naga
+Slime	Lendir
+Bat	Kelawar
+Frog	Katak
+Spider	Labah-labah
+Golem	Golem
+Skeleton	Rangka
+Snake	Ular
+Mimic	Peti palsu
+Ghost	Hantu
+Imp	Jin kecil
+Mummy	Mumia
+shards	serpihan
+Miles digs it	Miles yang gali
+the crops page	halaman tanaman
+the crafts page	halaman barang kraf
+the monsters page	halaman raksasa
+the weapons page	halaman senjata
+the workshop goods page	halaman barang bengkel
+the dishes page	halaman hidangan
+the people page	halaman orang
+getting around page	halaman bergerak ke sana sini
+rod	joran
+all fish	semua ikan
+a hat, two charms and boots	topi, dua azimat dan but
+Roofs for everybody	Bumbung untuk semua orang
+A bigger house, barns and coops	Rumah lebih besar, kandang dan reban
+A hundred years of New Sundown	Seratus tahun Senja Baru
+Chairs	Kerusi
+Scrap maps	Peta lusuh
+story goals	tugas cerita
+odd things	benda pelik
+Daytime	Siang
+Crop	Tanaman
+Strength	Kekuatan
+Floor	Tingkat
+Floors	Tingkat
+Flooring	Lantai
+Warm	Mesra
+Keeper	Penjaga
+Place	Tempat
+Leaves	Meninggalkan
+Rustling leaves	Daun berdesir
+Put down	Letak barang
+Turning a page	Selak halaman
+Good to know	Elok tahu
+All day	Sepanjang hari
+A kitchen, for {0}.	Dapur, untuk {0}.
+Wait {0} days.	Tunggu {0} hari.
+You can play them one by one in "extras/Sound Room.html", in the zip.	Awak boleh mainkan satu per satu dalam "extras/Sound Room.html", di dalam zip.
+Send "Banana Creek.apk" to the phone, tap it, and allow the phone to install it.	Hantar "Banana Creek.apk" ke telefon, tekan, dan benarkan telefon memasangnya.
+"Banana Creek.html" is the same game as a page, for a Mac, Linux, or any device without the app.	"Banana Creek.html" ialah permainan yang sama dalam bentuk halaman, untuk Mac, Linux, atau peranti tanpa aplikasi.
+Pick a .json file.	Pilih fail .json.
+gentle-island.json: longer days and lighter work, good for children.	gentle-island.json: hari lebih panjang dan kerja lebih ringan, sesuai untuk kanak-kanak.
+hard-monsoon.json: tiring work and lower prices.	hard-monsoon.json: kerja lebih penat dan harga lebih rendah.
+kitchen-garden.json: three new crops.	kitchen-garden.json: tiga tanaman baru.

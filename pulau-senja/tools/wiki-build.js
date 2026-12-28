@@ -1,8 +1,9 @@
 // Makes the wiki: node tools/wiki-build.js (about 3 minutes). It plays the real game, lets it write its own guide (tools/wiki/*.js), takes the
-// pictures, and packs everything into one page, dist/wiki.html. "--page" only repeats the last step, for work on tools/wiki/page/. Needs python3 with Pillow.
-const fs = require('fs'), path = require('path'), os = require('os'), zlib = require('zlib'), crypto = require('crypto'), { execFileSync } = require('child_process'), { open } = require('./lab');
+// pictures, and packs everything into one page, dist/wiki.html. "--page" only repeats the last step, for work on tools/wiki/page/.
+// "--words" also writes the Malay again (lang/wiki-ms.txt and lang/ms). Needs python3 with Pillow.
+const fs = require('fs'), path = require('path'), os = require('os'), zlib = require('zlib'), crypto = require('crypto'), { execFileSync } = require('child_process'), { open } = require('./lab'), { malay } = require('./wiki-malay');
 const ROOT = path.join(__dirname, '..'), D = path.join(__dirname, 'wiki'), OUT = path.join(os.tmpdir(), 'banana-wiki'), R = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
-const gameHash = () => { const h = crypto.createHash('sha1'); for (const d of ['src', 'tools/wiki', 'tools/wiki/page']) for (const f of fs.readdirSync(path.join(ROOT, d)).filter(f => /\.(js|css|html)$/.test(f)).sort()) h.update(f + R(d + '/' + f)); return h.digest('hex').slice(0, 12); };
+const gameHash = () => { const h = crypto.createHash('sha1'); for (const d of ['src', 'tools/wiki', 'tools/wiki/page', 'lang', 'lang/ms']) for (const f of fs.readdirSync(path.join(ROOT, d)).filter(f => /\.(js|css|html|txt)$/.test(f)).sort()) h.update(f + R(d + '/' + f)); return h.digest('hex').slice(0, 12); };
 const png = (n, url) => fs.writeFileSync(path.join(OUT, n + '.png'), Buffer.from(url.split(',')[1], 'base64')), file = k => k.replace(/\//g, '~');
 async function gather() {
   fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(OUT, { recursive: true });
@@ -19,8 +20,9 @@ async function gather() {
   await g.E(`window.__shot=o=>{S.season=o.season||0;S.time=600;S.weather='sun';if(o.ruin)S.town.old=0;else S.town.old=1;for(const k in MAPS)if(k!=='farm')delete MAPS[k];S.city={...S.city,y:o.year===undefined?45:o.year,q:null};if(o.dun)enterFloor(o.dun,o.floor);else{const m=getMap(o.id);enterMap(o.id,m.w>>1,m.h>>1,0);}playing=false;warping=0;const W=MAP.w*T,H=MAP.h*T;cv=mk(W,H);cx2=cv.getContext('2d',{alpha:false});cx2.imageSmoothingEnabled=false;viewW=VW=W;viewH=VH=H;RS=1;lightCv=mk(W/2,H/2);lcx=lightCv.getContext('2d');shake=0;S.time=600;ambient=[];mo=[];P.x=P.y=-999;camSnap=1;render(0);return cv.toDataURL('image/png');};0`);
   for (const [k, o] of Object.entries(W.shots)) { if (o.scene) continue; try { const u = await g.p.evaluate(o => window.__('__shot(' + o + ')'), JSON.stringify(o)); png(file(k), u); } catch (e) { console.log('NO MAP', k, String(e).slice(0, 200)); } }
   console.log('errors while writing:', g.errs.length, g.errs.slice(0, 3)); await g.close();
-  await scenes(W); fs.writeFileSync(path.join(OUT, 'book.json'), JSON.stringify(W));
+  await Promise.all([scenes(W), words(W)]); fs.writeFileSync(path.join(OUT, 'book.json'), JSON.stringify(W));
 }
+async function words(W) { const { words: L, miss } = await malay(W); fs.writeFileSync(path.join(OUT, 'malay.json'), JSON.stringify(L)); console.log(L.length, 'texts,', miss.length, 'without Malay', miss.slice(0, 8)); }
 // real screens of the game, for the guides and the front page
 async function scenes(W) {
   const g = await open({ seed: 4, w: 1280, h: 720 }), { E, p } = g; p.setDefaultTimeout(60000); await g.fresh(); await E(`OPT.goal=0;toast=()=>{};banner=()=>{};S.cheat.god=1;for(const m in MAPNAMES)S.seen[m]=1;for(const i in S.npc)S.npc[i].met=1;document.head.append(Object.assign(document.createElement('style'),{textContent:'#banner,#toasts{display:none!important}'}));0`);
@@ -34,10 +36,10 @@ async function scenes(W) {
 function pack() {
   const W = JSON.parse(fs.readFileSync(path.join(OUT, 'book.json'))); execFileSync('python3', ['-I', path.join(__dirname, 'wiki-pics.py'), OUT], { stdio: 'inherit' });
   const dims = JSON.parse(fs.readFileSync(path.join(OUT, 'dims.json'))), IMG = {}; W.maps = {}; for (const k in W.shots) if (dims[file(k)]) W.maps[k] = dims[file(k)]; for (const [n] of Object.entries(dims)) IMG[n.replace(/~/g, '/')] = fs.readFileSync(path.join(OUT, n + '.webp')).toString('base64'); delete W.shots;
-  const raw = Buffer.from(JSON.stringify(W)), book = raw.length + ':' + zlib.deflateRawSync(raw, { level: 9 }).toString('base64'), font = f => fs.readFileSync(path.join(ROOT, 'font', f)).toString('base64'), DIGR = /unicode-range:([^;]+);/.exec(R('shell/style.css'))[1];
+  const squeeze = raw => raw.length + ':' + zlib.deflateRawSync(raw, { level: 9 }).toString('base64'), book = squeeze(Buffer.from(JSON.stringify(W))), ms = squeeze(fs.readFileSync(path.join(OUT, 'malay.json'))), font = f => fs.readFileSync(path.join(ROOT, 'font', f)).toString('base64'), DIGR = /unicode-range:([^;]+);/.exec(R('shell/style.css'))[1];
   const put = (h, o) => Object.entries(o).reduce((a, [k, v]) => { if (!a.includes(k)) throw Error('missing slot ' + k); return a.split(k).join(v); }, h);
   const css = put(R('tools/wiki/page/page.css'), { '/*FONT4*/': font('pixelify-sans-latin-400-normal.woff2'), '/*FONT6*/': font('pixelify-sans-latin-600-normal.woff2'), '/*DIG4*/': font('banana-digits-400.ttf'), '/*DIG6*/': font('banana-digits-600.ttf'), '/*DIGR*/': DIGR });
-  const html = put(R('tools/wiki/page/page.html'), { '/*CSS*/': css, '/*BOOK*/': book, '/*IMG*/': JSON.stringify(IMG), '/*JS*/': R('tools/wiki/page/page.js').replace(/<\/script/gi, '<\\/script') }).replace('</head>', `<meta name="made-from" content="${gameHash()}">\n</head>`);
-  fs.writeFileSync(path.join(ROOT, 'dist/wiki.html'), html); const kb = n => Math.round(n / 1024) + ' KB', im = Object.entries(IMG); console.log('wiki.html', kb(html.length), '| words', kb(book.length), '| sheets', kb(im.filter(q => q[0].startsWith('sheet')).reduce((a, q) => a + q[1].length, 0)), '| maps', im.length, kb(im.filter(q => !q[0].startsWith('sheet')).reduce((a, q) => a + q[1].length, 0)));
+  const html = put(R('tools/wiki/page/page.html'), { '/*CSS*/': css, '/*BOOK*/': book, '/*MALAY*/': ms, '/*IMG*/': JSON.stringify(IMG), '/*JS*/': (R('tools/wiki/page/words.js') + R('tools/wiki/page/page.js')).replace(/<\/script/gi, '<\\/script') }).replace('</head>', `<meta name="made-from" content="${gameHash()}">\n</head>`);
+  fs.writeFileSync(path.join(ROOT, 'dist/wiki.html'), html); const kb = n => Math.round(n / 1024) + ' KB', im = Object.entries(IMG); console.log('wiki.html', kb(html.length), '| words', kb(book.length), '| Malay', kb(ms.length), '| sheets', kb(im.filter(q => q[0].startsWith('sheet')).reduce((a, q) => a + q[1].length, 0)), '| maps', im.length, kb(im.filter(q => !q[0].startsWith('sheet')).reduce((a, q) => a + q[1].length, 0)));
 }
-module.exports = { gameHash }; if (require.main === module) (async () => { if (!process.argv.includes('--page')) await gather(); pack(); })();
+module.exports = { gameHash }; if (require.main === module) (async () => { const step = f => process.argv.includes(f); if (step('--words')) await words(JSON.parse(fs.readFileSync(path.join(OUT, 'book.json')))); else if (!step('--page')) await gather(); pack(); })();

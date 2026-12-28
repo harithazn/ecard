@@ -25,7 +25,7 @@ function trBit(s, deep = 0) {
   if ((m = /^([+-]?[\d,.]+%?) (.+)$/.exec(s)) && (r = all([m[2]], o => `${m[1]} ${o[0]}`))) return r; if ((m = /^(.+?) (x[\d,]+|[+-]?[\d,.]+%?|\d+\/\d+)$/.exec(s)) && (r = all([m[1]], o => `${o[0]} ${m[2]}`))) return r;
   if ((m = /^([,.:;("'+-]+ ?)(.+)$/.exec(s)) && (r = all([m[2]], o => m[1] + o[0]))) return r; if ((m = /^(.+?)([.:,!?;)"'…]+)$/.exec(s)) && (r = all([m[1]], o => o[0] + m[2]))) return r;
   if ((m = /^("|\()([\s\S]+)("|\))$/.exec(s)) && (r = all([m[2]], o => m[1] + o[0] + m[3]))) return r;
-  if ((m = s.match(/(?:\bDr\.|[^.!?])+[.!?]+["')]?\s*|[^.!?]+$/g)) && m.length > 1 && (r = all(m.map(x => x.trim()), o => o.map((x, i) => /^[A-Z]/.test(m[i]) ? big1(x) : x).join(' ')))) return r;
+  if ((m = s.match(/(?:\bDr\.|\.(?=[a-z])|[^.!?])+[.!?]+["')]?\s*|[^.!?]+$/g)) && m.length > 1 && (r = all(m.map(x => x.trim()), o => o.map((x, i) => /^[A-Z]/.test(m[i]) ? big1(x) : x).join(' ')))) return r;
   for (const [cut, put] of [[', ', ', '], [' and ', ' dan '], [' or ', ' atau '], [': ', ': '], [' (', ' ('], ['/', '/']]) if (s.includes(cut) && (r = all(s.split(cut), o => o.join(put)))) return r;
   for (const p of LEXPAT) if (p.weak && s.startsWith(p.key) && (r = all([s.slice(p.key.length)], o => p.out.replace('{0}', o[0])))) return r;
   if (s === s.toLowerCase() && deep < 6) { const T = s.replace(/(^| )[a-z]/g, c => c.toUpperCase()); if (T !== s && (r = all([T], o => o[0].toLowerCase()))) return r; }

@@ -16,10 +16,10 @@ async function words() {
   const g = await open({ seed: 4, scenes: 0 }); await g.fresh();
   const code = []; for (const f of fs.readdirSync(ROOT + '/src').filter(f => f.endsWith('.js') && !/^(11[abc]|01c|05|10|04|14x)/.test(f)).sort()) {
     const re = /'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)"|`((?:[^`\\]|\\[\s\S])*)`/g, t = fs.readFileSync(`${ROOT}/src/${f}`, 'utf8'); let m;
-    while (m = re.exec(t)) for (let p of (m[1] ?? m[2] ?? m[3]).replace(/\\n/g, '\n').replace(/\\(['`])/g, '$1').split(/[\n|~]/)) { p = p.trim(); if (/^[A-Z"'(]/.test(p) && /[A-Za-z]{2}.* .*[a-z]{2}/.test(p) && !/\$\{|=>|[{};=<>_]|\w\.\w+\(|px|var\(/.test(p)) code.push([p, f]); } }
+    while (m = re.exec(t)) for (let p of (m[1] ?? m[2] ?? m[3]).replace(/\\n/g, '\n').replace(/\\(['`])/g, '$1').split(/[\n|~]/)) { p = p.trim().replace(/^(?:[>+*?&%$#!@-]|\d+) (?=[A-Z"'(.])/, ''); if (/^[A-Z"'(]/.test(p) && /[A-Za-z]{2}.* .*[a-z]{2}/.test(p) && !/\$\{|=>|[{};=<>_]|\w\.\w+\(|px|var\(/.test(p)) code.push([p, f]); } }
   await g.E(`(LEX || readLex(document.getElementById('lang-ms').textContent), 1)`);
   const lost = await g.E(`(${JSON.stringify(code)}).filter(x => !trBit(x[0])[1])`), real = lost.filter(([p]) => !/of Senja|Gunung Api|^\((pointer|prefers)/.test(p)); // old names that 03h-names.js replaces, and questions to the browser
-  ok(`${code.length} lines in the code have Malay`, real.length <= 0, real);
+  ok(`${code.length} lines in the code have Malay`, real.length <= 0, real); if (process.env.OUT) fs.writeFileSync(process.env.OUT, real.map(x => x.join('\t')).join('\n'));
   const names = await g.E(`(() => { const N = new Set(), a = (...x) => x.forEach(v => typeof v === 'string' && v && N.add(v)), deep = (o, d = 0) => { if (d > 7 || !o || typeof o === 'string') return; for (const k in o) { const v = o[k]; if (typeof v === 'string') { if (/^(n|name|d|t|title|text|say|clue|job|use|pay|tell|old|sells|role|blurb|note|desc|src|h|w|l|gift|yes|done|l1|ask|thanks|s)$/.test(k)) v.split(/[|\\n]/).forEach(q => a(q.trim())); } else if (typeof v === 'object') deep(v, d + 1); } };
     for (const R of RANGES) for (const n of [...Object.values(WARES).map(w => w.n), ...PAPERS.map(p => p[1]), ...FLOORS.map(p => p[1])]) a(R[0] + ' ' + n);
     for (const id in MAPNAMES) a(MAPNAMES[id], placeName(id)); for (const A of Object.values(ANIMALS)) a(A.n, A.n.toLowerCase()); for (const n of Object.values(NPCS)) a(n.role); for (const B of Object.values(BUILDS)) a(B.n, B.n.toLowerCase());

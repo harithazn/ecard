@@ -10,5 +10,5 @@ for f in sorted(os.listdir(out)):
     if os.path.exists(dst) and os.path.getmtime(dst) > os.path.getmtime(src): continue
     if n.startswith('sheet'):
         box = im.getbbox(); im.crop((0, 0, im.width, box[3])).save(dst, 'WEBP', lossless=True, quality=90, method=6, exact=False)
-    else: im.convert('RGB').save(dst, 'WEBP', quality=60 if n.startswith(('sc~', 'in~')) else 40 if n in MINI else 50, method=6, use_sharp_yuv=True)
+    else: im.convert('RGB').save(dst, 'WEBP', quality=58 if n.startswith(('sc~', 'in~')) else 38 if n in MINI else 46, method=6, use_sharp_yuv=True)
 json.dump(dims, open(os.path.join(out, 'dims.json'), 'w'))
