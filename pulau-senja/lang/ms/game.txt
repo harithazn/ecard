@@ -2424,7 +2424,7 @@ This mod has a mistake: {0}	Mod ini ada kesilapan: {0}
 {0} is on.	{0} dah dihidupkan.
 Inside	Di dalam
 Your bag	Beg awak
-Tap a stack to move it across.	Tekan barang untuk pindahkannya ke sebelah.
+Tap a stack, then the place to put it.	Tekan barang, kemudian tekan tempatnya.
 Put away what matches	Simpan yang sama jenis
 Nothing in your bag matches what is in here.	Tiada apa dalam beg yang sama dengan isi peti ini.
 Shipping crate	Peti jualan
@@ -4070,3 +4070,4 @@ The whole square shouts your name.	Satu dataran laung nama awak.
 You and {0} both found {1}.	Awak dan {0} sama-sama jumpa {1}.
 You and {0} both caught {1}.	Awak dan {0} sama-sama tangkap {1}.
 The judges give it to you.	Hakim beri kemenangan kepada awak.
+Some of your empty tilled soil is plain ground again. It stays tilled while something grows in it. With nothing in it, it lasts one to three nights.	Sebahagian tanah gembur awak yang kosong dah jadi tanah biasa semula. Ia kekal gembur selagi ada tanaman. Kalau kosong, ia tahan satu hingga tiga malam saja.

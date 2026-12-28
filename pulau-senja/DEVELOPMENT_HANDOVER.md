@@ -335,6 +335,12 @@ The owner compared old, Codex and new drawings and picked one for each of 850 th
 - Quest items (`noSell`) and tools cannot be thrown away, and they stay on the ground for ever if somebody puts them down.
 - `askUntil` gives a request for a crop at least the days that the crop needs, unless the player has it or grows it already.
 
+### Empty soil, and the storage box
+- Empty tilled soil: `newDay` in `09-game.js`. `s.n` counts empty nights, `s.u` marks a square where something has grown. Never planted: gone after one to three nights (1/3, 1/2, 1). After a harvest: gone on the third night. Fertilizer, a roof and the book Soil and Patience (`keeps`) stop it. A pickaxe removes an empty square at once. The first loss is explained once (`S.wildSaid`).
+- Storage: `openChest` in `13-screens.js`. Pick a stack, its name shows in `.nametag` (`tagOver`), pick the place: any empty place on either side, or a stack of the same thing and quality. Another stack is picked instead, never swapped. The label is laid over the window and not inside the pane, so a pane that scrolls cannot cut it; positions come from offsets and not from screen boxes, so an upright phone (turned view) works.
+- `livesIn` ties a person to a house by the door: `home` must be the door's own column, or that person has no room indoors. Only Teo has none, on purpose.
+- **Check:** `node tools/soil-check.js`, `node tools/box-check.js phone|small|upright|pc|narrow`.
+
 ## The two hunts (Coconut Scramble, Toyol Night)
 
 All of it is in `src/14y-hunt.js`. Until December 2026 the game removed every villager for the minute that it ran (`npcs = []`) and dropped 40 full-size coconuts on random open ground. Now:
