@@ -1,0 +1,16 @@
+// Paints every tree with art/draw/trees.js and packs the pictures into the sheets trees, woods and hangs of art/world. Run: node tools/draw-trees.js, then node build.js.
+// t/ID/l is the whole tree; t/ID/f and t/ID/b are only the fruit and the flowers, laid over it by src/05zz-tall-trees.js. The earlier painted set stays in art/base.
+const fs = require('fs'), path = require('path'), R = path.join(__dirname, '..') + '/', { open } = require('./lab');
+(async () => {
+  const { E, p, close } = await open({ seed: 4, scenes: 0, w: 640, h: 360 }); const b64 = f => fs.readFileSync(R + f).toString('base64');
+  await E('(()=>{' + fs.readFileSync(R + 'art/draw/trees.js', 'utf8').replace(/\n0\s*$/, '') + '\nreturn 1})()'); await E(`window.zbase=${fs.readFileSync(R + 'art/base/trees.json')};0`);
+  await p.evaluate(b => new Promise(r => { const i = new Image(); i.onload = () => { window.zimg = i; r(); }; i.src = 'data:image/png;base64,' + b; }), b64('art/base/trees.png'));
+  // three sheets, because each may hold 256 colours: the green trees, the wild trees in other colours, and what hangs in the trees
+  const u = await E(`(()=>{const zt=drawTrees(zbase,zimg),L=[];for(const k of TREE_IDS){const o=zt.paint(k),wild=k.includes('/');for(const st of wild?['l']:['l','f','b'])if(o[st])L.push([wild?'w/'+k:'t/'+k+'/'+st,o[st],o,st!=='l'?'hangs':/^(bloom|ember|mist)/.test(k)?'woods':'trees'])}
+    const box=c=>{const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let a=1e3,b=1e3,e=-1,f=-1;for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++)if(d[(y*c.width+x)*4+3]>9){a=Math.min(a,x);b=Math.min(b,y);e=Math.max(e,x);f=Math.max(f,y)}return e<0?null:[a,b,e-a+1,f-b+1]};
+    return JSON.stringify(['trees','woods','hangs'].map(name=>{const Q=L.filter(q=>q[3]===name).map(([k,c,o])=>[k,c,o,box(c)]).filter(q=>q[3]||console.log('empty',q[0])).sort((a,b)=>b[3][3]-a[3][3]),W=1024;let x=0,y=0,h=0;for(const q of Q){if(x+q[3][2]>W){x=0;y+=h;h=0}q.push(x,y);x+=q[3][2];h=Math.max(h,q[3][3])}
+      const c=mk(W,y+h),g=c.getContext('2d'),m={};for(const [k,pic,o,b,X,Y] of Q){g.drawImage(pic,b[0],b[1],b[2],b[3],X,Y,b[2],b[3]);m[k]=[X,Y,b[2],b[3],b[0],b[1],pic.width,pic.height,o.ax,o.ay]}return{name,m,u:c.toDataURL(),n:Q.length,W,H:y+h}}))})()`);
+  const map = JSON.parse(fs.readFileSync(R + 'art/world/map.json')); for (const o of JSON.parse(u)) { let i = map.a.indexOf(o.name); if (i < 0) i = map.a.push(o.name) - 1; for (const k in map.m) if (map.m[k][0] === i || k in o.m) delete map.m[k]; for (const k of Object.keys(o.m).sort()) map.m[k] = [i, ...o.m[k]]; const f = R + `art/world/${o.name}.png`; fs.writeFileSync(f, Buffer.from(o.u.split(',')[1], 'base64'));
+    try { require('child_process').execFileSync('python3', ['-I', '-c', 'import sys\nfrom PIL import Image\nf=sys.argv[1]\nim=Image.open(f).convert("RGBA")\nq=im.quantize(256,method=2,dither=0)\nq.save(f,optimize=True)', f]); } catch (e) { console.log('sheet left large: Python with Pillow is not here'); } console.log(o.name, o.n + ' pictures', o.W + 'x' + o.H, Math.round(fs.statSync(f).size / 1024) + ' KB'); }
+  fs.writeFileSync(R + 'art/world/map.json', JSON.stringify(map)); await close(); process.exit(0);
+})().catch(e => { console.log(String(e.stack).slice(0, 900)); process.exit(1); });
