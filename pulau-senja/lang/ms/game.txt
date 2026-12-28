@@ -2643,6 +2643,12 @@ Wood with leaves on it. The stump stays behind, and comes out with a few more sw
 Nearly everywhere. Trees grow back in the wild, and on farm ground that you leave alone.	Hampir di mana-mana. Pokok tumbuh semula di hutan, dan di tanah ladang yang dibiarkan.
 Saplings are coming up on your farm. Ground that you leave alone grows back: grass first, trees later. Nothing comes up close to your crops, paths, fences or buildings.	Anak pokok mula tumbuh di ladang. Tanah yang dibiarkan akan hidup semula: rumput dulu, pokok kemudian. Tiada apa tumbuh dekat dengan tanaman, laluan, pagar atau bangunan.
 Wood 6 to 10. Sometimes resin, and once in a while a honeycomb.	Kayu 6 hingga 10. Kadang-kadang damar, dan sesekali sarang madu.
+Wild Banana Plant	Pokok Pisang Liar
+About one plant in six carries a bunch. Pick it by hand, and the plant stays where it is. A purple bud means that the next bunch is on its way.	Lebih kurang satu daripada enam pokok ada setandan pisang. Petik dengan tangan, dan pokoknya kekal di situ. Jantung pisang ungu tandanya tandan seterusnya sedang tumbuh.
+Greenveil Jungle, in every season.	Rimba Hijau, pada setiap musim.
+One Banana, and another one {0} nights later. Chopped down, wood like any other tree.	Sebiji Pisang, dan sebiji lagi {0} malam kemudian. Kalau ditebang, dapat kayu macam pokok lain.
+Pick it	Petik
+From a wild banana plant with a bunch on it, in Greenveil Jungle. The next bunch takes {0} nights.	Daripada pokok pisang liar yang ada setandan pisang, di Rimba Hijau. Tandan seterusnya ambil masa {0} malam.
 Old Jungle Tree	Pokok Rimba Tua
 About half of the big trees in the jungle are hardwood. A plain axe bounces off.	Lebih kurang separuh pokok besar di rimba ialah kayu keras. Kapak biasa melantun balik.
 Greenveil Jungle.	Rimba Hijau.

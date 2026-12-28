@@ -34,7 +34,7 @@ const crackRocks = (cx, cy, r) => { for (let a = -r; a <= r; a++) for (let b = -
 function swingPower(w, foe) { // things a swing does besides hitting. returns true when it replaces the normal blow
   const [dx, dy] = DV[P.dir], [tx, ty] = target(), side = i => [tx + (dy ? i : 0), ty + (dx ? i : 0)], shot = o => shots.push({ x: P.x, y: P.y - 8, t: 0, w, c: '#fff2c0', ...o });
   switch (w.pw) {
-    case 'poke': { const o = objs()[K(tx, ty)]; if (o && o.t === 'tree' && o.k === 'palm' && !o.cc) { o.cc = 1; o.sh = 8; if (chance(.6)) dropItem(tx * T + 8, ty * T + 8, 'coconut'); } else if (o && o.t === 'ftree' && o.fr) { while (o.fr > 0) { o.fr--; dropItem(tx * T + 8, ty * T + 8, o.id); } o.sh = 8; } break; }
+    case 'poke': { const o = objs()[K(tx, ty)]; if (o && o.t === 'tree' && o.k === 'palm' && !o.cc) { o.cc = 1; o.sh = 8; if (chance(.6)) dropItem(tx * T + 8, ty * T + 8, 'coconut'); } else if (o && hasBunch(o)) { o.pk = S.days; o.sh = 8; dropItem(tx * T + 8, ty * T + 8, 'banana'); } else if (o && o.t === 'ftree' && o.fr) { while (o.fr > 0) { o.fr--; dropItem(tx * T + 8, ty * T + 8, o.id); } o.sh = 8; } break; }
     case 'reap': for (let i = -1; i <= 1; i++) { const [x, y] = side(i), o = objs()[K(x, y)]; if (o && ['weed', 'twig'].includes(o.t)) hitObj(x, y, 'weapon', 9); } break;
     case 'quarry': for (let i = -1; i <= 1; i++) { const [x, y] = side(i), o = objs()[K(x, y)]; if (o && ['rock', 'pot'].includes(o.t)) { hitTier = weaponTier(w); hitObj(x, y, 'pick', 2 + weaponTier(w)); } } break;
     case 'lunge': P.kx = dx * 5; P.ky = dy * 5; P.inv = Math.max(P.inv, .35); break;

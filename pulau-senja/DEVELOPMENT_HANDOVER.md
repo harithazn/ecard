@@ -41,6 +41,7 @@ Read this first when picking the work up again. Update it at every checkpoint.
 | `node tools/travel-check.js part parts [phone]` | save and load in every place, and 2 am in every place: never stuck, lost or dark. Run as `1 3`, `2 3`, `3 3` | PASS |
 | `node tools/monkey-check.js [seconds] [seed] [phone] [ruins]` | a player with no plan presses everything; a watcher looks for broken numbers, items, windows and saves | PASS |
 | `node tools/review-check.js` | the holes that the big review closed | PASS |
+| `node tools/banana-check.js [phone\|pc] [dir]` | wild banana plants: picked by hand with any tool in hand, the plant stays, the bunch is back after five nights, a long press never goes on to chop (PC and phone) | PASS |
 | `node tools/orchard-check.js [dir]` | every fruit, scale, sapling and young tree has its own picture; a sapling can be planted and a tree picked (PC and phone) | PASS |
 | `node tools/mayor-check.js [dir]` | the new mayor's page and the barber (PC, narrow PC, phone), every choice and colour, and the title tune | PASS |
 | `node tools/names-check.js` | no name is used twice across files. Run after every edit | PASS |
@@ -240,6 +241,12 @@ The owner compared old, Codex and new drawings and picked one for each of 850 th
 - **Plants in the field (`05j`):** leaves use `leafBold` (clear outline, lit and dark half). Grain hangs in ears (`EARS`); ginger, sugarcane and bamboo grow as canes with leaves.
 - **Kept after the review:** trees, orchard trees, gems, fish, weapons, machines, books, tools, dishes.
 - **Check:** `plant-check.js` fails when two of these pictures have the same shape, when one is empty, or when a drawing has no item.
+
+## Wild banana plants (`09-game.js`, `banana-check.js`)
+- Before this, every wild banana plant in Greenveil Jungle showed a bunch and none could be picked. Now a plant carries fruit only when `o.v % 6 === 0` (`bunchPlant`), about one in six, and only those show it. Old saves need no change.
+- `hasBunch(o)`: ready to pick. Picking gives 1 Banana and sets `o.pk = S.days`; the next bunch is back after `BUNCHNIGHTS` (5). Pictures: leaves, then the purple bud from the second night, then the bunch (`bananaPlant(v, 0|1|2)`). Every place that draws a standing wild tree asks `standingPic(o)`, not `treeSprite(o.k, o.v)`.
+- **Why one in six:** the jungle opens around day 9 to 14, when a day earns about 500 coins, and a Banana sells for 160. All 57 plants bearing would have been about 9,000 coins for one walk.
+- `pickHeld`: after fruit is picked (wild or on a farm tree), the same press does nothing more, so that a long press does not swing the axe at the tree. The bamboo stick knocks a bunch down, and a felled plant drops its banana.
 
 ## Orchard pictures (`05v-orchard-art.js`, `orchard-check.js`)
 - **In the bag:** `ORCHART` draws the fruit and the two scales; `sapArt(pen, id)` draws a sapling from one line in `SAPS` (crown, leaf, bark, what hangs, colours). A new fruit tree needs a line there. Rock melon stays with the crops in `05i`, with a simpler drawing for the plant.

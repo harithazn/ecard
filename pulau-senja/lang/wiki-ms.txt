@@ -1085,6 +1085,7 @@ Spear	Lembing
 It is a spear.	Ia sebatang lembing.
 Its power	Kuasanya
 It hits far away.	Pukulannya sampai jauh.
+Poke a wild banana plant and its bunch comes down.	Cucuk pokok pisang liar dan setandan pisangnya jatuh.
 Poke a palm and a coconut falls {0} times out of {1}, once for each palm.	Cucuk pokok kelapa dan sebiji kelapa jatuh {0} kali daripada {1}, sekali untuk setiap pokok.
 Poke a fruit tree and every ripe fruit drops.	Cucuk pokok buah dan semua buah yang masak akan gugur.
 Making it stronger	Menguatkannya

@@ -21,12 +21,12 @@ function tapWhat(wx, wy) { // a person, a building with a door, or a bit of grou
 const rootOf = (x, y) => { const O = objs(); let o = O[K(x, y)]; if (o && o.t === 'px') o = O[o.r]; if (o && o.t === 'bigp') o = O[K(o.x, o.y)]; return o || MAP.id === 'farm' && farmBld(x, y) || actBld(x, y) || null; };
 const actBld = (x, y) => MAP.blds.find(b => x >= b.x && x < b.x + b.w && y <= b.y && y > b.y - b.d && (b.act || b.look) && b.door === undefined && (!b.cond || b.cond()));
 function handOn(x, y) { // things that need no tool: ripe crops, chests, machines, fruit, the crate
-  const s = soil()[K(x, y)]; if (isRipe(s) || graftRipe(s)) return true; const o = rootOf(x, y); if (!o) return false; if (!o.t) return true; if (o.t === 'd') return !!pieceTalk(o); if (['forage', 'spark', 'ladder', 'ladderup', 'dchest'].includes(o.t)) return true; if (o.t === 'bush') return o.sk !== S.days; if (o.t === 'ftree') return o.fr > 0;
+  const s = soil()[K(x, y)]; if (isRipe(s) || graftRipe(s)) return true; const o = rootOf(x, y); if (!o) return false; if (!o.t) return true; if (o.t === 'd') return !!pieceTalk(o); if (['forage', 'spark', 'ladder', 'ladderup', 'dchest'].includes(o.t)) return true; if (o.t === 'bush') return o.sk !== S.days; if (o.t === 'ftree') return o.fr > 0; if (hasBunch(o)) return true;
   if (o.t !== 'p') return false; const it = ITEMS[o.id]; return ['chest', 'device', 'machine', 'kitchen', 'ship'].includes(it.kind) || it.id === 'cabinet' || it.cat === 'furniture' && !!FURNACT[o.id];
 }
 function tapWork(x, y) { // what the thing in your hand would do on this square
   if (x < 0 || y < 0 || x >= MAP.w || y >= MAP.h || MAP.exits.some(e => x >= e.x && x < e.x + e.w && y >= e.y && y < e.y + e.h)) return null; const it = heldItem(), t = it && it.tool, k = K(x, y), s = soil()[k], grow = ['farm', 'coral', 'city'].includes(MAP.id) || MAP.farm;
-  if (t && needTool(x, y) === t) return { more: t === 'axe' || t === 'pick' }; if (handOn(x, y)) { const b = MAP.id === 'farm' && farmBld(x, y); if (b && b.k === 'pond' && t === 'can' && S.water < canMax(it.tier)) return {}; return { hand: 1 }; } if (!it) return null;
+  if (hasBunch(objs()[k] || {})) return { hand: 1 }; if (t && needTool(x, y) === t) return { more: t === 'axe' || t === 'pick' }; if (handOn(x, y)) { const b = MAP.id === 'farm' && farmBld(x, y); if (b && b.k === 'pond' && t === 'can' && S.water < canMax(it.tier)) return {}; return { hand: 1 }; } if (!it) return null;
   if (t === 'hoe') return S.hunt && S.hunt.map === MAP.id && dist(x, y, S.hunt.x, S.hunt.y) < 1.5 || grow && !s && canTill(x, y) ? {} : null; if (t === 'can') return s && !s.w ? {} : MAP.at(x, y) === G.WATER && !rootOf(x, y) && S.water < canMax(it.tier) ? { water: 1 } : null; if (t === 'rod') return castWet(x, y) ? { cast: 1 } : null;
   if (it.sapling) return grow && !s && canTill(x, y) ? {} : null; return (it.grows || it.kind === 'fert') && fieldWork(x, y) ? {} : null;
 }
