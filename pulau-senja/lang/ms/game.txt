@@ -4071,3 +4071,10 @@ You and {0} both found {1}.	Awak dan {0} sama-sama jumpa {1}.
 You and {0} both caught {1}.	Awak dan {0} sama-sama tangkap {1}.
 The judges give it to you.	Hakim beri kemenangan kepada awak.
 Some of your empty tilled soil is plain ground again. It stays tilled while something grows in it. With nothing in it, it lasts one to three nights.	Sebahagian tanah gembur awak yang kosong dah jadi tanah biasa semula. Ia kekal gembur selagi ada tanaman. Kalau kosong, ia tahan satu hingga tiga malam saja.
+Stand it in water	Tanam dalam air
+{0} stands in water here: no watering, ripe in {1} days.	{0} ni berdiri dalam air: tak payah siram, masak dalam {1} hari.
+In {0}. Ripe in {1} days if it is watered. The Glasshouse and Coral Isle grow it all year.	Pada {0}. Masak dalam {1} hari kalau disiram. Rumah Kaca dan Pulau Karang boleh tanam sepanjang tahun.
+In {0}. Ripe in {1} days if it is watered, then again every {2} days. The Glasshouse and Coral Isle grow it all year.	Pada {0}. Masak dalam {1} hari kalau disiram, kemudian setiap {2} hari sekali. Rumah Kaca dan Pulau Karang boleh tanam sepanjang tahun.
+In {0}. Ripe in {1} days if it is watered, then again every {2} day. The Glasshouse and Coral Isle grow it all year.	Pada {0}. Masak dalam {1} hari kalau disiram, kemudian setiap hari. Rumah Kaca dan Pulau Karang boleh tanam sepanjang tahun.
+{0} on dry ground: {1} days, water it daily. Beside a pond, or beside plants that stand in water: {2} days, no watering.	{0} di tanah kering: {1} hari, siram setiap hari. Tepi kolam, atau sebelah tanaman yang berdiri dalam air: {2} hari, tak payah siram.
+Likes to stand in water. Beside a pond, or in a row of water plants that starts at the pond: ripe in {0} days, no watering. On dry ground: {1} days, water it daily.	Suka berdiri dalam air. Tepi kolam, atau dalam barisan tanaman air yang bermula di kolam: masak dalam {0} hari, tak payah siram. Di tanah kering: {1} hari, siram setiap hari.

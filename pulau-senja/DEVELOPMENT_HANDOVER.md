@@ -341,6 +341,14 @@ The owner compared old, Codex and new drawings and picked one for each of 850 th
 - `livesIn` ties a person to a house by the door: `home` must be the door's own column, or that person has no room indoors. Only Teo has none, on purpose.
 - **Check:** `node tools/soil-check.js`, `node tools/box-check.js phone|small|upright|pc|narrow`.
 
+### Paddy planting (`09n-paddy.js`)
+- `WETCROP` lists the water plants: rice, black and red rice, taro, lotus root, pink lotus, water chestnut. The rare ones (hill, starlight and naga rice, snow and eternal lotus) are left out on purpose: they are meant to be stubborn.
+- `paddyOf(mapId)` runs the water: it starts at every water plant beside open water or a working fish pond and goes on into the next water plant that touches it side by side. Empty soil and other crops stop it. That was asked for: the pond must keep its shape until the right seeds are in the ground. `wet` holds the plants that stand in water, `next` the empty squares where one would stand in water if it were planted now.
+- Birds leave `wet` plants alone, because one gap would dry out the row behind it.
+- `newDay` counts a `wet` square as watered and adds `WETGROW` (.34 of a day), so `wetDays(c)` nights are enough.
+- `paddyHere()` is the same answer for the map on screen, at most three times a second. It also sets `s.w`, so the can and the button know. With such seeds in hand, the `next` squares show ripples.
+- **Check:** `node tools/paddy-check.js pc|phone`.
+
 ## The two hunts (Coconut Scramble, Toyol Night)
 
 All of it is in `src/14y-hunt.js`. Until December 2026 the game removed every villager for the minute that it ran (`npcs = []`) and dropped 40 full-size coconuts on random open ground. Now:
