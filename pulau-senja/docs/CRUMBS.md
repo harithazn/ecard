@@ -8,6 +8,13 @@ For whoever works on this next. Newest on top. Keep it honest: what was not chec
 4. **A picture alone says nothing.** Always look at it beside a person, three in a row, and in the running game. The sunflower stem was fine alone and a ladder in a row.
 5. **Say it when something is left out.** The owner asked for raylib, the preview used it, the game does not. That was only said later.
 
+## 31 December 2026, old checks on the new game (stopped half way, go on here)
+- **Fixed in the game:** beating the last boss of the caves (floor 100) crashed, because all "boss" weapons were cut. Now `bossPrize()` in `09-game.js` gives a dungeon weapon you do not have yet. Black roe could never be made (no fish was worth 150): the line is now 60 (`06i-pond.js`, words in `02-data.js` and `14-shops.js`; the three Malay lines with 150 in `lang/ms/game.txt` still need the new number).
+- **Checks changed for this game:** `source-check` (only caves; 760 of 768 things come up, the rest are story things it cannot play), `play-check` (new opening letter, waits for the real morning), `controls-check` (new zoom).
+- **Tried by hand and fine:** Miles moves the coop and the house on the new farm map.
+- **Still to do, checks that fail only because they know the old maps or cut things:** order, look, storm, keepers, banana (a tap from far away does not pick: look at this one, it may be real), motion (first night now has Finn's scene; 8 people have no small habit when they stand still: siti wan aiman mei kai barnaby otto nell), buttons, npc-art, plant, pond-wear, move, shelf, dev, hearts, plan, roads, rebuild, lang, wiki. The text "Grandfather's plan" is still in Miles's shop and must go.
+- **Not needed any more** (first game only, move to `tools/first-game/`): mystery, whys, oil, hunt, fest, market, parade, old-save, review, world-art.
+
 ## 31 December 2026, the insides: every room looks like Rosie's store
 The owner saw old rooms in the game and said: look back at the style we did for Rosie. That style is now the rule for **every** inside. Never put an old room picture back.
 - **The six agreed shops** (store, café, smith, carpenter, clinic, museum) stand exactly as in the approved pictures: `LAID` in `src/10z-two-rooms.js`.

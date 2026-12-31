@@ -1,6 +1,6 @@
 // ---------- the fish pond: one kind of fish lives in it, has young, and leaves roe in the morning ----------
 const PONDCAP = 4, PONDSTORE = 12, NOPOND = new Set(['sea_turtle_friend', 'reef_shark', 'hammerhead_pup', 'manta_ray', 'oarfish', 'ghost_shark', 'coelacanth', 'moon_jelly', 'glass_jelly', 'priest_jelly', 'sea_cucumber', 'magma_eel', 'obsidian_bass', 'ember_goby', 'phoenix_betta', 'ash_flounder', 'lava_lantern', 'vampire_squid', 'giant_clam']);
-const pondable = id => !!FISH[id] && !FISH[id].legend && !FISH[id].trap && !NOPOND.has(id), roeOf = id => ITEMS[id].p >= 150 ? 'black_roe' : 'fish_roe', pondRoom = b => b.sub ? 6 : PONDCAP * (b.lv || 1), youngDays = id => ITEMS[id].p >= 150 ? 4 : 2;
+const pondable = id => !!FISH[id] && !FISH[id].legend && !FISH[id].trap && !NOPOND.has(id), roeOf = id => ITEMS[id].p >= 60 ? 'black_roe' : 'fish_roe', pondRoom = b => b.sub ? 6 : PONDCAP * (b.lv || 1), youngDays = id => ITEMS[id].p >= 150 ? 4 : 2;
 function dawnPonds() {
   for (const b of S.blds.flatMap(b => b.k === 'pond' ? [b, b.two] : [])) { if (!b || !b.f) continue; if (!ITEMS[b.f]) { b.f = null; b.n = 0; continue; }
     if (b.n > 1 && b.n < pondRoom(b)) { b.g = (b.g || 0) + 1; if (b.g >= youngDays(b.f) || S.cheat.grow) { b.g = 0; b.n++; } }
