@@ -14,10 +14,13 @@ Object.assign(TWOSOLO, { seacrate: 'p/crates', slate: 'p/board', snowrock0: 'p/s
 { const plain = houseSprite; houseSprite = o => { const q = o && /^pot(\d)$/.exec(o.k); return plain(q && S && S.two && !sea().cages.some(c => c.b === +q[1]) ? { ...o, k: 'buoyfree' } : o); }; }
 PLANS.boathouse = { s: [15, 11], a: '8a6242', b: '2f6a9a', wall: ['plank', 'a8b8b4', '5a7078'], floor: ['plank', '9a7850'], go(f, r) { f('bunk', 1, 5, { act: 1, lab: 'Sleep' }); f('porthole', 4, 3); f('oldmap', 6, 3); f('porthole', 9, 3); f('hatpegs', 10, 3); f('stove', 12, 4); f('trunk', 6, 5, { act: 1, lab: 'Look' }); f('lantern', 9, 4); f('net', 1, 7 - 4); f('rug', 6, 8); f('table', 10, 8); f('chair', 9, 8); f('chair', 12, 8); f('barrel', 1, 9); f('crates', 13, 9); f('mat', 7, 9); r.at(9, 5); r.at(4, 6); r.at(5, 8); } };
 KEEPERS.boathouse = undefined; const SEAROOM = 'in:sea:boathouse', RIGROOM = 'in:rig:rigmess';
-{ const plain = getMap; getMap = id => { const had = !!MAPS[id], m = plain(id); if (had || !m || !S || !S.two) return m;
+{ const plain = getMap; getMap = id => { const had = !!MAPS[id], m = plain(id); if (!m || !S || !S.two) return m;
+  // The shed stays open with the same relief clerk as in winter. The boat can be mended mid-day.
+  if (id === 'in:beach:fishshop') m.keeper = S.two.wind && (!S.two.bala || balaAsks() || winter()) ? null : 'bala';
+  if (had) return m;
   if (id === SEAROOM) { for (const b of m.blds) if (b.k === 'fit') { if (b.pk === 'bunk') b.act = 'bunk'; if (b.pk === 'trunk') b.act = 'seachest'; if (b.pk === 'porthole') { b.act = 'seawindow'; b.lab = 'Look out'; delete b.look; } if (b.pk === 'oldmap' && S.two.bala === 3) { b.act = 'seawall'; b.lab = 'Read the names'; delete b.look; } } m.title = 'The boat house'; }
   if (id === RIGROOM) { m.title = 'The cabins'; [['tobias', 3, 5], ['ingrid', 7, 7], ['marisol', 11, 6]].forEach(([k, x, y]) => { m.bld({ k: 'folk', id: 'crew' + k, crew: k, lk: CREW[k].lk, x, y, w: 1, d: 1, look: CREW[k].n }); }); }
-  if (id === 'in:beach:fishshop' && winter()) m.keeper = null; return m; }; }
+  return m; }; }
 { const plain = enterMap; enterMap = function (id, x, y, d) { if (S && S.two && (id === 'sea' || id === 'rig' || id === SEAROOM || id === RIGROOM)) delete MAPS[id]; if (bunkNight && id === 'house') { bunkNight = 0; delete MAPS[SEAROOM]; id = SEAROOM; x = 3; y = 6; d = 0; } plain(id, x, y, d); }; }
 { const plain = canRow; canRow = () => plain() || !!MAP && MAP.id === 'sea' && balaIn(); }
 // ---- where he is

@@ -3,12 +3,47 @@ const { open } = require('./lab'), v = process.argv[2] || '';
 (async () => {
   const g = await open(v === 'p' ? { w: 844, h: 390, touch: 1, seed: 4 } : v === 's' ? { w: 420, h: 800, seed: 4 } : { seed: 4 }), { E, p } = g; await g.fresh(); let bad = 0; const wait = ms => p.waitForTimeout(ms), ok = (n, c, x = '') => { if (!c) bad++; console.log(c ? 'ok  ' : 'FAIL', n, x); }, shut = () => E('closeUI(1);queue.length=0;closeUI(1);0');
   if (!v) {
-    ok('every shop with an owner has them at the counter, every open hour of the week', !(await E(`(()=>{const o=[],t=S.time,d=S.days;for(let k=0;k<7;k++){S.days=d+k;for(let m=480;m<1440;m+=20){S.time=m;for(const id in livesIn().work){const [r,a]=livesIn().work[id];if(!SHOPHOURS.includes(a))continue;const [x,y]=shopHours(a),open=m>=x*60&&m<y*60&&!shutToday(a)&&!shopAway(a),q=npcPlan(id);if(open!==(q&&q[0]===r)&&!(residents(r).includes(id)&&!open))o.push([id,a,k,m].join('/'))}}}S.time=t;S.days=d;return o})()`)).length);
-    ok('also when the owner is the one you married', await E(`(()=>{const t=S.time;S.spouse='mei';S.time=1000;S.days=1;const a=npcPlan('mei')[0];S.time=1300;const b=npcPlan('mei')[0];S.spouse=null;S.time=t;return a+' '+b})()`) === 'in:village:smith house');
-    ok('on a festival the village shops are shut, and say so', await E(`(()=>{const a=[S.season,S.day,S.time];S.season=0;S.day=13;S.time=700;const r=/^Closed for the Flower/.test(shopAway('store'))&&npcPlan('siti')[0]==='village'&&!shopAway('noodle')&&npcPlan('baba')[0].startsWith('in:');[S.season,S.day,S.time]=a;return r})()`));
-    ok('a date closes the shop early', await E(`(()=>{const a=[S.time,S.days];S.days=1;S.time=1100;love().who='mei';love().date={day:1,at:Object.keys(DATES)[0]};const r=/^Closed early/.test(shopAway('smith'))&&!npcPlan('mei')[0].startsWith('in:');love().who=null;love().date=null;[S.time,S.days]=a;return r})()`));
-    const rooms = await E('Object.entries(livesIn().work).filter(([k,w])=>SHOPHOURS.includes(w[1])).map(([k,w])=>[k,w[0]])'), miss = []; await E('S.days=1;0'); for (const [k, r] of [...rooms, ['kai', 'in:coral:cshop'], ['tariq', 'in:ember:eshop']]) for (const t of [490, 1050, 1190]) { const q = await E(`(()=>{S.time=${t};delete MAPS['${r}'];const m=getMap('${r}');enterMap('${r}',...m.door,3);return [npcs.some(n=>n.id==='${k}'&&dist(n.x,n.y,MAP.post[0]*T+8,MAP.post[1]*T+12)<20),MAP.blds.some(b=>b.k==='folk'&&(!b.cond||b.cond()))]})()`); if (!q[0] || q[1]) miss.push([k, r, t, q].join(' ')); }
-    ok(`nobody else at the counter of ${rooms.length + 2} shops, and the owner is there as you walk in`, !miss.length, miss.join('; '));
+    ok('the welcome dinner closes the shops at 5:30', await E("S.time=1049;!shopAway('store') && (++S.time, !!shopAway('store'))"));
+    await E("S.two.wind=1;S.two.bala=1;S.days=S.day=8;S.time=600;0");
+    const week = await E(`(()=>{
+      const misses = [], work = Object.entries(livesIn().work).filter(([,w])=>SHOPHOURS.includes(w[1]));
+      for (const [id,[room,act]] of work) {
+        const [start,end] = shopHours(act);
+        for (S.days=8;S.days<15;S.days++) {
+          if (shutToday(act)) continue;
+          for (S.time=start*60;S.time<end*60;S.time+=20) {
+            if (shopAway(act) || npcPlan(id)?.[0]!==room) misses.push([id,S.days,S.time]);
+          }
+        }
+        S.days=8;
+        for (const t of [start*60,1050,end*60-1]) {
+          S.time=t;
+          const m=getMap(room);
+          enterMap(room,...m.door,3);
+          if (!m.post || !npcs.some(n=>n.id===id && dist(n.x,n.y,m.post[0]*T+8,m.post[1]*T+12)<20)
+              || m.blds.some(b=>b.k==='folk'&&(!b.cond||b.cond()))) misses.push([id,room,t]);
+        }
+      }
+      return [work.length,misses];
+    })()`);
+    ok('owners on duty all week and behind their own counters on entry',week[0]===9&&!week[1].length,JSON.stringify(week).slice(0,350));
+    ok('a married owner works then comes home', await E(`S.spouse='mei';S.time=1000;const a=npcPlan('mei')[0];S.time=1300;const b=npcPlan('mei')[0];S.spouse=null;a+' '+b`) === 'in:village:smith house');
+    ok('a date closes the shop early', await E(`(()=>{S.time=1100;love().who='mei';love().date={day:S.days,at:Object.keys(DATES)[0]};const r=/^Closed early/.test(shopAway('smith'))&&!npcPlan('mei')[0].startsWith('in:');love().who=null;love().date=null;return r})()`));
+    ok('the festival notice matches the gathering, including at the beach', await E(`S.time=700;FESTS.every(f=>{
+      S.season=f.s;S.day=f.d;
+      return ['store','fishshop'].every(a=>f.t==='donkey' ? !shopAway(a) : shopAway(a).includes(f.n) && npcPlan(keeperOf(a))?.[0]===FESTAT[f.t]);
+    })`));
+    ok('the vote closes shops at noon',await E("S.town.old=0;S.season=3;S.day=DAYS;S.time=719;!shopAway('store') && (++S.time, !!shopAway('store'))"));
+    ok('one relief clerk while Bala is away, even on repeat visits',await E(`S.town.old=1;S.day=8;S.time=600;
+      [[0,0],[3,2],[0,1]].every(([season,bala])=>{
+        S.season=season;S.two.bala=bala;
+        const room='in:beach:fishshop',m=getMap(room);
+        enterMap(room,...m.door,3);
+        const relief=m.blds.filter(b=>b.k==='folk'&&(!b.cond||b.cond())).length;
+        return relief===Number(!bala||season===3) && relief+npcs.filter(n=>n.id==='bala').length===1;
+      })`));
+    await p.screenshot({path:require('os').tmpdir() + '/bala-counter.png'});
+    await g.fresh();
     // the pet
     await E("enterMap('farm',30,30,0);S.time=600;S.petDay=S.days-1;petObj.x=P.x-120;petObj.y=P.y;0"); const far = () => E('petObj&&dist(petObj.x,petObj.y,P.x,P.y)'); await wait(1500); const near = await far(); ok('before it is petted it comes to you', near < 115, near); await E('S.petDay=S.days;petObj.x=P.x-120;petObj.y=P.y;petObj.vx=petObj.vy=0;0'); await wait(2500); const stay = await far(); ok('after that it goes its own way', stay > 85, stay);
   }
@@ -16,9 +51,9 @@ const { open } = require('./lab'), v = process.argv[2] || '';
   if (!v) { const boxes = "Object.values(S.maps.house.objs).filter(o=>o.t==='p'&&o.id==='storage_chest').length", go = "(()=>{getHouse();enterMap('house',...getMap('house').door,3);return 0})()"; await E(go); ok('the house has a storage box', await E(boxes) === 1); await p.waitForTimeout(500); await p.screenshot({ path: require('os').tmpdir() + '/box.png' }); await E("(()=>{const k=Object.keys(objs()).find(k=>objs()[k].id==='storage_chest'),[x,y]=unK(k);const s=DV.findIndex(([a,b])=>!solid(x-a,y-b));P.x=(x-DV[s][0])*T+8;P.y=(y-DV[s][1])*T+12;P.dir=s;mouse.aim=0;return 0})()"); ok('and it opens', await E("(()=>{const i=interactInfo();if(!i)return '';i.fn();const r=uiOpen&&$('#panel h2').textContent;closeUI(1);return r})()") === 'Storage Chest'); await E("Object.keys(objs()).forEach(k=>delete objs()[k]);0"); await E(go); ok('only once', await E(boxes) === 0);
     for (const lv of [0, 2, 4]) { await E(`S.houseLv=${lv};delete S.flags.homeBox;S.maps.house.objs={};0`); await E(go); ok(`also in house ${lv}, and the door can still be reached`, await E(boxes) === 1 && await E("!!findPath(...MAP.door,MAP.blds.find(b=>b.k==='kitchen').x+1,5)")); } await E('S.houseLv=0;S.maps.house.objs={};0'); await shut(); }
   // one conversation, one window
-  await E("S.days=1;S.time=600;enterMap('village',10,19,0);S.board=[];S.asks=[];story().on=[];S.npc.siti.met=1;S.npc.siti.p=0;S.npc.siti.sc=3;0"); await shut(); await E("talkTo('siti');0"); await wait(200); const said = [], win = []; for (let i = 0; i < 9; i++) { said.push(await E("$('#panel .words').textContent")); const b = await E("$('[data-k=chat]').textContent"); win.push(b); if (b !== 'OK') break; await p.locator('[data-k=chat]').click(); await wait(60); }
+  await E("S.two.wind=1;S.days=S.day=8;S.time=600;enterMap('village',10,19,0);S.board=[];S.asks=[];story().on=[];S.npc.siti.met=1;S.npc.siti.p=0;S.npc.siti.sc=3;0"); await shut(); await E("talkTo('siti');0"); await wait(200); const said = [], win = []; for (let i = 0; i < 9; i++) { said.push(await E("$('#panel .words').textContent")); const b = await E("$('[data-k=chat]').textContent"); win.push(b); if (b !== 'OK') break; await p.locator('[data-k=chat]').click(); await wait(60); }
   ok('OK brings the next line in the same window', said.length > 2 && new Set(said).size === said.length, said.length + ' lines'); ok('and the last one says goodbye', win.pop() === 'Goodbye'); if (!v) { await E("talkTo('siti');0"); for (let i = 0; i < said.length - 1; i++) await p.keyboard.press('Enter'); ok('Enter works as OK', await E("$('[data-k=chat]').textContent") === 'Goodbye'); } await p.locator('[data-k=chat]').click(); ok('and then the window is gone', !await E('uiOpen'));
-  await E("const r=offer(TALES[Object.keys(TALES).find(k=>TALES[k].via==='talk'&&TALES[k].who&&!TALES[k].main&&!TALES[k].fav)]);window.who=tale(r).who;npcs=[{id:who,x:P.x,y:P.y+14,dir:0,fr:0,ft:0,path:null,w:9}];talkTo(who);0"); await wait(200); let steps = 0; while (await E('uiOpen') && !await E("!!$('[data-k=chat]')") && steps++ < 8) { await p.locator('#panel footer .btn').first().click(); await wait(200); } ok('after a story the chat goes on by itself', await E("!!$('[data-k=chat]')"), steps + ' presses'); await shut();
+  await E("const r=offer(TALES[Object.keys(TALES).find(k=>TALES[k].via==='talk'&&TALES[k].who&&TALES[k].fav)]);window.who=tale(r).who;npcs=[{id:who,x:P.x,y:P.y+14,dir:0,fr:0,ft:0,path:null,w:9}];talkTo(who);0"); await wait(200); let steps = 0; while (await E('uiOpen') && !await E("!!$('[data-k=chat]')") && steps++ < 8) { await p.locator('#panel footer .btn').first().click(); await wait(200); } ok('after a story the chat goes on by itself', await E("!!$('[data-k=chat]')"), steps + ' presses'); await shut();
   await E("npcs=[{id:'siti',x:P.x,y:P.y+14,dir:0,fr:0,ft:0,path:null,w:9}];offer(TALES[Object.keys(TALES).find(k=>TALES[k].via==='talk'&&TALES[k].who==='siti')]);talkTo('siti');0"); await wait(150); await p.locator('#panel .x').click(); await wait(200); ok('the cross still ends it at once', !await E('uiOpen')); await shut();
   // the to do box folds away and comes back
   await E("OPT.todo=1;saveOpts();hudDirty=1;0"); await wait(200); const box = () => E("(()=>{const g=$('#goal').getBoundingClientRect(),t=$('#goal .th').getBoundingClientRect();return [Math.round(g.height),Math.round(t.height),Math.round(t.width),$('#goal .th').getAttribute('aria-expanded'),uiOpen?1:0]})()"), open_ = await box(); await p.screenshot({ path: require('os').tmpdir() + `/todo_${v || 'pc'}_open.png` }); await p.locator('#goal .th').click(); await wait(200); const fold = await box(); await p.screenshot({ path: require('os').tmpdir() + `/todo_${v || 'pc'}_fold.png` }); ok('the to do box folds down to its title', fold[0] < 52 && fold[0] < open_[0] - 20 && fold[1] >= 44 && fold[2] >= 44 && fold[3] === 'false' && !fold[4], open_ + ' > ' + fold); ok('and that is remembered', await E("JSON.parse(lsGet('creek2_opts')).todo") === 0);
@@ -29,5 +64,5 @@ const { open } = require('./lab'), v = process.argv[2] || '';
     await E(o + ';0'); await wait(150); await E("$('.panes .l').scrollTop=99999;0"); await wait(60); const top = await E("$('.panes .l').scrollTop"); await p.locator('.panes .l ' + sel).last().click(); await wait(150);
     const r = await E("(()=>{const l=$('.panes .l'),r=$('.panes .r'),w=$('#panel .win').getBoundingClientRect(),h=(r.querySelector('h3')||r).getBoundingClientRect(),b=r.getBoundingClientRect(),a=l.getBoundingClientRect();return {l:l.scrollTop,r:r.scrollTop,head:h.top>=b.top-1&&h.bottom<=b.bottom+1,inside:b.bottom<=w.bottom+1&&a.bottom<=w.bottom+1,ha:a.height,hb:b.height,side:l.scrollWidth-l.clientWidth+r.scrollWidth-r.clientWidth,body:$('#panel .body').scrollTop}})()");
     ok(`${n}: the list stays and the name of the thing is in sight`, Math.abs(r.l - top) < 2 && r.head && !r.r && !r.body && r.inside && r.ha > 90 && r.hb > 90 && r.side < 1, `${Math.round(top)} ${JSON.stringify(r)}`); await p.screenshot({ path: require('os').tmpdir() + `/pane_${v || 'pc'}_${n.replace(/ /g, '')}.png` }); await shut(); }
-  g.errs.slice(0, 6).forEach(e => console.log('ERROR', e)); console.log(bad || g.errs.length ? 'FAIL' : 'PASS'); await g.close();
+  g.errs.slice(0, 6).forEach(e => console.log('ERROR', e)); console.log(bad || g.errs.length ? 'FAIL' : 'PASS'); await g.close(); process.exitCode = bad || g.errs.length ? 1 : 0;
 })();

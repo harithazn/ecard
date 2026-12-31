@@ -90,7 +90,11 @@ const residents = id => livesIn().inn[id] || [], seatIn = (rid, id) => { if (!MA
 const shopHours = a => ['cafe', 'noodle'].includes(a) ? [8, 23] : [8, 20], homeOpen = () => S.time >= 420 && S.time < 1320;
 // While a shop is open, the one who owns it is behind the counter. When they cannot be, the shop is shut and says why
 function shopAway(a) { // why the owner is out today, or nothing
-  const k = keeperOf(a), w = k && livesIn().work[k]; if (!w || !SHOPHOURS.includes(a)) return ''; const f = festToday(); if (f && S.time >= 540 && S.time < 1380 && w[0].startsWith('in:village:')) return `Closed for the ${f.n}. ${NPCS[k].n} is in the village square.`;
+  const k = keeperOf(a), w = k && livesIn().work[k]; if (!w || !SHOPHOURS.includes(a)) return '';
+  if (dinnerTime()) return 'Closed for the welcome dinner in the village square.';
+  if (voteDay() && S.time >= 720 && S.time < 1290) return 'Closed for the vote in the village square.';
+  const f = festDay();
+  if (f && f.t !== 'donkey' && S.time >= 540 && S.time < 1380) return `Closed for ${f.n} ${FESTIN[FESTAT[f.t]]}.`;
   const L = love(); return mine(k) && L.date && L.date.day === S.days && S.time >= 1020 && S.time <= 1380 ? `Closed early tonight. ${NPCS[k].n} has gone out to meet you.` : '';
 }
 function onDuty(id) { const w = livesIn().work[id]; if (!w || !SHOPHOURS.includes(w[1])) return false; const h = S.time / 60, [o, c] = shopHours(w[1]); return h >= o && h < c && !shopAway(w[1]) && !(shutToday(w[1]) && !ruined(w[0].split(':')[2])); }

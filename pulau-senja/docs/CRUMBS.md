@@ -8,6 +8,11 @@ For whoever works on this next. **New here? Read `CONTINUE-HERE.md` first.** New
 4. **A picture alone says nothing.** Always look at it beside a person, three in a row, and in the running game. The sunflower stem was fine alone and a ladder in a row.
 5. **Say it when something is left out.** The owner asked for raylib, the preview used it, the game does not. That was only said later.
 
+## 31 December 2026, who is at the counter (item 1, in progress)
+- Fixed the hours for the opening dinner, vote and gatherings away from the square. The doors now tell you why the owner is away. The donkey night keeps normal hours. The winter helper covers Bala while he is at the wreck or asking for hands, too. This keeps the shed usable. Please check that choice.
+- `keepers-check` PASS in the built game in Chromium, using the plain light option. All nine owners on a normal week, including visits near opening and closing, dates, spouse, all ten festivals, vote, Bala and his helper. Looked at a picture of Bala at his counter beside docs/people/today-and-new-people.png. That is an early comparison sheet. The original approved preview screenshot was not found.
+- `LAB_PLAIN=1` disables WebGL for checks on slow machines. Leave it unset to check the new light. Name check and build passed. More checks follow. No release files changed in git.
+
 ## 31 December 2026, old checks on the new game (stopped half way, go on here)
 - **The zip must be packed twice:** `build.js`, `build-apps.js`, `build.js` again. Without the last one the zip holds the old exe and apk. It happened once and is fixed.
 - **Fixed in the game:** beating the last boss of the caves (floor 100) crashed, because all "boss" weapons were cut. Now `bossPrize()` in `09-game.js` gives a dungeon weapon you do not have yet. Black roe could never be made (no fish was worth 150): the line is now 60 (`06i-pond.js`, words in `02-data.js` and `14-shops.js`; the three Malay lines with 150 in `lang/ms/game.txt` still need the new number).
