@@ -48,7 +48,18 @@ We work on one season at a time. No autumn talk until the owner says that summer
 - Owner: he has no idea yet for the very special thing of summer, that one is for me to think of. First we work on the festivals.
 - Suggested, two festivals like in spring, one big and one small:
   - **The Big Market** (main, the owner's farmers' market). People from other villages come with their stalls, everything feels cheap. Suggested: about half the normal price, not lower, because a shop normally asks 2.2 times what the player gets for selling, so half is the lowest where nobody can buy and sell again for profit.
-    - The player gets a table of his own. He lays his own things on it and walks around while people buy. In between somebody comes who wants something and has not enough money, for example Finn with three coins. He can ask the full price, take the three coins, or give it away. Nobody tells him what is right.
+    - **Owner, how it goes:**
+      1. A box appears about a week (or a day) before the market. The player puts in whatever he wants to sell. On the day everything in it is at the market already.
+      2. First he is a BUYER: he looks at all the other stalls as long as he likes.
+      3. When he has finished he goes to his own booth and uses it. Only then the selling starts.
+      4. He does not wait behind the table. People keep walking past with an exclamation mark over their head. The player talks to them, they say what they want, and he gives them something from his things.
+    - Suggested details, not decided:
+      - The box comes a WEEK before, so that crops can still grow for it. At the booth he can add things from his bag, in case he forgot the box. Whatever is not sold comes home with him.
+      - People do not name one exact item, they say it like in real life: "something sweet for my daughter", "something for a cold evening". The player thinks what fits, the same everyday logic as at the New Beginning Festival. If it fits really well they pay more and tell him why. If he has nothing that fits, he says sorry and nothing bad happens.
+      - Most wishes are made from what is really in his box, so he can nearly always help.
+      - About ten customers, no clock running. He can close the booth whenever he wants.
+      - The price is fixed, no bargaining and no menu for prices.
+    - In between somebody comes who wants something and has not enough money, for example Finn with three coins. He can ask the full price, take the three coins, or give it away. Nobody tells him what is right.
   - **Splash Day** (small, silly). It is the hottest day, and the whole village has a water fight. The player uses his own WATERING CAN, the tool he has had since the first day. No points, no winner. The only one who stays dry is the mayor in his suit, so in the end everybody goes for him together, and he laughs for the first time.
   - Why this pair: the spring festivals are both calm, so summer may have a loud one.
 
