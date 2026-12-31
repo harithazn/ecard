@@ -42,8 +42,7 @@ Nothing here is in the game yet. "Idea" = suggested, not confirmed. Everything e
   - Bala does not know: the mayor only confesses.
 - The village is kind to him. He stays, does what he likes, and he ALWAYS behaves from then on. No second betrayal, ever.
 - Idea: he now reads everything twice before he signs, even the menu.
-- Idea: **his confession is what opens the rig.** Everybody hears that the rig was innocent, the line of floats is taken away, and Bala rows the player there for the first time. So winning the election has a real reward, and the rig is the big new thing of the year after.
-- Idea: then Bala stays in his boat out of SHAME, no longer out of hate. He blamed the wrong people for years and cannot face them. That is why the crew tell only the player.
+- Owner: the election and the confession have NOTHING to do with the rig. The story of the rig is locked as written above (steps 7 to 9). It is reached through Bala's story.
 
 ## Rules
 - Going to the rig never costs hearts. Bala only grumbles about it in his chats.
@@ -64,4 +63,4 @@ Nothing here is in the game yet. "Idea" = suggested, not confirmed. Everything e
 - Does the ghost come twice in one winter, or the second time a year later?
 - What the oil is for: sold, or used for something in the village.
 - What the autumn quest is.
-- When the rig opens. The idea above (after the confession) would also settle who brings the player there when Bala has few hearts.
+- For the writer: after the confession everybody knows that the rig did not dump the waste, so Bala's chats about the rig need a check from then on.
