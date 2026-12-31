@@ -16,7 +16,8 @@ Nothing here is in the game yet. The ideas that led here, and the dropped ones, 
 8. The homeless man in the village has always talked about his wife, who burns the first loaf on purpose, for the birds. He is afraid of ghosts, so he has never gone near the house. The player brings him the loaf. One bite, and he remembers her name. Detail: before that, on some evenings, a burnt loaf lies on her window sill with birds around it. Nobody explains it.
 9. They live in the spooky house together from then on. Rebuilding it is free, like any other house: whenever the player wants, or never.
 
-## Two festivals
+## Three festivals
+- **Fishing Day**, early in autumn. One afternoon everybody fishes at the same place and Captain Bala measures. Three prizes: the biggest, the smallest and the ugliest fish, so a beginner can win too. The mayor brings a very big fish with the price tag still on it. The booth sells bait and rods. Bala gets to know the player here, which helps before winter.
 - **The Big Nap**, the calm one, before Halloween. One warm afternoon everybody brings a blanket to the golden forest and sleeps in the leaves. The only day of the year on which nobody works. The player lies down next to whoever he likes, and that person says one small thing in their sleep: funny, true, or a hint. No points, no buying, no guessing.
 - **Halloween**, in two parts.
   - **Finn.** He has never been trick or treating. In the morning he knocks and asks. No: he asks again next year. Yes: they visit two or three houses in the evening, people are very welcoming, and at the end he thanks the player, sad and very touching. From then on he comes every year. The reward: half of his sweets and a drawing of the two of them, a new one every year. It cannot be sold.
@@ -42,10 +43,8 @@ Nothing here is in the game yet. The ideas that led here, and the dropped ones, 
   - Until then the days have fishing, a little foraging and quiet moments. That is long enough to feel the loss and short enough not to get bored.
   - Suggested, the morning after a yes: Captain Bala stands at the door and does not know why. "I dreamed that I forgot something at home. I think it was you. Get in the boat."
   - **Owner: she comes EVERY winter, as long as the player has not unlocked the boat house.** Once he has it he never needs her again. (Whoever waits for her on purpose still loses up to a week of the winter, that is price enough.)
-- Still true: the winter festivals should be good, they are not made yet.
 
 ## Still open
-- The winter festivals (none yet).
 - Names for the two bakers.
 - On which day of the year the election is.
 - Which things the offerings are (after the crops).

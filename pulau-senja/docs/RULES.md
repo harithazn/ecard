@@ -5,7 +5,7 @@ Nothing here is in the game yet. Lines with "Suggested" can still change.
 - Owner: a tired player must still want to come. "What is on the booth this time?"
 - **Every festival has a booth**, without exception, with rare or random things that the player may need.
 - **And it is rewarding in one more way.** Example from the owner: the energy bar gets a little longer.
-- Suggested, one simple rule for all of them:
+- One simple rule for all of them (LOCKED by the owner):
   - On every booth one thing lies under a cloth. Nobody knows what it is until the player comes. It is different every year.
   - The FIRST time at each festival makes the energy bar a little longer, for good. Ten festivals, ten small steps, each only once. Smaller than the miracle fruit of spring, so that the fruit stays special.
   - A festival costs no energy.
@@ -17,6 +17,16 @@ Nothing here is in the game yet. Lines with "Suggested" can still change.
   - Halloween: costumes and lanterns
   - The donkey's night off: open only until the lights go out
   - Snow people: warm clothes, hats, things for the snow people
+
+### All festivals (LOCKED by the owner)
+| Season | Festivals |
+|---|---|
+| Spring | New Beginning, Rain Song |
+| Summer | Big Market, Splash Day, Ice Cream Day |
+| Autumn | Fishing Day, Big Nap, Halloween |
+| Winter | The donkey's night off, Snow people (and the dinner with Granny Joy and Finn, which is not a festival) |
+
+Ten festivals. No more, the testers said that there was too much going on.
 
 ## 2. Every person has a purpose
 - Owner: everybody has their own story, their own small quest and something that only they do. Good, touching, surprising, never a second copy of somebody else.
