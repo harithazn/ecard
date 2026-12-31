@@ -73,16 +73,21 @@ Where to change them:
 - Inside a shop the map is called `in:village:store`, `in:village:cafe` and so on.
 
 ## Next
-1. The shops are taller now: people in the lower rows of the square stand half behind the roofs of the café, the bakery and the weaving house. Move the shops or the people. Museum and forge stand wall to wall.
-2. The sails of the windmill must fit the bigger mill. The boathouse door on the sea map (`fits.js` says it cannot be reached on foot) must be tried by boat.
-3. Small leftovers: grass that bends when you walk through, white rings in the rain over roofs and heads, the long bench under the great tree, the ruin on the farm in the new style.
-4. Look at all four seasons, storm, caves, mangrove, forest and mountain with the new light and sizes.
-5. The rest of the draft: ten festivals with booths, the quests, fewer and deeper crops, dishes and tools with five steps each, rooms, election, world map, Malay, wiki, apps, all checks.
+1. **Nothing takes the player out to sea yet.** The maps `sea` and `rig` are drawn, but no boat goes there. Captain Bala's story (`CAPTAIN-BALA.md`) must be built first. `fits.js` says NOWAY for the boathouse because it only walks.
+2. Grass that bends when you walk through.
+3. Look at all four seasons, storm, caves, mangrove, forest and mountain with the new light and sizes.
+4. The rest of the draft: ten festivals with booths, the quests, fewer and deeper crops, dishes and tools with five steps each, rooms, election, world map, Malay, wiki, apps, all checks.
 
 Not checked at all: a real phone, a real PC, whether it is fun, how anything sounds.
 
 ---
 # Diary
+## 31 December 2026, room in the village
+- Ten people at the dinner stood behind a roof or behind the big tree. The lower row of shops moved two tiles down, the clinic went two up, the museum one to the right, the forge now stands on the road to the mangrove. `behindRoof` in `src/09-game.js` keeps guests away from places that a roof hides. Checked for every person and every hour: nobody is hidden.
+- If a house moves, change it in three places: the map (`src/06z-two-maps.js`), and `PLACE2` and `HOME2` in `src/07y-two-cast.js`.
+- The rain tree has a round stone seat (`ringWall`). The rain no longer leaves rings on roofs and heads: drops land on the ground layer.
+- Looked at and fine: the windmill sails, the broken houses after the wind, the farm after the wind, forest and mountain.
+
 ## 31 December 2026, sunflower and crop colours
 - Owner: "What happened to the crops colour" and "What happened to sunflower stem".
 - Colours: the drawings were right, the light made them brown. Crops, flowers, animals and ground things now carry `body = 1`.
