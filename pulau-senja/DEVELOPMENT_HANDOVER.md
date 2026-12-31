@@ -7,6 +7,9 @@
 - "Bring a farm here" still opens a farm file from the first game (`tools/old-save-check.js`).
 - The app icon has a red tag with a 2: `python3 apps/icon/two.py`, once, after `make-icon.js`.
 - **Why there is a second game:** the owner and the testers did not feel attached to the first one, because too much is going on. The aim here is fewer things with more depth: first fewer people, then fewer crops, then the new pictures. Do not add things to make a number bigger. The owner picks who and what stays before anything is cut.
+- **Cast idea** (`docs/cast/`, nothing in the game yet): 100 people become 34 with hearts and 21 townsfolk. `jobs.js` says what each one does for the player and in the lighthouse mystery: 14 are needed, 13 are useful, 7 have no job yet and each must get one or go.
+- **The maps feel like walking only** (owner). Counting buildings, boats, signs and the old mysteries, the walkable squares more than 14 steps from any of them are: mangrove 84%, jungle 64%, plains 63%, Highridge 52%, against 20% in the village and 15% in the port. Aim: smaller maps, and each one with its own person, its own secret and a thing found nowhere else.
+- **The owner did not write the story, so it does not feel theirs.** From here the owner's own memories come first and the story is built from them. This repository is public: change real names and leave out anything that points to a real person.
 
 
 Read this first when picking the work up again. Update it at every checkpoint.
