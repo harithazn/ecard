@@ -1,0 +1,104 @@
+# Crumbs
+For whoever works on this next. Newest on top. Keep it honest: what was not checked is said to be not checked.
+
+## The five things that went wrong before, so that they do not happen again
+1. **The preview was not carried over.** The owner approved a preview (people, light, zoom, grass). The game was then built on the old pictures. Before saying "done", put the game beside the approved picture.
+2. **Real-life sizes are too small.** A hen in its real size cannot be seen. Use the table below.
+3. **The light spoils small drawings.** The light engine makes its own hills and valleys from every picture. Small things have their light drawn in, and turn brown. They need `body = 1` (see "Light").
+4. **A picture alone says nothing.** Always look at it beside a person, three in a row, and in the running game. The sunflower stem was fine alone and a ladder in a row.
+5. **Say it when something is left out.** The owner asked for raylib, the preview used it, the game does not. That was only said later.
+
+## What the owner decided
+- **How it is built: the game keeps its own JavaScript engine.** Reason: one offline file, saves, menus and Malay all work. The graphics chip (WebGL) draws the world with the same light programs as the raylib preview. The preview is kept in `tools/art/preview/` to read, not to build. The owner has been told and can still object.
+- **People:** row A heads, small neck, shoulders wider than the waist, 8 steps in a walk. Rosie wears a green hijab, a rose dress and a cream apron. Our own look: never one-to-one like another game. In `src/10x-two-folk.js`.
+- **World:** thick grass with daisies, pastel stone square, plump shops that you can enter, stepped light, a gliding camera, zoomed out to the middle. Every pixel is a visible square. No perfect circles, no perfect squares of ground.
+- **New pictures are used for** the animals (buffalo, cat, chicken, cow, duck, goat), cabbage, eggplant, pineapple, pumpkin, rice, all farm buildings and shops, the shop insides, grass, trishaw, statue, notice board, cart, crate, hay, mailbox, scarecrow, bench, bush, stall, pots, planter, well, balls, birds, flags, small plants, laundry, lamp, sapling, banyan, wind harp.
+- **The old pictures stay for** strawberry, tomato, the head of the sunflower, the dirt path, the tilled soil, all trees, bell pepper, bird's eye chili, bitter gourd, bok choy, bottle gourd, kangkung, long bean, okra, winged bean, the furniture in rooms, barrow, bugs, troughs.
+- **Drawn a second time and approved** (their names start with `d_`, or end with a 2): carrot, cassava, cherry tomato, cucumber, daikon, lotus root, malabar spinach, mustard greens, purple yam, red amaranth, red chili, shallot, sweet corn, sweet potato, taro, watermelon, museum, the pond that shows its depth, beehive, fence, sprinkler, name board, nest, young plants, fern.
+- The owner does not want to be asked in the middle of the draft. Do what is right, and list what needs a look when the draft is finished.
+- Answers to the owner are short and in plain words.
+
+## Sizes (measured, 31 December 2026)
+A grown-up is 36 old dots. One tile is 16. Big things are true size, small things are larger than life, and the order between them stays true.
+
+| Thing | Height in old dots | Against a grown-up |
+|---|---|---|
+| house door | 36 to 38 | 1 |
+| house | 150 to 176 high, 9 tiles wide | 4 to 5 |
+| street lamp | 61 | 1.7 |
+| child | 29 | 0.8 |
+| granny | 34 | 0.95 |
+| Captain Bala | 40 | 1.1 |
+| buffalo, donkey, cow | 37, 34, 33 | 0.9 to 1 |
+| goat, sheep | 31 | 0.85 |
+| dog, monkey, cat | 27, 25, 24 | 0.7 |
+| hen, duck, rabbit | 20, 19, 19 | 0.55 |
+| quail, bird, butterfly, bee | 15, 13, 10, 9 | 0.25 to 0.4 |
+| what you carry, what lies on the ground | 20 | 0.55 |
+| low crops (carrot, cabbage) | about 20 | 0.55 |
+| tall crops (corn, sunflower) | 43, 44 | 1.2 |
+| small flowers | 16 to 18 | 0.45 |
+
+Where to change them:
+- animals, crops, flowers: `TALL` and `SIZE` in `tools/art/pack.py`
+- loose things: `K3` in `tools/art/big3.py`
+- houses: `HOUSE` in `tools/art/big.py`
+- how many tiles a house takes and which tile has the door: `WIDE2` in `src/04b-two-art.js`. The map keeps its doors: the walls move, not the way in.
+- where the door is in the picture: `TWODOOR` in `src/10y-two-look.js`
+- carried and dropped things: `thingBig` in `src/10y-two-look.js`
+- people: `leg` and `t` in `FOLK` in `src/10x-two-folk.js`
+
+## Light
+- `src/10j-light.js`. `shapeOf(c)` guesses the form of a picture from its edge and its bright spots. Right for houses, props and trees.
+- `c.body = 1` means: only the edge is round, the inside stays as it was drawn. Used for people, animals, crops, flowers and things on the ground. `PAINTED` in `src/04b-two-art.js` lists them, `softly()` in `src/10y-two-look.js` sets it for the rest.
+- If a chip cannot do it, or with `OPT.plainLight`, the old flat drawing is used.
+
+## Where the pictures come from
+- `tools/art/make.sh` draws everything again and packs `art/two/*.png` and `map.json`. Then `node build.js`. Checked on 31 December: it runs from a fresh copy, about 90 seconds.
+- Houses and props are built from blocks (`vx.py`, `shops.py`, `farm*.py`, `village2.py`, `broken2.py`, `props.py`, `things2.py`). Crops, flowers, animals and insects are drawn dot by dot (`crops2.py`, `sunflower.py`, `green.py`, `beast*.py`).
+- `o/`, `f/`, `p2/`, `two/` hold finished parts that `pack.py` reads. `b3/` and `p3/` are made by `make.sh` and are not in git.
+- `scene2.py`, `grassf.py`, `pondf.py`, `soil.py`, `two_spots.py` made the ground of the preview. They need files that are not here, so they are only for reading.
+
+## Build and look
+- `node tools/names-check.js`, then `node build.js`. All files in `src/` are joined in the order of their names and share one scope.
+- For a milestone: `node build.js`, `node apps/build-apps.js` and `node tools/wiki-build.js`, then `node build.js` again. `dist/` is only committed at milestones, so the links in it can be older than the source.
+- In `tools/look/` (Node with Playwright):
+  - `node shot.js farm 25 22 out.png 640 sun 0`: a picture of any place, time (minutes), weather and season
+  - `node shot.js farm 25 22 out.png 640 sun 0 1600 900 "$(cat crop-field.txt)"`: the same with a field of ripe crops, a coop and animals
+  - `node whole-map.js village out.png`: a whole map in one picture
+  - `node fits.js`: do houses overlap, can every door be reached
+  - `node folk-sheet.js out.png "siti bala"`: people in every pose
+  - `node heights.js`: how tall everybody is
+  - `node ask.js "S.time"`: ask the running game anything
+- Inside a shop the map is called `in:village:store`, `in:village:cafe` and so on.
+
+## Next
+1. The shops are taller now: people in the lower rows of the square stand half behind the roofs of the café, the bakery and the weaving house. Move the shops or the people. Museum and forge stand wall to wall.
+2. The sails of the windmill must fit the bigger mill. The boathouse door on the sea map (`fits.js` says it cannot be reached on foot) must be tried by boat.
+3. Small leftovers: grass that bends when you walk through, white rings in the rain over roofs and heads, the long bench under the great tree, the ruin on the farm in the new style.
+4. Look at all four seasons, storm, caves, mangrove, forest and mountain with the new light and sizes.
+5. The rest of the draft: ten festivals with booths, the quests, fewer and deeper crops, dishes and tools with five steps each, rooms, election, world map, Malay, wiki, apps, all checks.
+
+Not checked at all: a real phone, a real PC, whether it is fun, how anything sounds.
+
+---
+# Diary
+## 31 December 2026, sunflower and crop colours
+- Owner: "What happened to the crops colour" and "What happened to sunflower stem".
+- Colours: the drawings were right, the light made them brown. Crops, flowers, animals and ground things now carry `body = 1`.
+- Pumpkin, cabbage and strawberry were stretched so wide that they grew into each other. Back to about their first size.
+- Sunflower: the owner's old head stays. New: a thin bent stem, three hanging leaves, two mirrored versions, a bud before it opens (the old bud floated in the air). 44 dots high, it was 60. `tools/art/sunflower.py`.
+- The drawing tools and the test scripts moved into git (`tools/art`, `tools/look`). Before that they were only on one machine.
+
+## 31 December 2026, sizes
+- Owner: "All item size must be logically ratio-ed! Even the npc!" Then: "It is too damn small. Go look at stardew npc and compare with the assets."
+- First try: everything in its real size. Doors became right, small things could not be seen.
+- Second try: measured how a well-known farming game relates people and things. Only the proportions are used, never a picture.
+- Houses are 9 tiles wide instead of 7, doors as tall as a person. No house covers another, every door on land can be reached (`fits.js`).
+- A house turns see-through only when it really covers you (`covers` in `src/10-render.js`).
+
+## 31 December 2026, the preview comes into the game
+- Light, long shadows, reflections, wind, smooth camera, zoom (`src/10j-light.js`), the agreed people (`src/10x-two-folk.js`), greeting with a hop and a heart (`src/14z-two-hello.js`), the farm of grass with paths (`src/06z-two-maps.js`).
+
+## Before that
+- The story, the seasons and the rules were locked on 30 and 31 December: `RULES.md`, `STORY.md`, `PLACES.md`, `CAPTAIN-BALA.md`, `seasons/`. The history of the first game is in `DEVELOPMENT_HANDOVER.md`.

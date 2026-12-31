@@ -1,5 +1,7 @@
 # Banana Creek 2: development handover
 
+**Read `docs/CRUMBS.md` first.** It is the newest, it says what is decided, how to build and what comes next. Everything below is older.
+
 ## Two games, two branches (31 December 2026)
 - **Banana Creek (the first one)** is on branch `claude/clever-darwin-w5okn2`. People are testing it. It gets bug fixes only.
 - **Banana Creek 2** is this branch, `banana-creek-v2`. It started as an exact copy of commit `6c7f659`.

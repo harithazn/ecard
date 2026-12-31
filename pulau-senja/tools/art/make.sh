@@ -1,0 +1,6 @@
+#!/bin/sh
+# Draws every building and prop again and packs the sheets of the game. Needs python3 with pillow, numpy and scipy (or uv). About two minutes on four cores.
+cd "$(dirname "$0")" || exit 1
+if command -v uv >/dev/null; then PY="uv run -q --with pillow --with numpy --with scipy python"; else PY=python3; fi
+mkdir -p b3 p3
+$PY big1.py && $PY big2.py && $PY big3.py && $PY sunflower.py && $PY pack.py && echo "Now: node build.js"
