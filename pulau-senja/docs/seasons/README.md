@@ -21,3 +21,7 @@ Picture: `four-made-up-seasons.png`. A repaint of the trial farm, nothing in the
 - Idea: the day is for people, the night is for the farm. In this season the player can sleep in the daytime.
 - Idea, the mission: a small lost light follows the player home on the first night. Each week it leads to one hidden place on one map. On the last night it has to go home. It comes back next year and remembers.
 - Idea, the ending: on election night everyone who votes for the player lights a lantern. The lanterns are the count.
+- Owner asked about a snow season. Suggestion: no full season, but one surprise night of snow inside Glow, and snow on top of the high mountain (not decided).
+- Idea: the sun goes behind the volcano in this season, that is why it is dark. The rival promises big bright lights, which would kill the night crops (not decided).
+- Idea: Bakawali is the star crop. It blooms on one night only (not decided).
+- Owner: plants grow FASTER in the Glow season. Suggestion: only the night crops. They grow while the player watches, done in 2 to 3 nights. Sun crops rest. The number of seeds caught in a night keeps the money fair.
