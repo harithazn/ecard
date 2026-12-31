@@ -39,16 +39,19 @@ Winter worked because it has five things: a weather, a real job, a place to stay
 - The year becomes one story: spring takes, summer celebrates, autumn gives back, winter remembers.
 - Each season also has its own time of day: the afternoon sky, the night, the early morning, the whole day at sea.
 
-## Autumn (IN WORK, nothing decided yet)
-- Suggested mood: **getting ready for winter.** Red and orange leaves everywhere, warm light, the evenings come earlier. The biggest harvest of the year. Everybody fills the store room and helps the neighbour, because the land sleeps in winter (that is locked).
-  - What the player brings in now (hay, jam, wood, food) is what he lives from in winter. So autumn has a reason without a new rule.
-  - After the loud summer it is quiet and close. If every season is richest in one thing, autumn is richest in people.
-  - Owner asked: a mood does not make anybody do it, so how do we make sure that the player really gets ready? Right. Suggested answer: never force him, but let winter answer.
-    - Hay: no grass grows in winter. Who saved hay feeds his animals for free, who did not has to buy it, and in winter it is expensive.
-    - Food: nothing grows on land in winter. Who saved jam, pickles and vegetables can cook and sell them when everybody wants them, so they bring more money than in autumn.
-    - People, the strong part: in autumn a few neighbours ask for one thing each (wood, a blanket, soup). In winter smoke comes out of the chimney of every house he helped. Where he did not, the window stays dark, and the family sits with the neighbours. Nobody gets ill or dies.
-    - So a lazy player is not stuck, his winter only costs more and looks sadder.
-    - Careful: it must stay two or three small wishes, not a list of things to hand in, otherwise it becomes the bundles of Stardew.
+## Autumn (IN WORK)
+- **Owner: autumn must NOT be about winter.** The only link between the two is Captain Bala's quest, nothing else. (REJECTED: "getting ready for winter", saving hay and food, the smoke from the chimneys.)
+- **Owner: Bala is the highlight of winter. Autumn needs its own main person**, and something special of its own.
+- Suggested mood: **the golden forest.** Red and gold leaves, soft light, the first cool wind, and everybody in the village sneezes. The special place of autumn is the forest, with mushrooms and herbs. (Spring: the land. Summer: the creek. Autumn: the forest. Winter: the sea.)
+- Suggested main person (not decided): **Dr. Anjali**, the only doctor of the village.
+  - She is in the first game: she came for one year, that was eleven years ago. She sleeps on her papers.
+  - In autumn everybody has a cold and she runs from house to house. She takes care of everybody, nobody takes care of her. One morning the clinic stays shut: now she is ill herself.
+  - The player takes her bag and goes from house to house in her place. He picks herbs and mushrooms in the golden forest for it. That way he sees every home from the inside, which is the heart of the whole story: a politician who comes close to people.
+  - Funny on the way: Finn only pretends, because of school. The mayor has the smallest cold of all and has already written his last will.
+  - The secret: she has not taken a day off for seven years. The one time she did, Finn was born, and she was not there. She has felt guilty ever since. Granny Joy, who helped him into the world by herself, says: "You missed nothing. He came out screaming, and he has not stopped."
+  - The end: the player does what a politician can do and brings the village a second doctor. For the first time in seven years she sleeps late.
+  - Why she fits: summer and winter are both about fathers and sons, this is something else. It is a real struggle of real villages, and nobody dies.
+  - Once only, like Gus.
 - Already fixed by the locked winter: if the player has not enough hearts with Captain Bala, there is a special autumn quest that everybody has to do. What it is, is still open.
 - Still open: on which day of the year the election is.
 
