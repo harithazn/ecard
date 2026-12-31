@@ -41,7 +41,7 @@ Nothing here is in the game yet. The ideas that led here, and the dropped ones, 
   - No: he can say no three times, and she really wants him to say yes. First no: "Are you sure? It will be a very boring winter." Second no: "But it is great fun out there, there is so much to do." After the third no he has to live with it, and she is gone.
   - Until then the days have fishing, a little foraging and quiet moments. That is long enough to feel the loss and short enough not to get bored.
   - Suggested, the morning after a yes: Captain Bala stands at the door and does not know why. "I dreamed that I forgot something at home. I think it was you. Get in the boat."
-  - Suggested: she comes only ONCE in the whole game. Otherwise every player would skip the quest each autumn and wait for her.
+  - **Owner: she comes EVERY winter, as long as the player has not unlocked the boat house.** Once he has it he never needs her again. (Whoever waits for her on purpose still loses up to a week of the winter, that is price enough.)
 - Still true: the winter festivals should be good, they are not made yet.
 
 ## Still open

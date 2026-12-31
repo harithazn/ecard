@@ -39,6 +39,15 @@ Winter worked because it has five things: a weather, a real job, a place to stay
 - The year becomes one story: spring takes, summer celebrates, autumn gives back, winter remembers.
 - Each season also has its own time of day: the afternoon sky, the night, the early morning, the whole day at sea.
 
+## Winter festivals (IN WORK, nothing decided yet)
+The season itself is locked in `../CAPTAIN-BALA.md`. Only the festivals are missing. They have to be really good, because winter is the quietest season.
+- Idea for the main one: **the donkey's night off.** All year the donkey carries every letter and every gift. One night in winter he has a night off, and the player does his work.
+  - Everybody in the village has packed something for somebody else. The player carries the parcels through the snow in the dark and puts each one at the right door. Nobody may see him: when a light goes on he hides behind a tree or a snow heap. Being seen is only funny, never bad.
+  - Through the windows he sees the people, how they live, and in the end how they open their parcels.
+  - When he comes home there is a parcel at his own door, with a hoof print in the snow next to it.
+  - Why: it is about giving, it needs nothing from the bag, and it is not the secret gift exchange of Stardew.
+- Idea for the small one: **snow people.** Everybody builds somebody else out of snow. The player picks a person and puts the figure together from a few heads, hats, noses and arms. The figures stay in the village until the end of winter and melt a little every day. The mayor has built himself, twice as big.
+
 ## Autumn (the clean version is `AUTUMN.md`. Here is how we got there)
 - **Owner: autumn must NOT be about winter.** The only link between the two is Captain Bala's quest, nothing else. (REJECTED: "getting ready for winter", saving hay and food, the smoke from the chimneys.)
 - **Owner: Bala is the highlight of winter. Autumn needs its own main person**, and something special of its own.
