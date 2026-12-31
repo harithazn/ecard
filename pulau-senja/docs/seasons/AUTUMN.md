@@ -34,7 +34,15 @@ Nothing here is in the game yet. The ideas that led here, and the dropped ones, 
   - Bala stands at the pier in the last week and counts: "Five days. Then I leave." People mention it too.
   - On the last evening he waits with the lamp on until it is dark. Then the player sees the light of the boat go out to sea without him.
   - Every person says the guilty line only ONCE, funny rather than hard, and after that talks normally. The same reproach for 28 days would make people stop playing.
-- **Warning for the builder:** the first winter is then the moment where a new player can get bored and stop. The winter festivals have to carry it, and they are not made yet.
+- **Owner: the winter fairy, a second chance** (a small winter miracle). This takes away the worry that somebody who missed the boat has an empty first winter.
+  - She comes in a dream while the player sleeps, and only after he has felt the pressure: when at least two or three people have talked to him about Bala. At the latest on day 7 of winter, also if he has talked to nobody.
+  - She says that she has seen how helpful he is with people, so he deserves a second chance. "Do you wish that you had helped Captain Bala?"
+  - Yes: he gets to the boat house after all.
+  - No: he can say no three times, and she really wants him to say yes. First no: "Are you sure? It will be a very boring winter." Second no: "But it is great fun out there, there is so much to do." After the third no he has to live with it, and she is gone.
+  - Until then the days have fishing, a little foraging and quiet moments. That is long enough to feel the loss and short enough not to get bored.
+  - Suggested, the morning after a yes: Captain Bala stands at the door and does not know why. "I dreamed that I forgot something at home. I think it was you. Get in the boat."
+  - Suggested: she comes only ONCE in the whole game. Otherwise every player would skip the quest each autumn and wait for her.
+- Still true: the winter festivals should be good, they are not made yet.
 
 ## Still open
 - The winter festivals (none yet).

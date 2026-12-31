@@ -16,7 +16,7 @@ Nothing here is in the game yet. "Idea" = suggested, not confirmed. Everything e
 1. **After the tornado.** Bala is mending his broken boat alone. The player helps him. That is how they meet. Idea: the mayor comes for one photo and leaves.
 2. **Next morning** the donkey stands at the door with a fish from Bala.
 3. **Spring to autumn.** Bala drops hints about a boat house he already has out at sea. It is partly broken and nobody uses it.
-4. **Before winter, two ways in.** (Changed by the owner later: the quest has a deadline and CAN be missed. Then the player has no boat house this winter and tries again next year. See `seasons/AUTUMN.md`.)
+4. **Before winter, two ways in.** (Changed by the owner later: the quest has a deadline and CAN be missed. Then only the winter fairy can still help, see `seasons/AUTUMN.md`. Without her he tries again next year.)
    - Enough hearts: Bala takes the player there himself.
    - Not enough hearts: a special autumn quest, very urgent.
 5. **The two ways do not give the same.** The quest gives a place to work, no more. Bala walks around looking at the sea and will not say why. Only hearts open the rest:
