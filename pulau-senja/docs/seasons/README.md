@@ -112,12 +112,15 @@ We work on one season at a time. No summer talk until the owner says that spring
   - First spring: the tornado left the square bare, so this is the first thing that lives there again.
 - Owner: besides the main one, one more festival or two, he is not sure whether two is too many. It must be LESS complex: people just walk around and mingle. He asked what could make it special.
 - Suggested: only ONE more, so two in spring. The testers said that too many things happen.
-- **DECIDED, the second spring festival: the Rain Song.** Owner: "that's a good one", very simple, people walk around, mingle and enjoy the song. Keep it that simple, add nothing to it. It is the only festival that needs rain (in the first game festivals always have sun, so this one has to order its own rain).
+- **DECIDED, the second spring festival: the Rain Song.** Owner: "that's a good one", very simple, people walk around, mingle and enjoy the song. Keep it that simple. It is the only festival that needs rain (in the first game festivals always have sun, so this one has to order its own rain).
   - First spring: the tornado broke every roof, so there is a pot on the floor under every leak. The rain falls into the pots, every pot sounds different, and somebody starts to laugh, because it sounds like a song.
   - From then on, once every spring, everybody puts pots, cups and bottles outside on purpose, to remember.
   - The player only walks around. Next to each person he hears that person's notes. With every person he stands with, one more part joins the song. At the end the whole village plays together.
   - The player brings one pot of his own and puts it where he likes. That is all there is to do. No points, no winner.
   - It turns the worst day of the village into a happy one, and it makes rain a friend.
+  - Owner: there is ONE booth, so people have a reason to come. Things there are a little cheaper than usual, not the cheapest: seeds, dishes, decorations, maybe costumes. And a special item, very random, different every time. WHICH items is decided later.
+  - Idea: about 10 percent cheaper, and the special item is shown on the notice board only as a shadow the day before.
+- Owner, for LATER: in another season one very big farmers' market festival where everything feels really cheap. The booth of the Rain Song must stay small, so that the big market stays special.
   - Real life has it: in Dresden in Germany there is a house whose rain pipes play music when it rains.
   - The first game already has puddles with rings and its own sound engine, so it fits what we have.
 - Idea for a second one: **the morning after the big thunder.** Once in spring there is one huge thunder night. In the morning the whole village walks out together to see what woke up. In the first spring everybody is still afraid, and the player is the one who opens the door first.
