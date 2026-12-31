@@ -14,7 +14,12 @@ Nothing here is in the game yet. "Owner" = decided by the owner. "Idea" = sugges
 ## The start
 - Owner: the tornado comes the day AFTER the player arrives.
 - Owner: the early part of the game is about half farming, half getting hooked on people. Only the early part, not the whole game.
-- Owner: the player stays on the farm of a villager. It is NOT a beautiful farm: weeds, trees, a normal farm that needs work. The farmer manages one or two raised beds, nothing else works any more. The tornado hits it too. Idea: Granny Joy and Finn (not confirmed). That would also explain it: an old woman and a small boy cannot work a whole farm.
+- **Owner, decided: the farm belongs to Granny Joy and Finn**, and the player stays there with them. Before the tornado they had two raised beds, that was all they could manage.
+- **Owner: after the tornado nothing is left of the farm.** Only a very messy piece of land with weeds, wild trees and stones, which the player clears.
+- **Owner: Granny Joy and Finn live in a steel shipping container turned into a home** (his own answer to the trailer in Stardew).
+- **Owner: the player's own house is not hit by the tornado.** (This replaces the old idea that his own house is built last.)
+- Not clear yet: did they live in the container before the tornado already, or only after it? Suggested: only AFTER. Their old house is gone, somebody brings the container as an emergency home. Then it hurts that the politician has a whole house and they do not, and the container can slowly become a real home (a window, a door, flower pots, a porch) before their house is built again.
+- Idea for the first evening after the storm: the player offers them his house. Granny Joy says no, she does not take charity. Finn has already put his pillow on the player's floor.
 - Owner: the tornado breaks houses, shops and buildings, but not the seed store and not Miles' store. Idea why: Miles built both, and he does not trust the wind.
 - Idea: day 1 the village is whole, with a dinner in the square. The three plant one seed. After the storm only the seed stands. A truck comes to take him home and he does not get in.
 - (Out, Harvest Moon and Stardew both have the big soup) Idea: the first crops go into one big pot in the square. See the spring festivals in `seasons/README.md` instead.
