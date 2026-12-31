@@ -35,3 +35,9 @@ Picture: `four-made-up-seasons.png`. A repaint of the trial farm, nothing in the
   - The rival is in one of them (the gold figure): young, working next to everybody.
   - The rival's bright lights would wipe the memories away.
   - Next year the light shows other evenings.
+- Owner: NO to the memories idea, a ghost story is not strong for them. Good looks matter less than the FEELING of the season.
+- Idea: his own rules (plant at night, fast growth, fruit rots, lots of money) all make one feeling, a RUSH. Build the season on that.
+  - A night crop left in the ground doubles in price every hour, but sunrise kills everything still standing. Pick now or wait one more hour?
+  - The player cannot carry it all alone. People who like the player come and help. First night alone, last night the whole village.
+  - After the last night, everybody eats breakfast together at sunrise. Then the election.
+  - A feeling cannot be judged from a picture, so the next step is a small playable test, if the owner wants it.
