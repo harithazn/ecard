@@ -44,3 +44,5 @@ Picture: `four-made-up-seasons.png`. A repaint of the trial farm, nothing in the
 - Owner: the season must be WEATHER related.
 - Idea: Thunder season. Black clouds all day, so it is dark early. Night crops grow when lightning strikes near them, in front of the player, and a direct hit burns them. Every strike raises the price. The wet air rots the fruit in hours. Thrill outside, cosy inside with rain on the zinc roof.
 - Other weather ideas offered: first rain after a long dry spell, big storm shelter, fog, wind and kites, rising flood. Coming home for the feast (balik kampung) was offered too.
+- Idea, strongest so far: **the Eye**. The storm that broke the village on day 2 comes back every year and circles the island for a month. Only its eye is calm, and the eye moves to a different map every night. Crops grow very fast inside the eye and rot when it moves on. First year the player hides from it, later he farms inside it. Needs no ghosts, gives every map a turn, and makes the start of the story come back.
+- Other wild ones: a month with no wind at all (the sea is flat, one can go far), and rain that falls upwards.
