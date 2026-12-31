@@ -13,9 +13,11 @@ Picture: `four-made-up-seasons.png`. A repaint of the trial farm, nothing in the
 
 ## The night season
 - Owner: one season is more alive at night, and the day feels shorter.
-- Owner: maybe its crops are sensitive to light and only grow at night.
+- Owner: its crops are sensitive to light. They can only be PLANTED at night.
 - Owner: it still needs its own special thing or mission, so a player can call it their favourite.
 - Fact: every crop already grows while the player sleeps, so "grows at night" alone cannot be felt. Today it is light from 6 am to 6:30 pm and the player falls asleep at 2 am.
 - Idea: it gets dark at about 2 pm. Night crops open after dark and shut at sunrise, or when a lamp stands too close. The player has to be there.
+- Idea for planting: night seeds are not sold. They float in the air like fireflies after dark, the player catches them with the net and plants them before sunrise, or they go out. Once in the ground they are safe. The later the hour, the rarer the seed.
+- Idea: the day is for people, the night is for the farm. In this season the player can sleep in the daytime.
 - Idea, the mission: a small lost light follows the player home on the first night. Each week it leads to one hidden place on one map. On the last night it has to go home. It comes back next year and remembers.
 - Idea, the ending: on election night everyone who votes for the player lights a lantern. The lanterns are the count.
