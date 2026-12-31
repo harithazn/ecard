@@ -79,6 +79,7 @@ node build.js                               # again! the zip takes in the new ex
 - This repository is public. No personal details, no keys, no pictures from other games.
 - The game uses a store of its own in the browser (`creek2_...`), so it never touches the saves of the first game.
 - `dist/index.html` is made. Never edit it by hand, change `src/`.
-- Pictures: `tools/art/make.sh` draws everything (about four minutes when the computer is busy, 90 seconds when it is not), `pack.py` packs all, `pack3.py` only the rooms. Run `make.sh` once before you use the packers in a fresh copy, because the single parts are not in git.
+- Pictures: `tools/art/make.sh` draws everything (one and a half to three minutes), `pack.py` packs all, `pack3.py` only the rooms. Run `make.sh` once before you use the packers in a fresh copy, because the single parts are not in git.
 - To change something old, wrap it in a new file: `{ const plain = fn; fn = (...a) => { ... plain(...a) ... }; }`. New files are called `14z-two-*.js`, new words `03y-two-*.js`.
 - A cut item is not gone from the code, only from the game: `inTwo(id)` says if it is in, `standIn(id)` gives what comes instead.
+- Tried from a fresh copy: `make.sh` gives the same 838 pictures in the same sizes. In the houses under 2 % of the dots come out a shade different. That is only rounding.
