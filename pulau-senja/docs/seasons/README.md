@@ -2,6 +2,13 @@
 
 **WINTER IS LOCKED, see `../CAPTAIN-BALA.md`. ** Spring is in work, see "Spring" below. Summer and autumn come after it. Lesson: not every season needs a job, a person and a secret. Keep it simple. Below are all the ideas in the order they came, also the ones that were dropped.
 
+## People and seasons
+- **Owner: not everybody has to be special in every season.**
+- How it can work: a season has one star at most. Winter has Captain Bala. In spring the star is nature, no person at all. A person is the star once, not every year again.
+- Everybody else lives a normal life all year. Their own stories open with hearts, in any season, so nobody has to wait for "their" season.
+- Small signs are enough to show the season: other clothes, a few new words, another place to stand (an umbrella in the rain, a bench in the sun).
+- The people themselves have not been talked about yet, one by one. That comes after the seasons.
+
 The owner noticed that a tropical year looks the same all the time. In the first game only the grass colour really changes, so that is true there.
 
 Suggestion: each season has ONE colour, changes the map, and has something you can do only then.
