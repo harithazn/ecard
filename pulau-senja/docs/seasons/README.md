@@ -53,12 +53,16 @@ We work on one season at a time. No autumn talk until the owner says that summer
       2. First he is a BUYER: he looks at all the other stalls as long as he likes.
       3. When he has finished he goes to his own booth and uses it. Only then the selling starts.
       4. He does not wait behind the table. People keep walking past with an exclamation mark over their head. The player talks to them, they say what they want, and he gives them something from his things.
+      5. They only ever want something that is in his box.
+      6. They say what they will pay. The player takes the offer or not.
+      7. At the end they tell him what he could bring next time.
     - Suggested details, not decided:
+      - The normal price stands next to the offer, so the player sees at once if it is good. No bargaining: if he says no, the person walks on, not angry, and somebody else comes.
+      - Offers differ for a reason: somebody in love with the thing pays more, somebody poor offers less and says why.
+      - What they ask for next time is REAL: next year those things bring a much better price. The box shows it when it appears again ("Auntie Rosie hoped for honey"), so nobody has to remember it for a year.
       - The box comes a WEEK before, so that crops can still grow for it. At the booth he can add things from his bag, in case he forgot the box. Whatever is not sold comes home with him.
-      - People do not name one exact item, they say it like in real life: "something sweet for my daughter", "something for a cold evening". The player thinks what fits, the same everyday logic as at the New Beginning Festival. If it fits really well they pay more and tell him why. If he has nothing that fits, he says sorry and nothing bad happens.
-      - Most wishes are made from what is really in his box, so he can nearly always help.
+      - People do not name one exact item, they say it like in real life: "something sweet for my daughter", "something for a cold evening". The player thinks what fits, the same everyday logic as at the New Beginning Festival. If it fits really well they pay more and tell him why.
       - About ten customers, no clock running. He can close the booth whenever he wants.
-      - The price is fixed, no bargaining and no menu for prices.
     - In between somebody comes who wants something and has not enough money, for example Finn with three coins. He can ask the full price, take the three coins, or give it away. Nobody tells him what is right.
   - **Splash Day** (small, silly). It is the hottest day, and the whole village has a water fight. The player uses his own WATERING CAN, the tool he has had since the first day. No points, no winner. The only one who stays dry is the mayor in his suit, so in the end everybody goes for him together, and he laughs for the first time.
   - Why this pair: the spring festivals are both calm, so summer may have a loud one.
