@@ -1,17 +1,26 @@
-# Banana Creek: development handover
+# Banana Creek 2: development handover
+
+## Two games, two branches (31 December 2026)
+- **Banana Creek (the first one)** is on branch `claude/clever-darwin-w5okn2`. People are testing it. It gets bug fixes only.
+- **Banana Creek 2** is this branch, `banana-creek-v2`. It started as an exact copy of commit `6c7f659`.
+- They never touch each other: farms are kept under `creek2_...` here and `senja_...` there; the Android app is `com.bananacreek.two`; the Windows app keeps its files in `%APPDATA%\Banana Creek 2`. Ids of items, people and places are still the old ones.
+- "Bring a farm here" still opens a farm file from the first game (`tools/old-save-check.js`).
+- The app icon has a red tag with a 2: `python3 apps/icon/two.py`, once, after `make-icon.js`.
+- **Why there is a second game:** the owner and the testers did not feel attached to the first one, because too much is going on. The aim here is fewer things with more depth: first fewer people, then fewer crops, then the new pictures. Do not add things to make a number bigger. The owner picks who and what stays before anything is cut.
+
 
 Read this first when picking the work up again. Update it at every checkpoint.
 
 ## State
-- Branch `claude/clever-darwin-w5okn2`, folder `pulau-senja/`. The newest commit that touches this file is the current stable build (`git log -1 -- DEVELOPMENT_HANDOVER.md`).
+- Branch `banana-creek-v2`, folder `pulau-senja/`. The newest commit that touches this file is the current stable build (`git log -1 -- DEVELOPMENT_HANDOVER.md`).
 - The game is playable from title to ending. `dist/index.html` is the whole game in one offline file.
 - Commit a checkpoint after every finished piece of work.
 
 ## Commands (Node 22; the checks also need Playwright with Chromium)
 | Command | What it does | Last result |
 |---|---|---|
-| `node build.js` | builds `dist/index.html`, `dist/sound-room.html` and `dist/banana-creek.zip` | OK |
-| `node apps/build-apps.js` | builds `dist/Banana Creek.exe` and `dist/Banana Creek.apk` from `dist/index.html`; run `node build.js` again after it, so that the zip gets them | OK |
+| `node build.js` | builds `dist/index.html`, `dist/sound-room.html` and `dist/banana-creek-2.zip` | OK |
+| `node apps/build-apps.js` | builds `dist/Banana Creek 2.exe` and `dist/Banana Creek 2.apk` from `dist/index.html`; run `node build.js` again after it, so that the zip gets them | OK |
 | `node tools/play-check.js [desktop\|phone]` | first days with real input | PASS on both |
 | `node tools/hearts-check.js` | all relationships | PASS |
 | `node tools/strain-check.js` | speed, memory, saves, reachable doors | PASS |
@@ -256,7 +265,7 @@ The owner compared old, Codex and new drawings and picked one for each of 850 th
 - **In the ground:** `youngTree(id, step)` gives each kind its own young tree; `youngStep(days)` picks the step. Wild saplings still use `saplingSprite`.
 
 ## The wiki
-- **What it is:** `dist/wiki.html`, one offline page with 2,376 pages in it. It goes into the zip as "Banana Creek Wiki.html", and the phone server gives it at `/wiki`.
+- **What it is:** `dist/wiki.html`, one offline page with 2,376 pages in it. It goes into the zip as "Banana Creek 2 Wiki.html", and the phone server gives it at `/wiki`.
 - **Who writes it:** the game. `tools/wiki/NN-*.js` run inside the real game (one after another, in one scope), so numbers, names and pictures come from the game's own tables. Only guide sentences are typed by hand (`50` to `90`); check those when a rule changes.
 - **When the game changes:** `node build.js`, `node tools/wiki-build.js`, `node build.js`. `build.js` prints a NOTE when the wiki is older than the game.
 - **Order of files:** `00-kit` (helpers, block kinds), `05-parts`, `10-items`, `20-people`, `30-stages`, `40-places`, `50-odd`, `60-home`, `70-year`, `80-how`, `90-start`, `95-end` (front page, menus, names that become links).

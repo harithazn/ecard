@@ -1,7 +1,7 @@
 //go:build windows
 
-// Banana Creek for Windows: one window, one page. The game page is inside this file; Windows' own WebView2 part draws it.
-// Farms are kept as plain files in %APPDATA%\Banana Creek\saves. Nothing here talks to the internet.
+// Banana Creek 2 for Windows: one window, one page. The game page is inside this file; Windows' own WebView2 part draws it.
+// Farms are kept as plain files in %APPDATA%\Banana Creek 2\saves. Nothing here talks to the internet.
 package main
 
 import (
@@ -52,7 +52,7 @@ type message struct {
 	Private uint32
 }
 
-const className, title = "BananaCreekWindow", "Banana Creek"
+const className, title = "BananaCreek2Window", "Banana Creek 2"
 const wmQuit, wmAgain = 0x8001, 0x8002
 
 var (
@@ -267,14 +267,14 @@ func main() {
 	local := dir("LOCALAPPDATA", `AppData\Local`)
 	for _, d := range []string{saveDir, local} {
 		if err := os.MkdirAll(d, 0o755); err != nil {
-			say("Banana Creek cannot make its folder.\n\n" + err.Error())
+			say("Banana Creek 2 cannot make its folder.\n\n" + err.Error())
 			return
 		}
 	}
-	file := filepath.Join(local, "Banana Creek.html")
+	file := filepath.Join(local, "Banana Creek 2.html")
 	if old, err := os.ReadFile(file); err != nil || !bytes.Equal(old, page) {
 		if err := os.WriteFile(file, page, 0o644); err != nil {
-			say("Banana Creek cannot unpack itself.\n\n" + err.Error())
+			say("Banana Creek 2 cannot unpack itself.\n\n" + err.Error())
 			return
 		}
 	}
@@ -312,7 +312,7 @@ func main() {
 			return
 		}
 		if ready {
-			say("Banana Creek has to close. Your farm is saved as it was the last time you slept or saved. Please start the game again.\n\n" + err.Error())
+			say("Banana Creek 2 has to close. Your farm is saved as it was the last time you slept or saved. Please start the game again.\n\n" + err.Error())
 			return
 		}
 		say("The game window could not be opened, so the game opens in your web browser instead.\n\n" + err.Error())

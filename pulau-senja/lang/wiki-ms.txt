@@ -2560,8 +2560,8 @@ All day	Sepanjang hari
 A kitchen, for {0}.	Dapur, untuk {0}.
 Wait {0} days.	Tunggu {0} hari.
 You can play them one by one in "extras/Sound Room.html", in the zip.	Awak boleh mainkan satu per satu dalam "extras/Sound Room.html", di dalam zip.
-Send "Banana Creek.apk" to the phone, tap it, and allow the phone to install it.	Hantar "Banana Creek.apk" ke telefon, tekan, dan benarkan telefon memasangnya.
-"Banana Creek.html" is the same game as a page, for a Mac, Linux, or any device without the app.	"Banana Creek.html" ialah permainan yang sama dalam bentuk halaman, untuk Mac, Linux, atau peranti tanpa aplikasi.
+Send "Banana Creek 2.apk" to the phone, tap it, and allow the phone to install it.	Hantar "Banana Creek 2.apk" ke telefon, tekan, dan benarkan telefon memasangnya.
+"Banana Creek 2.html" is the same game as a page, for a Mac, Linux, or any device without the app.	"Banana Creek 2.html" ialah permainan yang sama dalam bentuk halaman, untuk Mac, Linux, atau peranti tanpa aplikasi.
 Pick a .json file.	Pilih fail .json.
 gentle-island.json: longer days and lighter work, good for children.	gentle-island.json: hari lebih panjang dan kerja lebih ringan, sesuai untuk kanak-kanak.
 hard-monsoon.json: tiring work and lower prices.	hard-monsoon.json: kerja lebih penat dan harga lebih rendah.

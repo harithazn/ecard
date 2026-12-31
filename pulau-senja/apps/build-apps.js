@@ -7,12 +7,12 @@ const fs = require('fs'), path = require('path'), os = require('os'), { execFile
 const run = (cmd, args, o = {}) => { try { return execFileSync(cmd, args, { stdio: ['ignore', 'pipe', 'pipe'], ...o }).toString(); } catch (e) { console.error(cmd, 'failed\n' + (e.stderr || e)); process.exit(1); } };
 const size = f => console.log(path.basename(f), (fs.statSync(f).size / 1048576).toFixed(1) + ' MB'), page = path.join(D, 'index.html');
 if (only !== 'android') {
-  const W = path.join(A, 'windows'), out = path.join(D, 'Banana Creek.exe'); fs.copyFileSync(page, path.join(W, 'game.html'));
+  const W = path.join(A, 'windows'), out = path.join(D, 'Banana Creek 2.exe'); fs.copyFileSync(page, path.join(W, 'game.html'));
   run(path.join(os.homedir(), 'go/bin/go-winres'), ['make', '--arch', 'amd64'], { cwd: W });
   run('go', ['build', '-trimpath', '-ldflags', '-s -w -H windowsgui', '-o', out, '.'], { cwd: W, env: { ...process.env, GOOS: 'windows', GOARCH: 'amd64', CGO_ENABLED: '0' } }); size(out);
 }
 if (only !== 'windows') {
-  const N = path.join(A, 'android'), jar = process.env.ANDROID_JAR, key = path.join(A, 'key/banana-creek.p12'), out = path.join(D, 'Banana Creek.apk'), t = f => path.join(T, f); if (!jar) { console.error('Set ANDROID_JAR'); process.exit(1); }
+  const N = path.join(A, 'android'), jar = process.env.ANDROID_JAR, key = path.join(A, 'key/banana-creek.p12'), out = path.join(D, 'Banana Creek 2.apk'), t = f => path.join(T, f); if (!jar) { console.error('Set ANDROID_JAR'); process.exit(1); }
   if (!fs.existsSync(key)) { console.error('No signing key at ' + key + '. Put the saved one there; a new one cannot update apps that are already installed.'); process.exit(1); }
   fs.cpSync(path.join(N, 'res'), t('res'), { recursive: true }); fs.mkdirSync(t('res/mipmap-xxxhdpi')); fs.mkdirSync(t('res/mipmap-xxhdpi')); fs.mkdirSync(t('assets')); fs.mkdirSync(t('cls')); fs.copyFileSync(page, t('assets/index.html'));
   for (const [from, to, by] of [['bg', 'xxxhdpi/icon_back', 800], ['fg', 'xxxhdpi/icon_front', 800], ['app', 'xxhdpi/ic_launcher', 400]]) run('convert', [path.join(A, 'icon', from + '.png'), '-scale', by + '%', t(`res/mipmap-${to}.png`)]);

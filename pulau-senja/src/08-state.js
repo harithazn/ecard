@@ -2,8 +2,8 @@
 let S = null;
 const DIFF = { easy: { n: 'Relaxed', hp: .7, dmg: .55, sell: 1.1, en: .7, d: 'Work tires you less, monsters are gentler, goods sell for a little more.' }, normal: { n: 'Classic', hp: 1, dmg: 1, sell: 1, en: 1, d: 'The way the island was meant to be.' }, hard: { n: 'Seasoned', hp: 1.35, dmg: 1.4, sell: .92, en: 1.2, d: 'Tougher monsters, tired arms and thinner profits. For people who plan.' } };
 const memStore = {}; // fallback when the browser blocks storage for local files
-const OPT = Object.assign({ zoom: 0, dayLen: 1, stick: 1, flash: 1, scenes: 1, fxFull: 1, seenHelp: 0 }, JSON.parse(lsGet('senja_opts') || '{}'));
-const saveOpts = () => lsSet('senja_opts', JSON.stringify(OPT));
+const OPT = Object.assign({ zoom: 0, dayLen: 1, stick: 1, flash: 1, scenes: 1, fxFull: 1, seenHelp: 0 }, JSON.parse(lsGet('creek2_opts') || '{}'));
+const saveOpts = () => lsSet('creek2_opts', JSON.stringify(OPT));
 // the apps keep every save as a real file on the device; a browser keeps it in its own storage
 function lsGet(k) { if (APP) { const v = APP.get(k); return v == null ? null : String(v); } try { const v = localStorage.getItem(k); return v === null ? (memStoreGet(k)) : v; } catch (e) { return memStoreGet(k); } }
 function memStoreGet(k) { return memStore[k] || null; }
@@ -31,11 +31,11 @@ function saveGame(quiet) {
   if (!S) return false; if (dropsOf === S) stashDrops(); const c = Object.assign({}, S); if (MAP && !MAP.dun && MAP.id === S.map && typeof P !== 'undefined' && Number.isFinite(P.x)) { c.x = P.x; c.y = P.y; c.dir = P.dir; } // where you stand now, even while a window is open
   if (MAP && MAP.dun) { const h = DUN[MAP.dun].home; c.map = h[0]; c.x = h[1] * T + 8; c.y = (h[2] + 1) * T; }
   if (typeof lift !== 'undefined' && lift) [c.map, c.x, c.y, c.dir] = lift.back;
-  const text = JSON.stringify(c), old = loadSlot(S.slot, 1); if (old && old.days !== c.days) { try { if (APP) APP.put('senja_back_' + S.slot, JSON.stringify(old)); else localStorage.setItem('senja_back_' + S.slot, JSON.stringify(old)); } catch (e) { /* no room for a second copy, the farm itself comes first */ } } // yesterday's farm, kept beside today's
-  const ok = lsSet('senja_slot_' + S.slot, text); if (!quiet) toast(ok ? 'Game saved.' : APP ? 'The save could not be written. Is the disk full?' : 'This browser blocks saving for local files. Use "Save a copy to a file" in Options.', 'book_save'); return ok;
+  const text = JSON.stringify(c), old = loadSlot(S.slot, 1); if (old && old.days !== c.days) { try { if (APP) APP.put('creek2_back_' + S.slot, JSON.stringify(old)); else localStorage.setItem('creek2_back_' + S.slot, JSON.stringify(old)); } catch (e) { /* no room for a second copy, the farm itself comes first */ } } // yesterday's farm, kept beside today's
+  const ok = lsSet('creek2_slot_' + S.slot, text); if (!quiet) toast(ok ? 'Game saved.' : APP ? 'The save could not be written. Is the disk full?' : 'This browser blocks saving for local files. Use "Save a copy to a file" in Options.', 'book_save'); return ok;
 }
 const readSave = k => { try { const s = JSON.parse(lsGet(k)); return s && s.look && Array.isArray(s.inv) && s.days > 0 && s.npc && s.maps ? s : null; } catch (e) { return null; } };
-const loadSlot = (slot, only) => { const s = readSave('senja_slot_' + slot); if (s || only) return s; const b = lsGet('senja_slot_' + slot) && readSave('senja_back_' + slot); if (b) b.rescued = 1; return b || null; }; // a damaged farm comes back as it was the day before
+const loadSlot = (slot, only) => { const s = readSave('creek2_slot_' + slot); if (s || only) return s; const b = lsGet('creek2_slot_' + slot) && readSave('creek2_back_' + slot); if (b) b.rescued = 1; return b || null; }; // a damaged farm comes back as it was the day before
 function upgradeSave(s) { delete s.rescued; if (!s.town) s.town = { ...newTown(), old: 1 }; if (!s.storyV) { s.story = storyMoved(s.story || 0); s.storyV = 2; } const d = newState({ slot: s.slot, look: s.look }); for (const k in d) if (s[k] === undefined) s[k] = d[k]; for (const k in NPCS) if (!s.npc[k]) s.npc[k] = d.npc[k]; for (const k in d.skills) if (s.skills[k] === undefined) s.skills[k] = 0; s.inv = s.inv.map(i => i && ITEMS[i.id] ? i : null); s.ship = s.ship.filter(i => ITEMS[i.id]); return s; }
 // a farm as text: packed small when the browser can, plain when it cannot. Both kinds, and codes from older versions, can be read
 const encodeSave = s => btoa(unescape(encodeURIComponent(JSON.stringify(s)))), decodeSave = t => JSON.parse(decodeURIComponent(escape(atob(t.trim()))));

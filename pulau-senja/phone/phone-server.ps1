@@ -4,10 +4,10 @@
 param([int]$Port = 8420, [switch]$Quiet)
 $ErrorActionPreference = 'Stop'
 $page = Join-Path $PSScriptRoot '..'
-$file = Join-Path $page 'Banana Creek.html'
-if (-not (Test-Path -LiteralPath $file)) { Write-Host 'I cannot find "Banana Creek.html". Please unzip the whole folder first.' -ForegroundColor Red; return }
+$file = Join-Path $page 'Banana Creek 2.html'
+if (-not (Test-Path -LiteralPath $file)) { Write-Host 'I cannot find "Banana Creek 2.html". Please unzip the whole folder first.' -ForegroundColor Red; return }
 $game = [IO.File]::ReadAllBytes((Resolve-Path -LiteralPath $file).Path)
-$book = Join-Path $page 'Banana Creek Wiki.html'
+$book = Join-Path $page 'Banana Creek 2 Wiki.html'
 $wiki = if (Test-Path -LiteralPath $book) { [IO.File]::ReadAllBytes((Resolve-Path -LiteralPath $book).Path) } else { $null }
 
 function Test-Home([Net.IPAddress]$a) {

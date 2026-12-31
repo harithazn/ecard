@@ -10,13 +10,13 @@ const outside = `{const F=window.FILES=window.DISK||{},L=window.LOG=[],keep=()=>
   if (app) {
     ok('Back asks if you want a break', await E('bananaBack()') === 'stay' && await E("uiOpen&&/Take a break/.test($('#panel').textContent)")); await wait(300); await p.screenshot({ path: path.join(os.tmpdir(), `app-${kind}-menu.png`) });
     ok('it can close the game', await E("[...document.querySelectorAll('#panel button')].some(b=>b.textContent==='Close the game')")); await E('bananaBack()'); await wait(200); ok('Back again goes on playing', !(await E('uiOpen')));
-    await E('bananaLeave()'); ok('leaving writes the farm to a file', JSON.parse(await p.evaluate(() => FILES.senja_slot_1)).gold === 4321); ok('nothing stays in the browser part', await p.evaluate(() => Object.keys(localStorage).length) === 0);
-    await E('S.gold=5;newDay(1);saveGame(1)'); ok("yesterday's farm is kept too", JSON.parse(await p.evaluate(() => FILES.senja_back_1)).gold === 4321); await E('S.gold=4321;saveGame(1)');
+    await E('bananaLeave()'); ok('leaving writes the farm to a file', JSON.parse(await p.evaluate(() => FILES.creek2_slot_1)).gold === 4321); ok('nothing stays in the browser part', await p.evaluate(() => Object.keys(localStorage).length) === 0);
+    await E('S.gold=5;newDay(1);saveGame(1)'); ok("yesterday's farm is kept too", JSON.parse(await p.evaluate(() => FILES.creek2_back_1)).gold === 4321); await E('S.gold=4321;saveGame(1)');
   }
   // a copy to a file, and back
   await E("openMenu('options')"); await wait(200); if (app) ok('the options can save and close', await E("[...document.querySelectorAll('#panel button')].some(b=>b.textContent==='Save and close the game')")); let text, name;
   if (phone) { await press('Save a copy to a file'); await wait(400); [, name, text] = (await log()).find(x => x[0] === 'file'); } else { const [d] = await Promise.all([p.waitForEvent('download'), press('Save a copy to a file')]); name = d.suggestedFilename(); text = fs.readFileSync(await d.path(), 'utf8'); }
-  ok('the farm goes into a file', text.startsWith('BC2.') && /^Banana Creek - Test - year 1 .*\.txt$/.test(name), name + ' ' + Math.round(text.length / 1024) + ' KB');
+  ok('the farm goes into a file', text.startsWith('BC2.') && /^Banana Creek 2 - Test - year 1 .*\.txt$/.test(name), name + ' ' + Math.round(text.length / 1024) + ' KB');
   const f = path.join(os.tmpdir(), 'farm-copy-' + kind + '.txt'); fs.writeFileSync(f, text); await E('S.gold=1;0');
   { const [c] = await Promise.all([p.waitForEvent('filechooser'), press('Open a copy')]); await c.setFiles(f); await wait(500); await press('Load it'); await wait(900); } ok('and comes back from it', await E('S.gold') === 4321);
   await E("closeUI(1);queue.length=0;closeUI(1);openMenu('options')"); await wait(200); await press('Copy a save code'); await wait(300); ok('the save code is in the box', (await p.inputValue('#panel textarea')).startsWith('BC2.')); if (phone) ok('and on the clipboard', (await log()).some(x => x[0] === 'copy'));

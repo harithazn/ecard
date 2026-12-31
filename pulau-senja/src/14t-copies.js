@@ -1,5 +1,5 @@
 // ---------- a farm as a file or a code: how a save moves between the web page, the Windows app and the phone app ----------
-const farmFile = s => `Banana Creek - ${s.name || 'farm'} - year ${s.year} ${SEASONS[s.season]} ${s.day}.txt`.replace(/[^\w .-]+/g, '');
+const farmFile = s => `Banana Creek 2 - ${s.name || 'farm'} - year ${s.year} ${SEASONS[s.season]} ${s.day}.txt`.replace(/[^\w .-]+/g, '');
 async function farmToFile() {
   saveGame(1); const t = await packSave(S), n = farmFile(S); if (APPKIND === 'android') { APP.saveFile(n, t); return; }
   const a = h('a', { href: URL.createObjectURL(new Blob([t], { type: 'text/plain' })), download: n }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 20000); toast('A copy of your farm is in your Downloads folder.', 'book_save');
@@ -15,6 +15,6 @@ function copySection() {
 }
 // on the title: into the first free place
 function bringFarm(slots) {
-  const free_ = (slots.find(x => !x[1]) || [0])[0], ta = h('textarea', { rows: 3, 'aria-label': 'Save code', placeholder: 'Or paste a save code here' }), put = s => { s.slot = free_; lsSet('senja_slot_' + free_, JSON.stringify(upgradeSave(s))); closeUI(1); drawTitle(); toast(`${s.farm} is in place ${free_}.`); sfx('quest'); };
+  const free_ = (slots.find(x => !x[1]) || [0])[0], ta = h('textarea', { rows: 3, 'aria-label': 'Save code', placeholder: 'Or paste a save code here' }), put = s => { s.slot = free_; lsSet('creek2_slot_' + free_, JSON.stringify(upgradeSave(s))); closeUI(1); drawTitle(); toast(`${s.farm} is in place ${free_}.`); sfx('quest'); };
   panel({ title: 'Bring a farm here', cls: 'small', body: free_ ? [h('p', null, `On the other device open Menu, Options and choose "Save a copy to a file". It will go into place ${free_}.`), h('div', { class: 'acts' }, btn('Open the file', () => farmFromFile(put), 'main')), ta] : h('p', null, 'All three places are taken. Erase one first.'), foot: free_ ? btn('Load the code', () => farmFrom(ta.value, put)) : null });
 }

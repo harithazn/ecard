@@ -1,16 +1,16 @@
-BANANA CREEK
+BANANA CREEK 2
 A tropical farming game. One file, no internet, no accounts.
 
 HOW TO START
 Unzip the folder first. Do not play from inside the zip.
 
 Windows PC
-  Open "Windows app" and double-click "Banana Creek". It runs in its own
+  Open "Windows app" and double-click "Banana Creek 2". It runs in its own
   window, in full screen. F11 leaves full screen.
   Windows may show a blue box the first time, because the game is not from
   a shop: choose More info, then Run anyway.
 Android phone or tablet
-  Send "Banana Creek.apk" from "Android app" to the phone and tap it.
+  Send "Banana Creek 2.apk" from "Android app" to the phone and tap it.
   The phone asks if it may install an app from here: allow it once.
 iPhone or iPad
   Apple only lets apps in through its own shop, so an iPhone plays the web
@@ -27,7 +27,7 @@ iPhone or iPad
   address.
   No sound? Check the silent switch on the side of the phone.
 Mac, Linux, or no app at all
-  Double-click "Banana Creek.html". It is the same game in your browser:
+  Double-click "Banana Creek 2.html". It is the same game in your browser:
   Chrome, Edge, Firefox and Safari should all work.
 
 The apps and the web page are the same game. The apps fit themselves to the
@@ -43,7 +43,7 @@ The game is always played wide. If your phone is upright, or its screen
 rotation is locked, just turn the phone on its side.
 
 THE WIKI
-"Banana Creek Wiki.html" is a whole book about the game: every item, person,
+"Banana Creek 2 Wiki.html" is a whole book about the game: every item, person,
 place, quest, monster, season, number and cheat, with pictures. Open it like
 the game. It needs no internet either. Answers and endings stay hidden until
 you tap them. The button at the top changes it to Malay and back. On an
