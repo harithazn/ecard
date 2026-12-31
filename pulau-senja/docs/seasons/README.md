@@ -57,7 +57,16 @@ We work on one season at a time. No summer talk until the owner says that spring
   - Suggested details, not decided:
     - It comes in the morning after a thunder night in the middle of spring. That night has to be fixed: with the spring weather of the first game (a storm on about 5 days in 100) nearly every second spring would have no thunder at all in its second half.
     - Small area = only the plants right next to it.
-    - The glowing fruit (full energy, or finishes a machine at once): better leave it out. One tree, one magic. A fruit kept in the bag would also carry the magic into summer, against the rule above.
+  - **The miracle fruit, the owner's rules:** the tree carries ONE fruit in the whole season, and the player chooses what to do with it.
+    - Put it on anything that is being made (a cake, the cheese press, any machine), and it is ready faster.
+    - Or put it on a broken house or shop, and by a miracle it stands again.
+    - It does NOT work on crops.
+    - It is a small miracle, not the strongest item in the game.
+  - Suggested details, not decided:
+    - Which house: in the first game a small house costs 40 wood, 20 stone, 30 fiber and 150 coins, the Village Hall 12000 coins and rare materials. With no limit everybody would keep the fruit for the hall, and then it IS the strongest item. So it should work on every house and shop except the biggest ones (hall, museum).
+    - It loses its magic when spring ends, like the tree. The day before, somebody reminds the player.
+    - The good part is the question "which family gets the miracle?". The family wakes up and their house is standing. Nobody knows who did it, only the player.
+    - In the first years nearly everybody will choose a house, in later years the houses are done and the machines get their turn. That is fine.
   - For the builder: it needs an empty spot next to planted things, never on crops, paths or buildings (see the wild trees in `src/09o-regrow.js`). If nothing is planted, any empty spot of the farm. An axe does nothing to it.
 - Still open: what else the lightning power is used for (Storm Mast), the spring festival, how the first spring (right after the tornado) differs from the later ones.
 - Idea so that the other seasons do not feel poorer: every season is richest in ONE thing. Spring gives free gifts from nature, summer gives money, autumn gives hearts, winter gives the story.
