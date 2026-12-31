@@ -53,3 +53,7 @@ Picture: `four-made-up-seasons.png`. A repaint of the trial farm, nothing in the
 - Fact: farmers in Japan really did this. The farm slept under snow, so they left to make rice wine until spring.
 - Idea, my pick: sled driver. Snow shuts the roads, so only the player's sled, pulled by the buffalo, reaches people with food, medicine and letters. Never enough time for everybody: who first? He sees every home from the inside, just before the election.
 - Other jobs: snow clearer, mountain rescue, ice cutter (store ice, sell it as ice kacang in summer), crab fisher, ice house builder.
+- Owner: calling it a kampung is SLOP. Durian and kampung style as the ASEAN signature is the lazy way. Do not use it as the identity.
+- Test to use from now on: if it would fit on a tourist fridge magnet, it is not our identity. Such things may exist (a durian is one crop of many), but they are never the point. The buffalo sled and the ice kacang were the same mistake.
+- Idea: the sled is pulled by whatever animal the player raised himself since spring.
+- Idea for the look: the storm put everything in the WRONG PLACE, and people simply went on living. A boat is somebody's roof, a bus is the café, a bathtub is a flower bed. The place looks like what happened to it, not like a country.
