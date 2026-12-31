@@ -37,7 +37,13 @@ Nothing here is in the game yet. "Idea" = suggested, not confirmed. Everything e
 - He did not do it on purpose. The owner does not want a game that makes people hate people.
 - The rule for the whole game: nobody is a monster. People get things wrong, are ashamed, and hide it.
 - Idea: nobody killed Bala's father. The storm did. So there is no one to take revenge on.
-- Idea: when the player finds the paper, he chooses. Show it to everybody before the election, or go to the mayor and let him say it himself.
+- It only comes out AFTER he has lost the election. The player never exposes him. He confesses by himself and says sorry.
+  - Bala already knows that his father is dead: the mayor also goes to Bala and says sorry to his face.
+  - Bala does not know: the mayor only confesses.
+- The village is kind to him. He stays, does what he likes, and he ALWAYS behaves from then on. No second betrayal, ever.
+- Idea: he now reads everything twice before he signs, even the menu.
+- Idea: **his confession is what opens the rig.** Everybody hears that the rig was innocent, the line of floats is taken away, and Bala rows the player there for the first time. So winning the election has a real reward, and the rig is the big new thing of the year after.
+- Idea: then Bala stays in his boat out of SHAME, no longer out of hate. He blamed the wrong people for years and cannot face them. That is why the crew tell only the player.
 
 ## Rules
 - Going to the rig never costs hearts. Bala only grumbles about it in his chats.
@@ -58,4 +64,4 @@ Nothing here is in the game yet. "Idea" = suggested, not confirmed. Everything e
 - Does the ghost come twice in one winter, or the second time a year later?
 - What the oil is for: sold, or used for something in the village.
 - What the autumn quest is.
-- Who brings the player to the rig when Bala has few hearts.
+- When the rig opens. The idea above (after the confession) would also settle who brings the player there when Bala has few hearts.
