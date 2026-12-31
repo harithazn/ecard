@@ -32,6 +32,13 @@ Nothing here is in the game yet. "Idea" = suggested, not confirmed. Everything e
    - Told: Bala can finally stop looking.
    - Never told: the sad ending. He keeps looking and never knows.
 
+## Who dumped the waste
+- The running mayor signed a paper without reading it. That paper let the waste go into the sea. He found out later and has been hiding it ever since.
+- He did not do it on purpose. The owner does not want a game that makes people hate people.
+- The rule for the whole game: nobody is a monster. People get things wrong, are ashamed, and hide it.
+- Idea: nobody killed Bala's father. The storm did. So there is no one to take revenge on.
+- Idea: when the player finds the paper, he chooses. Show it to everybody before the election, or go to the mayor and let him say it himself.
+
 ## Rules
 - Going to the rig never costs hearts. Bala only grumbles about it in his chats.
 - At the end the rig and the boat house both keep running by themselves. The crew run the rig, Bala runs the boat house, and the player comes to collect.
@@ -47,7 +54,6 @@ Nothing here is in the game yet. "Idea" = suggested, not confirmed. Everything e
 - The letter box is an object on the farm there, and seven or more places in the code send letters to it. The donkey takes over all of them.
 
 ## Still open
-- WHO dumped the waste. The mayor was suggested, not confirmed. Careful: in STORY.md he is funny and annoying, not evil. Idea that keeps both: he signed a paper without reading it, and has been hiding that ever since.
 - Why Bala never asked the people on the rig, although he can see it every day. Idea: he did go near once. They waved at him to come. He thought that they were chasing him away.
 - Does the ghost come twice in one winter, or the second time a year later?
 - What the oil is for: sold, or used for something in the village.

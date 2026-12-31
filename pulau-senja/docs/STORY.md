@@ -35,7 +35,8 @@ Nothing here is in the game yet. "Owner" = decided by the owner. "Idea" = sugges
 
 ## The rival
 - Owner: the running mayor is the antagonist, the way JojaMart is in Stardew. The player works to beat him.
-- Idea: he is funny and annoying, not evil. When the storm came, his car was the first to leave.
+- Owner: he is not evil, the game must not make people hate people. He signed a paper without reading it, waste went into the sea because of it, and he hides it (see `CAPTAIN-BALA.md`).
+- Idea: he is funny and annoying. When the storm came, his car was the first to leave.
 - Idea: he offers short cuts. He pays for a roof tonight, and his name goes on it. Fast, but it costs trust.
 - Idea, his secret: an old photo shows him young and muddy at the same table, with the same promise. He slowly stopped going to people. The real danger is becoming him.
 - He must not look like, or be named after, any real politician. The owner names him.
