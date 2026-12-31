@@ -46,3 +46,10 @@ Picture: `four-made-up-seasons.png`. A repaint of the trial farm, nothing in the
 - Other weather ideas offered: first rain after a long dry spell, big storm shelter, fog, wind and kites, rising flood. Coming home for the feast (balik kampung) was offered too.
 - Idea, strongest so far: **the Eye**. The storm that broke the village on day 2 comes back every year and circles the island for a month. Only its eye is calm, and the eye moves to a different map every night. Crops grow very fast inside the eye and rot when it moves on. First year the player hides from it, later he farms inside it. Needs no ghosts, gives every map a turn, and makes the start of the story come back.
 - Other wild ones: a month with no wind at all (the sea is flat, one can go far), and rain that falls upwards.
+
+## Newer direction: four normal seasons in a kampung
+- Owner: understands now why farm games usually have four seasons. Made-up ones need too much explaining. The ideas above can become special nights inside a normal season.
+- Owner: keep WINTER but make it special. In winter the player has another ROLE, a real job that only exists in winter (not playing as an NPC).
+- Fact: farmers in Japan really did this. The farm slept under snow, so they left to make rice wine until spring.
+- Idea, my pick: sled driver. Snow shuts the roads, so only the player's sled, pulled by the buffalo, reaches people with food, medicine and letters. Never enough time for everybody: who first? He sees every home from the inside, just before the election.
+- Other jobs: snow clearer, mountain rescue, ice cutter (store ice, sell it as ice kacang in summer), crab fisher, ice house builder.
