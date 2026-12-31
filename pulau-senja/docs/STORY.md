@@ -38,9 +38,13 @@ Nothing here is in the game yet. "Owner" = decided by the owner. "Idea" = sugges
 - Owner: winning must feel very rewarding, like an ending. Then the player chooses: stop there, or keep playing. Idea: a big feast, a short scene for each person, then the credits.
 - Owner: whoever keeps playing goes on to the big projects: stadiums, big buildings, all the way to a very futuristic place with flying cars.
 - In the first game already: New Sundown, a separate piece of dead land that grows into a metropolis. A hundred projects, with a covered stadium, a monorail, a maglev train, twin towers and the foot of a space lift. No flying cars yet.
-- Warning: there it is a hundred times the same act (pay, sleep, it stands). That is the "too much quantity" problem again. Idea: about 12 big projects, each asked for by a person, and each one changes how the player plays.
+- Owner: likes the idea of the 100 projects. The details come LATER, do not work them out now. What was said so far:
+  - The city is New Sundown, not Banana Creek. Banana Creek stays as it is.
+  - It is a bonus, never the goal, and never needed to finish the game. Calm building, no pressure.
+  - People of the city are simple background people without heart stories.
+  - Villagers of Banana Creek sometimes visit the city. Their normal day stays the same, and they tell the player first when a habit changes ("on Sundays I sit in the stadium now").
+- Warning kept for then: in the first game it is a hundred times the same act (pay, sleep, it stands). A few of them should be special.
 - Idea: **now the player is the one who signs the papers.** Before each big project a paper lies on his desk. He can read it, or just sign. Something small is hidden in it, for example that Granny Joy's tree has to go. The old mayor, who now reads everything twice, sits next to him and helps.
-- Idea: Banana Creek itself stays small and warm. The city grows on the dead land next door.
 
 ## The rival
 - Owner: the running mayor is the antagonist, the way JojaMart is in Stardew. The player works to beat him.

@@ -13,6 +13,25 @@ Suggestion: each season has ONE colour, changes the map, and has something you c
 
 Picture: `four-made-up-seasons.png`. A repaint of the trial farm, nothing in the game.
 
+## Proposal for the other three (31 December 2026, not decided)
+Winter worked because it has five things: a weather, a real job, a place to stay, one person with a secret, and a feeling. The same recipe for the rest:
+
+| | Weather | The job | The place | The person | The feeling |
+|---|---|---|---|---|---|
+| Spring | storms | storm watcher | Finn's tree house | Finn | brave |
+| Summer | burning heat | own stall at the night fair | the fair | Priya | free |
+| Autumn | thick fog | truffle hunter with his own dog | the jungle | Old Moss | close |
+| Winter (locked) | cold sea | sea fishing | the boat house | Captain Bala | moving |
+
+- **Spring.** The tornado came in spring, so spring is the season when everybody is scared of clouds. From the tree house the player reads the sky, guesses where the storm will hit, runs there and warns people. Right in time: nothing breaks. The rain waters the fields. The morning after, something strange has landed on the farm.
+  - Finn's secret: he SAW the tornado coming. He told the grown-ups and nobody listened, because he is seven. (The game already has a chapter where he shouts where to go in a storm and grown men run.) It is the owner's main point again: nobody listens to small people.
+- **Summer.** Too hot in the daytime, so everybody sleeps and the village lives at night. This gives a reason to the owner's own rules: plant at night, grow fast, fruit rots in a few hours, earn a lot. The player sells it at his stall in the night fair before it goes bad.
+  - Priya: already written, she tries to make a firework that stays in the sky for one minute. She manages it on the last night of summer.
+- **Autumn.** Fog so thick that the player sees only a few steps. His dog smells what he cannot see: truffles (money) and things that the spring storm carried away from people (hearts, just before the election).
+  - Old Moss: already written, he was a judge, sent a man away and was wrong. He looks for him.
+- The year becomes one story: spring takes, summer celebrates, autumn gives back, winter remembers.
+- Each season also has its own time of day: the afternoon sky, the night, the early morning, the whole day at sea.
+
 ## The night season
 - Owner: one season is more alive at night, and the day feels shorter.
 - Owner: its crops are sensitive to light. They can only be PLANTED at night.
