@@ -105,7 +105,7 @@ const STORY = [
   ['A Shelf of Wonders', 'Give Nora her walls back, and then something to put on the shelves.', 'Give the museum 40 things', () => S.museum.length >= 40, { g: 1200, i: [['sailors_map', 2]] }],
   ['One Year Here', 'On the last day of winter the village votes. The notice board shows who would say yes, and why the others would not.', 'Stand in an election', () => (S.stats.votes || 0) >= 1, { g: 2000, p: 1 }],
   ['The Stone That Watches', 'Halfway down the caves stands a guardian with a blue eye.', 'Defeat the Stone Guardian', () => S.bosses.caves50, { g: 3000, p: 2 }],
-  ['A House That Stands Still', 'Granny Joy and Finn have lived in a steel box for nine years. There is a good piece of ground on the west side of the creek. Do not tell them. Talk to Miles.', 'Build Granny Joy and Finn a house', () => S.two.house, { g: 0, p: 2 }],
+  ['A House That Stands Still', 'Granny Joy has lived in a steel box for nine years, and Finn for all of his. There is a good piece of ground on the west side of the creek. Do not tell them. Talk to Miles.', 'Build Granny Joy and Finn a house', () => S.two.house, { g: 0, p: 2 }],
   ['Everybody Home', 'The last tent comes down when the last door is hung.', 'Rebuild every place', () => rebuiltCount() >= SITEN, { g: 6000, p: 3 }],
   ['Song of the Deep', 'At the bottom of Echo Caves somebody is still singing.', 'Defeat the Echo Queen', () => S.bosses.caves100, { g: 15000, p: 4 }],
   ['The People Decide', 'More than half of the village has to say yes. You cannot buy it, and you cannot hurry it. You know that by now.', 'Win the election', () => S.two.won, { g: 10000, p: 5 }],
