@@ -458,7 +458,7 @@ function newDay(frac) {
     if (TREEK[id]) dailySpawn(id);
   }
   // birds nibble unguarded crops, but not those that stand in water: one gap would dry out the whole row behind it
-  const F = S.maps.farm, crops = Object.keys(F.soil).filter(k => F.soil[k].c), sc = Object.keys(F.objs).filter(k => F.objs[k].id === 'scarecrow').map(unK), inPad = paddyOf('farm').wet; let nib = 0; if (crops.length > 14 && chance(.4)) for (let i = 0; i < Math.min(4, crops.length / 16); i++) { const k = pick(crops), [x, y] = unK(k); if (!sc.some(s => dist(x, y, ...s) < 9) && !inPad.has(k) && F.soil[k]) { delete F.soil[k].c; F.soil[k].g = 0; nib++; } }
+  const F = S.maps.farm, crops = Object.keys(F.soil).filter(k => F.soil[k].c), sc = Object.keys(F.objs).filter(k => F.objs[k].id === 'scarecrow').map(unK), inPad = paddyOf('farm').wet; let nib = 0; if (crops.length > 14 && !(S.two && S.two.trouble) && chance(.4)) for (let i = 0; i < Math.min(4, crops.length / 16); i++) { const k = pick(crops), [x, y] = unK(k); if (!sc.some(s => dist(x, y, ...s) < 9) && !inPad.has(k) && F.soil[k]) { delete F.soil[k].c; F.soil[k].g = 0; nib++; } }
   // animals
   const silo = S.blds.some(b => b.k === 'silo'); let hungry = 0; for (const b of S.blds) for (const a of b.an || []) { const fed = silo || a.fed || S.cheat.grow; if (!fed && S.feed > 0) S.feed--; else if (!fed) { hungry++; a.love = Math.max(0, a.love - 12); a.pet = 0; continue; } a.fed = 0; a.age++; a.love = Math.max(0, a.love + (a.pet ? 0 : -4)); a.pet = 0; if (a.age >= 3 && !a.prod && a.age % ANIMALS[a.k].every === 0) a.prod = 1; }
   dawnPonds(); tidyWear(); const farmNews = [...dawnShelf(), ...dawnWorks(was), ...dawnBarns(), ...dawnSite()];

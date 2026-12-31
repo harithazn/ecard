@@ -18,10 +18,10 @@ add('spotdog',DOG,dict(o='f4ece4',s='7c5038',w='fffaf4',e='7c5038',n='3c2020',r=
 add('donkey',DONKEY,dict(o='a0949c',d='74687c',p='e0a8a4',m='4c4050',w='f0e8e0',n='5c4850',t='4c4050',T='74687c',B='3c3040',K='201420'),[(11,1),(13,0),(23,1),(25,0)],5,'o','k')
 add('silkworm',WORM,dict(w='fff8e4',d='d8ccac',K='3c2c24'),[(4,1),(8,0),(12,1),(16,0)],1,'d','d')
 add('monkey',MONK,dict(o='8c5838',w='d8a878',f='f0c898',e='d89c78',n='a86048',K='2c1820'),[(6,1),(8,0),(14,1),(15,0)],3,'o','f')
-for n,o,s,w in (('greycat','a0a0b4','70708c','f4f0f4'),('blackcat','50485c','383044','8c8498')): add(n,Bt.CAT,dict(o=o,s=s,w=w,p='ff9c9c',K='f0d040' if n=='blackcat' else '2c1820'),[(5,1),(8,0),(15,1),(17,0)],3,'o','w')
+for n,o,s,w in (('greycat','a0a0b4','70708c','f4f0f4'),('blackcat','50485c','383044','8c8498')): add(n,Bt.CAT,dict(o=o,s=s,w=w,p='ff9c9c',K='f0d040' if n=='blackcat' else '2c1820',h='ffffff'),[(5,1),(9,0),(18,1),(22,0)],4,'o','w')
 if __name__=='__main__':
     import sys;from PIL import Image;im=Image.new('RGB',(1100,330),(88,140,70));x=y=4
-    for k in ('quail','peafowl','rabbit','sheep','dog','spotdog','donkey','silkworm','monkey','greycat','blackcat','buff','cow'):
+    for k in ('quail','peafowl','rabbit','sheep','dog','spotdog','donkey','silkworm','monkey','greycat','blackcat','cat','catsit','catnap'):
         a,w=Bt.sheet(k);a=Image.fromarray(a[:,:w*3]);
         if x+a.width>1096: x=4;y+=80
         im.paste(a,(x,y),a);x+=a.width+10

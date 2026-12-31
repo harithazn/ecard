@@ -4,7 +4,9 @@ def hx(s): return np.array([int(s[i:i+2],16) for i in (0,2,4)],float)
 # side views look left. k is the outline, letters are colours, the legs are added per step
 HEN=['....rr..........','...rrrr.........','...wwww.....dd..','.eewKww....dwwd.','.eewwwwd..dwwwd.','..rwwwwwddwwwwd.','..rwwwwwwwwwwd..','...wwwwggwwwwd..','...wwwgggggwd...','....wwwgggwdd...','.....wwwwddd....']
 DUCK=['....gggg........','...gghggg.......','...gKgggg.......','yyyggggg........','.yyyggg......dd.','...wwww...ddwwd.','..bbbwwwwwwwwd..','..bbbbwgggwwwd..','..bbbbwwgggwdd..','...bbbwwwwwwd...','....bbwwwddd....']
-CAT=['.....................o..','.o..o................oo.','.oooooo..............oo.','ooooooos............oo..','ooKooKos...........oo...','pooooooossoossooss.oo...','wwppwwooooooooooooooo...','.wwwwoooosooosooosooo...','...wwoooosooosoooso.....','...wwooooooooooooos.....','....wwwwwwoooowwws......']
+CAT=['.........................oo.','.oo....oo................oso','.opo..opo.................oo','.opoooopo.................oo','.oooossooo...............oso','ooooossoooo..............oo.','ohKooohKooo.............oso.','oKKoooKKooo.oossoossooo.oo..','oowwppwoooooosooossoosooooo.','.wwwwwwooooooosoosoosooosoo.','..wwwwwwooooooooosoosooooo..','...wwwwwwooooooooooooooooo..','....wwwwwwwooooooooooooooo..','....wwwwwwwwwwwwooooooooo...']
+CATSIT=['.oo........oo...','.opo......opo...','.opoo....oopo...','.ooooossooooo...','oooooossoooooo..','oohKoooooohKoo..','ooKKooooooKKoo..','oowwwwppwwwwoo..','.owwwwwwwwwwo...','..oowwwwwwoo....','..ooowwwwooo....','.oosowwwwosoo...','.ooosowwosooo.o.','.osoowwwwoosoo.o','.oooowwwwoooooos','.oosowwwwosooso.','..oowwoowwoooo..','..wwwwoowwww....']
+CATNAP=['.......oooooo.......','....ooosoosooso.....','.oo..ooosoosoosoo...','.ooooooosoosoosooo..','.oooosoooosoosooooo.','oooosooooooosoooooo.','okkooookkoooooooooo.','oowwppwwoooooooosss.','.owwwwwoossossoosso.','..oooooossoossooss..']
 COW=['..hh......hh....................','.hhww....wwhh...................','..wwwwwwwwww....................','eewwbbwwwwwwee..................','.ewwbbKwwwKwe..wwwwwwwwwwwwwww..','..wwbbwwwwww.wwwbbbbwwwwwwbbwwt.','..wwwwwwwwwwwwwbbbbbbwwwwbbbwwtt','..ppppppppwwwwwbbbbbbwwwwwbbwwdt','.ppnpppnpppwwwwwbbbbwwwwwwwwwwdt','.pppppppppdwwwwwwwwwwwbbbwwwwwdt','.dppmmmppddwwwwwwwwwwbbbbbwwwwdt','..dddddddyywwbbwwwwwwbbbbbwwwwdB','......dyyyywbbbbwwwwwwbbbwwwwd.B','........ydwwwbbwwwwwwwwwwwwwwd..','..........dwwwwwwwwwwwwwpwwwwd..','..........dddwwwwwwwwwwppppddd..']
 GOAT=['....hhh...................','..hhh.hh..................','.hh....h..................','.h..bbbb..................','...bbbbbbee...............','...bKbbbbe...........bb...','..bbbbbbb...........bbb...','.mbbbbbbbbbbbbbbbbbbbb....','.mmbbbddbbbbbbbbbbbbbd....','..wwww.dbbblbbbbbbbbbd....','..www...dbbbbbbbbbbbbd....','..ww....dbbbbbbbbbbbdd....','...w.....dbbbbbbbbbdd.....','..........ddbbbbbddd......']
 BUFF=['..................................','hhh..............hhh..............','.hhhh..........hhhh...............','..hhhhh......hhhhh................','....hhhhhhhhhhhh..................','....ebbbbbbbbbbe.bbbbbbbbbbbbbb...','...eebbbbbbbbbbeebbbbbbbbbbbbbbbb.','.....bKbbbbbKbbbbbbbbbbbbbbbbbbbbt','.....bbbbbbbbbbbbblbbbbbbbbbbbbbdt','.....bbbbbbbbbbbblllbbbbbbbbbbbbdt','.....ggggggggbbbbblbbbbbbbbbbbbbdt','....ggngggngggbbbbbbbbbbbbbbbbbbdt','....ggggggggggdbbbbbbbbbbbbbbbbddB','.....dggggggdddbbbbbbbbbbbbbbbbd.B','.......dddd..ddbbbbbbbbbbbbbbbdd..','.............dddbbbbbbbbbbbbbddd..','...............ddddddddddddddd....']
@@ -13,7 +15,8 @@ A={ # name: rows, colours, legs [(x, near?)], leg length, leg letter, hoof lette
  'hen':(HEN,dict(w='fff6e8',d='e0c8c0',g='f4dcc8',r='e83c34',e='ffb02c',K='2c1820'),[(6,1),(9,0)],2,'e','e'),
  'hen2':(HEN,dict(w='d8783c',d='a8482c',g='b8582c',r='e83c34',e='ffb02c',K='2c1820'),[(6,1),(9,0)],2,'e','e'),
  'duck':(DUCK,dict(w='f4ece0',d='c8b8b4',g='2c9c6c',h='6cd49c',y='ffb02c',b='b8683c',K='181420'),[(6,1),(9,0)],2,'y','y'),
- 'cat':(CAT,dict(o='f8a040',s='d06c20',w='fff4e0',p='ff9c9c',K='2c1820'),[(5,1),(8,0),(15,1),(17,0)],3,'o','w'),
+ 'cat':(CAT,dict(o='f8a040',s='d06c20',w='fff4e0',p='ff9c9c',K='2c1820',h='ffffff'),[(5,1),(9,0),(18,1),(22,0)],4,'o','w'),
+ 'catsit':(CATSIT,dict(o='f8a040',s='d06c20',w='fff4e0',p='ff9c9c',K='2c1820',h='ffffff'),[],0,'o','w'),'catnap':(CATNAP,dict(o='f8a040',s='d06c20',w='fff4e0',p='ff9c9c',k='8a4420'),[],0,'o','w'),
  'cow':(COW,dict(w='fffaf0',d='dcc8c4',b='b8683c',p='ffb4b0',n='c86470',m='d87880',h='e8c890',e='e8c4b4',y='ffc834',t='e4d0c8',B='8c4c30',K='2c1820'),[(13,1),(16,0),(25,1),(28,0)],4,'w','k'),
  'goat':(GOAT,dict(b='c07840',d='8c4c2c',l='dc9c60',e='a05c34',h='a8a0a8',w='d8d4dc',m='7c4428',K='2c1820'),[(10,1),(12,0),(18,1),(20,0)],4,'b','k'),
  'buff':(BUFF,dict(b='7c7c98',d='565474',l='a0a0b8',g='b0acc0',n='4c4860',e='68688a',h='e4dcc8',t='68688a',B='3c3850',K='201828'),[(16,1),(19,0),(27,1),(30,0)],4,'b','k')}
@@ -22,11 +25,11 @@ def make(k,fr,blink=0,eat=0):   # fr 0..3 walking, 0 also stands
     G=np.full((H+LL+4,W+pad*2),' ',dtype='<U1');y0=2-0
     sw={0:(0,0),1:(-1,1),2:(0,0),3:(1,-1)}[fr];lift={0:(0,0),1:(0,1),2:(0,0),3:(1,0)}[fr];big=k in('cow','goat','buff')
     for (x,near) in sorted(legs,key=lambda q:q[1]):
-        w=(3 if k in('cow','buff') else 2) if big or k=='cat' else 1;s=sw[near];up=lift[near]
+        w=(3 if k in('cow','buff') else 2) if big else 3 if 'cat' in k else 1;s=sw[near];up=lift[near]
         for j in range(LL-up+dy):
             X=x+pad+round(s*(j/max(1,LL-1)));y=y0+H-dy+j
             for q in range(w): G[y,X+q]=('L' if near else 'M') if not(big and j>=LL-up+dy-1) else 'F'
-        if not big and k!='cat': G[y0+H-dy+LL-up+dy-1,x+pad+s-1]='L' if near else 'M'
+        if not big and 'cat' not in k: G[y0+H-dy+LL-up+dy-1,x+pad+s-1]='L' if near else 'M'
     for j,r in enumerate(rows):
         for i,c in enumerate(r.ljust(W,'.')):
             if c!='.': G[y0+j-dy,i+pad]=c

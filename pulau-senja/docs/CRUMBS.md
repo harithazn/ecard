@@ -8,6 +8,17 @@ For whoever works on this next. Newest on top. Keep it honest: what was not chec
 4. **A picture alone says nothing.** Always look at it beside a person, three in a row, and in the running game. The sunflower stem was fine alone and a ladder in a row.
 5. **Say it when something is left out.** The owner asked for raylib, the preview used it, the game does not. That was only said later.
 
+## 31 December 2026, later that night: Gus and the tin box, his son, their boat, and the door
+- **Files:** `src/14z-two-tin.js` (what happens), `src/03y-two-tinlines.js` (every word), pictures in `tools/art/tin2.py` (ticket boat, bell post, tree of keys, line of odd socks, umbrella lamp, suitcases, clock, jar, toy boat).
+- **How far:** `S.two.gus` 0 the box is in the mud or in the bag, 2 the letter is on its way, 3 the son is back, 4 every summer after that. The rest is in `S.two.tin`.
+- **Order:** summer, day 9 and later: a tin box in the dry creek of the village. Gus shouts at everybody who walks in the creek. Talk to him with the box: the fight, the two tickets, eleven cats. The player picks three sentences and that is the letter. Six days later a man stands at the edge of the village with a suitcase. Talk to him.
+- **What it gives:** three hearts with Gus, a cat called Trouble on the farm (birds never touch the crops again), and **the boat, "Gus & Son"**: ring the bell at the creek and be in the village, on the farm, at the beach or in the forest in ten minutes. Free. Not in dry summer weeks, not after nine.
+- **The summer after:** on day 24 a purple door stands at the top of the creek. Behind it is the place where lost things go. Odd keeps it. She sells four things every summer, others each year, for old coins, and one letter that was lost in the post. In the piles lie three things every summer that belong to somebody in the village. Give them back: one heart each.
+- **New:** `m.mood` gives a room its own colour of light. Its ground is painted in `groundSteps` in the same file.
+- **Cats were drawn again** (`tools/art/beast.py`): they were longer than a person is tall. Now 20 old dots high, and there are sitting and sleeping ones (`a/catsit`, `a/catnap`). The other animals still have dots that are twice as big as those of the people.
+- **Tried by pressing the buttons:** all of it once, phone size for the windows and the bells. `year.js 116`: no errors. Not tried: finding the box by walking, a second summer with Odd, Malay.
+- **The owner should see:** the names Nico, Odd, and Even (her brother), and whether a free boat makes walking pointless.
+
 ## 31 December 2026, late night: the ghost who bakes can be played
 - **Files:** `src/14z-two-sheet.js` (what happens), `src/03y-two-breadlines.js` (every word), pictures in `tools/art/bread2.py` (the table with three bowls, the brick oven cold and lit, the bread rack, the wagon).
 - **How far:** `S.two.nell.lv` 0 no letter, 1 to 3 the three offerings, 4 the last thing (something that YOU like to eat, after six in the evening), 5 caught (her loaf is in the bag), 6 together. `S.two.bakers` is the day of that.
@@ -70,7 +81,8 @@ A grown-up is 36 old dots. One tile is 16. Big things are true size, small thing
 | Captain Bala | 40 | 1.1 |
 | buffalo, donkey, cow | 37, 34, 33 | 0.9 to 1 |
 | goat, sheep | 31 | 0.85 |
-| dog, monkey, cat | 27, 25, 24 | 0.7 |
+| dog, monkey | 27, 25 | 0.7 |
+| cat, sitting cat, sleeping cat | 20, 19, 11 | 0.55 |
 | hen, duck, rabbit | 20, 19, 19 | 0.55 |
 | quail, bird, butterfly, bee | 15, 13, 10, 9 | 0.25 to 0.4 |
 | what you carry, what lies on the ground | 20 | 0.55 |

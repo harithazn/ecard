@@ -67,7 +67,7 @@ def to(k,s):   # any size: blow it up, then every new dot takes the colour that 
         m=np.asarray(Image.fromarray(((ix==i)*255).astype('uint8')).resize((w,h),Image.BOX)).astype(float)*(1 if c[3] else 1.04);t=m>best;best[t]=m[t];out[t]=c
     put(k,out,(ax+ox)*s,(ay+oy)*s,0)
 # measured against how a farm game reads: a small thing is about half as tall as a person, however small it is in life; the order between things stays true
-TALL={'a/hen':20,'a/duck':19,'a/rabbit':19,'a/quail':15,'a/cat':24,'a/blackcat':24,'a/greycat':24,'a/dog':27,'a/spotdog':27,'a/goat':31,'a/sheep':31,'a/peafowl':27,'a/monkey':25,'a/donkey':34,'a/cow':33,'a/buff':37,'a/silkworm':9,
+TALL={'a/hen':20,'a/duck':19,'a/rabbit':19,'a/quail':15,'a/catsit':19,'a/catnap':11,'a/cat':20,'a/blackcat':20,'a/greycat':20,'a/dog':27,'a/spotdog':27,'a/goat':31,'a/sheep':31,'a/peafowl':27,'a/monkey':25,'a/donkey':34,'a/cow':33,'a/buff':37,'a/silkworm':9,
  'p/blue':13,'p/brown':13,'p/moth':10,'p/bee/':9,'p/candy':17,'p/coral':17,'p/daisy':16,'p/lilac':18,'p/marig':17,'p/rosy':17,'p/sunny':18,'p/tulip':18,'p/violet':16,'p/dande':16,
  'd/carrot':21,'d/daikon':23,'d/shallot':20,'d/mustard':22,'d/sweetp':20,'d/melon':25,'d/chili':27,'c/chili':27,'c/eggp':28,'c/zz':1}   # how high the visible part is, in old dots; a grown-up is 36
 SIZE={'c/straw':1.1,'c/pump':1.05,'c/cabb':1.1,'p/fern':.9,'p/lily':.85,'p/spiral':.85,'p/thistle':.9,'p/aroid':.9,'p/penny':.85,'p/clover':.85,'p/rock1':.75,'p/rock2':.75,'p/rock3':.75}
