@@ -83,7 +83,13 @@ We work on one season at a time. No summer talk until the owner says that spring
   - Idea: people's words hide the best mixes. Auntie Rosie says that her mother ate jam with something salty, Benny is proud of his butter. Only the player has talked to both, so only he can bring the two together. That is what a good politician does.
   - Idea: when the lid comes off, the people whose things are in it are proud ("That is my bread!"). The dish stays on the notice board as the dish of the year.
   - The older idea with one plate too few is dropped, everybody gets a plate.
-  - CHECKED: the rule works. `everybody-eats.js` has 12 simple things from 12 villagers. All 781 ways to take two, three or four of them give a dish, 46 different ones. A few are still a little odd (rice pudding with tomato) and need polish.
+  - Owner: the same festival every year, but not the same ingredients. FIVE different years, then they start again.
+  - Owner: real life logic. The player needs no recipe, he uses what he knows about food. Nothing complicated.
+  - Owner asked: a fixed number of ingredients, or free? Suggested answer: always exactly THREE. One alone is boring, everything at once is a mess, and with a free number one year would have 4095 mixes instead of 220. Three also means three proud people.
+  - The five years, 12 things each: 1 simple food, 2 noodles and dumplings, 3 the big oven (pizza and pies), 4 fire and smoke (grill), 5 all the sweets.
+  - CHECKED with `everybody-eats.js`: every way to take three things gives a dish. 1100 mixes in five years, 194 different dishes, none missing, none twice.
+  - Still to polish: in a few mixes the third thing does not belong (mushroom in an apple pie). Idea: it is served next to the dish, so its person is not left out. The same for the player's own thing from his bag.
+  - Owner: no playable test for now.
 - (Kept for later, it is a party game) Idea: **Mystery Bun Day.** Everybody brings one filling. The fillings go into buns that all look the same, and the buns go into one big basket.
   - Everybody takes one, bites, and guesses WHO made it. The taste tells something about the person: Aunty Rosie's is sweet jam, Ravi's burns, Finn put a sweet inside.
   - Guess right, and that person tells the little story behind it. Guess wrong, and everybody laughs. Nobody can lose.
