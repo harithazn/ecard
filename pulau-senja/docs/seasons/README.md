@@ -1,6 +1,6 @@
 # Seasons for Banana Creek 2
 
-**WINTER IS LOCKED, see `../CAPTAIN-BALA.md`. SPRING IS LOCKED, see `SPRING.md`.** Summer is in work, autumn comes after it. Lesson: not every season needs a job, a person and a secret. Keep it simple. Below are all the ideas in the order they came, also the ones that were dropped.
+**WINTER IS LOCKED, see `../CAPTAIN-BALA.md`. SPRING IS LOCKED, see `SPRING.md`.** **SUMMER IS LOCKED, see `SUMMER.md`.** Autumn is next. Lesson: not every season needs a job, a person and a secret. Keep it simple. Below are all the ideas in the order they came, also the ones that were dropped.
 
 ## People and seasons
 - **Owner: not everybody has to be special in every season.**
@@ -39,8 +39,7 @@ Winter worked because it has five things: a weather, a real job, a place to stay
 - The year becomes one story: spring takes, summer celebrates, autumn gives back, winter remembers.
 - Each season also has its own time of day: the afternoon sky, the night, the early morning, the whole day at sea.
 
-## Summer (IN WORK)
-We work on one season at a time. No autumn talk until the owner says that summer is done.
+## Summer (LOCKED, the clean version is `SUMMER.md`. Here is how we got there)
 - **Owner says yes to the mood: the long days.** Spring gives gifts, summer is the time to work, earn and stay outside late with people.
   - The sun goes down much later than in the other seasons (in the first game it gets dark at the same time all year). In the evening the whole village sits outside.
   - Almost no rain, so the player waters by himself. Crops grow fast and there is a lot to sell.
