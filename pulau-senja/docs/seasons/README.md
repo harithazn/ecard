@@ -90,9 +90,11 @@ We work on one season at a time. No autumn talk until the owner says that summer
   - Suggested shape, so that it belongs to the creek and stays small: **the place where lost things go.** Everything that water ever took away ends up there: umbrellas, single shoes, toys, a whole boat. One place, not a whole world to build.
   - Its keeper sells a few very rare things, different every summer. He does not take money. He takes the OLD COINS that lie in the mud of the creek. So looking for things in the creek has a purpose every year.
   - The door is at the very top of the creek, so it only comes out in the last days of summer, when the water is lowest.
-  - From the second summer on, after the story of Gus. Gus tells the player about it: "My boy always said there is a door up there. I told him not to talk nonsense."
-  - Then the creek garden below is better left out: one use is enough, and the testers said that too many things happen.
-- **Suggested use in the later years (not decided): the creek garden.** The mud on the ground of a creek is the best earth there is. From the second summer the player can plant there. It stays wet by itself, no watering, and the harvest is better than on the farm. He has to bring it in before summer ends, because then the water comes back. People really do this at rivers that go dry. Gus, who shouted at everybody, now says: "Well. Plant something. But quietly."
+  - **Owner: the door only appears after the mystery of Gus is solved.** It hangs on the story, not on the year. Whoever does not find the tin box in the first summer finds it in a later one, it stays there until then.
+  - It is the same world and the same time, only a hidden magical place under the creek. Not another time.
+  - Suggested: it appears in the summer AFTER the story, so that Gus and his son have the first one for themselves. Gus tells the player about it: "My boy always said there is a door up there. I told him not to talk nonsense."
+  - The creek garden below is left out: one use is enough, and the testers said that too many things happen.
+- (Left out, the owner's door is better) Idea for the later years: the creek garden. The mud on the ground of a creek is the best earth there is. From the second summer the player can plant there. It stays wet by itself, no watering, and the harvest is better than on the farm. He has to bring it in before summer ends, because then the water comes back. People really do this at rivers that go dry. Gus, who shouted at everybody, now says: "Well. Plant something. But quietly."
 
 ## Spring (LOCKED, the clean version is `SPRING.md`. Here is how we got there)
 - Owner: nature's gifts ARE the speciality of spring. It needs no season story and no season person. The beekeeper and the Jasmine story are REJECTED.
