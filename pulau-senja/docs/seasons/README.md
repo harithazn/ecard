@@ -44,26 +44,28 @@ Winter worked because it has five things: a weather, a real job, a place to stay
 - **Owner: Bala is the highlight of winter. Autumn needs its own main person**, and something special of its own.
 - Suggested mood: **the golden forest.** Red and gold leaves, soft light, the first cool wind, and everybody in the village sneezes. The special place of autumn is the forest, with mushrooms and herbs. (Spring: the land. Summer: the creek. Autumn: the forest. Winter: the sea.)
 - **Owner: the main event of autumn is a SPOOKY HOUSE MYSTERY.** It must feel like a mystery, not like a job.
-- **Owner says yes to the story: the ghost who bakes.**
-  - At the edge of the golden forest stands an old house. Nobody has lived there for twenty years. In autumn a light goes on in the window every evening. Everybody in the village tells a different story about it, and nobody goes there.
-  - The player goes in with a lantern, in the evening, a bit further each time. A chair that still moves, steps upstairs, a door that shuts by itself. Finn comes along and is very brave, as far as the door.
-  - But some things do not fit a ghost: the oven is warm, there are footprints in flour, and it smells of fresh bread.
-  - The truth: there is no ghost. A woman lives there. Twenty years ago she cooked for the whole village at the spring festival, everybody got a stomach ache, and she was so ashamed that she disappeared in the same night. People think she moved to the city. She plays the ghost so that nobody comes too close.
-  - The turn: nobody in the village is angry. Most of them have forgotten it. She has hidden for twenty years from something that nobody remembers.
-  - It ties up with spring: since then nobody has dared to cook for everybody. That is why the village asked the player, a stranger, to be the cook at the New Beginning Festival. In the next spring she stands next to him at the table.
-  - It ties up with winter: in autumn everybody believes in a ghost and it is a person. In winter nobody thinks of a ghost, and this time it is a real one (Captain Bala's father). The player does not see it coming.
-  - Nobody dies, it is spooky and funny, and small children can play it. No fighting in the house.
-  - Owner: the house only seems alive in AUTUMN. The rest of the year it stands there dark and empty. Nobody sees the woman before the mystery is solved.
-  - Owner: there is a Halloween festival in autumn (not worked out yet). The mystery should come before it, but the player is NOT forced to solve it by then.
-  - Suggested reason why only autumn: in the warm seasons she needs no fire. When the evenings get cold she has to light the oven, and the light and the smoke give her away.
-- Owner asked how the house works as a mystery quest. **Suggested: the player has to find out WHO the ghost is.**
-  1. The start: Finn has seen the light. The people tell stories about the ghost, all different, all a bit wrong.
-  2. In the evenings he goes into the house, one room further each time. In every room one thing does not fit a ghost: small footprints in flour, a warm loaf of bread, an old photo of the spring festival with one face scratched out.
-  3. In the daytime he shows the thing to somebody who knows about it. Bonnie the baker tastes the bread: "Only one person ever baked like this." Elder Henry sees the photo and laughs about the stomach ache of twenty years ago. So the player already knows that nobody is angry.
-  4. The last door is locked. Behind it a voice says "Gooo awaaay". The player says a NAME, he picks it from a few. Wrong: the ghost laughs, and he can try again the next evening. Right: it is quiet for a long time. Then the door opens.
-  - About four evenings, whenever he likes, no clock and no fighting. What he has found stays found, also next autumn.
-  - Halloween has two versions: before the mystery is solved the house stays shut on that night and only the light is on. After it she opens the house for everybody.
-- **Suggested use in the later years: Spooky House Night**, the autumn festival. She has found out that she loves to scare people. Every autumn she and Finn fill the house with new surprises, and the whole village walks through. The mayor screams the loudest.
+- **Owner's story: the ghost who bakes** (his own version, it replaces the earlier one with the stomach ache and the guessing of a name).
+  1. The old house at the edge of the golden forest only seems alive in AUTUMN. The rest of the year it is dark. The player can go there, but it is locked.
+  2. The donkey brings a very scary letter with a KEY in it. It must not sound like a human: she knows that he is the new politician, he has to bring offerings, or he will suffer.
+  3. Inside is a table or a box for the offerings. There is a list, one thing at a time, through the autumn. Strange: this ghost likes to bake. It does not add up.
+  4. So the player builds up a good relation with somebody he has never seen.
+  5. One day he comes with an offering and catches a PERSON walking around in the house. A short chase. Then she explains everything.
+  6. All the time a homeless man has lived in the village who is always talking about his wife. He is looking for her and has forgotten what happened and where she is. Only when the player talks to the lady he understands: she is the wife.
+  7. The player brings the two together. They live in the spooky house, and he gets the chance to rebuild it for them.
+  - Owner: it is NOT meant to be finished in the first year, and it does not have to be solved before Halloween. Whenever the player is ready.
+  - Owner: only autumn, because she lights the oven when it gets cold.
+- **Suggested, what happened to the two (the owner asked for a story, not decided):**
+  - They were travelling bakers with a small bread wagon. They wanted to stop travelling and had found this empty old house. They had one rule: "If we ever lose each other, we wait at the house."
+  - One stormy night the wagon fell into the creek. He hit his head and the water carried him far away. He woke up in another town and had forgotten nearly everything: her name, her face, the house. He only knew that he has a wife and that she bakes. Since then he walks from village to village and asks.
+  - She got out and waited at the house, as they had promised. The house is not hers, and she was afraid that people would send her away. So she became a ghost.
+  - He came to Banana Creek after the tornado. He sleeps a few steps away from her, but he never goes near the house, because he is afraid of ghosts.
+  - **The clue that the player can find by himself:** the homeless man says that his wife always burns the first loaf on purpose, for the birds, and that she puts orange peel into her bread. After each offering a small present lies on the table: bread with orange peel. Outside on the window sill lies a burnt loaf, with birds.
+  - The end: the player does not have to explain anything. He brings the man a loaf. He takes one bite, and he remembers her name.
+- Suggested for the letters: the threats get worse and worse at being scary. "Bring me FLOUR, or you will SUFFER." "Bring me BUTTER, or else!" "Bring me a warm blanket. It is for a curse."
+- Suggested: about ten or twelve offerings altogether, one for each visit. A few of them a player normally only has in the second year, so the story takes two autumns by itself. What has been given stays given.
+- Suggested tie to spring: afterwards the two bake the bread for the New Beginning Festival.
+- Suggested tie to winter: in autumn everybody believes in a ghost and it is a person. In winter nobody thinks of a ghost, and this time it is a real one (Captain Bala's father).
+- There is a Halloween festival in autumn (not worked out yet). Suggested: as long as the mystery is open the house stays shut on that night. Later the two open it for everybody.
 - (Not the main event any more, the owner says that it feels like a job. Maybe a side story later.) Dr. Anjali, the only doctor, who has not taken a day off for seven years because she missed the birth of Finn. In the end the player brings a second doctor.
 - Already fixed by the locked winter: if the player has not enough hearts with Captain Bala, there is a special autumn quest that everybody has to do. What it is, is still open.
 - Still open: on which day of the year the election is.
