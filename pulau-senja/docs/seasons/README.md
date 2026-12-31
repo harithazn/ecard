@@ -39,12 +39,18 @@ Winter worked because it has five things: a weather, a real job, a place to stay
 - The year becomes one story: spring takes, summer celebrates, autumn gives back, winter remembers.
 - Each season also has its own time of day: the afternoon sky, the night, the early morning, the whole day at sea.
 
-## Summer (IN WORK, nothing decided yet)
+## Summer (IN WORK)
 We work on one season at a time. No autumn talk until the owner says that summer is done.
-- Suggested mood: **the long days.** Spring gives gifts, summer is the time to work, earn and stay outside late with people.
+- **Owner says yes to the mood: the long days.** Spring gives gifts, summer is the time to work, earn and stay outside late with people.
   - The sun goes down much later than in the other seasons (in the first game it gets dark at the same time all year). In the evening the whole village sits outside.
   - Almost no rain, so the player waters by himself. Crops grow fast and there is a lot to sell.
   - The owner's big farmers' market fits here, because this is when everybody has the most to sell.
+- Owner: he has no idea yet for the very special thing of summer, that one is for me to think of. First we work on the festivals.
+- Suggested, two festivals like in spring, one big and one small:
+  - **The Big Market** (main, the owner's farmers' market). People from other villages come with their stalls, everything feels cheap. Suggested: about half the normal price, not lower, because a shop normally asks 2.2 times what the player gets for selling, so half is the lowest where nobody can buy and sell again for profit.
+    - The player gets a table of his own. He lays his own things on it and walks around while people buy. In between somebody comes who wants something and has not enough money, for example Finn with three coins. He can ask the full price, take the three coins, or give it away. Nobody tells him what is right.
+  - **Splash Day** (small, silly). It is the hottest day, and the whole village has a water fight. The player uses his own WATERING CAN, the tool he has had since the first day. No points, no winner. The only one who stays dry is the mayor in his suit, so in the end everybody goes for him together, and he laughs for the first time.
+  - Why this pair: the spring festivals are both calm, so summer may have a loud one.
 
 ## Spring (LOCKED, the clean version is `SPRING.md`. Here is how we got there)
 - Owner: nature's gifts ARE the speciality of spring. It needs no season story and no season person. The beekeeper and the Jasmine story are REJECTED.
