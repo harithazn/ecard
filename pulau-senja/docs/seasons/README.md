@@ -47,7 +47,11 @@ We work on one season at a time. No summer talk until the owner says that spring
 - Owner: monsters come later, we do not plan them now.
 - Owner about "thunder wakes things up": "yeah, something like that".
 - Idea, a normal spring day: thunder at night, in the morning the crops are already watered, so the morning is FREE. The player goes out to see what woke up, fills his bag with wild things, feeds the animals by hand if it still rains, and has time left for people. Rain gives time.
-- Still open: what exactly wakes up, what the lightning power is used for, the spring festival, how the first spring (right after the tornado) differs from the later ones.
+- **What the thunder wakes up.** Owner agrees: a flower field with berries, a tree that everybody thought was dead and now blooms, baby animals that follow the player for a while. Mostly something small, so that there is always a reason to look.
+  - Owner: NO old seed that the player plants himself. Instead something appears on his farm by itself.
+  - Suggested: **the mystery sprout.** One morning a strange little plant stands on an empty spot of the farm. Nobody knows what it is. Each thunder night it grows one step, and in the last days of spring it opens. It is a CROP, not a tree: a tree would stand there for ever and needs a long time, a crop gives its surprise in the same spring. The player picks it once and gets a few seeds of it.
+  - It only comes up on empty ground, never on crops, paths or buildings. The first game already has such a rule for wild trees and grass (`farmReach` in `src/09o-regrow.js`).
+- Still open: which plants the mystery sprout can be (later, with the crops), what the lightning power is used for, the spring festival, how the first spring (right after the tornado) differs from the later ones.
 - Idea so that the other seasons do not feel poorer: every season is richest in ONE thing. Spring gives free gifts from nature, summer gives money, autumn gives hearts, winter gives the story.
 - What the first game does today:
   - Plain rain stops nothing. In a storm Bala's boat does not leave the island and no new insects come out. Festivals always have sun.
