@@ -41,3 +41,6 @@ Picture: `four-made-up-seasons.png`. A repaint of the trial farm, nothing in the
   - The player cannot carry it all alone. People who like the player come and help. First night alone, last night the whole village.
   - After the last night, everybody eats breakfast together at sunrise. Then the election.
   - A feeling cannot be judged from a picture, so the next step is a small playable test, if the owner wants it.
+- Owner: the season must be WEATHER related.
+- Idea: Thunder season. Black clouds all day, so it is dark early. Night crops grow when lightning strikes near them, in front of the player, and a direct hit burns them. Every strike raises the price. The wet air rots the fruit in hours. Thrill outside, cosy inside with rain on the zinc roof.
+- Other weather ideas offered: first rain after a long dry spell, big storm shelter, fog, wind and kites, rising flood. Coming home for the feast (balik kampung) was offered too.
