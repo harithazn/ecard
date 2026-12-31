@@ -6,3 +6,11 @@
 - A line of yellow and red floats with a bell buoy marks where the player has to stop. In the evening the flame of the rig is what one notices.
 
 `sea.py` builds the models from little blocks (needs the building kit `vx.py`, `props.py` and `farm.py` from the picture workshop), `seash.py` puts them on the water, `seaclip.py` makes the frames of the clip.
+
+## Whose is it
+- Owner: Captain Bala. He is already in the game, so nobody new is needed. (The people page keeps him as one of the 14 the game cannot do without.)
+- He already has a boathouse, half broken, on the beach. Idea: in Banana Creek 2 that boathouse IS this boat, so there is one place, not two. He keeps his work: bait, and the boat to the far islands.
+- Already written about him: his father went out in a storm and he still looks for him.
+- Idea: that is why he lives out here. The rig stands near the place where his father was last seen, and he does not want to talk about it.
+- Idea: first seen from the beach in autumn as smoke and a light far out. He takes the player there before the winter.
+- The man with the hat in the trial picture is only a stand-in.
