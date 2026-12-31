@@ -22,3 +22,11 @@ Nothing here is in the game yet. "Owner" = decided by the owner. "Idea" = sugges
 
 ## Already in the code
 - Story steps that wait for a goal: `STORY` in `src/07-content.js`. Festivals on a date: `FESTS`. The village whole and broken: `SITES`, `ruined()`.
+
+## The goal
+- Owner: rebuilding must not be THE goal, it copies Stardew. The lighthouse with its baskets is too close to it as well.
+- Owner: an ELECTION EVERY YEAR, worked out from people's hearts, wealth, how much of the game is done, how much is rebuilt and how long the player has served. The player keeps working until the people choose him.
+- Idea: the president sent him, the village never chose him. The old politician with the big car is the rival. Losing does not end the game.
+- Idea for the sums, per person out of 100: their hearts 50, their own problem or home fixed 20, money spent on the village 15 (never the player's own money), years served 10, other things done 5. 50 or more is a yes. More than half of the people saying yes wins. Everybody saying yes is the true ending.
+- Idea: the notice board shows who would say yes, who is not sure and why, so the sums are never hidden.
+- Idea: the long table in the square shows who is on his side.
