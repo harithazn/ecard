@@ -49,12 +49,16 @@ We work on one season at a time. No summer talk until the owner says that spring
 - Idea, a normal spring day: thunder at night, in the morning the crops are already watered, so the morning is FREE. The player goes out to see what woke up, fills his bag with wild things, feeds the animals by hand if it still rains, and has time left for people. Rain gives time.
 - **What the thunder wakes up.** Owner agrees: a flower field with berries, a tree that everybody thought was dead and now blooms, baby animals that follow the player for a while. Mostly something small, so that there is always a reason to look.
   - Owner: NO old seed that the player plants himself. Instead something appears on his farm by itself.
-  - Owner: it is a TREE. It stands on the farm only in spring, at a random place, and is gone in every other season. He asked for an idea what is special about it.
-  - Suggested: **the Thunder Tree.** It drinks lightning.
-    - After every thunder night ONE glowing fruit hangs on it. No thunder, no fruit.
-    - The fruit has lightning inside: eat it and the energy is full, or put it into a machine and the machine is finished at once. So the player chooses, and thunder gives power, as the owner wanted.
-    - On the last day of spring it loses all its flowers at once and is gone. The ground where it stood stays special for the rest of the year: what is planted there grows faster. Next spring it stands somewhere else, so the farm is a little different every year.
-  - For the builder: it needs an empty spot of at least three by three (never on crops, paths or buildings, like the wild trees in `src/09o-regrow.js`), a place at the edge if the farm is full, and an axe does nothing to it.
+  - **The Thunder Tree, the owner's rules:**
+    - It is a TREE, only ONE, and it stands on the farm only in spring.
+    - It comes about HALFWAY through the season, never in the early days. At the start of spring the player has enough to enjoy: in the first year he learns to farm, in later years he forages. The tree must not distract from that, and it must not make harvesting too easy.
+    - It pops up at a random place close to what the player planted, and those plants grow a little faster. Only a small area around it.
+    - When spring ends it dies and its magic is over. NOTHING stays behind (the faster ground for the rest of the year is rejected).
+  - Suggested details, not decided:
+    - It comes in the morning after a thunder night in the middle of spring. That night has to be fixed: with the spring weather of the first game (a storm on about 5 days in 100) nearly every second spring would have no thunder at all in its second half.
+    - Small area = only the plants right next to it.
+    - The glowing fruit (full energy, or finishes a machine at once): better leave it out. One tree, one magic. A fruit kept in the bag would also carry the magic into summer, against the rule above.
+  - For the builder: it needs an empty spot next to planted things, never on crops, paths or buildings (see the wild trees in `src/09o-regrow.js`). If nothing is planted, any empty spot of the farm. An axe does nothing to it.
 - Still open: what else the lightning power is used for (Storm Mast), the spring festival, how the first spring (right after the tornado) differs from the later ones.
 - Idea so that the other seasons do not feel poorer: every season is richest in ONE thing. Spring gives free gifts from nature, summer gives money, autumn gives hearts, winter gives the story.
 - What the first game does today:
