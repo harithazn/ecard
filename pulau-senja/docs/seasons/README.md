@@ -70,14 +70,20 @@ We work on one season at a time. No summer talk until the owner says that spring
 - Owner: the first festival must be about FOOD. (So Planting Day below is not it.)
 - Owner: in the first year the player has nothing good yet, so something very simple must be enough. In the second year he can bring something really good.
 - Owner: the player must feel like the politician who GIVES something to the people and does good. Not like somebody playing a party game. (So the bun game below is not it either.)
-- Idea: **Everybody Eats.** One day in spring on which nobody in the village goes hungry, and the player is the one who makes it happen.
-  - He brings what he has. What he brings decides how many plates there are. In the first spring wild berries, wild greens or one fish are enough, and spring is full of them.
-  - He carries the plates to the people himself. A few did not come (sick, shy or too proud), so he brings the plate to their door. That is where he sees how they really live.
-  - He eats last.
-  - **First spring: there is one plate too few, and it is his.** He gives it away. Then somebody sits down next to him and shares half of theirs. It is the person he has spent the most time with. His first real friend.
-  - Second spring: the table is full, because of what he grew. The same day shows how far the village has come.
-  - No judges, no points, no winner.
-  - The mayor takes the first plate, has his photo taken, and leaves.
+- **Everybody Eats, the owner's version (this is the plan now).** The festival is about feeding everyone, and the player is the cook.
+  - Owner: the VILLAGERS bring the ingredients. The player may add something from his own bag, but does not have to.
+  - Owner: almost everybody is there. He talks to them first: "You are cooking today, right? I brought this. Do you think it will make the food better?"
+  - Owner: nothing goes into the player's bag, no fight with the bag. Each thing shows WHO brought it. He does not have to use everything.
+  - Owner: he mixes what he likes and it becomes a dish that makes sense in real life. Bread and jam become toast, vegetables become a salad. Things that are ready already, like bread or rice, are fine.
+  - Owner: there is NO food that cannot be eaten. No recipe is needed, it is trial and error.
+  - Owner: the first year has simple, logical ingredients.
+  - Owner: the running mayor brings something useless. Idea: a framed photo of himself. It never goes into the food.
+  - Owner: a happy ending, and the player is AMAZED by the dish that comes out. That surprise is the speciality of this festival.
+  - Suggested answer to "accept or not": no accepting. Everybody has put their thing on the table already. Then nobody is turned down to their face, and it is one click less.
+  - Idea: people's words hide the best mixes. Auntie Rosie says that her mother ate jam with something salty, Benny is proud of his butter. Only the player has talked to both, so only he can bring the two together. That is what a good politician does.
+  - Idea: when the lid comes off, the people whose things are in it are proud ("That is my bread!"). The dish stays on the notice board as the dish of the year.
+  - The older idea with one plate too few is dropped, everybody gets a plate.
+  - CHECKED: the rule works. `everybody-eats.js` has 12 simple things from 12 villagers. All 781 ways to take two, three or four of them give a dish, 46 different ones. A few are still a little odd (rice pudding with tomato) and need polish.
 - (Kept for later, it is a party game) Idea: **Mystery Bun Day.** Everybody brings one filling. The fillings go into buns that all look the same, and the buns go into one big basket.
   - Everybody takes one, bites, and guesses WHO made it. The taste tells something about the person: Aunty Rosie's is sweet jam, Ravi's burns, Finn put a sweet inside.
   - Guess right, and that person tells the little story behind it. Guess wrong, and everybody laughs. Nobody can lose.
