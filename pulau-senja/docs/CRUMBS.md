@@ -8,6 +8,18 @@ For whoever works on this next. Newest on top. Keep it honest: what was not chec
 4. **A picture alone says nothing.** Always look at it beside a person, three in a row, and in the running game. The sunflower stem was fine alone and a ladder in a row.
 5. **Say it when something is left out.** The owner asked for raylib, the preview used it, the game does not. That was only said later.
 
+## 31 December 2026, night: Captain Bala's whole story can be played
+- **Files:** `src/14z-two-sea.js` (what happens), `src/03x-two-sealines.js` (every word of it), pictures in `tools/art/sea2.py` (icebergs, snowy rocks, seaweed line, broken boat, drill, flame, crane, big tap) and `rigmess` in `tools/art/village2.py` (the steel cabins).
+- **How far somebody is:** `S.two.bala` 0 not met, 1 his boat is mended (10 wood, on the beach, any day after the wind), 2 may work at the boat house, 3 family. Everything else is in `S.two.sea`.
+- **Autumn 21 to 28:** with five hearts a letter says that he will fetch you. With fewer: "Need hands", 30 wood and 20 plant fiber before the season ends. He counts the days at the pier. Nobody came: you see his light go out to sea, everybody says one guilty line once, and the winter fairy comes after three of them or in the night before day 7. She takes three no's.
+- **Winter work:** four salmon pens (feed every day, lift the net after four days), eight buoys and four cages (the crabs move the same number of buoys every night, new number every week, the slate shows what came up), two seaweed lines, fishing, a bunk. Wind or rain in the evening: no way home, sleep there.
+- **Net and cages** use one small game: the sea lifts it, you say when (`swellSea`).
+- **Eight hearts:** the chest, his father's rowing boat (all year), your name in the wall. Then his father stands at the pier after half past eight in the evening. He sends you to the rig, the crew give you the letters, and you give them to Bala or you do not. Either way both places run by themselves after that and the crate on the deck fills up by the same amount (one salmon a night, one king crab every third night), and machines get six hours further every night (the oil).
+- **Names I made up, the owner has not seen them:** the father is Samudra. On the rig: Ingrid (runs it), Tobias (cooks), Marisol (radio).
+- **New test tool:** `node tools/look/play.js out.png "step@@step"` runs any steps and prints what is on the screen. It explains itself at the top.
+- **Fixed on the way:** reflections of things above the edge of the screen were smeared down the water (`src/10j-light.js`).
+- **Tried by pressing the buttons:** mending, "Need hands", missing it, the fairy, pens, cages, slate, chest, ghost, rig, letters. At phone size: the windows, not the walking. Not tried: rowing to every buoy by hand, a whole winter by hand, Malay, whether the money is right (at best about 4 crabs a night, and 5 or 6 salmon from each pen every four days).
+
 ## 31 December 2026, evening: all ten festivals can be played
 - **New file:** `src/14z-two-fests2.js` with the Big Market, Halloween, the Snow People and the Donkey's Night Off. Their words are in `src/03x-two-festlines2.js`.
 - **The market box** stands on the farm all year, left of the door (`S.two.box`, 20 places). On the 14th of summer it is on the square. Three people say what they wish for next year (`S.two.wish`), and it is written on the lid.

@@ -6,6 +6,7 @@ const ringWall = (g, cx, cy, back) => { const RX = 34, RY = 10, px = (x, y, c, w
   if (back) { for (let y = -RY; y <= RY; y++) { const w = Math.round(RX * Math.sqrt(1 - y * y / (RY + .5) ** 2)); px(-w - 1, y, '4a4038', w * 2 + 3); px(-w, y, 'd8ccb8', w * 2 + 1); const v = w - (y < 0 ? 4 : 5); if (v > 0 && y > -RY + 1 && y < RY - 1) { px(-v, y, y < 0 ? '5a3a24' : '6e4a2c', v * 2 + 1); } } for (let i = 0; i < 26; i++) { const x = Math.round((hash2(i, 5) - .5) * 52), y = Math.round((hash2(i, 9) - .5) * 11); px(x, y, ['4a9a34', '86c83c', '2a6a34'][i % 3], 2, 2); if (i % 5 === 0) px(x, y - 2, ['ff9ac0', 'ffe27a', 'f8f4ff'][i % 3], 2, 2); } return; }
   for (let x = -RX; x <= RX; x++) { const y = Math.round(RY * Math.sqrt(Math.max(0, 1 - x * x / (RX + .5) ** 2))), k = Math.floor((x + RX + 3) / 9), e = (x + RX + 3) % 9; px(x, y - 3, '4a4038'); px(x, y - 2, e ? 'f4ead8' : 'b8a890'); px(x, y - 1, e ? 'd8ccb8' : '9a8a78', 1, 2); px(x, y + 1, '8a7a6a'); px(x, y + 2, e ? ['b8a890', 'a89880', 'c0b098'][k % 3] : '7a6a5c', 1, 4); px(x, y + 6, '8a7a6a'); px(x, y + 7, '4a4038'); } px(-RX - 1, -2, '4a4038', 1, 9); px(RX + 1, -2, '4a4038', 1, 9);
   for (const [x, c] of [[-22, '5a9ad8'], [16, 'e8785a']]) { const y = Math.round(RY * Math.sqrt(1 - x * x / (RX + .5) ** 2)); px(x, y - 5, '4a4038', 9, 5); px(x + 1, y - 4, c, 7, 3); px(x + 1, y - 4, 'f8f0e0', 7, 1); } };
+const seaFish = () => S && S.season === 3 ? 'w' : 'o';
 const OUTMAPS = ['village', 'beach', 'jungle', 'mountain', 'mangrove', 'farm', 'sea'];
 // ---- Banana Creek: from the forest, past the farm, through the village, to the sea. In summer the water sinks, first at the sea and then further up every week
 const CREEKS = { beach: [0, .16], village: [.16, .5], farm: [.5, .64], jungle: [.64, 1] };
@@ -77,16 +78,16 @@ Object.assign(MAPDEFS, {
   },
   // ---- Captain Bala's boat house, far out. Only winter is worth the trip: salmon come through, and the big crabs walk
   sea() {
-    const m = new GMap('sea', 72, 50, G.WATER); m.rect(28, 18, 16, 8, G.PLANK).rect(28, 26, 6, 3, G.PLANK).rect(32, 26, 10, 3, G.PLANK).rect(25, 21, 4, 4, G.PLANK).rect(33, 28, 3, 8, G.PLANK).rect(28, 35, 14, 2, G.PLANK).rect(14, 22, 13, 2, G.PLANK).rect(45, 22, 12, 2, G.PLANK);
+    const m = new GMap('sea', 72, 50, G.WATER); m.rect(28, 18, 16, 8, G.PLANK).rect(28, 26, 6, 3, G.PLANK).rect(32, 26, 10, 3, G.PLANK).rect(25, 21, 4, 4, G.PLANK).rect(33, 28, 3, 8, G.PLANK).rect(28, 35, 14, 2, G.PLANK).rect(14, 22, 13, 2, G.PLANK).rect(43, 22, 14, 2, G.PLANK);
     m.bld({ k: 'boathouse', x: 31, y: 21, w: 8, d: 3, door: 3, act: 'boathouse', name: 'The boat house', wall: '7a8a90', roof: '3a4a5a' });
     [[13, 19], [19, 19], [47, 19], [53, 19]].forEach(([x, y], i) => m.bld({ k: 'pen' + i, x, y: y + 2, w: 5, d: 3, act: 'pen' + i, name: 'Salmon pen' })); [[10, 32], [18, 40], [30, 44], [46, 42], [58, 36], [62, 14], [8, 12], [36, 7]].forEach(([x, y], i) => m.bld({ k: 'pot' + i, x, y, w: 1, d: 1, act: 'pot' + i, name: 'Crab pot' }));
     m.bld({ k: 'boat', x: 42, y: 36, w: 4, d: 2, act: 'boat', name: 'Captain Bala\'s boat' }); m.bld({ k: 'rowboat', x: 24, y: 36, w: 3, d: 1, act: 'rowboat', name: 'His father\'s rowing boat', cond: () => !P.row });
-    m.exit(71, 20, 1, 8, 'rig', 26, 30); m.lights = [[27, 21], [43, 25], [32, 28], [41, 36], [14, 23], [56, 23]]; m.fish = 'w'; return m;
+    m.exit(71, 20, 1, 8, 'rig', 26, 30); m.lights = [[27, 21], [43, 25], [32, 28], [41, 36], [14, 23], [56, 23]]; m.fish = seaFish(); return m;
   },
   rig() {
-    const m = new GMap('rig', 50, 40, G.WATER); m.rect(11, 12, 28, 14, G.PLANK).rect(7, 17, 5, 4, G.PLANK).rect(25, 25, 3, 8, G.PLANK).rect(20, 31, 13, 3, G.PLANK);
-    m.bld({ k: 'rigtower', x: 14, y: 17, w: 6, d: 3, act: 'rigtower', name: 'The drill' }); m.bld({ k: 'rigmess', x: 27, y: 16, w: 7, d: 3, door: 3, act: 'mess', name: 'The kitchen', wall: 'f0e0c0', roof: 'c84a3a', icon: 'steamed_rice' }); m.rect(30, 17, 1, 1, G.PLANK); m.bld({ k: 'rigvalve', x: 8, y: 18, w: 2, d: 1, act: 'rigvalve', name: 'The big tap' });
-    m.exit(20, 34, 13, 1, 'sea', 69, 24); m.exit(0, 0, 1, 40, 'sea', 69, 24); m.lights = [[12, 13], [37, 13], [12, 24], [37, 24], [22, 31], [31, 31]]; m.fish = 'w'; return m;
+    const m = new GMap('rig', 50, 40, G.WATER); m.steel = 1; m.rect(11, 12, 28, 14, G.PLANK).rect(7, 13, 5, 8, G.PLANK).rect(25, 25, 3, 8, G.PLANK).rect(20, 31, 13, 3, G.PLANK);
+    m.bld({ k: 'rigtower', x: 14, y: 17, w: 6, d: 3, act: 'rigtower', name: 'The drill' }); m.bld({ k: 'rigmess', x: 27, y: 16, w: 7, d: 3, door: 4, act: 'mess', name: 'The cabins' }); m.bld({ k: 'rigcrane', x: 36, y: 23, w: 2, d: 1, look: 'It is asleep, and it is still holding on to its hook.' }); m.bld({ k: 'rigflare', x: 9, y: 14, w: 1, d: 1, look: 'You can see this flame from the pier at home, if you know where to look.' }); m.bld({ k: 'rigvalve', x: 8, y: 18, w: 2, d: 1, act: 'rigvalve', name: 'The big tap' });
+    m.exit(20, 34, 13, 1, 'sea', 69, 24); m.exit(0, 0, 1, 40, 'sea', 69, 24); m.lights = [[25, 13], [37, 13], [12, 24], [37, 24], [22, 31], [31, 31]]; m.fish = seaFish(); return m;
   },
   // ---- under the creek
   under() {

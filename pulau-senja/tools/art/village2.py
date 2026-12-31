@@ -250,7 +250,21 @@ def boathouse(b):
     chimney(b,136,154,46,60,126,168,'stone');rail(b,-6,100,-24,28,15,'white',1);rail(b,150,168,-24,28,15,'white',1);steps(b,106,146,-28,28,4,6,'greyw');lantern(b,100,0,84,4,r=72);lantern(b,152,0,84,4,r=72)
     for x,m in ((14,'orange'),(30,'white'),(46,'red')): b.put(x,x+1,-27,-26,44,54,'rope');b.ball(x,-26,40,5,4,6,m,1);b.put(x-4,x+5,-31,-23,39,41,'white')
     barrel(b,86,-10,28,7,17,top='blue');crate(b,4,-14,28,20,13,11,'pale','teal',5)
-BD2={k:globals()[k] for k in 'home1 home2 home3 home4 home5 home6 home7 home9 bakery dewi hall fishshop oldhouse hut container boathouse cabin'.split()}
+# ---- the rig: two steel cabins on top of each other, painted by people who have to look at them every day
+def rigmess(b):
+    for n,h in (('rigwh','ece8dc'),('rigbl','2e7ea8'),('rigor','e8702c'),('rigdk','4a5462')):
+        if n not in M: M[n]=mat(n,h)
+    rib=lambda m,s=0:(lambda X,Z:(M[m],np.where(X%9==0,-2,np.where(X%9==1,1,np.where(X%9<5,0,-1)))+(Z%200>196)*1,np.ones(np.broadcast(X,Z).shape,bool)))
+    b.put(0,224,-10,92,0,8,'rigdk',lambda X,Y,Z:(Z==7)*1);b.put(0,224,-12,-9,0,8,'rigor',lambda X,Y,Z:np.where(((X+Z)//8)%2,-6,1))
+    walls(b,6,218,6,8,66,rib('rigwh'));corner(b,(4,215),6,8,66,'rigdk');b.put(6,218,3,6,36,44,'rigor',lambda X,Y,Z:(Z==43)*1-(Z==36)*1)
+    b.put(0,224,0,92,66,72,'rigdk',lambda X,Y,Z:(Z==71)*1-(X%14==0)*1);walls(b,58,212,18,72,124,rib('rigbl'));corner(b,(56,209),18,72,124,'rigdk');b.put(50,220,8,92,124,131,'rigwh',lambda X,Y,Z:(Z>129)*1)
+    door(b,132,162,6,8,58,'rigbl','rigwh',lite=1);[window(b,x,x+34,6,24,56,'rigwh','rigbl',cols=2,rows=1,sw=8,box=q) for x,q in ((26,'red'),(76,'banana'),(176,None))];[(b.cyl(0,0,0,0,1,'dark'),b.put(x-11,x+12,14,18,88,111,'rigwh',1,lambda X,Y,Z,x=x:(X-x)**2+(Z-99)**2<=125),b.put(x-8,x+9,13,15,91,108,'lit',lambda X,Y,Z,x=x:((X-Z)%11<3)*1,lambda X,Y,Z,x=x:(X-x)**2+(Z-99)**2<=62)) for x in (84,122,186)]
+    door(b,142,166,18,72,112,'rigor','rigwh',lite=1);rail(b,2,58,0,72,17,'rigwh');rail(b,58,220,0,72,17,'rigwh');wash(b,8,56,10,106)
+    for i in range(3): barrel(b,18+i*15,26,72,6,15,'rigor',None);plant(b,18+i*15,24,87,7,5,7,('red','banana',None)[i],seed=i+3)
+    b.put(196,199,40,43,131,176,'rigdk',1);[b.put(184+i*4,212-i*4,41,42,146+i*9,148+i*9,'rigdk',1) for i in range(3)];b.ball(197,41,178,3,3,3,'red',1);b.ball(80,44,142,14,8,12,'rigwh',0,lambda X,Y,Z:(X<74)*1-(X>86)*1);b.cyl(80,48,131,136,4,'rigdk')
+    chimney(b,24,36,44,56,72,104,'stone2');lantern(b,122,0,62,4,r=70);lantern(b,170,0,62,4,r=70)
+    b.put(134,160,1,4,59,65,'gold',1);barrel(b,204,-16,0,8,20,'rigbl',top='rigwh');crate(b,6,-22,0,22,13,12,'pale','orange',4)
+BD2={k:globals()[k] for k in 'home1 home2 home3 home4 home5 home6 home7 home9 bakery dewi hall fishshop oldhouse hut container boathouse cabin rigmess'.split()}
 def one(k): b=B();BD2[k](b);shoot(b,k,'b2/',260,300);return k
 if __name__=='__main__':
     from multiprocessing import Pool

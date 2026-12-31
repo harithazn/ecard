@@ -57,7 +57,7 @@ function plantThunder() {
   const at = pick(L.length ? L : [[24, 18]]); delete F.objs[K(...at)]; S.two.tree = { x: at[0], y: at[1], d: S.days, fruit: 0 };
 }
 // ---- the creek and the tide: maps that are not the same every day
-const CREEKMAPS = ['beach', 'village', 'farm', 'jungle'], canRow = () => !!MAP && (MAP.tidal && !tideLow() || MAP.id === 'sea' && !!S.two.row);
+const CREEKMAPS = ['beach', 'village', 'farm', 'jungle']; let canRow = () => !!MAP && (MAP.tidal && !tideLow() || MAP.id === 'sea' && !!S.two.row);
 const MUDFINDS = { a: ['old_coin', 'old_coin', 'old_coin', 'river_quartz', 'broken_flipflop', 'tin_can', 'cowrie_shell'], b: ['old_coin', 'old_coin', 'cracked_kendi', 'trade_bead_string', 'clay_toy_buffalo', 'brass_betel_box', 'amber_drop', 'jade', 'shipwreck_coin', 'scrap_map'] };
 function creekDay() {
   const low = S.season === 1, was = S.two.low || 0, now = creekLow(); if (now !== was) { for (const id of CREEKMAPS) { delete MAPS[id]; getMap(id); } S.two.low = now; if (now > was && now < 1) twoNews.push(was ? 'The creek has gone down again. You can walk a little further up on the ground of it.' : 'It has not rained for a while. Down by the beach the creek is so low that you can walk in it.'); if (now >= 1) twoNews.push('The creek is a line of mud from the sea to the forest. Nobody has seen it as low as this.'); if (!now && was) { twoNews.push('The rain has filled the creek again overnight. Whatever is still in the mud will wait there until next summer.'); for (const id of CREEKMAPS) { const m = getMap(id), O = objsOf(id); for (const k of Object.keys(O)) if (m.creek && m.creek.has(k) && O[k].t !== 'p' && O[k].t !== 'px') delete O[k]; settle(id); } } }
