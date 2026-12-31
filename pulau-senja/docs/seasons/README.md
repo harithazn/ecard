@@ -1,4 +1,6 @@
-# Seasons for Banana Creek 2 (idea, not decided)
+# Seasons for Banana Creek 2
+
+**WINTER IS LOCKED, see `../CAPTAIN-BALA.md`.** The other three are still open. Below are all the ideas in the order they came, also the ones that were dropped.
 
 The owner noticed that a tropical year looks the same all the time. In the first game only the grass colour really changes, so that is true there.
 
@@ -58,7 +60,8 @@ Picture: `four-made-up-seasons.png`. A repaint of the trial farm, nothing in the
 - Idea: the sled is pulled by whatever animal the player raised himself since spring.
 - Idea for the look: the storm put everything in the WRONG PLACE, and people simply went on living. A boat is somebody's roof, a bus is the café, a bathtub is a flower bed. The place looks like what happened to it, not like a country.
 
-## Winter
+## Winter (older ideas, replaced by `../CAPTAIN-BALA.md`)
+- Owner: the sea does NOT freeze, so the ice ideas here are dropped.
 - Owner: fishing season in winter is cool, but it needs something very, very special.
 - Idea: **the sea freezes, and the player can finally walk over the half of the village that the storm threw into it.** The ice is clear. Fish, cars, the school bell, a wedding ring lie under his feet. He follows, cuts a hole and pulls.
   - Three kinds of catch: fish (money), somebody's lost thing (hearts), and something too heavy for one person (friends come and pull the rope, the more friends the bigger the thing).
@@ -66,7 +69,8 @@ Picture: `four-made-up-seasons.png`. A repaint of the trial farm, nothing in the
   - Week by week the ice reaches further out. In the last days it cracks and everybody runs for the shore with what they can carry.
   - One shadow bigger than a house passes under the ice from time to time.
 
-## Sea farm
+## Sea farm (older ideas, replaced by `../CAPTAIN-BALA.md`)
+- Owner: less about sea plants, more like real fish farms: salmon pens, crab pots, winter fish.
 - Owner: a sea farm that works like the farm but on the sea, with nothing planted in soil. Not sure how to make it make sense.
 - Fact: real sea farms hang things on ropes: seaweed, mussels, oysters. Kelp goes on the rope in autumn, grows through the winter and is cut in spring.
 - Idea: a rope is the row, and the choice is DEPTH. Near the top: light, fast, cheap, storms tear it off. Deep: slow, dark, worth a lot.

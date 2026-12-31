@@ -1,5 +1,7 @@
 # The sea farm (a trial picture, nothing in the game)
 
+The locked plan is in `../CAPTAIN-BALA.md`. This picture was made before it: it still has too many sea plants, and no crab pots, icebergs or snowy rocks.
+
 - Owner: a boat house in the middle of the sea with many things around it, a proper sea farm. The oil rig makes its first appearance here, far away. The player can see it but cannot go there yet.
 - In the picture: the boat house (its work corner has an old rowing boat as a roof), a floating yard with a crane, a drying rack, a sorting table and oyster cages, two fish pens, a small work boat, and four lines: kelp, red seaweed, oysters, mussels.
 - The deeper something hangs, the bluer it looks. That is how the player reads the depth.

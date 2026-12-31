@@ -1,6 +1,8 @@
 # Banana Creek 2: the owner's story (31 December 2026)
 Nothing here is in the game yet. "Owner" = decided by the owner. "Idea" = suggested, not yet confirmed.
 
+**Locked: Captain Bala, winter, the oil rig and the donkey are in `CAPTAIN-BALA.md`.**
+
 ## The heart
 - Owner: a good president has just won. He asks who will help a village. The player is a politician who is angry that others only talk. He wants to be a good one.
 - Owner: politicians are not close to people and do not understand their struggle. The game is the answer to that.
