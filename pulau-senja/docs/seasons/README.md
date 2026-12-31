@@ -60,11 +60,16 @@ We work on one season at a time. No summer talk until the owner says that spring
   - **The miracle fruit, the owner's rules:** the tree carries ONE fruit in the whole season, and the player chooses what to do with it.
     - Put it on anything that is being made (a cake, the cheese press, any machine), and it is ready faster.
     - Or put it on a broken house or shop, and by a miracle it stands again.
+    - Or eat it, and the energy bar gets longer for good. The owner wants to SEE the bar grow.
     - It does NOT work on crops.
+    - It works on every house and shop except the two biggest (hall, museum). (Owner: yes.)
+    - It loses its magic when spring ends, like the tree. The day before, somebody reminds the player. (Owner: yes.)
     - It is a small miracle, not the strongest item in the game.
   - Suggested details, not decided:
-    - Which house: in the first game a small house costs 40 wood, 20 stone, 30 fiber and 150 coins, the Village Hall 12000 coins and rare materials. With no limit everybody would keep the fruit for the hall, and then it IS the strongest item. So it should work on every house and shop except the biggest ones (hall, museum).
-    - It loses its magic when spring ends, like the tree. The day before, somebody reminds the player.
+    - Why not the biggest houses: in the first game a small house costs 150 coins and some wood, the Village Hall 12000 coins and rare materials. Everybody would keep the fruit for the hall.
+    - Eating it is the same as the Stardrop in Stardew Valley (a fruit, longer energy bar for good, seven in the whole game). The owner asked if it is too similar: that one effect yes, the whole thing no, because here there is one fruit and three ways to use it.
+    - To make it our own: the bar does not just get longer, it gets one small LIGHTNING PIECE at its end. That piece fills up again by itself whenever it rains. One piece for each fruit eaten, about a tenth of the first bar.
+    - The three ways are three different answers: eat it = for me, machine = for my work, house = for somebody else. Nobody tells the player which one is right.
     - The good part is the question "which family gets the miracle?". The family wakes up and their house is standing. Nobody knows who did it, only the player.
     - In the first years nearly everybody will choose a house, in later years the houses are done and the machines get their turn. That is fine.
   - For the builder: it needs an empty spot next to planted things, never on crops, paths or buildings (see the wild trees in `src/09o-regrow.js`). If nothing is planted, any empty spot of the farm. An axe does nothing to it.
