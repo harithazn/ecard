@@ -8,6 +8,17 @@ For whoever works on this next. Newest on top. Keep it honest: what was not chec
 4. **A picture alone says nothing.** Always look at it beside a person, three in a row, and in the running game. The sunflower stem was fine alone and a ladder in a row.
 5. **Say it when something is left out.** The owner asked for raylib, the preview used it, the game does not. That was only said later.
 
+## 31 December 2026, late night: the ghost who bakes can be played
+- **Files:** `src/14z-two-sheet.js` (what happens), `src/03y-two-breadlines.js` (every word), pictures in `tools/art/bread2.py` (the table with three bowls, the brick oven cold and lit, the bread rack, the wagon).
+- **How far:** `S.two.nell.lv` 0 no letter, 1 to 3 the three offerings, 4 the last thing (something that YOU like to eat, after six in the evening), 5 caught (her loaf is in the bag), 6 together. `S.two.bakers` is the day of that.
+- **Order:** autumn day 3 a letter with a key. Fill the bowls, next letter the next morning. Not finished when autumn ends: next autumn she writes that she has WAITED, and what was given stays given. Rosie has a tab "From the back room" with what is missing.
+- **The last evening:** she is caught at the oven, runs out in her sheet, and you run after her through the forest. She gets tired. Then she tells you about Otto. Give the loaf to Otto (talk to him), one bite, the wagon, the storm, her name.
+- **After that:** both live in the old house and sell bread until one in the morning, all year. Every morning there is one Morning Loaf (cannot be sold, 3 at most). A burnt loaf put down outside brings birds, and they leave something once a day.
+- **A clue nobody explains:** on some autumn evenings there is a burnt loaf on her window sill, with birds.
+- **New:** `m.dim` gives a room its own time of day (the old house is dark even at noon).
+- **Tried by pressing the buttons:** level 1 from letter to full bowls, the evening, the chase (I stood next to her, I did not run it by hand), Otto, the shop, the birds, phone size for the windows. `year.js 116`: no errors. Not tried: levels 2 and 3 to the end, a second autumn, Malay, whether 1,327 for a pumpkin at Rosie's is fair.
+- **The owner should see:** the names Nell and Otto, and the fourth letter, which is mine.
+
 ## 31 December 2026, night: Captain Bala's whole story can be played
 - **Files:** `src/14z-two-sea.js` (what happens), `src/03x-two-sealines.js` (every word of it), pictures in `tools/art/sea2.py` (icebergs, snowy rocks, seaweed line, broken boat, drill, flame, crane, big tap) and `rigmess` in `tools/art/village2.py` (the steel cabins).
 - **How far somebody is:** `S.two.bala` 0 not met, 1 his boat is mended (10 wood, on the beach, any day after the wind), 2 may work at the boat house, 3 family. Everything else is in `S.two.sea`.

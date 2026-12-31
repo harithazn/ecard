@@ -59,7 +59,8 @@ function skyTint() { // colour the whole scene is multiplied by
   let a = K_[0], b = K_[K_.length - 1]; for (let i = 0; i + 1 < K_.length; i++) if (h >= K_[i][0] && h <= K_[i + 1][0]) { a = K_[i]; b = K_[i + 1]; } const t = b === a ? 0 : clamp((h - a[0]) / (b[0] - a[0]), 0, 1), c = [1, 2, 3].map(i => lerp(a[i], b[i], t));
   if (!MAP.indoor) { if (S.weather === 'rain') return c.map((v, i) => v * [.74, .82, .94][i]); if (S.weather === 'storm') return c.map((v, i) => v * [.56, .64, .84][i]); if (MAP.id === 'mist') return c.map((v, i) => v * [.86, .92, 1][i]); } if (MAP.indoor && MAP.id !== 'greenhouse') return c.map((v, i) => Math.max(v, [1, .88, .78][i] * .92)); return c;
 }
-const isDark = () => MAP.dun || S.time > 1095 || S.time < 375 || S.weather === 'storm';
+const isDark = () => MAP.dun || MAP.dim > 1095 || // dim: a room that has its own time of day
+   S.time > 1095 || S.time < 375 || S.weather === 'storm';
 function render(dt) {
   if (!MAP || !cx2) return; clock += dt; const mw = MAP.w * T, mh = MAP.h * T, on = gpu && !gpu.lost, [tx, ty] = on ? camAt(dt, mw, mh) : [mw < viewW ? (mw - viewW) / 2 : clamp(P.x - (viewW >> 1), 0, mw - viewW), mh < viewH ? (mh - viewH) / 2 : clamp(P.y - 14 - (viewH >> 1), 0, mh - viewH)]; let g = cx2; if (on) { g = cx2 = gpu.wcx; RS = 2; }
   // The picture moves exactly with the player, in screen pixels. Everything is still drawn on whole art pixels; only the finished picture slides.
