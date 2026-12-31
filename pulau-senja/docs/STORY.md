@@ -16,7 +16,7 @@ Nothing here is in the game yet. "Owner" = decided by the owner. "Idea" = sugges
 - Owner: the early part of the game is about half farming, half getting hooked on people. Only the early part, not the whole game.
 - Owner: maybe a villager lives on the same farm, and the farm is hit too. Idea: Granny Joy and Finn (not confirmed).
 - Idea: day 1 the village is whole, with a dinner in the square. The three plant one seed. After the storm only the seed stands. A truck comes to take him home and he does not get in.
-- Idea: the first crops are not sold. They go into one big pot in the square, and people who come to eat start to talk.
+- (Out, Harvest Moon and Stardew both have the big soup) Idea: the first crops go into one big pot in the square. See Planting Day in `seasons/README.md` instead.
 
 ## How the days work
 - Owner: the player decides who to spend time with. Nothing blocks him. Idea: a chat is free, helping somebody takes the afternoon, so time is the only limit. Waiting makes a person a little sad, never lost for good.

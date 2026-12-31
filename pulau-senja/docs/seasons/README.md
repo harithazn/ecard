@@ -63,6 +63,22 @@ We work on one season at a time. No summer talk until the owner says that spring
 - (Rejected as the season's story, she stays a normal villager) Idea for the person: **Jasmine the florist.** Already written: she sells every flower and cannot smell any of them since a fever when she was twelve. She remembers nine smells and keeps them in little bottles. The player brings her flowers and honey, and one day a smell comes back, for four seconds.
 - Finn who saw the tornado and was not believed stays a good idea for the opening of the game.
 
+### Spring festivals
+- Owner: spring has a few festivals.
+- Owner, the FIRST one: very relaxing. The player gets to know the people and brings something good that he has, and it is for everybody. He likes the feeling of the big soup in Harvest Moon, but the soup itself must NOT be copied.
+- Fact: Stardew has the same soup (the Luau in summer). So the pot is used twice already, and our older idea of one big pot in the square is out.
+- Idea: **Planting Day.** Everybody brings one thing that can grow: a seed, a wild flower, a berry bush, a little tree. They all plant it in the empty village square, on the same day.
+  - The days before, people tell the player what they will bring and why.
+  - The player chooses whose place he plants next to. They dig together, and that person tells him something about themselves.
+  - A soup is gone in one evening. This garden stays the whole year, in the middle of the village.
+  - The player's plant and the neighbour's plant grow together with their friendship. So the garden shows his friends, without opening a menu.
+  - Every spring one more row. After some years the square is full.
+  - The better the thing he brings, the more beautiful the plant.
+  - Small joke: the mayor brings a plastic flower.
+  - First spring: the tornado left the square bare, so this is the first thing that lives there again.
+- Idea for a second one: **Swap Day.** After winter everybody cleans the house. No money: you bring one thing and swap it, again and again, and learn who needs what.
+- In the first game spring has the Flower Parade (bring your best flower, judged) and the Coconut Scramble (find coconuts in one minute). Planting Day would take the place of the Flower Parade.
+
 ## The night season
 - Owner: one season is more alive at night, and the day feels shorter.
 - Owner: its crops are sensitive to light. They can only be PLANTED at night.
