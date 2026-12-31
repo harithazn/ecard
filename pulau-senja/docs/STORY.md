@@ -6,7 +6,7 @@ Nothing here is in the game yet. "Owner" = decided by the owner. "Idea" = sugges
 ## The heart
 - Owner: a good president has just won. He asks who will help a village. The player is a politician who is angry that others only talk. He wants to be a good one.
 - Owner: politicians are not close to people and do not understand their struggle. The game is the answer to that.
-- Idea: he volunteers, he does not inherit the job. First promise: "I won't sleep in a better bed than you." His own house is built last.
+- Idea: he volunteers, he does not inherit the job. First promise: "I won't sleep in a better bed than you."
 - Idea: people never tell him the real problem. He finds it by spending a day in their life.
 - Rule: a made-up country and party. He works, he does not give speeches.
 - The owner finds the sunken ship too common. The ship part of the old mystery needs a new idea.
