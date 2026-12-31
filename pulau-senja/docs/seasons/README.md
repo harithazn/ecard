@@ -67,7 +67,14 @@ We work on one season at a time. No summer talk until the owner says that spring
 - Owner: spring has a few festivals.
 - Owner, the FIRST one: very relaxing. The player gets to know the people and brings something good that he has, and it is for everybody. He likes the feeling of the big soup in Harvest Moon, but the soup itself must NOT be copied.
 - Fact: Stardew has the same soup (the Luau in summer). So the pot is used twice already, and our older idea of one big pot in the square is out.
-- Idea: **Planting Day.** Everybody brings one thing that can grow: a seed, a wild flower, a berry bush, a little tree. They all plant it in the empty village square, on the same day.
+- Owner: the first festival must be about FOOD. (So Planting Day below is not it.)
+- Idea: **Mystery Bun Day.** Everybody brings one filling. The fillings go into buns that all look the same, and the buns go into one big basket.
+  - Everybody takes one, bites, and guesses WHO made it. The taste tells something about the person: Aunty Rosie's is sweet jam, Ravi's burns, Finn put a sweet inside.
+  - Guess right, and that person tells the little story behind it. Guess wrong, and everybody laughs. Nobody can lose.
+  - Somebody bites the player's bun too, and he sees the face. The better the filling, the better the face. Wild berries of the spring are perfect for it.
+  - In the first spring he knows nobody and guesses badly. Every year he knows the people better and guesses better. So the festival shows how well he knows his village.
+  - The mayor guesses wrong every single year, although he has lived there all his life. This is the whole story of the game in one joke.
+- (Not the first festival, kept in case) Idea: **Planting Day.** Everybody brings one thing that can grow: a seed, a wild flower, a berry bush, a little tree. They all plant it in the empty village square, on the same day.
   - The days before, people tell the player what they will bring and why.
   - The player chooses whose place he plants next to. They dig together, and that person tells him something about themselves.
   - A soup is gone in one evening. This garden stays the whole year, in the middle of the village.
@@ -77,7 +84,7 @@ We work on one season at a time. No summer talk until the owner says that spring
   - Small joke: the mayor brings a plastic flower.
   - First spring: the tornado left the square bare, so this is the first thing that lives there again.
 - Idea for a second one: **Swap Day.** After winter everybody cleans the house. No money: you bring one thing and swap it, again and again, and learn who needs what.
-- In the first game spring has the Flower Parade (bring your best flower, judged) and the Coconut Scramble (find coconuts in one minute). Planting Day would take the place of the Flower Parade.
+- In the first game spring has the Flower Parade (bring your best flower, judged) and the Coconut Scramble (find coconuts in one minute). The new festival would take the place of the Flower Parade.
 
 ## The night season
 - Owner: one season is more alive at night, and the day feels shorter.
