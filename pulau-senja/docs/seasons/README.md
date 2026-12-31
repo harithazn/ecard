@@ -23,7 +23,7 @@ Winter worked because it has five things: a weather, a real job, a place to stay
 | Autumn | thick fog | truffle hunter with his own dog | the jungle | Old Moss | close |
 | Winter (locked) | cold sea | sea fishing | the boat house | Captain Bala | moving |
 
-- **Spring.** The tornado came in spring, so spring is the season when everybody is scared of clouds. From the tree house the player reads the sky, guesses where the storm will hit, runs there and warns people. Right in time: nothing breaks. The rain waters the fields. The morning after, something strange has landed on the farm.
+- **Spring (this version is REJECTED, see "Spring" below).** The tornado came in spring, so spring is the season when everybody is scared of clouds. From the tree house the player reads the sky, guesses where the storm will hit, runs there and warns people. Right in time: nothing breaks. The rain waters the fields. The morning after, something strange has landed on the farm.
   - Finn's secret: he SAW the tornado coming. He told the grown-ups and nobody listened, because he is seven. (The game already has a chapter where he shouts where to go in a storm and grown men run.) It is the owner's main point again: nobody listens to small people.
 - **Summer.** Too hot in the daytime, so everybody sleeps and the village lives at night. This gives a reason to the owner's own rules: plant at night, grow fast, fruit rots in a few hours, earn a lot. The player sells it at his stall in the night fair before it goes bad.
   - Priya: already written, she tries to make a firework that stays in the sky for one minute. She manages it on the last night of summer.
@@ -31,6 +31,20 @@ Winter worked because it has five things: a weather, a real job, a place to stay
   - Old Moss: already written, he was a judge, sent a man away and was wrong. He looks for him.
 - The year becomes one story: spring takes, summer celebrates, autumn gives back, winter remembers.
 - Each season also has its own time of day: the afternoon sky, the night, the early morning, the whole day at sea.
+
+## Spring
+We work on one season at a time. Spring is first.
+- Owner, the MOOD is decided: life comes back after winter. Every place looks beautiful, with flowers everywhere.
+- Owner: spring has the most rain of the year, with a lot of storms and thunder. But the player never FIGHTS the weather, and spring is not a season of disaster. The monsters are already the enemy.
+- Owner: the game starts in spring. The tornado is the one bad thing that ever happens in this season, a single special event.
+- Owner: the SPECIALTY of spring is not locked yet.
+- Idea: **thunder wakes things up.** In China there is an old day in early spring called the Awakening of Insects: the first thunder wakes everything that slept through the winter. So thunder is good here.
+  - It thunders in the night. In the morning something somewhere has woken up: a field of flowers, a tree everybody thought was dead, baby animals, a seed that slept for a hundred years. The player goes out to find it.
+  - At the start of the first spring everybody hides from thunder, because of the tornado. By the end the children run outside to see what woke up. The village gets its courage back.
+- Idea for the job: **travelling beekeeper.** A real spring job: they take their hives from place to place and follow the flowers. The player carries a hive to what woke up. Where the bees fly, the flowers spread and stay. Every flower gives a different honey. Bees stay at home in the rain, so he only reads the sky, he does not fight it.
+  - The first game has a hive that stands still on the farm. A hive that travels is new.
+- Idea for the person: **Jasmine the florist.** Already written: she sells every flower and cannot smell any of them since a fever when she was twelve. She remembers nine smells and keeps them in little bottles. The player brings her flowers and honey, and one day a smell comes back, for four seconds.
+- Finn who saw the tornado and was not believed stays a good idea for the opening of the game.
 
 ## The night season
 - Owner: one season is more alive at night, and the day feels shorter.
