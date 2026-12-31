@@ -30,3 +30,10 @@ Nothing here is in the game yet. "Owner" = decided by the owner. "Idea" = sugges
 - Idea for the sums, per person out of 100: their hearts 50, their own problem or home fixed 20, money spent on the village 15 (never the player's own money), years served 10, other things done 5. 50 or more is a yes. More than half of the people saying yes wins. Everybody saying yes is the true ending.
 - Idea: the notice board shows who would say yes, who is not sure and why, so the sums are never hidden.
 - Idea: the long table in the square shows who is on his side.
+
+## The rival
+- Owner: the running mayor is the antagonist, the way JojaMart is in Stardew. The player works to beat him.
+- Idea: he is funny and annoying, not evil. When the storm came, his car was the first to leave.
+- Idea: he offers short cuts. He pays for a roof tonight, and his name goes on it. Fast, but it costs trust.
+- Idea, his secret: an old photo shows him young and muddy at the same table, with the same promise. He slowly stopped going to people. The real danger is becoming him.
+- He must not look like, or be named after, any real politician. The owner names him.
