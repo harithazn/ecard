@@ -1,5 +1,5 @@
-// The three festivals with judges. node tools/fest-check.js pc|phone. One entry, one answer at once, one prize
-const { open } = require('./lab'), phone = process.argv[2] === 'phone'; let bad = 0;
+// The three festivals with judges. node tools/first-game/fest-check.js pc|phone. One entry, one answer at once, one prize
+const { open } = require('../lab'), phone = process.argv[2] === 'phone'; let bad = 0;
 const ok = (what, good, more) => { if (!good) bad++; console.log((good ? 'ok   ' : 'FAIL ') + what + (good || more === undefined ? '' : ': ' + JSON.stringify(more).slice(0, 400))); };
 (async () => {
   const g = await open({ seed: 4, scenes: 0, w: phone ? 844 : 1280, h: phone ? 390 : 720, touch: phone ? 1 : 0 }), { E, p } = g, page = () => p.evaluate(() => document.querySelector('#panel').innerText.replace(/\n+/g, ' | ')); await g.fresh();

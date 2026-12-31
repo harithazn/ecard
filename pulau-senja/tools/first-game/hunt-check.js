@@ -1,5 +1,5 @@
-// The coconut hunt and Toyol Night. node tools/hunt-check.js pc|phone. Everybody stays, nine people play against you, the coconuts are small and hidden, and nothing else in the village gets in the way
-const { open } = require('./lab'), phone = process.argv[2] === 'phone'; let bad = 0;
+// The coconut hunt and Toyol Night. node tools/first-game/hunt-check.js pc|phone. Everybody stays, nine people play against you, the coconuts are small and hidden, and nothing else in the village gets in the way
+const { open } = require('../lab'), phone = process.argv[2] === 'phone'; let bad = 0;
 const ok = (what, good, more) => { if (!good) bad++; console.log((good ? 'ok   ' : 'FAIL ') + what + (good || more === undefined ? '' : ': ' + JSON.stringify(more).slice(0, 500))); };
 (async () => {
   const g = await open({ seed: 4, scenes: 0, ruins: 1, w: phone ? 844 : 1280, h: phone ? 390 : 720, touch: phone ? 1 : 0 }), { E, p } = g, w = t => p.waitForTimeout(t), page = () => p.evaluate(() => (document.querySelector('#panel') || {}).innerText.replace(/\n+/g, ' | ')); await g.fresh();

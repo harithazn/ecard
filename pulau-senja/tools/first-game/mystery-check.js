@@ -1,5 +1,5 @@
 // Plays every odd thing from first look to the end, with wrong tries on the way, and checks that the island really changes.
-const { open } = require('./lab'), path = require('path'), fs = require('fs');
+const { open } = require('../lab'), path = require('path'), fs = require('fs');
 (async () => {
   const phone = process.argv[2] === 'phone', dir = process.argv[3]; if (dir) fs.mkdirSync(dir, { recursive: true });
   const g = await open({ seed: 11, ruins: 1, ...(phone ? { w: 844, h: 390, touch: 1 } : { w: 1280, h: 720 }) }); await g.fresh(); const { E, p } = g; let bad = 0; const ok = (n, v, t) => { if (!v) bad++; console.log((v ? 'ok   ' : 'FAIL ') + n + ' ' + (t === undefined ? '' : t)); };

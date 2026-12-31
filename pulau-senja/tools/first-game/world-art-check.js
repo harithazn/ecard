@@ -1,6 +1,6 @@
 // The drawn pictures of things: every name in the pack belongs to something in the game, every picture draws, every stage of the odd things
-// has one, monsters find theirs, and with the pack taken away the code drawings still work. node tools/world-art-check.js [p]
-const { open } = require('./lab');
+// has one, monsters find theirs, and with the pack taken away the code drawings still work. node tools/first-game/world-art-check.js [p]
+const { open } = require('../lab');
 (async () => {
   const g = await open(process.argv[2] === 'p' ? { w: 844, h: 390, touch: 1, seed: 3 } : { seed: 3 }); await g.fresh(); const { E } = g, bad = [];
   if (!await E('wartOn')) bad.push('the pictures never opened');

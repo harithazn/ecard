@@ -1,5 +1,5 @@
-// Builds and runs the well under each of the island's three choices, badly and well, on the real game. Run: node tools/oil-check.js
-const { open } = require('./lab');
+// Builds and runs the well under each of the island's three choices, badly and well, on the real game. Run: node tools/first-game/oil-check.js
+const { open } = require('../lab');
 (async () => { const g = await open({ seed: +process.argv[2] || 9 }), bad = [], ok = (n, v, x = '') => { console.log(v ? 'ok  ' : 'FAIL', n, x); if (!v) bad.push(n); }; await g.fresh(); const { E } = g;
   ok('nothing shows before the mystery', await E(`(()=>{oil();return !getMap('city').blds.some(b=>b.act==='well')&&OILSTEPS.filter(q=>q.id!=='law'&&q.id!=='berm').every(q=>stepBlock(q))})()`));
   ok('goods exist, people exist', await E(`OILSTEPS.every(q=>NPCS[q.who]&&q.mats.every(([i])=>ITEMS[i]))&&Object.values(SEABED).flat().every(i=>ITEMS[i])`));

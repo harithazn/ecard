@@ -8,6 +8,10 @@ For whoever works on this next. **New here? Read `CONTINUE-HERE.md` first.** New
 4. **A picture alone says nothing.** Always look at it beside a person, three in a row, and in the running game. The sunflower stem was fine alone and a ladder in a row.
 5. **Say it when something is left out.** The owner asked for raylib, the preview used it, the game does not. That was only said later.
 
+## 31 December 2026, banana taps and the first-game checks (item 1, in progress)
+- No picking change needed. The old test started two walks in the new creek. Reproduced both misses on mouse and touch, saw the water in the running game. The patch starts after the wind, moves the plot twelve tiles west, checks the footing and lets the camera settle. All three walks picked exactly one each, no chopping. `banana-check` PASS on PC and simulated touch with LAB_PLAIN=1. Looked at both screenshots. Real devices and touch with WebGL still need a look.
+- Moved the ten retired first-game checks listed below to tools/first-game/ and updated their lab paths. Syntax checked only. They are for the other game.
+
 ## 31 December 2026, who is at the counter (item 1, in progress)
 - Fixed the hours for the opening dinner, vote and gatherings away from the square. The doors now tell you why the owner is away. The donkey night keeps normal hours. The winter helper covers Bala while he is at the wreck or asking for hands, too. This keeps the shed usable. Please check that choice.
 - `keepers-check` PASS in the built game in Chromium, using the plain light option. All nine owners on a normal week, including visits near opening and closing, dates, spouse, all ten festivals, vote, Bala and his helper. Looked at a picture of Bala at his counter beside docs/people/today-and-new-people.png. That is an early comparison sheet. The original approved preview screenshot was not found.

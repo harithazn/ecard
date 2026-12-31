@@ -1,5 +1,5 @@
-// The big questions, Grandfather's page, the door in the hill, the glasshouse and the blue light. node tools/whys-check.js [pc|phone]
-const { open } = require('./lab'); const phone = process.argv[2] === 'phone'; let bad = 0; const ok = (n, v, x = '') => { console.log((v ? 'ok   ' : 'FAIL ') + n, x); if (!v) bad++; };
+// The big questions, Grandfather's page, the door in the hill, the glasshouse and the blue light. node tools/first-game/whys-check.js [pc|phone]
+const { open } = require('../lab'); const phone = process.argv[2] === 'phone'; let bad = 0; const ok = (n, v, x = '') => { console.log((v ? 'ok   ' : 'FAIL ') + n, x); if (!v) bad++; };
 (async () => {
   const L = await open(phone ? { seed: 5, w: 844, h: 390, touch: 1, page: 1, ruins: 1 } : { seed: 5, page: 1, ruins: 1 }), { p, E } = L, wait = t => p.waitForTimeout(t), hit = t => p.locator('#panel button', { hasText: t }).first().click(); await L.fresh(); await wait(400);
   const at = await E(`mystOf('cellar').at`); ok('the door stands near the house from the first minute', at && Math.hypot(at[0] - 12, at[1] - 12) < 11, at); ok('and never on the way out of the house', !(at[0] <= 12 && at[0] + 1 >= 11 && at[1] < 15)); ok('nothing to follow before the page', !(await E(`todoList().some(q=>q.k==='why')`)));

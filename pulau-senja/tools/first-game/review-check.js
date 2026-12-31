@@ -1,5 +1,5 @@
-// Things that the big review put right. node tools/review-check.js
-const {open}=require('./lab');(async()=>{const g=await open({seed:5});await g.fresh();let bad=0;const ok=(n,v,x='')=>{console.log((v?'ok   ':'FAIL ')+n,x);if(!v)bad++},E=g.E;
+// Things that the big review put right. node tools/first-game/review-check.js
+const {open}=require('../lab');(async()=>{const g=await open({seed:5});await g.fresh();let bad=0;const ok=(n,v,x='')=>{console.log((v?'ok   ':'FAIL ')+n,x);if(!v)bad++},E=g.E;
 // one treasure chest for each floor each day, however often you climb out and in
 let r=await E(`(()=>{const has=()=>Object.keys(MAP.objs).filter(k=>MAP.objs[k].t==='dchest');let floors=0,flip=0,again=0;for(let f=1;f<100;f++){if(DUN.caves.boss[f])continue;enterFloor('caves',f);const a=has();for(let i=0;i<3;i++){enterFloor('caves',f);if(has().length!==a.length)flip++}if(has().length){floors++;const [x,y]=unK(has()[0]);P.x=x*T+8;P.y=(y+1)*T+8;P.dir=3;const q=interactInfo();if(q&&q.label==='Open')q.fn();closeUI(1);queue.length=0;closeUI(1);enterFloor('caves',f);if(has().length)again++}}S.days++;let next=0;for(let f=1;f<100;f++){if(DUN.caves.boss[f])continue;enterFloor('caves',f);if(has().length)next++}return{floors,flip,again,next}})()`);
 ok('a floor gives the same answer all day',r.flip===0,JSON.stringify(r));ok('an opened chest stays opened today',r.again===0);ok('there are chests to find, today and tomorrow',r.floors>4&&r.next>4);

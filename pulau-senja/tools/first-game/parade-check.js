@@ -1,6 +1,6 @@
 // Jasmine's letter, played through as a new farmer: the letter comes, the seeds go in the ground, they are watered with the can, and the best flower wins the Flower Parade.
-// node tools/parade-check.js [ms]
-const { open } = require('./lab'), ms = process.argv[2] === 'ms'; let bad = 0; const ok = (n, v, x = '') => { console.log((v ? 'ok   ' : 'FAIL ') + n, x); if (!v) bad++; };
+// node tools/first-game/parade-check.js [ms]
+const { open } = require('../lab'), ms = process.argv[2] === 'ms'; let bad = 0; const ok = (n, v, x = '') => { console.log((v ? 'ok   ' : 'FAIL ') + n, x); if (!v) bad++; };
 (async () => {
   const g = await open({ seed: 12, scenes: 0, ruins: 1 }), { E, p } = g, wait = t => p.waitForTimeout(t); await g.fresh(); if (ms) await E(`useLang('ms')`);
   const clear = () => E(`(()=>{for(let i=0;i<40&&(uiOpen||queue.length);i++)closeUI(1);return uiOpen})()`), night = async () => { await E(`(()=>{newDay(1);closeUI(1);queue.length=0;closeUI(1);enterMap('farm',16,16,0);return 1})()`); await wait(60); }, text = () => p.evaluate(() => document.querySelector('#panel').innerText);

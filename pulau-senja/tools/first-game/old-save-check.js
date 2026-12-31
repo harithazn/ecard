@@ -1,5 +1,5 @@
-// A farm made in an older version, opened in this one: nothing may be lost. node tools/old-save-check.js <commit of the older version> [phone]
-const { execFileSync } = require('child_process'), fs = require('fs'), os = require('os'), path = require('path'), { open } = require('./lab');
+// A farm made in an older version, opened in this one: nothing may be lost. node tools/first-game/old-save-check.js <commit of the older version> [phone]
+const { execFileSync } = require('child_process'), fs = require('fs'), os = require('os'), path = require('path'), { open } = require('../lab');
 (async () => {
   const was = process.argv[2], phone = process.argv[3] === 'phone', old = path.join(os.tmpdir(), `banana-old-${process.pid}.html`); fs.writeFileSync(old, execFileSync('git', ['show', `${was}:pulau-senja/dist/index.html`], { cwd: __dirname, maxBuffer: 1 << 28 }));
   const scr = phone ? { w: 844, h: 390, touch: 1 } : {}; let bad = 0; const ok = (n, c, x = '') => { if (!c) bad++; console.log(c ? 'ok  ' : 'FAIL', n, c ? '' : JSON.stringify(x).slice(0, 700)); };
