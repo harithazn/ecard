@@ -43,6 +43,12 @@ Winter worked because it has five things: a weather, a real job, a place to stay
 - Suggested mood: **getting ready for winter.** Red and orange leaves everywhere, warm light, the evenings come earlier. The biggest harvest of the year. Everybody fills the store room and helps the neighbour, because the land sleeps in winter (that is locked).
   - What the player brings in now (hay, jam, wood, food) is what he lives from in winter. So autumn has a reason without a new rule.
   - After the loud summer it is quiet and close. If every season is richest in one thing, autumn is richest in people.
+  - Owner asked: a mood does not make anybody do it, so how do we make sure that the player really gets ready? Right. Suggested answer: never force him, but let winter answer.
+    - Hay: no grass grows in winter. Who saved hay feeds his animals for free, who did not has to buy it, and in winter it is expensive.
+    - Food: nothing grows on land in winter. Who saved jam, pickles and vegetables can cook and sell them when everybody wants them, so they bring more money than in autumn.
+    - People, the strong part: in autumn a few neighbours ask for one thing each (wood, a blanket, soup). In winter smoke comes out of the chimney of every house he helped. Where he did not, the window stays dark, and the family sits with the neighbours. Nobody gets ill or dies.
+    - So a lazy player is not stuck, his winter only costs more and looks sadder.
+    - Careful: it must stay two or three small wishes, not a list of things to hand in, otherwise it becomes the bundles of Stardew.
 - Already fixed by the locked winter: if the player has not enough hearts with Captain Bala, there is a special autumn quest that everybody has to do. What it is, is still open.
 - Still open: on which day of the year the election is.
 
