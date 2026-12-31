@@ -59,8 +59,9 @@ Winter worked because it has five things: a weather, a real job, a place to stay
   - One stormy night the wagon fell into the creek. He hit his head and the water carried him far away. He woke up in another town and had forgotten nearly everything: her name, her face, the house. He only knew that he has a wife and that she bakes. Since then he walks from village to village and asks.
   - She got out and waited at the house, as they had promised. The house is not hers, and she was afraid that people would send her away. So she became a ghost.
   - He came to Banana Creek after the tornado. He sleeps a few steps away from her, but he never goes near the house, because he is afraid of ghosts.
-  - **The clue that the player can find by himself:** the homeless man says that his wife always burns the first loaf on purpose, for the birds, and that she puts orange peel into her bread. After each offering a small present lies on the table: bread with orange peel. Outside on the window sill lies a burnt loaf, with birds.
-  - The end: the player does not have to explain anything. He brings the man a loaf. He takes one bite, and he remembers her name.
+  - **Owner: she gives the bread only AFTER she has been caught and has explained everything.** Before that the player gets nothing from her, no presents on the table.
+  - So the end goes like this: she is caught, she tells about her husband and the promise, and she gives the player a loaf: "If you ever meet him, give him this. He will know." The player thinks of the homeless man, who has been telling him since spring that his wife burns the first loaf on purpose, for the birds. He brings him the loaf. The man takes one bite, and he remembers her name.
+  - Suggested, a quiet clue before that, which nobody explains: some evenings a burnt loaf lies on the window sill outside, with birds around it.
 - Suggested for the letters: the threats get worse and worse at being scary. "Bring me FLOUR, or you will SUFFER." "Bring me BUTTER, or else!" "Bring me a warm blanket. It is for a curse."
 - Suggested: about ten or twelve offerings altogether, one for each visit. A few of them a player normally only has in the second year, so the story takes two autumns by itself. What has been given stays given.
 - Suggested tie to spring: afterwards the two bake the bread for the New Beginning Festival.
