@@ -8,6 +8,21 @@ For whoever works on this next. Newest on top. Keep it honest: what was not chec
 4. **A picture alone says nothing.** Always look at it beside a person, three in a row, and in the running game. The sunflower stem was fine alone and a ladder in a row.
 5. **Say it when something is left out.** The owner asked for raylib, the preview used it, the game does not. That was only said later.
 
+## 31 December 2026, the insides: every room looks like Rosie's store
+The owner saw old rooms in the game and said: look back at the style we did for Rosie. That style is now the rule for **every** inside. Never put an old room picture back.
+- **The six agreed shops** (store, café, smith, carpenter, clinic, museum) stand exactly as in the approved pictures: `LAID` in `src/10z-two-rooms.js`.
+- **All other rooms** (hall, bakery, Talia, fish shop, hut, old house, boat house, rig cabins, container, homes 1 to 7, the player's own house at all five sizes) are built by `furnish(m)` in the same file. The list of furniture is still the plan of the room (`PLANS` in `09c-rooms.js`, `14z-two-homes.js`, `14z-two-sheet.js`). A new room needs only a plan.
+- **How the pictures are made:** `tools/art/room3.py` (tools for it), `room4.py` (130 pieces of furniture), `room5.py` (11 walls), then `pack3.py` (one second) or `pack.py` (half a minute, everything), then `node build.js`. `sheet3.py` puts pieces on one sheet to look at.
+- **One drawing, every colour.** Wood and cloth are drawn in four marker colours (`mA mA2 mB mB2`). They are packed as codes (red = which, green = 255, blue = how light, 0 to 23) and `dye()` in the game gives them the wood and cloth of the room. The packer keeps these codes exact. Do not run a colour reducer over `rooms2.png` or `walls.png`.
+- **Rooms** snap to 7 woods and 13 cloths so that they belong together. Things the player buys (`own: 1`) keep their exact colour, so that all 14 colours are different.
+- **Floors** (12 kinds), rugs and soft shadows are painted by code: `src/06n-two-rooms.js`. Wallpapers: 11 drawn, the other 13 are painted over the plain wall.
+- **Light:** `m.lamps2` = [x, y, size, strength, kind]. Kind 0 lamp, 2 soft light on the floor, 3 fire (also by day). Paper lamps hang by themselves where the wall is free. The player's house now has windows.
+- **Bugs found on the way, fixed:** opening the Map while inside any building crashed. Patchwork rugs, runners and round rugs were solid. The stairs of the old house went through the wall. All cats were drawn too high and to the side (`catPic` had its anchor doubled), also outside Gus's house. The photographs on Elder Henry's wall were empty.
+- **The special things in the homes** (`src/14z-two-homes.js`) are all pressed and work: the wall of photographs, the machine that nearly works, sounds in jars, Hana's book, eleven cats, breakfast with Minister, the posts, fishing through Elder Marlin's floor.
+- **To tell the owner after the draft:** single furniture cards were marked "ok, keep" on the review page. They were changed anyway, because an old chair in a new room looks wrong. The old drawings are still in the code (`pieceSprite` before the override).
+- **Checked:** `rooms-check` clean, `doors.js` old and new without errors, `crawl-check rich` all three parts PASS, names-check PASS, pictures of every room by day and some by night, one phone size.
+- **Not checked:** people sitting on stools in the new rooms, year 2, Malay (none of the new words are translated yet), speed on a weak phone, festivals that use a room.
+
 ## 31 December 2026, every door and every button
 - **The big map** (Menu, Map, Whole game map) crashed, it still drew the islands of the first game. Now it draws this game: one piece of land with six places, the boat house and the rig out at sea. It changes with the seasons. `src/13d-worldmap.js`, places in `WPOS`, texts in `PLACEFOR`.
 - **Three things crashed when you touched them. Now they have a job** (`src/14z-two-spots.js`):
