@@ -65,3 +65,10 @@ Picture: `four-made-up-seasons.png`. A repaint of the trial farm, nothing in the
   - A small town of huts stands on the ice for one month only, as really happens on frozen lakes. The player picks his spot and his neighbours.
   - Week by week the ice reaches further out. In the last days it cracks and everybody runs for the shore with what they can carry.
   - One shadow bigger than a house passes under the ice from time to time.
+
+## Sea farm
+- Owner: a sea farm that works like the farm but on the sea, with nothing planted in soil. Not sure how to make it make sense.
+- Fact: real sea farms hang things on ropes: seaweed, mussels, oysters. Kelp goes on the rope in autumn, grows through the winter and is cut in spring.
+- Idea: a rope is the row, and the choice is DEPTH. Near the top: light, fast, cheap, storms tear it off. Deep: slow, dark, worth a lot.
+- Idea: no watering. Things feed each other along the current: fish feed the seaweed, the seaweed cleans the water for the oysters. So the order on the line matters.
+- Idea: land farm sleeps in winter, sea farm is at its best. Hang the ropes in autumn before the sea freezes, then pull them up through holes in the ice.
