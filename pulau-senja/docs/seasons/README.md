@@ -85,10 +85,13 @@ We work on one season at a time. No summer talk until the owner says that spring
   - The older idea with one plate too few is dropped, everybody gets a plate.
   - Owner: the same festival every year, but not the same ingredients. FIVE different years, then they start again.
   - Owner: real life logic. The player needs no recipe, he uses what he knows about food. Nothing complicated.
-  - Owner asked: a fixed number of ingredients, or free? Suggested answer: always exactly THREE. One alone is boring, everything at once is a mess, and with a free number one year would have 4095 mixes instead of 220. Three also means three proud people.
+  - Owner: the player takes exactly FOUR things (three was too little). A fixed number, not free.
+  - The mayor's useless thing never counts as one of the four.
   - The five years, 12 things each: 1 simple food, 2 noodles and dumplings, 3 the big oven (pizza and pies), 4 fire and smoke (grill), 5 all the sweets.
-  - CHECKED with `everybody-eats.js`: every way to take three things gives a dish. 1100 mixes in five years, 194 different dishes, none missing, none twice.
-  - Still to polish: in a few mixes the third thing does not belong (mushroom in an apple pie). Idea: it is served next to the dish, so its person is not left out. The same for the player's own thing from his bag.
+  - CHECKED with `everybody-eats.js`: every way to take four things gives a dish. 2475 mixes in five years, about 190 different dishes, none missing.
+  - Owner asked: the same dishes as the player can cook himself, or food only for the festival? Suggested answer: the SAME. The first time he makes a dish at the festival, its recipe is his, and he can cook it at home from then on. The special part of the day is that the whole village made it together.
+  - Careful with the quantity: the first game has 137 dishes, and only 5 of the festival dishes are among them. Do not put both together. Banana Creek 2 should get ONE list, made from the best of both.
+  - Still to polish: in some mixes one thing does not belong (mushroom in an apple pie). Idea: it is served next to the dish, so its person is not left out. The same for the player's own thing from his bag.
   - Owner: no playable test for now.
 - (Kept for later, it is a party game) Idea: **Mystery Bun Day.** Everybody brings one filling. The fillings go into buns that all look the same, and the buns go into one big basket.
   - Everybody takes one, bites, and guesses WHO made it. The taste tells something about the person: Aunty Rosie's is sweet jam, Ravi's burns, Finn put a sweet inside.
