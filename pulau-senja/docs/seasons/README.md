@@ -65,15 +65,22 @@ We work on one season at a time. No autumn talk until the owner says that summer
       - People do not name one exact item, they say it like in real life: "something sweet for my daughter", "something for a cold evening". The player thinks what fits, the same everyday logic as at the New Beginning Festival. If it fits really well they pay more and tell him why.
       - About ten customers, no clock running. He can close the booth whenever he wants.
     - In between somebody comes who wants something and has not enough money, for example Finn with three coins. He can ask the full price, take the three coins, or give it away. Nobody tells him what is right.
-  - **Splash Day** (small, silly). It is the hottest day, and the whole village has a water fight. The player uses his own WATERING CAN, the tool he has had since the first day. No points, no winner. The only one who stays dry is the mayor in his suit, so in the end everybody goes for him together, and he laughs for the first time.
-    - Owner asked what the player really DOES there. Suggested answer, not decided:
-      1. One thing to do: make everybody wet. A small row of faces shows who is still dry.
-      2. He walks up to somebody and waters them, with the same button as his crops. They shout, laugh and splash back. Being wet costs nothing.
-      3. When the can is empty he fills it at the fountain or at one of the buckets.
-      4. The fun is in the people, each one is different: Finn sits in a tree and throws from above, Granny Joy waits quietly behind a chair with a bucket, Dr. Anjali says that she is working and then gets him from behind.
-      5. When everybody is wet the mayor comes out in his suit to give a speech. All go quiet and look at the player. He throws first, then everybody.
-      - About three to five minutes. It cannot be lost, and there is no clock. Everybody likes the player a little more afterwards.
+  - **Splash Day** (small, silly), **the owner's version, this is the plan.** The hottest day of the year.
+    - The player walks around with a WATER GUN and has a small talk with people. After the talk he decides: shoot or not.
+    - How they take it depends on their hearts. Who likes him laughs. Who does not like him yet is not happy: annoyed, confused, frustrated or a little angry.
+    - Whatever happens on this day stays on this day. It never changes the friendship.
+    - The end is a scene: the mayor gives a speech and says that he will not join, because he does not want to wet his suit. A naughty kid (Finn) shoots him first, everybody joins, and the mayor laughs.
+    - Suggested: the small talk gives a hint, so the choice means something. "I would give anything for cold water" or "I ironed this shirt for an hour".
+    - Suggested: if he does NOT shoot a good friend, the friend sometimes shoots him.
+    - (Dropped: the watering can, the row of dry faces, everybody liking the player more afterwards.)
   - Why this pair: the spring festivals are both calm, so summer may have a loud one.
+- Suggested, the special thing of summer (nothing decided): **the lake goes low.**
+  - It hardly rains, so week by week the water sinks, like in a real dry summer. New ground comes out that nobody can walk on in the other seasons.
+  - The tornado threw people's things into the lake: a wedding photo, a cooking pot, Finn's bicycle. In the first summer the player finds them in the mud and brings each one back to its owner. That is how he gets to know people.
+  - In later years the water shows other things: old coins, shells, a piece of an old road, and one place that only comes out in a very dry year.
+  - When summer ends the rain fills the lake again and it is over.
+  - Why it fits: spring gives things on the land, winter is out at sea, so summer gets the lake. It changes the map without a word of explanation.
+  - Real life has it: in dry summers old bridges and whole villages come out of lakes.
 
 ## Spring (LOCKED, the clean version is `SPRING.md`. Here is how we got there)
 - Owner: nature's gifts ARE the speciality of spring. It needs no season story and no season person. The beekeeper and the Jasmine story are REJECTED.
