@@ -51,7 +51,8 @@ Winter worked because it has five things: a weather, a real job, a place to stay
   4. So the player builds up a good relation with somebody he has never seen.
   5. One day he comes with an offering and catches a PERSON walking around in the house. A short chase. Then she explains everything.
   6. All the time a homeless man has lived in the village who is always talking about his wife. He is looking for her and has forgotten what happened and where she is. Only when the player talks to the lady he understands: she is the wife.
-  7. The player brings the two together. They live in the spooky house, and he gets the chance to rebuild it for them.
+  7. The player brings the two together, and they live in the spooky house together from then on, as it is.
+  8. Rebuilding their house is free, like any other house: whenever the player wants, or never. It is not part of the quest.
   - Owner: it is NOT meant to be finished in the first year, and it does not have to be solved before Halloween. Whenever the player is ready.
   - Owner: only autumn, because she lights the oven when it gets cold.
 - **Suggested, what happened to the two (the owner asked for a story, not decided):**
@@ -63,10 +64,20 @@ Winter worked because it has five things: a weather, a real job, a place to stay
   - So the end goes like this: she is caught, she tells about her husband and the promise, and she gives the player a loaf: "If you ever meet him, give him this. He will know." The player thinks of the homeless man, who has been telling him since spring that his wife burns the first loaf on purpose, for the birds. He brings him the loaf. The man takes one bite, and he remembers her name.
   - Suggested, a quiet clue before that, which nobody explains: some evenings a burnt loaf lies on the window sill outside, with birds around it.
 - Suggested for the letters: the threats get worse and worse at being scary. "Bring me FLOUR, or you will SUFFER." "Bring me BUTTER, or else!" "Bring me a warm blanket. It is for a curse."
-- Suggested: about ten or twelve offerings altogether, one for each visit. A few of them a player normally only has in the second year, so the story takes two autumns by itself. What has been given stays given.
+- **Owner, the offerings:**
+  - A few stages: level 1, level 2, level 3, each with other things.
+  - They are COMMON things, nothing difficult. But they come from the whole year: crops of every season and things that only exist in one season. Some of them can also be bought out of season in a shop. How the player gets them is up to him.
+  - When autumn ends the house goes dark and the quest waits until the next autumn. What has been given stays given.
+  - Suggested, only as examples (the items come later): level 1 flour, eggs, milk. Level 2 a jam from spring, honey from summer, a pumpkin. Level 3 wood, a warm blanket, oranges. All of it for baking or for being warm, so the list itself is a clue.
+  - For the builder: some shop has to sell a few things out of season in autumn.
 - Suggested tie to spring: afterwards the two bake the bread for the New Beginning Festival.
 - Suggested tie to winter: in autumn everybody believes in a ghost and it is a person. In winter nobody thinks of a ghost, and this time it is a real one (Captain Bala's father).
-- There is a Halloween festival in autumn (not worked out yet). Suggested: as long as the mystery is open the house stays shut on that night. Later the two open it for everybody.
+- **Halloween festival** (owner: there is one in autumn, not worked out yet). Suggested: **trick or treat with the kids.**
+  - The player puts on a costume and walks through the dark village with Finn and the other kids, from door to door, with lanterns.
+  - Behind every door he gets a treat (something small and good) or a trick (something funny happens to him). He never knows which. Every house has its own tricks, and they change from year to year.
+  - The last stop is the spooky house. As long as the mystery is open the kids run away when the light goes on. After it the two bakers open the door, with the best treat of the evening and the best scare.
+  - The mayor has forgotten to buy sweets and gives everybody a photo of himself.
+  - No points and nothing to win.
 - (Not the main event any more, the owner says that it feels like a job. Maybe a side story later.) Dr. Anjali, the only doctor, who has not taken a day off for seven years because she missed the birth of Finn. In the end the player brings a second doctor.
 - Already fixed by the locked winter: if the player has not enough hearts with Captain Bala, there is a special autumn quest that everybody has to do. What it is, is still open.
 - Still open: on which day of the year the election is.
