@@ -72,12 +72,24 @@ Winter worked because it has five things: a weather, a real job, a place to stay
   - For the builder: some shop has to sell a few things out of season in autumn.
 - Suggested tie to spring: afterwards the two bake the bread for the New Beginning Festival.
 - Suggested tie to winter: in autumn everybody believes in a ghost and it is a person. In winter nobody thinks of a ghost, and this time it is a real one (Captain Bala's father).
-- **Halloween festival** (owner: there is one in autumn, not worked out yet). Suggested: **trick or treat with the kids.**
-  - The player puts on a costume and walks through the dark village with Finn and the other kids, from door to door, with lanterns.
-  - Behind every door he gets a treat (something small and good) or a trick (something funny happens to him). He never knows which. Every house has its own tricks, and they change from year to year.
-  - The last stop is the spooky house. As long as the mystery is open the kids run away when the light goes on. After it the two bakers open the door, with the best treat of the evening and the best scare.
-  - The mayor has forgotten to buy sweets and gives everybody a photo of himself.
-  - No points and nothing to win.
+- **Halloween, the owner's plan. It has two parts.**
+  - **Part 1: trick or treat with Finn.** The quiet, touching part.
+    - Finn lives with Granny Joy and has never been trick or treating like other kids. In the days before Halloween he keeps talking about it.
+    - On the morning of Halloween he knocks on the player's door. The player says yes or no. No: Finn asks again next year. (Suggested: he is not hurt, he says "Okay, maybe next year", and that hurts enough.)
+    - In the evening they go to two or three houses only, not to every house. The people are very welcoming and celebrate him.
+    - At the end Finn thanks him, because he has never had anything like it. It is a sad and very touching moment.
+    - He gets a reward. It must be balanced: not so big that everybody has to do it, not so small that nobody wants to.
+    - Next year Finn is at the door again: Halloween always reminds him of the player now, does he want to come along again? So it happens every year.
+  - **Part 2: the Halloween festival.** Straight after it. Everybody is there in their best ghost costume.
+    - No time is shown, so nobody knows how late it is.
+    - A GHOST HUNT, a bit like the golden coconuts: small ghosts in white sheets are hidden all over the place, and the player only has to walk close to one to find it. (The ghosts are our own drawing.)
+    - The end is a hard cut: the player wakes up in his own bed in the morning.
+  - Suggested details, not decided:
+    - Why Finn has never gone: Granny Joy cannot walk around in the dark any more, and he never told her that he wants to, because it would make her sad.
+    - The reward: half of his sweets (a few small ones that give energy) and a DRAWING of the two of them in their costumes, a new one every year, for the wall of the cabin. It cannot be sold. After some years the wall tells the story.
+    - The ghost hunt: every ghost that is found says "Boo!" and then walks behind the player in a line. In the end a long row of little ghosts follows him through the village. No clock, it is over when all are found or when he has had enough.
+    - The last joke: ten ghosts were hidden, the villagers count them, and ELEVEN stand behind the player. Then there are ten again. Nobody explains it.
+  - (Dropped: walking to every house, the tricks, all the kids together.)
 - (Not the main event any more, the owner says that it feels like a job. Maybe a side story later.) Dr. Anjali, the only doctor, who has not taken a day off for seven years because she missed the birth of Finn. In the end the player brings a second doctor.
 - Already fixed by the locked winter: if the player has not enough hearts with Captain Bala, there is a special autumn quest that everybody has to do. What it is, is still open.
 - Still open: on which day of the year the election is.
