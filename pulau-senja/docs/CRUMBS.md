@@ -8,6 +8,21 @@ For whoever works on this next. Newest on top. Keep it honest: what was not chec
 4. **A picture alone says nothing.** Always look at it beside a person, three in a row, and in the running game. The sunflower stem was fine alone and a ladder in a row.
 5. **Say it when something is left out.** The owner asked for raylib, the preview used it, the game does not. That was only said later.
 
+## 31 December 2026, the shops: each one has a job of its own
+- **Files:** `src/14z-two-shops.js` (what happens), `src/03y-two-shoplines.js` (the words), `tools/art/glassruin.py` (the broken glasshouse).
+- **Gone:** 14 shops of places that are not in this game (noodles, sushi, market, lodge, library ...). What they sold has a new home, so that everything can still be had.
+- **Rosie** seeds, trees, pantry, feed. **Miles** building and furniture. **Mei Lin** tools, and on her shelves ore, weapons and things for the caves. **Talia** hats, boots, cloth.
+- **Ravi and Bonnie, why there are two food places:** Ravi cooks for YOU. Eat at his counter once a day, a bit cheaper, and the meal works twice as long. Bonnie bakes for OTHERS: one cake a week with a name on it, 400 coins, she brings it over the next morning. Everybody has their own cake and their own answer (`CAKEFOR`, 28 people). On a birthday it counts more than double.
+- **Jasmine** sells flower seeds (Rosie does not any more). Talk to her. One flower a day, and she tells you what somebody loves.
+- **Old Cog** sells parts and one machine a week for half price. Talk to him.
+- **Dr. Anjali** swaps four wild plants for a bottle. **Nora** has a reading room: every six finds on show unlock one more book, and reading takes two hours. **Teo** has something under a cloth for 600 coins, and the goose looks first. She is right four times out of five.
+- **The glasshouse** can be mended on the spot (12 glass panes, 6 iron bars, 60 wood, 5,000 coins). Before that it is drawn broken. In the first game it hung on the lighthouse, which is not here.
+- **Four hats and charms did the same as a new tool trick.** New jobs: golden farmer hat, crops one step finer. Fisher's bucket hat, fish bite twice as soon. Star compass, fall in the caves and lose nothing, and start again on that floor. Sapphire amulet, twice as many chests on the line.
+- **Bug fixed:** the page of about 100 items broke because it asked for shops on maps that are gone. `node tools/look/ways.js` opens the page of every item, says which ones nobody can get, and which ones name a place that is gone. Run it after every cut.
+- **A cut thing can never reach the bag:** `standIn(id)` puts the nearest thing of its kind in its place, in `give`, `dropItem` and `chestLoot`.
+- **Tried:** every window by pressing its buttons, in a house and in a tent, and on phone size. `year.js 116`: no errors.
+- **The owner should see:** the prices (a cake 400, the cloth 600, the glasshouse 5,000).
+
 ## 31 December 2026, after the vote: every tool has its own trick
 - **Why:** the owner said that some tools serve the same purpose and have no specialty. Until now a better tool only did more squares, and "hold it longer for a bigger square" was the way another game does it. That is gone.
 - **Files:** `src/03z-two-tools.js` (five steps for each tool and the words, `TRICKS`), `src/14z-two-tools.js` (what they do). Steps: Old, Copper, Iron, Gold, Starmetal. The net has one step only. Cobalt and orichalcum tools are cut.
@@ -22,6 +37,7 @@ For whoever works on this next. Newest on top. Keep it honest: what was not chec
 - **How it works:** things that happen a moment later go through `soonDo(seconds, fn)`. It runs on the map it was asked on, `fn(on)` says if you are still there. Marks that must be seen in the dark go into `motionTop`, not `festDraw`.
 - **Tried in the running game:** furrow with sowing and weeds, water with moonlight, four trees in a row, a tree that comes back, fruit tree, knock and ladder rock, crack, ripe field with seeds put back, hay, both hooks, forge, lessons, tool table, item pages, phone size. `year.js 116`: no errors. Not tried: feeling of it by hand on a phone, Malay.
 - **The owner should see:** are the last steps too strong, and is 12 plants by moonlight a good number.
+- Starmetal is rare: one ore in five, deep down.
 
 ## 31 December 2026, last one of the year: the vote, Granny Joy's house, and the dinner in winter
 - **Files:** `src/14z-two-vote.js` (the vote), `src/14z-two-home.js` (house and dinner), `src/03y-two-votelines.js` (every word of all three), pictures in `tools/art/vote2.py` (ballot table, mayor's spade, pegs and frame of the house, growth marks, rocking chair, bed with a slide, stairs, mayor's desk).

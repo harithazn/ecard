@@ -10,7 +10,7 @@ function ringSetup(F, sk, tk, tier) { // sizes are in picture pixels, speeds in 
   };
 }
 function startReel(id, f) {
-  const F = FISH[id], sk = skb('fishing'), tk = f.tackle || (S.inv.find(s => s && ITEMS[s.id].kind === 'tackle') || {}).id; f.st = 'reel'; const chest = chance((.09 + sk * .004) * (tk === 'treasure_lure' ? 2 : 1) * (prof('chestf') ? 2 : 1));
+  const F = FISH[id], sk = skb('fishing'), tk = f.tackle || (S.inv.find(s => s && ITEMS[s.id].kind === 'tackle') || {}).id; f.st = 'reel'; const chest = chance((.09 + sk * .004) * (tk === 'treasure_lure' ? 2 : 1) * (ef('chesty') ? 2 : 1) * (prof('chestf') ? 2 : 1));
   reel = { id, F, ...ringSetup(F, sk, tk, f.tool.tier), c: 15, goal: 15, wait: .8, r: 8, rv: 0, p: .3, t: 0, off: 0, met: 0, fit: 0, chest: chest ? rnd(.55, .85) : 0, got: 0, snd: 0 };
   sfx('reel'); input.a = 0; if (!S.flags.ringTip) { S.flags.ringTip = 1; toast('Hold to make the ring bigger, let go to make it smaller. Green: it fits right around the circle. Red: the ring is too small.', f.tool.id); }
 }
