@@ -8,6 +8,16 @@ For whoever works on this next. Newest on top. Keep it honest: what was not chec
 4. **A picture alone says nothing.** Always look at it beside a person, three in a row, and in the running game. The sunflower stem was fine alone and a ladder in a row.
 5. **Say it when something is left out.** The owner asked for raylib, the preview used it, the game does not. That was only said later.
 
+## 31 December 2026, every door and every button
+- **The big map** (Menu, Map, Whole game map) crashed, it still drew the islands of the first game. Now it draws this game: one piece of land with six places, the boat house and the rig out at sea. It changes with the seasons. `src/13d-worldmap.js`, places in `WPOS`, texts in `PLACEFOR`.
+- **Three things crashed when you touched them. Now they have a job** (`src/14z-two-spots.js`):
+  - The old rain tree tells the weather of tomorrow (a real rain tree folds its leaves before rain), and once a day you can sit under it: half an hour, 40 energy, 20 health.
+  - The tide pole says when the sea comes and goes, and how much is left on the mud and up in the trees today.
+  - The small boat puts you on the water. At low water it says when to come back.
+- The mangrove was empty on the first visit (its finds only came at dawn). Fixed.
+- **Three new test scripts, use them after every change:** `tools/look/doors.js old|new` touches everything on every map. `tools/look/dice.js` rolls every random thing thousands of times in all four seasons and says when something breaks or a cut item drops. `tools/crawl-check.js rich 0 3` (then 1 3 and 2 3) presses every button, about 40 seconds each.
+- Weeds, chests and shops can no longer roll from an empty list.
+
 ## 31 December 2026, the shops: each one has a job of its own
 - **Files:** `src/14z-two-shops.js` (what happens), `src/03y-two-shoplines.js` (the words), `tools/art/glassruin.py` (the broken glasshouse).
 - **Gone:** 14 shops of places that are not in this game (noodles, sushi, market, lodge, library ...). What they sold has a new home, so that everything can still be had.
