@@ -73,8 +73,9 @@ We work on one season at a time. No summer talk until the owner says that spring
     - The good part is the question "which family gets the miracle?". The family wakes up and their house is standing. Nobody knows who did it, only the player.
     - In the first years nearly everybody will choose a house, in later years the houses are done and the machines get their turn. That is fine.
   - For the builder: it needs an empty spot next to planted things, never on crops, paths or buildings (see the wild trees in `src/09o-regrow.js`). If nothing is planted, any empty spot of the farm. An axe does nothing to it.
-- Still open: what else the lightning power is used for (Storm Mast), the spring festival, how the first spring (right after the tornado) differs from the later ones.
-- Idea for the first spring: it begins broken and brown, and nature is faster than the people. Week by week flowers grow through the broken houses and over the fallen roofs, and by the middle of spring the whole village blooms although it is still broken. In later years spring is in bloom from the start.
+- Still open: what else the lightning power is used for (Storm Mast).
+- **Owner, how a season starts:** like in other games, everything is already there on day 1. On the first day of spring it is all grown and in bloom, in the first year too. Nobody watches nature grow back. (The idea of flowers growing week by week through the ruins is dropped.)
+- **Owner, what the tornado breaks:** houses, shops and buildings, not nature. Two places stay whole: the seed store (Auntie Rosie) and Miles' store. The farm where the player stays is hit too. (The first game already does the same: those two are not among the broken places.)
 - Idea so that the other seasons do not feel poorer: every season is richest in ONE thing. Spring gives free gifts from nature, summer gives money, autumn gives hearts, winter gives the story.
 - What the first game does today:
   - Plain rain stops nothing. In a storm Bala's boat does not leave the island and no new insects come out. Festivals always have sun.

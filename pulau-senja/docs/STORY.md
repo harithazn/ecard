@@ -14,7 +14,8 @@ Nothing here is in the game yet. "Owner" = decided by the owner. "Idea" = sugges
 ## The start
 - Owner: the tornado comes the day AFTER the player arrives.
 - Owner: the early part of the game is about half farming, half getting hooked on people. Only the early part, not the whole game.
-- Owner: maybe a villager lives on the same farm, and the farm is hit too. Idea: Granny Joy and Finn (not confirmed).
+- Owner: the player stays on the farm of a villager. It is NOT a beautiful farm: weeds, trees, a normal farm that needs work. The farmer manages one or two raised beds, nothing else works any more. The tornado hits it too. Idea: Granny Joy and Finn (not confirmed). That would also explain it: an old woman and a small boy cannot work a whole farm.
+- Owner: the tornado breaks houses, shops and buildings, but not the seed store and not Miles' store. Idea why: Miles built both, and he does not trust the wind.
 - Idea: day 1 the village is whole, with a dinner in the square. The three plant one seed. After the storm only the seed stands. A truck comes to take him home and he does not get in.
 - (Out, Harvest Moon and Stardew both have the big soup) Idea: the first crops go into one big pot in the square. See the spring festivals in `seasons/README.md` instead.
 
