@@ -420,3 +420,5 @@ const CUTPEOPLE = Object.create(null); { // what a cut person was, for old names
 TEO_DAYS.splice(0, 9, 5, 0);
 Object.assign(HATES, { barnaby: ['soggy_newspaper', 'tangled_net'], otto: ['charcoal_block', 'tin_can'], nell: ['soggy_newspaper', 'salted_roe'] });
 for (const id in NPCS) { const L = (HATES[id] || []).filter(i => inTwo(i) && !NPCS[id].love.includes(i)); HATES[id] = L.length > 1 ? L : [...L, ...['soggy_newspaper', 'tin_can', 'broken_flipflop', 'bone_shard'].filter(i => !L.includes(i))].slice(0, 2); }
+
+NPCN = Object.keys(NPCS).length;

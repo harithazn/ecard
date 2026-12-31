@@ -31,6 +31,6 @@ let barWas = null, goldAt = null;
 // ---- people talk to each other, clap at a festival, and a shopkeeper looks up when you come in
 let chatIn = 3;
 { const plain = updateNPCs; updateNPCs = dt => { plain(dt); if (stillLife() || !MAP) return; const free = n => !hasBody(n.id) && !(n.path && n.path.length) && !(n.stop > 0) && !n.act2 && !n.seatAt;
-  if (festToday() && MAP.id === 'village' && S.time > 560 && S.time < 1380 && !lanternNight()) for (const n of npcs) if (free(n) && chance(dt * .5)) setAct(n, pick(['clap', 'dance', 'cheer', 'laugh', 'clap', 'dance']), { dir: 0 });
+  if (festToday() && !['rain', 'donkey', 'ween'].includes(festToday().t) && MAP.id === 'village' && S.time > 560 && S.time < 1380 && !lanternNight()) for (const n of npcs) if (free(n) && chance(dt * .5)) setAct(n, pick(['clap', 'dance', 'cheer', 'laugh', 'clap', 'dance']), { dir: 0 });
   if ((chatIn -= dt) > 0) return; chatIn = rnd(2.5, 5); const L = npcs.filter(n => free(n) && inView(n.x, n.y)); for (const a of L) { const b = L.find(q => q !== a && Math.abs(q.y - a.y) < 12 && Math.abs(q.x - a.x) > 12 && Math.abs(q.x - a.x) < 46); if (!b) continue; const r = b.x > a.x; a.dir = r ? 2 : 1; b.dir = r ? 1 : 2; const d = rnd(1.6, 2.6); setAct(a, pick(['talk1', 'talk2', 'shrug', 'laugh']), { dur: d }); setAct(b, pick(['nod', 'think', 'nod', 'laugh']), { dur: d }); break; } }; }
 { const plain = enterMap; enterMap = (...a) => { const r = plain(...a), k = MAP.keeper, n = k && npcs.find(q => q.id === k); if (n && !hasBody(k)) n.next2 = hearts(k) >= 4 ? 'wave' : 'nod'; return r; }; }

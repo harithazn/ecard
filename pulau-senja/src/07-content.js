@@ -128,17 +128,17 @@ lad('Requests', 'Finish # notice board requests', () => S.stats.board || 0, [5, 
 lad('Shipper', 'Ship # different items', () => Object.keys(S.shipped).length, [30, 120, 300, 600]); lad('Orchard', 'Grow # fruit trees', () => Object.values(S.maps.farm.objs).filter(o => o.t === 'ftree').length, [3, 12, 30]);
 // ---------- festivals [season, day] ----------
 const FESTS = [ // ten, and every one has a booth. The rules of each are in 14z-two-fests.js
-  { s: 0, d: 12, n: 'New Beginning', t: 'begin', icon: 'country_loaf', text: 'Everybody puts one thing on the long table. You choose four of them, and Ravi cooks whatever that turns out to be.' },
+  { s: 0, d: 12, n: 'New Beginning', t: 'begin', icon: 'country_loaf', text: 'Everybody puts one thing on the long table. You take four of them, and you cook. It always turns into something.' },
   { s: 0, d: 24, n: 'The Rain Song', t: 'rain', icon: 'bone_flute', text: 'Pots and pans out in the rain. Everybody that you stand next to adds a line to the song.' },
   { s: 1, d: 6, n: 'Splash Day', t: 'splash', icon: 'coconut_water', text: 'The hottest day of the year. Nobody goes home dry, and nobody is angry about it.' },
   { s: 1, d: 14, n: 'The Big Market', t: 'market', icon: 'old_coin', text: 'People come from far away for one day. Buy cheap, talk to everybody, and sell to the right person.' },
   { s: 1, d: 23, n: 'Ice Cream Day', t: 'ice', icon: 'watermelon_ice', text: 'One flavour is right for each person. Find it, and they will never forget who brought it.' },
   { s: 2, d: 7, n: 'Fishing Day', t: 'fish', icon: 'mirror_carp', text: 'The biggest, the smallest and the ugliest. All three are worth the same.' },
-  { s: 2, d: 16, n: 'The Big Nap', t: 'nap', icon: 'lucky_plush', text: 'The whole village lies down under the old tree. That is the festival.' },
+  { s: 2, d: 16, n: 'The Big Nap', t: 'nap', icon: 'lucky_plush', text: 'The whole village takes a blanket into the forest and lies down. That is the festival.' },
   { s: 2, d: 27, n: 'Halloween', t: 'ween', icon: 'ghost_pepper_lantern', text: 'Sweets first, with Finn. After that, things that are white and quick.' },
   { s: 3, d: 9, n: 'Snow People', t: 'snow', icon: 'wool_shawl', text: 'Build somebody. Anybody. They stay until the last day of winter.' },
   { s: 3, d: 20, n: 'The Donkey\'s Night Off', t: 'donkey', icon: 'letters_for_bala', text: 'Tonight the donkey rests, and you carry the parcels. Nobody may see you.' },
 ];
-const festToday = () => FESTS.find(f => f.s === S.season && f.d === S.day);
+let festToday = () => FESTS.find(f => f.s === S.season && f.d === S.day);
 const BOTTLES = ['If you found this, you are standing where I dreamed of standing. Dig near the water.', 'To whoever reads this: I was happy here once. Take care of the crabs.', 'The third palm lies. The fourth palm tells the truth.', 'We buried it at low tide and forgot which low tide.', 'Tell Bala he still owes me a net.', 'I threw this from Mist Isle. If it reaches you, the mist has holes.', 'Under a lonely rock, a lonely chest. Be kind to both.', 'My darling, the harbour light is out. I will steer by your cooking.'];
 const TIPS = ['Food heals and gives buffs. Always carry a snack into the caves.', 'Hold the action button to keep working.', 'Whack a lamp post or a fence with an axe to pick it up. Hold the button on a bed or a crate to lift it.', 'Miles the carpenter can move your house and farm buildings. It is free and takes one night.', 'Machines keep working while you sleep.', 'Shops are open from 8 am to 8 pm.', 'Any chest you own can be used by the kitchen and crafting menu.', 'Rain waters your crops. Enjoy the day off.', 'Upgraded hoes and cans cover more tiles.', 'Dig wriggling spots with a hoe for artifacts.', 'Fruit trees need a clear ring of ground around them while young.', 'Every fifth dungeon floor has an elevator stop.', 'The Tide Calendar in your house has a gift for every real day.', 'Missed a crop\'s season? The Glasshouse ignores seasons.'];

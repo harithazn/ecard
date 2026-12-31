@@ -8,6 +8,13 @@ For whoever works on this next. Newest on top. Keep it honest: what was not chec
 4. **A picture alone says nothing.** Always look at it beside a person, three in a row, and in the running game. The sunflower stem was fine alone and a ladder in a row.
 5. **Say it when something is left out.** The owner asked for raylib, the preview used it, the game does not. That was only said later.
 
+## 31 December 2026, later: the first six festivals can be played
+- **Files:** `src/14z-two-fests.js` (what all ten share, then New Beginning, Rain Song, Splash Day, Ice Cream Day, Fishing Day, Big Nap), `src/05z-two-table.js` (the food rules of New Beginning, five years), `src/03x-two-festlines.js` (what each of the 28 people says), pictures from `tools/art/fest.py`.
+- **How a festival is built:** `FESTSET.name` = what stands there, `FESTSPOTS.name` = where the people stand (give back null and they keep their normal day), `festPerson.name` = what the button does with a person, `BOOTHS.name` = the booth. `S.two.f` remembers what happened today, `S.two.fest` in which year you came first (+5 energy for good).
+- **How to try one:** build, then `node tools/look/fest.js splash out.png` (it explains itself at the top).
+- **The Rain Song** is one tune whose instruments are let in one at a time (`tuneGate` in `src/11d-engine.js`). Nobody has listened to it. The owner has to approve it.
+- **Tried by pressing the buttons:** all six, once each, at 1600 by 900. Not tried: on a phone screen, in Malay, in year 2.
+
 ## What the owner decided
 - **How it is built: the game keeps its own JavaScript engine.** Reason: one offline file, saves, menus and Malay all work. The graphics chip (WebGL) draws the world with the same light programs as the raylib preview. The preview is kept in `tools/art/preview/` to read, not to build. The owner has been told and can still object.
 - **People:** row A heads, small neck, shoulders wider than the waist, 8 steps in a walk. Rosie wears a green hijab, a rose dress and a cream apron. Our own look: never one-to-one like another game. In `src/10x-two-folk.js`.

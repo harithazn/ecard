@@ -19,6 +19,6 @@ const HOMES = { bandar: [[78, 13], [87, 13], [78, 27], [87, 27], [55, 43], [65, 
   }
   for (const id in NPCS) { const q = NPCS[id], bad = q.love.filter(i => !ITEMS[i]); if (bad.length) console.error('unknown gift', id, bad); q.love = q.love.filter(i => ITEMS[i]); if (!FAVOURS[id] || !ITEMS[parseB(FAVOURS[id][0])[0]]) console.error('favour', id, FAVOURS[id] && FAVOURS[id][0]); if (!SCENES[id + '4'] || !SCENES[id + '8']) console.error('scene missing', id); }
 }
-const NPCN = Object.keys(NPCS).length;
+let NPCN = Object.keys(NPCS).length;
 lad('Hundred Friends', 'Reach 8 hearts with # villagers', () => heartsN(8), [40, 70, NPCN], ['The Whole Street', 'Three Towns Over', 'A Hundred Doors Open']); lad('Favours', 'Finish # personal favours', () => S.favs ? Object.values(S.favs).filter(f => f === 2).length : 0, [5, 25, 60, NPCN], ['Helping Hand', 'Good Neighbour', 'Pillar of the Island', 'Nobody Left Waiting']);
 lad('Artisan Maker', 'Make # different workshop goods', () => Object.keys(S.made || {}).length, [10, 40, 100, new Set(CHAINS.map(c => c.out)).size], ['First Workshop', 'Journeyman', 'Master Maker', 'The Whole Chain']); lad('Century', 'Bring New Sundown to year #', () => cityYear(), [1, 10, 25, 50, 75, 100], ['The First Stone', 'Green Again', 'Kampung', 'Halfway to Forever', 'Skyline', 'The Hundredth Year']);
