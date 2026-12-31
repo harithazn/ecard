@@ -46,7 +46,7 @@ We work on one season at a time. No autumn talk until the owner says that summer
   - Almost no rain, so the player waters by himself. Crops grow fast and there is a lot to sell.
   - The owner's big farmers' market fits here, because this is when everybody has the most to sell.
 - Owner: he has no idea yet for the very special thing of summer, that one is for me to think of. First we work on the festivals.
-- Suggested, two festivals like in spring, one big and one small:
+- **LOCKED by the owner: the two summer festivals, the Big Market and Splash Day.** One big and one small, like in spring:
   - **The Big Market** (main, the owner's farmers' market). People from other villages come with their stalls, everything feels cheap. Suggested: about half the normal price, not lower, because a shop normally asks 2.2 times what the player gets for selling, so half is the lowest where nobody can buy and sell again for profit.
     - **Owner, how it goes:**
       1. The FARMERS' MARKET BOX stands on the farm ALL YEAR, every day (not only a week before). The player puts in whatever he wants to sell, even in winter. On market day everything in it is at the market already. He may use it as a storage box too, that is fine. It has a limited number of slots, not too few and not too many, a comfortable number.
