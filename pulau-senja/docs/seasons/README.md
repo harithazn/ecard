@@ -39,7 +39,7 @@ Winter worked because it has five things: a weather, a real job, a place to stay
 - The year becomes one story: spring takes, summer celebrates, autumn gives back, winter remembers.
 - Each season also has its own time of day: the afternoon sky, the night, the early morning, the whole day at sea.
 
-## Winter festivals (IN WORK, nothing decided yet)
+## Winter festivals (accepted by the owner, the clean version is `WINTER.md`. Rules for every festival, person, place and shop: `../RULES.md`)
 The season itself is locked in `../CAPTAIN-BALA.md`. Only the festivals are missing. They have to be really good, because winter is the quietest season.
 - Idea for the main one: **the donkey's night off.** All year the donkey carries every letter and every gift. One night in winter he has a night off, and the player does his work.
   - Everybody in the village has packed something for somebody else. The player carries the parcels through the snow in the dark and puts each one at the right door. Nobody may see him: when a light goes on he hides behind a tree or a snow heap. Being seen is only funny, never bad.
