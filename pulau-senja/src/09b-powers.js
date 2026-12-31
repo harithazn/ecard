@@ -3,9 +3,9 @@ let hazards = [], decoy = null, scout = null, gongN = 0, bladeT = 0, shellT = 0,
 const powReset = () => { hazards = []; decoy = null; scout = null; P.hide = 0; idleT = 0; };
 const night = () => S.time >= 1110, onStorm = () => S.weather === 'rain' || S.weather === 'storm';
 // ---- tempering: any weapon can be brought up to a better tier, so you choose by power and not by number
-const TEMPER = [null, ['copper_bar', 5], ['iron_bar', 5], ['gold_bar', 5], ['cobalt_bar', 5], ['orichalcum_bar', 5], ['starmetal_bar', 5], ['naga_steel_bar', 4], ['skymetal_bar', 4]];
+const TEMPER = [null, ['copper_bar', 5], ['iron_bar', 5], ['gold_bar', 5], ['steel_bar', 5], ['moonsilver_bar', 4], ['starmetal_bar', 4]];
 const weaponTier = w => Math.max(w.tier, (S.temper || {})[w.id] || 0), weaponDmg = w => (w.wtype && w.id ? weaponDamage(w.wtype, weaponTier(w)) : w.dmg) * (w.pull || 1);
-const temperNext = w => { const t = weaponTier(w) + 1; return t > 8 ? null : { t, cost: [0, 450, 1400, 3700, 9000, 20000, 42000, 90000, 160000][t], mats: [TEMPER[t]] }; };
+const temperNext = w => { const t = weaponTier(w) + 1; return t > 6 ? null : { t, cost: [0, 450, 1400, 3700, 9000, 20000, 42000, 90000, 160000][t], mats: [TEMPER[t]] }; };
 function temper(id) { const q = temperNext(ITEMS[id]); if (!q || !q.mats.every(([i, n]) => countAll(i) >= n) || !pay(q.cost)) return false; q.mats.forEach(([i, n]) => takeAll(i, n)); (S.temper = S.temper || {})[id] = q.t; sfx('anvil'); return true; }
 // ---- combat
 function hitPower(m, w) { // multiplier before the blow lands

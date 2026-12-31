@@ -8,6 +8,21 @@ For whoever works on this next. Newest on top. Keep it honest: what was not chec
 4. **A picture alone says nothing.** Always look at it beside a person, three in a row, and in the running game. The sunflower stem was fine alone and a ladder in a row.
 5. **Say it when something is left out.** The owner asked for raylib, the preview used it, the game does not. That was only said later.
 
+## 31 December 2026, after the vote: every tool has its own trick
+- **Why:** the owner said that some tools serve the same purpose and have no specialty. Until now a better tool only did more squares, and "hold it longer for a bigger square" was the way another game does it. That is gone.
+- **Files:** `src/03z-two-tools.js` (five steps for each tool and the words, `TRICKS`), `src/14z-two-tools.js` (what they do). Steps: Old, Copper, Iron, Gold, Starmetal. The net has one step only. Cobalt and orichalcum tools are cut.
+- **Hoe:** 1 hold and walk, it pulls a furrow. 2 weeds go under and feed the soil. 3 three furrows. 4 it sows the seeds that lie right next to it in the bar.
+- **Can:** water runs on by itself into dug dry squares that touch: 2, 5, 11, 24 more (`TOOLRUN`). 2 rain fills it. 3 it may water a fruit tree once a day. 4 after dark the first twelve plants grow a day at once.
+- **Axe:** 1 hard wood. 2 the stump comes out with the tree. 3 a tree takes the next one with it, up to four. 4 what you fell stands there again after three nights (`S.two.again`). Trees now tip over when they fall.
+- **Pickaxe:** 1 iron. 2 knock, and rocks with something in them answer; the one over the ladder answers in gold. 3 the crack goes through three more rocks. 4 the whole vein comes.
+- **Sickle:** 1 four weeds make one feed. 2 hold and walk. 3 it plants the seed again out of your bag. 4 everything ripe that touches comes too.
+- **Rod:** 1 casts 9 squares, not 5. 2 you see the fish before you pull. 3 a second hook, one time in three. 4 mostly brings fish that you have never caught.
+- **Still true:** copper and iron axe, pickaxe and hoe wear out after 200 and 400 uses and can be made by hand. Owner's wish.
+- **Metals:** the last tool step needs 3 starmetal bars, not 5. Starmetal ore: under floor 75 of the caves, in the temple and volcano, and in the star rock on the farm, which an old gold pickaxe opens.
+- **How it works:** things that happen a moment later go through `soonDo(seconds, fn)`. It runs on the map it was asked on, `fn(on)` says if you are still there. Marks that must be seen in the dark go into `motionTop`, not `festDraw`.
+- **Tried in the running game:** furrow with sowing and weeds, water with moonlight, four trees in a row, a tree that comes back, fruit tree, knock and ladder rock, crack, ripe field with seeds put back, hay, both hooks, forge, lessons, tool table, item pages, phone size. `year.js 116`: no errors. Not tried: feeling of it by hand on a phone, Malay.
+- **The owner should see:** are the last steps too strong, and is 12 plants by moonlight a good number.
+
 ## 31 December 2026, last one of the year: the vote, Granny Joy's house, and the dinner in winter
 - **Files:** `src/14z-two-vote.js` (the vote), `src/14z-two-home.js` (house and dinner), `src/03y-two-votelines.js` (every word of all three), pictures in `tools/art/vote2.py` (ballot table, mayor's spade, pegs and frame of the house, growth marks, rocking chair, bed with a slide, stairs, mayor's desk).
 - **The vote:** last day of every winter, box opened at five in the square. `voteOf(id)` counts for each person: hearts up to 50, their own home or problem 20, share of the village that is built 15, years here up to 10, their favour 5, and 6 for the group that your speech was about. 50 is a yes. More than half of the papers wins. Finn and Ada share one paper. The notice board has a button "The vote" with everybody, and why not yet.

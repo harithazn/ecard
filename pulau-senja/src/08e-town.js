@@ -37,5 +37,5 @@ function dawnTown() { // the crew works at night. Once a week the open businesse
 const built = k => !ruined(k);
 const storyMoved = i => clamp(i | 0, 0, STORY.length - 1);
 // ---- Mei Lin teaches one metal at a time. After that your own table can do it, slowly
-const LESSONFEE = [0, 1200, 5400, 16000, 42000, 95000, 180000], TABLEDAYS = [0, 1, 2, 3, 3, 4, 5], METALS = ['', 'Copper', 'Iron', 'Gold', 'Cobalt', 'Orichalcum', 'Starmetal'];
+const LESSONFEE = [0, 1200, 5400, 16000, 42000, 95000, 180000], TABLEDAYS = [0, 1, 2, 3, 3, 4, 5], METALS = ['', 'Copper', 'Iron', 'Gold', 'Starmetal'];
 const knowsMetal = t => !!S.town.lesson[t], forgeFee = t => t > 6 || S.town.old || !knowsMetal(t) ? TOOLCOST[t] : Math.round(TOOLCOST[t] * .5 / 50) * 50, forgeDays = t => t > 6 ? 3 : t < 4 ? 0 : 1; // how long the rebuilt forge takes
