@@ -1,6 +1,6 @@
 # Seasons for Banana Creek 2
 
-**WINTER IS LOCKED, see `../CAPTAIN-BALA.md`.** The other three are still open. Below are all the ideas in the order they came, also the ones that were dropped.
+**WINTER IS LOCKED, see `../CAPTAIN-BALA.md`. SPRING IS LOCKED, see "Spring" below.** Summer and autumn are still open. Lesson: not every season needs a job, a person and a secret. Keep it simple. Below are all the ideas in the order they came, also the ones that were dropped.
 
 The owner noticed that a tropical year looks the same all the time. In the first game only the grass colour really changes, so that is true there.
 
@@ -32,8 +32,9 @@ Winter worked because it has five things: a weather, a real job, a place to stay
 - The year becomes one story: spring takes, summer celebrates, autumn gives back, winter remembers.
 - Each season also has its own time of day: the afternoon sky, the night, the early morning, the whole day at sea.
 
-## Spring
-We work on one season at a time. Spring is first.
+## Spring (LOCKED)
+We work on one season at a time. Spring is done, summer is next.
+- Owner: nature's gifts ARE the speciality of spring. It needs no season story and no season person. The beekeeper and the Jasmine story are REJECTED.
 - Owner, the MOOD is decided: life comes back after winter. Every place looks beautiful, with flowers everywhere.
 - Owner: spring has the most rain of the year, with a lot of storms and thunder. But the player never FIGHTS the weather, and spring is not a season of disaster. The monsters are already the enemy.
 - Owner: the game starts in spring. The tornado is the one bad thing that ever happens in this season, a single special event.
@@ -44,7 +45,7 @@ We work on one season at a time. Spring is first.
 - Owner: the animals do not like the rain. On those days the player feeds them by hand. That is fine, not everything has to be a reward.
 - Owner: trees grow back mostly in spring. Not fast, not out of nowhere: a few at random places, day by day.
 - Owner: monsters come later, we do not plan them now.
-- Owner about "thunder wakes things up": "yeah, something like that". The beekeeper and Jasmine are not confirmed yet.
+- Owner about "thunder wakes things up": "yeah, something like that".
 - Idea so that the other seasons do not feel poorer: every season is richest in ONE thing. Spring gives free gifts from nature, summer gives money, autumn gives hearts, winter gives the story.
 - What the first game does today:
   - Plain rain stops nothing. In a storm Bala's boat does not leave the island and no new insects come out. Festivals always have sun.
@@ -55,9 +56,9 @@ We work on one season at a time. Spring is first.
 - Idea: **thunder wakes things up.** In China there is an old day in early spring called the Awakening of Insects: the first thunder wakes everything that slept through the winter. So thunder is good here.
   - It thunders in the night. In the morning something somewhere has woken up: a field of flowers, a tree everybody thought was dead, baby animals, a seed that slept for a hundred years. The player goes out to find it.
   - At the start of the first spring everybody hides from thunder, because of the tornado. By the end the children run outside to see what woke up. The village gets its courage back.
-- Idea for the job: **travelling beekeeper.** A real spring job: they take their hives from place to place and follow the flowers. The player carries a hive to what woke up. Where the bees fly, the flowers spread and stay. Every flower gives a different honey. Bees stay at home in the rain, so he only reads the sky, he does not fight it.
+- (Rejected) Idea for the job: **travelling beekeeper.** A real spring job: they take their hives from place to place and follow the flowers. The player carries a hive to what woke up. Where the bees fly, the flowers spread and stay. Every flower gives a different honey. Bees stay at home in the rain, so he only reads the sky, he does not fight it.
   - The first game has a hive that stands still on the farm. A hive that travels is new.
-- Idea for the person: **Jasmine the florist.** Already written: she sells every flower and cannot smell any of them since a fever when she was twelve. She remembers nine smells and keeps them in little bottles. The player brings her flowers and honey, and one day a smell comes back, for four seconds.
+- (Rejected as the season's story, she stays a normal villager) Idea for the person: **Jasmine the florist.** Already written: she sells every flower and cannot smell any of them since a fever when she was twelve. She remembers nine smells and keeps them in little bottles. The player brings her flowers and honey, and one day a smell comes back, for four seconds.
 - Finn who saw the tornado and was not believed stays a good idea for the opening of the game.
 
 ## The night season
