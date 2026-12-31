@@ -37,7 +37,21 @@ We work on one season at a time. Spring is first.
 - Owner, the MOOD is decided: life comes back after winter. Every place looks beautiful, with flowers everywhere.
 - Owner: spring has the most rain of the year, with a lot of storms and thunder. But the player never FIGHTS the weather, and spring is not a season of disaster. The monsters are already the enemy.
 - Owner: the game starts in spring. The tornado is the one bad thing that ever happens in this season, a single special event.
-- Owner: the SPECIALTY of spring is not locked yet.
+- Owner: spring is the most beautiful, the friendliest and the most REWARDING season.
+- Owner: the most things to pick up in the wild of the whole year (wild berries, wild flowers and so on), as a sign that life starts again. Many of them on the ground, not a hundred different kinds. Winter has very few.
+- Owner: the rain waters the crops. Rain should not stop the player from doing things.
+- Owner: thunder gives power. Lightning is caught and stored, like the battery we already have.
+- Owner: the animals do not like the rain. On those days the player feeds them by hand. That is fine, not everything has to be a reward.
+- Owner: trees grow back mostly in spring. Not fast, not out of nowhere: a few at random places, day by day.
+- Owner: monsters come later, we do not plan them now.
+- Owner about "thunder wakes things up": "yeah, something like that". The beekeeper and Jasmine are not confirmed yet.
+- Idea so that the other seasons do not feel poorer: every season is richest in ONE thing. Spring gives free gifts from nature, summer gives money, autumn gives hearts, winter gives the story.
+- What the first game does today:
+  - Plain rain stops nothing. In a storm Bala's boat does not leave the island and no new insects come out. Festivals always have sun.
+  - Rain waters all open soil, and the farm's own trees and grass come back one and a half times as fast.
+  - The Storm Mast catches lightning and gives a Storm Cell, which is used for three late machines. So the battery exists, it only has too little to do.
+  - Animals do not notice the rain at all. Feeding by hand on rainy days is new.
+  - Spring has the FEWEST kinds of wild things (31, the others 33 to 35) and only two that grow in no other season. This has to turn around.
 - Idea: **thunder wakes things up.** In China there is an old day in early spring called the Awakening of Insects: the first thunder wakes everything that slept through the winter. So thunder is good here.
   - It thunders in the night. In the morning something somewhere has woken up: a field of flowers, a tree everybody thought was dead, baby animals, a seed that slept for a hundred years. The player goes out to find it.
   - At the start of the first spring everybody hides from thunder, because of the tornado. By the end the children run outside to see what woke up. The village gets its courage back.
