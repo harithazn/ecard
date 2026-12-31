@@ -29,3 +29,5 @@ function smallBoat() {
 // the mangrove is full on the very first visit too, not only from the second morning on
 { const plain = tideDay; tideDay = () => { S.two.tided = S.days; plain(); }; }
 { const plain = enterMap; enterMap = function (id, ...a) { if (id === 'mangrove' && S && S.two && S.two.tided !== S.days) tideDay(); return plain.call(this, id, ...a); }; }
+// the golden statue belongs to the first game: nobody here can build it
+delete BUILDS.statuegold;

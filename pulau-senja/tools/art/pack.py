@@ -80,8 +80,11 @@ for k in list(L):
     if base not in seen: ys=np.nonzero(L[k][0][...,3].max(1)>40)[0];seen[base]=TALL[h]*2/(ys[-1]-ys[0]+1) if h in TALL else SIZE[h]
     if abs(seen[base]-1)>.04: to(k,seen[base])
 print({k:round(v,2) for k,v in seen.items()})
+for p in sorted(glob.glob('o3/x_*.json')):   # the insides of every other room: room4.py and room5.py. The codes of the four colours that change stay exact
+    k=p[5:-5];j=json.load(open(p));put('x/'+k,load(p[:-5]+'.png'),j['ax'],j['ay'])
+    if os.path.exists(p[:-5]+'_w.png'): put('x/'+k+'*',load(p[:-5]+'_w.png'),j['ax'],j['ay'])
 # ---- sheets, 256 colours each: things that look alike share a sheet
-GR=[('builds',lambda k:k[0]=='b' and '!' not in k),('broken',lambda k:k[0]=='b' and '!' in k),('rooms',lambda k:k[0]=='r'),('things',lambda k:k[0] in 'pag'),('crops',lambda k:k[0] in 'cd')]
+GR=[('builds',lambda k:k[0]=='b' and '!' not in k),('broken',lambda k:k[0]=='b' and '!' in k),('rooms',lambda k:k[0]=='r'),('rooms2',lambda k:k[0]=='x' and k[2:4]!='w_'),('walls',lambda k:k[:4]=='x/w_'),('things',lambda k:k[0] in 'pag'),('crops',lambda k:k[0] in 'cd')]
 M={};A=[]
 for name,ok in GR:
     ks=[k for k in L if ok(k)]
@@ -94,5 +97,11 @@ for name,ok in GR:
     S=np.zeros((y+h,W,4),'uint8')
     for k in ks: a=L[k][0];X,Y=pos[k];S[Y:Y+a.shape[0],X:X+a.shape[1]]=a;M[k]=[len(A),X,Y,a.shape[1],a.shape[0],L[k][1],L[k][2]]
     im=Image.fromarray(S);q=im.quantize(256,method=Image.Quantize.FASTOCTREE,dither=0) if 0 else None
-    rgb=Image.fromarray(S[...,:3]);p=rgb.quantize(255,method=Image.Quantize.MEDIANCUT,kmeans=2,dither=Image.Dither.NONE);idx=np.asarray(p).copy();idx=np.where(S[...,3]>0,idx+1,0).astype('uint8');pal=[0,0,0]+p.getpalette()[:255*3];o=Image.fromarray(idx,'P');o.putpalette(pal);o.save(OUT+name+'.png',optimize=True,transparency=0);A.append(name);print(name,S.shape,len(ks),os.path.getsize(OUT+name+'.png')//1024,'KB')
+    code=(S[...,3]>0)&(S[...,1]==255)&(S[...,0]>=1)&(S[...,0]<=4)&(S[...,2]<24);used=sorted({(int(a),int(c)) for a,c in zip(S[code][:,0],S[code][:,2])});N=255-len(used);v=S[(S[...,3]>0)&~code][:,:3];q=np.zeros((1,len(v),3),'uint8');q[0]=v
+    p=(Image.fromarray(q) if used else Image.fromarray(S[...,:3])).quantize(N,method=Image.Quantize.MEDIANCUT,kmeans=2,dither=Image.Dither.NONE);pq=(p.getpalette()+[0]*768)[:N*3];idx=np.zeros(S.shape[:2],'uint8')
+    if used:
+        idx[(S[...,3]>0)&~code]=np.asarray(p)[0]+1
+        for n,(m,c) in enumerate(used): idx[code&(S[...,0]==m)&(S[...,2]==c)]=1+N+n;pq+=[m,255,c]
+    else: idx=np.where(S[...,3]>0,np.asarray(p)+1,0).astype('uint8')
+    pal=[0,0,0]+pq;o=Image.fromarray(idx,'P');o.putpalette(pal);o.save(OUT+name+'.png',optimize=True,transparency=0);A.append(name);print(name,S.shape,len(ks),os.path.getsize(OUT+name+'.png')//1024,'KB')
 json.dump({'a':A,'m':M,'lamp':LAMP,'smoke':SMOKE},open(OUT+'map.json','w'),separators=(',',':'))
