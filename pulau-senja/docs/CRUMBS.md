@@ -8,6 +8,10 @@ For whoever works on this next. **New here? Read `CONTINUE-HERE.md` first.** New
 4. **A picture alone says nothing.** Always look at it beside a person, three in a row, and in the running game. The sunflower stem was fine alone and a ladder in a row.
 5. **Say it when something is left out.** The owner asked for raylib, the preview used it, the game does not. That was only said later.
 
+## 31 December 2026, twenty dishes had generic pictures (item 1, in progress)
+- Drew all twenty missing icons with the game's own kitchen drawing tools in 05z-two-dishes.js. The closest dishes used to score 0.018 for shape and shading (rain fritters and bahulu). Now the closest score is 0.175 (carrot cake and purple yam cake). Looked at all 73 together, drawn by the running game. Please check the new food.
+- plant-check PASS, 52 crops and 73 dishes. Give it a PNG path to see the sheet. Packed crops have a shared sprout and approved leafy feet up to two tiles across. Check growth, lighting and width for these separately from the old one-tile drawings. Names and build PASS.
+
 ## 31 December 2026, routes to materials and visible things (item 1, in progress)
 - Updated order-check for three roads, Echo Caves, the glasshouse materials, current suppliers, and 60 coin black roe. PASS, 747 items reached in four rounds, 19 outside the simulation. This checks ingredients and progress, not the time it takes to earn the money.
 - look-check was reading the overlay instead of the world under WebGL. Changed the readback and the expected object types. PASS on the plain renderer, 33 looks across 14 kinds. Still needs a repeat with the new light. Both doors runs reported ERRS 0. Some Look actions on the sea and under maps said NOTHING in the log, worth checking in season.
