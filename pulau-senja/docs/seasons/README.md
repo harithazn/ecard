@@ -27,3 +27,11 @@ Picture: `four-made-up-seasons.png`. A repaint of the trial farm, nothing in the
 - Owner: plants grow FASTER in the Glow season. Suggestion: only the night crops. They grow while the player watches, done in 2 to 3 nights. Sun crops rest. The number of seeds caught in a night keeps the money fair.
 - Owner: earning a lot in the Glow season is fine, but its fruits go ROTTEN a few game hours after picking.
 - Idea: fresh fruit loses its glow and its price hour by hour, so the light on it is the clock. A night market by the water buys it fresh. Jam or juice made in time keeps for good. A rotten one still becomes compost.
+- Owner: the Glow season is still not strong enough.
+- Idea, ONE big hook: **the island remembers**. In Glow nights, light shows what used to be there: the broken hall whole again, the people who were in it, one evening of long ago. Picture: `the-island-remembers.png` (a painting, not the game).
+  - They are memories, not ghosts. Nobody dead comes back.
+  - Every place has a memory, so every map has something to find.
+  - A memory shows a struggle its person never tells. Next day the player can finally help with it. That gives hearts, and hearts are votes.
+  - The rival is in one of them (the gold figure): young, working next to everybody.
+  - The rival's bright lights would wipe the memories away.
+  - Next year the light shows other evenings.
