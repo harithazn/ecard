@@ -10,3 +10,5 @@ Drawn from scratch by `python3 people.py` (needs Pillow and numpy). Eight people
 Waiting for the owner to say yes before any of it goes into the game.
 
 The side nose is a soft rosy button inside the face line, with no dark edge. The owner wants our people clearly our own, never one to one with another game.
+
+`turn.py` draws the side head turned a little to us, so both eyes show while walking sideways (picture: `three-side-heads.png`, A and B). This is our own way, asked for by the owner so the people do not look like another game. Waiting for the choice between A and B (bigger eyes).
