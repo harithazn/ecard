@@ -23,7 +23,7 @@ const TREELOOK = { 2: ['gold', 'rust', 'late', 'red', 'gold', 'rust'], 0: ['', '
 { const plain = bigSprite; bigSprite = (k, v) => { const c = plain(k, v); return yearNow() === 3 ? leafTo(c, 'snow', 4) : c; }; }
 { const plain = houseSprite; houseSprite = o => { const c = plain(o), s = yearNow(); return s === 3 && o && !['cave', 'boat', 'fit', 'folk', 'board'].includes(o.k) ? leafTo(c, 'snow', 5) : s === 2 && o && !/^(statue|boat|fit|folk)$/.test(o.k) ? leafTo(c, 'gold') : c; }; }
 // ground plants: spring is full of flowers, winter has only grass that sticks out of the snow
-const DECORN = [1.9, 1, 1.1, .5]; const DECORWAS = { [G.GRASS]: DECOR[G.GRASS], [G.JUNGLE]: DECOR[G.JUNGLE] };
+const DECORN = [.85, .6, .7, .4]; const DECORWAS = { [G.GRASS]: DECOR[G.GRASS], [G.JUNGLE]: DECOR[G.JUNGLE] };
 const DECORBY = { 0: { [G.GRASS]: ['tuft', 'daisy', 'daisy', 'clover', 'bloom', 'bloom', 'tuft', 'fern'], [G.JUNGLE]: ['fern', 'bloom', 'tuft', 'shroom', 'bloom', 'bigleaf', 'daisy'] }, 1: DECORWAS, 2: { [G.GRASS]: ['tuft', 'tuft', 'pebble', 'shroom', 'tuft', 'clover'], [G.JUNGLE]: ['fern', 'shroom', 'tuft', 'shroom', 'bigleaf', 'tuft'] }, 3: { [G.GRASS]: ['tuft', 'tuft', 'pebble'], [G.JUNGLE]: ['tuft', 'fern', 'pebble'] } };
 { const plain = decorSprite; decorSprite = (k, v, base) => { const s = yearNow(); if (s !== 3 && s !== 2 || /pebble|shell|star|drift|crack|crystal|glow|shroom|cave|ember/.test(k)) return plain(k, v, base); const c = plain(k, v, s === 3 ? '5aa050' : base); return leafTo(c, s === 3 ? 'snow' : ['gold', 'rust', 'late'][v % 3]); }; }
 const seasonDress = () => { if (S) Object.assign(DECOR, DECORBY[S.season]); };

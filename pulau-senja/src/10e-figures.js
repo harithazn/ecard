@@ -7,7 +7,7 @@ function figure(key, look, dir, pose, held, hk = '') {
 const drawFig = (g, c, x, y) => g.drawImage(c, Math.round(x) - c.ax, Math.round(y) - c.ay);
 // ---- poses with names, so that the same one is only drawn once
 const clipPose = (name, dir, i) => ({ k: name + i, q: poseAt(name, dir, clipU(name, i)) });
-const walkOf = (i, dir, load) => { const q = walkPose(i, dir); return { k: 'w' + i + (load ? 'c' : ''), q: load ? { ...q, ...CARRY[dir === 1 || dir === 2 ? 's' : 'f'] } : q }; };
+let walkOf = (i, dir, load) => { const q = walkPose(i, dir); return { k: 'w' + i + (load ? 'c' : ''), q: load ? { ...q, ...CARRY[dir === 1 || dir === 2 ? 's' : 'f'] } : q }; };
 // eyes close now and then, never on a beat
 const blinkNow = seed => { const t = clock + seed * 13.7, n = Math.floor(t / 3.1), at = hash2(n, seed * 97 | 0, 5) * 2.6, u = t - n * 3.1 - at; return u > 0 && u < .13 || hash2(n, seed * 97 | 0, 8) > .8 && u > .24 && u < .35; };
 const standOf = (seed, o = {}) => { const d = Math.floor(clock * 1.25 + seed) % 2 && !stillLife() ? 1 : 0, e = blinkNow(seed) ? 1 : o.e || 0, k = o.k || 0, m = o.m || 0; return { k: `s${d}${e}${k}${m}${o.load ? 'c' : ''}`, q: { ...REST, d, e, k, m, ...(o.load || {}) } }; };

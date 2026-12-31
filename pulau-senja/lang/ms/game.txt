@@ -2971,6 +2971,7 @@ Locs	Rasta
 Topknot	Sanggul Atas
 Thinning	Makin Nipis
 Shaved	Botak
+Shirt and tie	Kemeja dan tali leher
 Plain shirt	Baju kosong
 Striped tee	Baju-T berjalur
 Sailor stripes	Jalur kelasi

@@ -18,7 +18,7 @@ Object.assign(MAPDEFS, {
     const m = new GMap('farm', 86, 64, G.GRASS);
     m.rect(0, 0, 86, 3, G.CLIFF).rect(0, 0, 2, 64, G.CLIFF).rect(84, 0, 2, 64, G.CLIFF).rect(0, 61, 86, 3, G.CLIFF);
     for (let i = 0; i < 86; i++) { if (vnoise(i * .3, 1, 9) > .5) m.set(i, 3, G.CLIFF); }
-    for (let y = 14; y < 59; y++) for (let x = 4; x < 82; x++) { const e = Math.min(x - 3, 82 - x, 59 - y, y - 13); if (e + (vnoise(x * .3, y * .3, 12) - .5) * 5 > 1 && vnoise(x * .17, y * .17, 31) < .63) m.set(x, y, G.DIRT); }
+    for (let y = 14; y < 59; y++) for (let x = 4; x < 82; x++) { const e = Math.min(x - 3, 82 - x, 59 - y, y - 13); if (e + (vnoise(x * .3, y * .3, 12) - .5) * 5 > 1 && vnoise(x * .17, y * .17, 31) < .2) m.set(x, y, G.DIRT); }
     m.rect(56, 0, 7, 4, G.GRASS).rect(82, 4, 4, 8, G.GRASS); creek(m, [[59, 0], [60, 6], [68, 9], [77, 8], [86, 8]], 5); m.blob(13, 52, 6, 4, G.WATER);
     m.rect(34, 0, 3, 6, G.DIRT).rect(34, 58, 3, 6, G.DIRT).rect(80, 24, 6, 3, G.DIRT);
     m.path([[35, 5], [35, 25], [35, 59]], 2, G.DIRT).path([[13, 13], [20, 16], [35, 25], [82, 25]], 2, G.DIRT);

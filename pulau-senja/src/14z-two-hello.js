@@ -1,0 +1,12 @@
+// ---------- people and animals say hello: they stop, turn round, give a small hop, and a heart comes up ----------
+const HEARTPIC = ['.oo...oo.', '.oxo.oxo.', 'oxwxoxxxo', 'oxwxxxxxo', 'oxxxxxxxo', '.oxxxxxo.', '..oxxxo..', '...oxo...', '....o....'], HELLO = 1.9, HELLOFAR = 31;
+const heartSpr = () => spr('hellohrt', () => { const c = mk(9, 9), g = c.getContext('2d'); HEARTPIC.forEach((r, y) => { for (let x = 0; x < 9; x++) if (r[x] !== '.') { g.fillStyle = r[x] === 'o' ? '#5a1432' : r[x] === 'w' ? '#ffd6d6' : y > 4 ? '#de3454' : '#ff5668'; g.fillRect(x, y, 1, 1); } }); return c; });
+const helloNear = a => Math.hypot(P.x - a.x, (P.y - a.y) * 1.2), helloOn = () => P && MAP && !cut && !stillLife();
+// once per visit: they have to lose sight of you before they are glad to see you again
+function hello(a, dt, ok) { a.hiCool = Math.max(0, (a.hiCool || 0) - dt); const d = helloNear(a); if (a.hiT > 0) { a.hiT -= dt; if (a.hiT <= 0) a.hiCool = 6; return 1; } if (d > 58) a.hiSeen = 0; if (ok && d < HELLOFAR && !a.hiSeen && a.hiCool <= 0) { a.hiT = HELLO; a.hiSeen = 1; return 2; } return 0; }
+const helloHop = a => a.hiT > HELLO - .35 ? Math.floor((HELLO - a.hiT) * 20) % 4 < 2 ? 2 : 1 : 0;
+{ const plain = updateNPCs; updateNPCs = dt => { plain(dt); if (!helloOn()) return; for (const n of npcs) { const h = hello(n, dt, !n.seatAt && !n.off); if (!h) continue; n.stop = Math.max(n.stop || 0, .12); if (!n.seatAt) n.dir = faceTo(n); if (h === 2 && n.act2 && !n.act2.p) n.act2 = null; } }; }
+{ const plain = npcFig; npcFig = n => { const r = plain(n), u = helloHop(n); return u ? { ...r, y: (r.y || n.y) - u } : r; }; }
+{ const plain = updateAnimals; updateAnimals = dt => { plain(dt); if (!helloOn()) return; for (const a of petObj ? [...animals, petObj] : animals) { const h = hello(a, dt, 1); if (!h) continue; a.vx = a.vy = 0; a.t = Math.max(a.t || 0, .25); if (h === 2) hopUp(a, .6); } }; }
+{ const plain = drawMarks; drawMarks = (g, dt) => { plain(g, dt); const one = (a, x, y) => { const u = HELLO - .18 - a.hiT; if (!(a.hiT > 0) || u < 0) return; const up = u < .07 ? -3 : u < .14 ? 1 : Math.floor(u * 2.6) % 2 ? 0 : -1; g.drawImage(heartSpr(), Math.round(x - camX) - 4, Math.round(y - camY) - up); };
+  for (const n of npcs) if (n.hiT > 0 && inView(n.x, n.y)) one(n, n.x + (npcMark(n.id) ? 11 : 0), n.y - (NPCS[n.id].look.kid ? 36 : 44)); for (const a of petObj ? [...animals, petObj] : animals) if (a.hiT > 0) one(a, a.x + 4, a.y - 26); }; }

@@ -65,4 +65,4 @@ function personPx(L, dir, fr) {
 const PW = 24, PH = 40;
 // The small bodies stand far away and in outline, so the same skin looks darker on them than on the big faces. They get a little more light. The player keeps the skin that they chose
 function litSkin(s) { const c = hx(s), [r, g, b] = [c >> 16, c >> 8 & 255, c & 255], lum = (r * .3 + g * .59 + b * .11) / 255; return r - b < 24 ? c : mix(c, 'ffe2c4', clamp(.16 + (.86 - lum) * .58, .1, .44)); }
-const personSprite = (key, L, dir, fr) => artBody(key, dir, fr) || spr('per' + key + dir + fr, () => personPx(/^(me|zz)/.test(key) || !L.skin ? L : { ...L, skin: litSkin(L.skin) }, dir, fr).canvas());
+let personSprite = (key, L, dir, fr) => artBody(key, dir, fr) || spr('per' + key + dir + fr, () => personPx(/^(me|zz)/.test(key) || !L.skin ? L : { ...L, skin: litSkin(L.skin) }, dir, fr).canvas());

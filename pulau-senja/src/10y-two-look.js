@@ -9,8 +9,8 @@ const homePlain = () => S && S.houseLv > 1 ? 'home' : 'cabin';
 let stillLife2 = 0;
 { const plain = ruinSprite; ruinSprite = (o, ph) => twoHouse(o.k + (ph === 'work' ? '!1' : '!0'), o.k) || plain(o, ph); }
 // after dark: the windows shine, and the lamps throw their light where the lamps really hang
-const litWindows = (g, c, bx, by) => { const n = two(c.two + '*'); if (!n) return; g.drawImage(n, Math.round(bx + c.push / 2 - n.ax - camX), Math.round(by - 4 - n.ay - camY)); };
-function houseLamps(put, g, c, bx, by) { put(by - 1.9, () => litWindows(g, c, bx, by)); for (const [x, y, , r] of TWOA.lamp[c.two] || []) addLight(bx + (x + c.push) / 2, by - 4 + y / 2, r ? r * .5 + 8 : 24, 'ffc060', .8); }
+const litWindows = (g, c, bx, by) => { const n = two(c.two + '*'); if (!n) return; n.shine = 1; g.drawImage(n, Math.round(bx + c.push / 2 - n.ax - camX), Math.round(by - 4 - n.ay - camY)); };
+function houseLamps(put, g, c, bx, by) { put(by - 1.9, () => litWindows(g, c, bx, by)); for (const [x, y, , r] of TWOA.lamp[c.two] || []) addLight(bx + (x + c.push) / 2, by - 4 + y / 2, r ? r * .5 + 8 : 24, 'ffc060', .8, 4 - y / 2); }
 // farm buildings
 { const plain = buildSprite, B2 = { coop: 'coop', barn: 'barn', silo: 'silo', mill: 'mill' }; buildSprite = (k, lv) => { const c = twoOn && B2[k] && twoHouse(B2[k], ''); return c || (twoOn && k === 'statuegold' && twoSolo('p/statue', 3)) || plain(k, lv); }; }
 // ---- what stands about
@@ -35,7 +35,12 @@ const DECORPIC = { tuft: ['cloverw', 'clover', 'daisy', 'cloverp'], daisy: ['dai
 const PLACEPIC = { beehive_box: 'p/hive', beehive: 'p/hive', scarecrow: 'p/scare', simple_sprinkler: 'p/sprink' };
 { const plain = placedCanvas; placedCanvas = (id, st) => { const c = twoOn && PLACEPIC[id] && two(PLACEPIC[id]); if (!c) return plain(id, st); c.art = 1; c.top = 0; c.left = 0; c.wide = c.width; return c; }; }
 { const plain = fixCv, L = { fx_lamp: 'lamp', fx_cart: 'cart', fx_hay: 'bales', fx_mail: 'mailbox', fx_crate: 'sellbox' }; fixCv = id => twoOn && L[id] && twoAt('p/' + L[id], 'x', two('p/' + L[id]).width / 2, h => h - 1) || plain(id); }
-{ const plain = lampSprite; lampSprite = () => twoOn && twoAt('p/lamp', 'l', 8, h => h - 2) || plain(); }
+{ const plain = lampSprite; lampSprite = () => { const c = twoOn && twoAt('p/lamp', 'l', 8, h => h - 2); if (c) c.lampy = 1; return c || plain(); }; }
+// flags on a string between two poles: the wind goes along them, slice by slice
+function twoBunting(put, g, x0, y, x1) {
+  const p = two('p/pole'), b = two('p/bunt'), foot = y * T + 14, ax = x0 * T + 8, W = (x1 - x0) * T; for (const x of [x0, x1]) put(foot, () => { shadow(x * T + 8, foot, 10); g.drawImage(p, Math.round(x * T + 8 - p.ax - camX), Math.round(foot - p.ay - camY)); });
+  put(foot + 26, () => { if (gpu) recFoot = (foot - camY) * 2; const n = Math.max(1, Math.ceil(W / b.width)), w = W / n, cut = Math.min(b.width / 2, Math.round(w / 25) * 12.5 + 4); for (let s = 0; s < n; s++) for (let i = 0; i < w; i += 4) { const e = Math.min(4, w - i), sx = i < cut ? i : b.width - (w - i), t = Math.sin(Math.PI * (i + 2) / w), X = ax + s * w + i; if (X - camX < -4 || X - camX > VW) continue; g.drawImage(b, Math.round(sx * 2) / 2, 0, e, b.height, half(X - camX), half(foot - 45 - camY + Math.sin(clock * 1.7 + X * .042) * (.5 + wind * 1.2) * t), e, b.height); } });
+}
 { const plain = mailSprite; mailSprite = () => twoFoot('p/mailbox') || plain(); }
 { const plain = crateSprite; crateSprite = () => twoFoot('p/sellbox') || plain(); }
 { const plain = fenceSprite; fenceSprite = (st, m) => { const c = twoOn && two('p/fence_' + m); if (!c) return plain(st, m); c.art = 1; c.top = 0; c.left = 0; c.wide = c.width; return c; }; }
