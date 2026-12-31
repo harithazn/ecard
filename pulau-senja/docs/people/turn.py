@@ -11,7 +11,11 @@ Q['benny']=(-4,["....DNMMMNND....","...DNMJJMNNND...","...DNMMMNNNND...","...FFF
 Q['mei']=(-2,[".....HHiHHd.....","...HHiiHHiHHHd..","..HHiiHHiiHHHHd.",".HHiiHHiiHHHHHd.",".HiHHiiHHHHdHHd.",".HHHiiHHHHdHHHd.",".HHHHHHHHdHHdHd.",".HHHHHHkdHd...d.",".HHHHHd.......d.",".dHHHHd.......d.","..dHHHd.........","...dHHd.........",".....Hd.........",".....d.........."])
 Q['mayor']=(-1,["....HHHHHHHd....","..HHHiiHHHiHHd..",".HHiiHHHiiHHHHd.",".HiiHHHiiHHHiHd.",".HHHHHHHddkkkHd.",".HHHHHdk......d.",".HHHHd..........",".HHHHd..........",".dHHHd..........","..dHHd..........","...dHd..........","....dd.........."])
 Q['lani']=(-2,[".....HHiHHd.....","...HHiiHHiHHHd..","..HHiiHHiiHHHHd.",".HHiiHHiiHHHHHd.",".HiiHHiiHHdHHHd.",".HiHHiiHHdHHHHd.",".HiHHiHHd.dHHHd.",".HiHHHHd......d.",".HiHHHd.......d.",".HHHHHd.........",".HiHHHd.........",".HiHHHHd........",".HHHHHHd........"])
-RQ=[".....HHiiHHd....","...HHijjjiHHHd..","..HHijjjiiHHHHd.",".HHiijjiiHHHHHd.",".HHiijiHHHHHHHd.",".HHiiHHHddddddHd",".HHiHHd......dHd",".HHHHHd......dHd",".HHHHHd......dHd",".HHHHHd......dHd",".HHHHHd......dHd",".HHHHHHd.....dHd",".HHHHHHHd...dHHd","..HHHHHHHdddHHd.","..HiHHHHHHHHHHd.",".HiiHHHgHHdHHd..",".HHHHHHHHdHHHd..","..HHHHHHHHHHd...","....dHHHHHd....."]
+# the hijab: close to the face, in at the neck, then it falls over the shoulders
+TOPR=[".....HiiHHH.....","...HHijjiHHHd...","..HHijjiiHHHHd..","..HiijiiHHHHHd.."]
+RF=TOPR+["..HiHddddddHHd..","..HHd......dHd..","..Hd........dd..","..Hd........dd..","..Hd........dd..","..Hd........dd..","..Hd........dd..","..HHd......dHd..","...dHddddddHd...","....HiHHHHHd....","...HiiHHgdHHd...","..HiiHHHdHHHHd..","...dHHHdHHHdd...","......ddHHd....."]
+RQ=TOPR+["..HiiHHdddddHd..","..HiHHd......d..","..HHHd.......d..","..HHHd.......d..","..HHHd.......d..","..HHHd.......d..","..HHHd.......d..","..dHHHd.....dd..","...dHHHddddHd...","....HiHHHHHd....","...HiiHHdHgHd...","..HiiHHdHHHHd...","...dHHHdHHHd....",".....ddHHd......"]
+RB=TOPR+["..HiiHHHHHHHHd..","..HiiHHHHHHHHd..","..HiHHHHHHHHHd..","..HiHHHHHHHHHd..","..HHHHHHHHHHHd..","..HHHHHHHHHHHd..","..HHHHHHdHHHHd..","..HHHHHHdHHHdd..","...dHHHdHHHdd...","....HiHHdHHd....","...HiiHHHdHHd...","..HiiHHHHdHHHd..","...dHHHHHHHHd...",".....dHHHHd....."]
 def head_q(g,c,cx,y0,blink=0):
     for j,(a,b) in enumerate([(-4,3),(-5,4),(-6,5),(-6,5),(-6,5),(-6,5),(-6,5),(-5,5),(-5,5),(-4,5),(-3,4),(-1,2)]): g.span(cx+a,cx+b,y0+j,'skin','d','b')
     big=S[0]==2;g.p(cx+3,y0+4,'skin','l');g.p(cx+2,y0+4,'skin','l')
@@ -24,7 +28,7 @@ def head_q(g,c,cx,y0,blink=0):
     g.p(cx-1,y0+8,'blush','b');g.p(cx,y0+8,'blush','b') if big else None;g.p(cx+5,y0+8,'blush','b')
     g.p(cx+3,y0+8,'nose','b')
     if c.get('nose',(0,0,0,0))[2]>1: g.p(cx+2,y0+8,'nose','b');g.p(cx+3,y0+8,'nose','d')
-    if not c.get('nomouth'): g.flat(cx+2,cx+3,y0+10,'skin','x');c.get('smile') and g.p(cx+1,y0+9,'skin','x')
+    if not c.get('nomouth'): g.flat(cx+2,cx+3,y0+10,'lip' if c.get('lip') else 'skin','b' if c.get('lip') else 'x');c.get('smile') and g.p(cx+1,y0+9,'skin','d' if c.get('lip') else 'x')
     g.flat(cx-1,cx+2,y0+11,'skin','d')
     if not c.get('noear'): g.p(cx-3,y0+7,'skin','b');g.p(cx-2,y0+7,'skin','d');g.p(cx-3,y0+8,'skin','d');g.p(cx-2,y0+8,'skin','b')
 def head_round(g,c,cx,y0,blink=0):
@@ -38,6 +42,9 @@ def head_round(g,c,cx,y0,blink=0):
 def hs(g,c,cx,y0,blink=0): return OLD['hs'](g,c,cx,y0,blink) if S[0]==0 else head_round(g,c,cx,y0,blink) if S[0]==3 else head_q(g,c,cx,y0,blink)
 def hf(g,c,cx,y0,blink=0):
     OLD['hf'](g,c,cx,y0,blink)
+    if c.get('lip'):
+        for x in (cx-2,cx+1): g.p(x,y0+9,'skin','d')
+        g.flat(cx-1,cx,y0+10,'lip','b');g.p(cx-4,y0+8,'blush','b');g.p(cx+3,y0+8,'blush','b');g.p(cx-3,y0+9,'skin','b')
     if blink: return
     if S[0]==2:
         for e,wx in ((cx-3,cx-4),(cx+2,cx+3)): g.flat(min(e,wx),max(e,wx),y0+5,'ink','x')
@@ -51,8 +58,8 @@ def hair(g,k,v,y0,dx=0):
     if v=='s' and S[0] in(1,2): oy,rows=Q[k];g.grid(rows,CX-8+dx,y0+oy,K())
     else: OLD['hair'](g,k,v,y0,dx)
 def scarf(g,v,y0,ph):
-    if v=='s' and S[0] in(1,2): g.grid(RQ,CX-8,y0-2,{'x':('scarf','x'),'d':('scarf','d'),'H':('scarf','b'),'i':('scarf','l'),'j':('scarf','h'),'g':('acc','b')})
-    else: OLD['scarf'](g,v,y0,ph)
+    rows={'f':RF,'s':RQ,'b':RB}[v];n=len(rows);s=sway((ph-1)%8 if ph>=0 else -1);k={'x':('scarf','x'),'d':('scarf','d'),'H':('scarf','b'),'i':('scarf','l'),'j':('scarf','h'),'g':('pin','b')}
+    g.grid(rows[:n-2],CX-8,y0-1,k);g.grid(rows[n-2:],CX-8+s,y0-1+n-2,k)
 def fx(g,k,v,y0):
     if v!='s' or S[0] not in(1,2):
         return OLD['fx'](g,k,v,y0)

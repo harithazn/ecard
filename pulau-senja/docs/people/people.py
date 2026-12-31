@@ -3,16 +3,16 @@ P={
 'me':dict(skin='e9ab7c',hair='6b3a30',top='f4f1e6',slv='f4f1e6',leg='4a5a86',shoe='7a4a30',acc='e0473c',belt='8a5a34'),
 'joy':dict(skin='d99a70',hair='d9d4e6',top='ee7468',slv='ee7468',leg='7a4a8c',shoe='a8683c',acc='ffd05a',gold='ffd05a'),
 'finn':dict(skin='c98858',hair='5e3426',top='ffcc3a',slv='ffcc3a',leg='3f86d8',shoe='e4503e',acc='ff8a3a'),
-'rosie':dict(skin='eeb48c',hair='5a4030',scarf='2f9c84',top='f2a07a',slv='f2a07a',leg='e88a6c',shoe='a86a40',acc='ffd05a'),
+'rosie':dict(skin='eeb48c',hair='5a4030',scarf='2fa088',top='d8607c',slv='d8607c',leg='a8446a',apron='fbe6b4',pin='ffd05a',lip='b8485a',shoe='a86a40',acc='ffd05a'),
 'benny':dict(skin='b87648',hair='4e3226',top='f0e2c0',slv='f0e2c0',leg='4e7a52',shoe='6e4630',acc='c8443a',hat='f0c660',vest='a8683a'),
 'mei':dict(skin='f6c49c',hair='3c3048',top='e2483e',slv='e2483e',leg='56618e',shoe='5e3e38',acc='ffd05a',apron='a86c42',glove='7a4c34'),
 'mayor':dict(skin='f0b48e',hair='4a4a58',top='3d4a8e',slv='3d4a8e',leg='3d4a8e',shoe='2e2a36',acc='d8363c',gold='ffce4a',shirt='ffffff',rose='ff5a6a'),
 'lani':dict(skin='d0905f',hair='a03a5c',top='ff7a9a',slv='ff7a9a',leg='ffc84a',shoe='c06a3c',acc='fff2d0',flower='fff6ea')}
 def rosy(h): return ''.join('%02x'%int(int(h[i:i+2],16)*.66+t*.34) for i,t in ((0,0xf0),(2,0x86),(4,0x74)))
 for k,v in P.items(): v.update(nose=rosy(v['skin']),white='ffffff',ink='3a2430',eye={'me':'4a6a3a','mei':'5a3a2a','mayor':'4a6aa0','lani':'4a3a2a'}.get(k,'4a3228'),blush='f0907c' if k not in('finn','benny','lani') else 'd87e56',browm=v['hair'])
-FORM={'me':dict(nose=(0,1,1,0),leg=9,t=9,slv=4,brow=4,smile=1),'joy':dict(nose=(0,0,1,1),leg=5,t=7,slv=5,smile=1),'finn':dict(nose=(0,1,0,0),leg=4,t=6,slv=2,bare=2,smile=1),'rosie':dict(nose=(0,0,1,0),leg=6,t=8,slv=6,brow=0,noear=1,smile=1),'benny':dict(nose=(0,1,2,1),leg=8,t=9,slv=3,nomouth=1,bare=0),
+FORM={'me':dict(nose=(0,1,1,0),leg=9,t=9,slv=4,brow=4,smile=1),'joy':dict(nose=(0,0,1,1),leg=5,t=7,slv=5,smile=1),'finn':dict(nose=(0,1,0,0),leg=4,t=6,slv=2,bare=2,smile=1),'rosie':dict(nose=(0,0,1,0),lip=1,leg=6,t=8,slv=6,brow=0,noear=1,smile=1),'benny':dict(nose=(0,1,2,1),leg=8,t=9,slv=3,nomouth=1,bare=0),
  'mei':dict(nose=(0,0,1,0),leg=9,t=8,slv=2,glove=1,smile=1),'mayor':dict(nose=(0,1,2,2),leg=8,t=10,slv=9,brow=4,nomouth=1),'lani':dict(nose=(0,1,1,0),leg=9,t=7,slv=1,bare=3,smile=1)}
-SHAPE={'me':(MAN,MANS),'joy':(WOM,WOMS),'finn':(KID+[(-3,2)],KIDS+[(-3,2)]),'rosie':(WIDE,WIDES),'benny':(MAN,MANS),'mei':(WOM,WOMS),'mayor':(BIG,BIGS),'lani':(WOM,WOMS)}
+SHAPE={'me':(MAN,MANS),'joy':(WOM,WOMS),'finn':(KID+[(-3,2)],KIDS+[(-3,2)]),'rosie':([(-3,2),(-4,3),(-4,3),(-4,3),(-4,3),(-4,3),(-5,4),(-5,4),(-5,4),(-5,4)],[(-2,1),(-3,2),(-3,3),(-3,3),(-3,3),(-3,3),(-3,3),(-4,3),(-4,3),(-4,3)]),'benny':(MAN,MANS),'mei':(WOM,WOMS),'mayor':(BIG,BIGS),'lani':(WOM,WOMS)}
 def dress_front(g,k,y,back):
     p=lambda x,yy,m,t='b':g.p(CX+x,y+yy,m,t)
     if k=='me':
@@ -35,7 +35,14 @@ def dress_front(g,k,y,back):
         if not back: p(-1,0,'skin','b');p(0,0,'skin','d')
         for x in range(-3,3): p(x,3,'acc','b' if x<1 else 'd')
     if k=='rosie':
-        for x,j in ((-4,4),(-2,6),(1,5),(3,4),(3,7),(-4,7)): p(x,j,'top','h')
+        if not back:
+            for j in range(5,10):
+                for x in range(-3,3): p(x,j,'apron','l' if x==-3 else 'd' if x==2 else 'b')
+            p(-1,7,'apron','d');p(0,7,'apron','d')
+        else:
+            for x in range(-4,4): p(x,5,'apron','b' if x<2 else 'd')
+            p(-1,6,'apron','b');p(0,6,'apron','d');p(-1,7,'apron','d')
+        for x,j in ((-5,8),(4,7)): p(x,j,'top','h')
     if k=='benny':
         if not back:
             p(-1,0,'skin','b');p(0,0,'skin','d')
@@ -87,7 +94,7 @@ def dress_side(g,k,y):
         p(1,0,'skin','b');[p(2,j,'gold','b') for j in (2,4)];p(-1,5,'top','h')
     if k=='finn':
         p(1,0,'skin','b');[p(x,3,'acc','d' if x<-1 else 'b') for x in range(-3,3)]
-    if k=='rosie': [p(x,j,'top','h') for x,j in ((-1,5),(2,4),(0,7),(2,7))]
+    if k=='rosie': [p(x,j,'apron','b' if x<3 else 'l') for j in range(5,10) for x in range(1,4)];[p(x,5,'apron','d') for x in range(-3,1)];[p(x,j,'top','h') for x,j in ((-3,7),(-1,8))]
     if k=='benny':
         for j in range(0,8):
             for x in range(-3,1):
@@ -155,10 +162,10 @@ def frame(k,v,ph=-1,blink=0,breathe=0):
         if k!='rosie': g.flat(CX-1,CX+1,ty-1,'skin','d')
         head_side(g,c,CX,y0,blink);face_extra(g,k,v,y0)
         if k=='mei': tail(g,v,y0,ph)
-        if k=='rosie': scarf(g,v,y0,ph)
+        if k=='rosie': arm_side(g,c,CX-1,ty+2,ARM[ph] if ph>=0 else 0,1,arms-1);scarf(g,v,y0,ph)   # the cloth falls over the arm
         else: hair(g,k,v,y0)
         if k in('lani','joy'): face_extra(g,k,v,y0) if k=='lani' else None
-        arm_side(g,c,CX-1,ty+1+(1 if k=='rosie' else 0),ARM[ph] if ph>=0 else 0,1,arms-(1 if k=='rosie' else 0))
+        if k!='rosie': arm_side(g,c,CX-1,ty+1,ARM[ph] if ph>=0 else 0,1,arms)
     else:
         if k=='lani' and not back: hang(g,'f',y0+10,9,ph)
         if gown:
