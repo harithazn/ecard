@@ -68,7 +68,17 @@ We work on one season at a time. No summer talk until the owner says that spring
 - Owner, the FIRST one: very relaxing. The player gets to know the people and brings something good that he has, and it is for everybody. He likes the feeling of the big soup in Harvest Moon, but the soup itself must NOT be copied.
 - Fact: Stardew has the same soup (the Luau in summer). So the pot is used twice already, and our older idea of one big pot in the square is out.
 - Owner: the first festival must be about FOOD. (So Planting Day below is not it.)
-- Idea: **Mystery Bun Day.** Everybody brings one filling. The fillings go into buns that all look the same, and the buns go into one big basket.
+- Owner: in the first year the player has nothing good yet, so something very simple must be enough. In the second year he can bring something really good.
+- Owner: the player must feel like the politician who GIVES something to the people and does good. Not like somebody playing a party game. (So the bun game below is not it either.)
+- Idea: **Everybody Eats.** One day in spring on which nobody in the village goes hungry, and the player is the one who makes it happen.
+  - He brings what he has. What he brings decides how many plates there are. In the first spring wild berries, wild greens or one fish are enough, and spring is full of them.
+  - He carries the plates to the people himself. A few did not come (sick, shy or too proud), so he brings the plate to their door. That is where he sees how they really live.
+  - He eats last.
+  - **First spring: there is one plate too few, and it is his.** He gives it away. Then somebody sits down next to him and shares half of theirs. It is the person he has spent the most time with. His first real friend.
+  - Second spring: the table is full, because of what he grew. The same day shows how far the village has come.
+  - No judges, no points, no winner.
+  - The mayor takes the first plate, has his photo taken, and leaves.
+- (Kept for later, it is a party game) Idea: **Mystery Bun Day.** Everybody brings one filling. The fillings go into buns that all look the same, and the buns go into one big basket.
   - Everybody takes one, bites, and guesses WHO made it. The taste tells something about the person: Aunty Rosie's is sweet jam, Ravi's burns, Finn put a sweet inside.
   - Guess right, and that person tells the little story behind it. Guess wrong, and everybody laughs. Nobody can lose.
   - Somebody bites the player's bun too, and he sees the face. The better the filling, the better the face. Wild berries of the spring are perfect for it.
