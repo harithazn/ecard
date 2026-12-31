@@ -422,3 +422,4 @@ Object.assign(HATES, { barnaby: ['soggy_newspaper', 'tangled_net'], otto: ['char
 for (const id in NPCS) { const L = (HATES[id] || []).filter(i => inTwo(i) && !NPCS[id].love.includes(i)); HATES[id] = L.length > 1 ? L : [...L, ...['soggy_newspaper', 'tin_can', 'broken_flipflop', 'bone_shard'].filter(i => !L.includes(i))].slice(0, 2); }
 
 NPCN = Object.keys(NPCS).length;
+{ const live = new Set(Object.keys(NPCS)); for (const id of Object.keys(FANCY)) if (!live.has(id)) delete FANCY[id]; }

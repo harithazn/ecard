@@ -8,6 +8,15 @@ For whoever works on this next. Newest on top. Keep it honest: what was not chec
 4. **A picture alone says nothing.** Always look at it beside a person, three in a row, and in the running game. The sunflower stem was fine alone and a ladder in a row.
 5. **Say it when something is left out.** The owner asked for raylib, the preview used it, the game does not. That was only said later.
 
+## 31 December 2026, evening: all ten festivals can be played
+- **New file:** `src/14z-two-fests2.js` with the Big Market, Halloween, the Snow People and the Donkey's Night Off. Their words are in `src/03x-two-festlines2.js`.
+- **The market box** stands on the farm all year, left of the door (`S.two.box`, 20 places). On the 14th of summer it is on the square. Three people say what they wish for next year (`S.two.wish`), and it is written on the lid.
+- **`nightPlay`** is a night with other rules (Halloween after eight, the donkey's night): the clock stands still, the bars at the edge are hidden, and the button only does what the night allows.
+- **The snow people** stay until the last day of winter and sink a little every day (`S.two.snow`). On day 28 there is a present in the puddle of yours.
+- **A bad bug is gone:** every morning crashed as soon as somebody from the first game was looked for (`FANCY`, the list of who can be married). It is now cut down to the people of this game: Mei Lin, Miles, Ravi, Nora, Kai, Lani, Talia, Hana, Wick. The owner has not chosen these nine. Say it to them.
+- **New test:** `node tools/look/year.js` sleeps through 116 days, visits every map, opens every booth and every page of the menu, and prints each error. It says "no errors in 116 days". Run it after every big change.
+- **Not tried:** phone size, Malay, year 2 of each festival, walking the whole donkey round by hand from beginning to end.
+
 ## 31 December 2026, later: the first six festivals can be played
 - **Files:** `src/14z-two-fests.js` (what all ten share, then New Beginning, Rain Song, Splash Day, Ice Cream Day, Fishing Day, Big Nap), `src/05z-two-table.js` (the food rules of New Beginning, five years), `src/03x-two-festlines.js` (what each of the 28 people says), pictures from `tools/art/fest.py`.
 - **How a festival is built:** `FESTSET.name` = what stands there, `FESTSPOTS.name` = where the people stand (give back null and they keep their normal day), `festPerson.name` = what the button does with a person, `BOOTHS.name` = the booth. `S.two.f` remembers what happened today, `S.two.fest` in which year you came first (+5 energy for good).
