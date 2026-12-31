@@ -16,10 +16,13 @@ Nothing here is in the game yet. "Owner" = decided by the owner. "Idea" = sugges
 - Owner: the early part of the game is about half farming, half getting hooked on people. Only the early part, not the whole game.
 - **Owner, decided: the farm belongs to Granny Joy and Finn**, and the player stays there with them. Before the tornado they had two raised beds, that was all they could manage.
 - **Owner: after the tornado nothing is left of the farm.** Only a very messy piece of land with weeds, wild trees and stones, which the player clears.
-- **Owner: Granny Joy and Finn live in a steel shipping container turned into a home** (his own answer to the trailer in Stardew).
-- **Owner: the player's own house is not hit by the tornado.** (This replaces the old idea that his own house is built last.)
-- Not clear yet: did they live in the container before the tornado already, or only after it? Suggested: only AFTER. Their old house is gone, somebody brings the container as an emergency home. Then it hurts that the politician has a whole house and they do not, and the container can slowly become a real home (a window, a door, flower pots, a porch) before their house is built again.
-- Idea for the first evening after the storm: the player offers them his house. Granny Joy says no, she does not take charity. Finn has already put his pillow on the player's floor.
+- **Owner: Granny Joy and Finn have ALWAYS lived in a steel shipping container** that they turned into a very nice steel cabin. The tornado does nothing to it. It takes only a small piece of the farm.
+- **Owner: the player lives in an old wooden cabin on the same farm.** It is nothing special, and the tornado does not hit it. The container is nicer than the player's cabin.
+- **Owner: the funny reason why they stay in the container:** it does not creak like the wooden cabin does.
+- **Owner: they have no role on the farm** and do not really care about it. They let the player live and work there, that is all.
+- **Owner, later in the story:** they give the farm to the player, and he builds them a real house, NOT on the farm but near Banana Creek.
+- Suggested, not decided: when they have moved, the empty container stays as the player's store room. On the inside wall is still the line that shows how tall Finn was.
+- For the builder: the cabin really creaks at night (one quiet sound). It is the joke, and it can stop when the player improves his cabin.
 - Owner: the tornado breaks houses, shops and buildings, but not the seed store and not Miles' store. Idea why: Miles built both, and he does not trust the wind.
 - Idea: day 1 the village is whole, with a dinner in the square. The three plant one seed. After the storm only the seed stands. A truck comes to take him home and he does not get in.
 - (Out, Harvest Moon and Stardew both have the big soup) Idea: the first crops go into one big pot in the square. See the spring festivals in `seasons/README.md` instead.
