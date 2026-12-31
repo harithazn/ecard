@@ -8,6 +8,9 @@ For whoever works on this next. **New here? Read `CONTINUE-HERE.md` first.** New
 4. **A picture alone says nothing.** Always look at it beside a person, three in a row, and in the running game. The sunflower stem was fine alone and a ladder in a row.
 5. **Say it when something is left out.** The owner asked for raylib, the preview used it, the game does not. That was only said later.
 
+## 31 December 2026, the pond cut-off in both languages (item 1, in progress)
+- One English source line still said less than 150. Fixed it and all three Malay entries. In the built game 30 pond fish give ordinary roe, 5 give black roe. Checked all 35 against the price rule. Read both item sources in both languages and looked at a screenshot of the Malay pond panel. They now agree on 60. Names and build passed.
+
 ## 31 December 2026, banana taps and the first-game checks (item 1, in progress)
 - No picking change needed. The old test started two walks in the new creek. Reproduced both misses on mouse and touch, saw the water in the running game. The patch starts after the wind, moves the plot twelve tiles west, checks the footing and lets the camera settle. All three walks picked exactly one each, no chopping. `banana-check` PASS on PC and simulated touch with LAB_PLAIN=1. Looked at both screenshots. Real devices and touch with WebGL still need a look.
 - Moved the ten retired first-game checks listed below to tools/first-game/ and updated their lab paths. Syntax checked only. They are for the other game.

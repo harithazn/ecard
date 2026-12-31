@@ -109,10 +109,10 @@ From your {0}s.	Daripada {0} awak.
 Raise a {0}	Bela {0}
 Fish Roe	Telur Ikan
 Soft orange eggs. They pop between your teeth.	Telur jingga yang lembut. Meletup di celah gigi.
-worth less than 150	harga bawah 150
+worth less than 60	harga bawah 60
 Black Roe	Telur Ikan Hitam
 Dark, shiny and shy. Salt turns it into something grand.	Gelap, berkilat dan pemalu. Garam menjadikannya sesuatu yang hebat.
-worth 150 or more	harga 150 ke atas
+worth 60 or more	harga 60 ke atas
 A Fish Pond on your farm, with fish {0}	Kolam Ikan di ladang awak, dengan ikan {0}
 Trash	Sampah
 The sea returns what we give it. Recycle it.	Laut memulangkan apa yang kita beri. Kitar semula.
@@ -2833,7 +2833,7 @@ Take one out	Keluarkan seekor
 {0} ready.	{0} dah siap.
 Two fish or more leave roe.	Dua ekor ikan atau lebih akan bertelur.
 Look again tomorrow morning.	Tengok lagi pagi esok.
-Put in one kind of fish. Two or more have young, up to {0}, and leave roe in the morning. Fish worth 150 or more leave black roe, and salted black roe is caviar.	Masukkan satu jenis ikan. Dua ekor atau lebih akan beranak, sampai {0}, dan tinggalkan telur setiap pagi. Ikan berharga 150 ke atas beri telur hitam, dan telur hitam yang dimasinkan ialah kaviar.
+Put in one kind of fish. Two or more have young, up to {0}, and leave roe in the morning. Fish worth 60 or more leave black roe, and salted black roe is caviar.	Masukkan satu jenis ikan. Dua ekor atau lebih akan beranak, sampai {0}, dan tinggalkan telur setiap pagi. Ikan berharga 60 ke atas beri telur hitam, dan telur hitam yang dimasinkan ialah kaviar.
 Collect {0} {1}	Kutip {0} {1}
 Leaves {0}. You have {1}.	Beri {0}. Awak ada {1}.
 This one would not be happy in a pond.	Ikan ini takkan gembira dalam kolam.

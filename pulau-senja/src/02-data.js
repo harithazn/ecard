@@ -675,7 +675,7 @@ Wool Bundle|cotton|eed|cba|300|0|Sheep
 Silk Cocoon|egg|ffe|dcb|280|0|Silkworm
 Rabbit Charm Foot|sock|fed|cba|420|0|Rabbit
 `).forEach(([n, shape, c1, c2, p, e, a]) => item(n, 'animal', +p, [shape, c1, c2], `From your ${a.toLowerCase()}s.`, { e: +e, src: `Raise a ${a}` }));
-[['Fish Roe', 'f88a28', 'ffc070', 55, 20, 'Soft orange eggs. They pop between your teeth.', 'worth less than 150'], ['Black Roe', '34384e', '8a92b8', 235, 34, 'Dark, shiny and shy. Salt turns it into something grand.', 'worth 60 or more']].forEach(([n, a, b, p, e, d, w]) => item(n, 'animal', p, ['roe', a, b], d, { e, src: `A Fish Pond on your farm, with fish ${w}` }));
+[['Fish Roe', 'f88a28', 'ffc070', 55, 20, 'Soft orange eggs. They pop between your teeth.', 'worth less than 60'], ['Black Roe', '34384e', '8a92b8', 235, 34, 'Dark, shiny and shy. Salt turns it into something grand.', 'worth 60 or more']].forEach(([n, a, b, p, e, d, w]) => item(n, 'animal', p, ['roe', a, b], d, { e, src: `A Fish Pond on your farm, with fish ${w}` }));
 rows(`
 Honey|jar|fb3|e92|110|30|Beehive Box
 Jungle Honey|jar|c72|fa4|220|45|Beehive Box with a flower planted nearby
