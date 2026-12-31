@@ -49,7 +49,7 @@ We work on one season at a time. No autumn talk until the owner says that summer
 - Suggested, two festivals like in spring, one big and one small:
   - **The Big Market** (main, the owner's farmers' market). People from other villages come with their stalls, everything feels cheap. Suggested: about half the normal price, not lower, because a shop normally asks 2.2 times what the player gets for selling, so half is the lowest where nobody can buy and sell again for profit.
     - **Owner, how it goes:**
-      1. A box appears about a week (or a day) before the market. The player puts in whatever he wants to sell. On the day everything in it is at the market already.
+      1. The FARMERS' MARKET BOX stands on the farm ALL YEAR, every day (not only a week before). The player puts in whatever he wants to sell, even in winter. On market day everything in it is at the market already. He may use it as a storage box too, that is fine. It has a limited number of slots, not too few and not too many, a comfortable number.
       2. First he is a BUYER: he looks at all the other stalls as long as he likes.
       3. When he has finished he goes to his own booth and uses it. Only then the selling starts.
       4. He does not wait behind the table. People keep walking past with an exclamation mark over their head. The player talks to them, they say what they want, and he gives them something from his things.
@@ -59,8 +59,9 @@ We work on one season at a time. No autumn talk until the owner says that summer
     - Suggested details, not decided:
       - The normal price stands next to the offer, so the player sees at once if it is good. No bargaining: if he says no, the person walks on, not angry, and somebody else comes.
       - Offers differ for a reason: somebody in love with the thing pays more, somebody poor offers less and says why.
-      - What they ask for next time is REAL: next year those things bring a much better price. The box shows it when it appears again ("Auntie Rosie hoped for honey"), so nobody has to remember it for a year.
-      - The box comes a WEEK before, so that crops can still grow for it. At the booth he can add things from his bag, in case he forgot the box. Whatever is not sold comes home with him.
+      - What they ask for next time: the owner did not ask for a better price, and worried that it makes the game complicated. It does not: the game only has to remember about three wishes until next year. Suggested: the person comes back for exactly that thing and offers a bit more. Without it the advice would be empty words. The box shows the wishes all year ("Auntie Rosie hoped for honey").
+      - Slots: about 20. In the first game the bag starts with 24 and a storage chest has 36. Nothing in the first game goes bad, so things can wait in the box for a year.
+      - At the booth he can add things from his bag, in case he forgot the box. Whatever is not sold goes back into the box.
       - People do not name one exact item, they say it like in real life: "something sweet for my daughter", "something for a cold evening". The player thinks what fits, the same everyday logic as at the New Beginning Festival. If it fits really well they pay more and tell him why.
       - About ten customers, no clock running. He can close the booth whenever he wants.
     - In between somebody comes who wants something and has not enough money, for example Finn with three coins. He can ask the full price, take the three coins, or give it away. Nobody tells him what is right.
