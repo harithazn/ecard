@@ -1,5 +1,5 @@
 # Crumbs
-For whoever works on this next. Newest on top. Keep it honest: what was not checked is said to be not checked.
+For whoever works on this next. **New here? Read `CONTINUE-HERE.md` first.** Newest on top. Keep it honest: what was not checked is said to be not checked.
 
 ## The five things that went wrong before, so that they do not happen again
 1. **The preview was not carried over.** The owner approved a preview (people, light, zoom, grass). The game was then built on the old pictures. Before saying "done", put the game beside the approved picture.
@@ -9,6 +9,7 @@ For whoever works on this next. Newest on top. Keep it honest: what was not chec
 5. **Say it when something is left out.** The owner asked for raylib, the preview used it, the game does not. That was only said later.
 
 ## 31 December 2026, old checks on the new game (stopped half way, go on here)
+- **The zip must be packed twice:** `build.js`, `build-apps.js`, `build.js` again. Without the last one the zip holds the old exe and apk. It happened once and is fixed.
 - **Fixed in the game:** beating the last boss of the caves (floor 100) crashed, because all "boss" weapons were cut. Now `bossPrize()` in `09-game.js` gives a dungeon weapon you do not have yet. Black roe could never be made (no fish was worth 150): the line is now 60 (`06i-pond.js`, words in `02-data.js` and `14-shops.js`; the three Malay lines with 150 in `lang/ms/game.txt` still need the new number).
 - **Checks changed for this game:** `source-check` (only caves; 760 of 768 things come up, the rest are story things it cannot play), `play-check` (new opening letter, waits for the real morning), `controls-check` (new zoom).
 - **`play-check` now uses a carrot** (kangkung is cut and comes out as cucumber). It was changed just before stopping and has not been run again.
@@ -200,12 +201,7 @@ Where to change them:
 - Inside a shop the map is called `in:village:store`, `in:village:cafe` and so on.
 
 ## Next
-1. **Nothing takes the player out to sea yet.** The maps `sea` and `rig` are drawn, but no boat goes there. Captain Bala's story (`CAPTAIN-BALA.md`) must be built first. `fits.js` says NOWAY for the boathouse because it only walks.
-2. Grass that bends when you walk through.
-3. Look at all four seasons, storm, caves, mangrove, forest and mountain with the new light and sizes.
-4. The rest of the draft: ten festivals with booths, the quests, fewer and deeper crops, dishes and tools with five steps each, rooms, election, world map, Malay, wiki, apps, all checks.
-
-Not checked at all: a real phone, a real PC, whether it is fun, how anything sounds.
+The list is in `CONTINUE-HERE.md`, "What to do next". Keep it up to date there.
 
 ---
 # Diary
