@@ -1,6 +1,6 @@
 # Seasons for Banana Creek 2
 
-**WINTER IS LOCKED, see `../CAPTAIN-BALA.md`. SPRING IS LOCKED, see `SPRING.md`.** **SUMMER IS LOCKED, see `SUMMER.md`.** Autumn is in work. Lesson: not every season needs a job, a person and a secret. Keep it simple. Below are all the ideas in the order they came, also the ones that were dropped.
+**WINTER IS LOCKED, see `../CAPTAIN-BALA.md`. SPRING IS LOCKED, see `SPRING.md`.** **SUMMER IS LOCKED, see `SUMMER.md`.** **AUTUMN is decided, see `AUTUMN.md`,** only Bala's autumn quest is open. Lesson: not every season needs a job, a person and a secret. Keep it simple. Below are all the ideas in the order they came, also the ones that were dropped.
 
 ## People and seasons
 - **Owner: not everybody has to be special in every season.**
@@ -39,7 +39,7 @@ Winter worked because it has five things: a weather, a real job, a place to stay
 - The year becomes one story: spring takes, summer celebrates, autumn gives back, winter remembers.
 - Each season also has its own time of day: the afternoon sky, the night, the early morning, the whole day at sea.
 
-## Autumn (IN WORK)
+## Autumn (the clean version is `AUTUMN.md`. Here is how we got there)
 - **Owner: autumn must NOT be about winter.** The only link between the two is Captain Bala's quest, nothing else. (REJECTED: "getting ready for winter", saving hay and food, the smoke from the chimneys.)
 - **Owner: Bala is the highlight of winter. Autumn needs its own main person**, and something special of its own.
 - Suggested mood: **the golden forest.** Red and gold leaves, soft light, the first cool wind, and everybody in the village sneezes. The special place of autumn is the forest, with mushrooms and herbs. (Spring: the land. Summer: the creek. Autumn: the forest. Winter: the sea.)
@@ -90,7 +90,7 @@ Winter worked because it has five things: a weather, a real job, a place to stay
     - The ghost hunt: every ghost that is found says "Boo!" and then walks behind the player in a line. In the end a long row of little ghosts follows him through the village. No clock, it is over when all are found or when he has had enough.
     - The last joke: ten ghosts were hidden, the villagers count them, and ELEVEN stand behind the player. Then there are ten again. Nobody explains it.
   - (Dropped: walking to every house, the tricks, all the kids together.)
-- Owner: is there another festival for autumn, a very chill one? Suggested: **the Big Nap.**
+- Owner: is there another festival for autumn, a very chill one? **The Big Nap, LOCKED by the owner.**
   - One warm afternoon in the golden forest. Everybody brings a blanket, lies down in the red leaves and does nothing at all. It is the only day of the year on which nobody works.
   - The player walks around quietly and lies down next to whoever he likes. The leaves fall, the music is soft, and that person talks in their SLEEP: one small thing they would never say awake. Something funny, something true, or a hint (which ice cream they love, what they hope for at the next market).
   - Pictures: Gus under eleven cats. Captain Bala snores so loudly that the birds leave. Dr. Anjali sleeps before she has even put her blanket down. The mayor wants to give a speech, and everybody says "Shhh".
