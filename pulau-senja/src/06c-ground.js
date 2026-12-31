@@ -29,7 +29,7 @@ const TEXGEN = {
   soil(b) { return TexPad((x, y) => tone(b, (y % 5 === 0 ? -.8 : y % 5 === 1 ? .4 : 0) + (hash2(x, y, 3) > .9 ? .5 : 0))); },
 };
 function tx(kind, base, k = 0) { const key = kind + base + k; if (texAb[key]) return texAb[key]; const raw = texRaw[kind + base] || (texRaw[kind + base] = TEXGEN[kind](base).d), o = new Uint32Array(TXN * TXN); for (let i = 0; i < o.length; i++) o[i] = abgr(k ? tone(raw[i], k) : raw[i]); return texAb[key] = o; }
-const SHADEC = { Bloom: '1b7d2c', Sun: '2f8c26', Monsoon: '0f7440', Harvest: '6a8a22' };
+const SHADEC = { Spring: '1b7d2c', Summer: '2f8c26', Autumn: 'b07a22', Winter: 'c4d6e4' };
 const landCol = m => { const s = SEASONS[S ? S.season : 0]; return { grass: m.grass || GCOL[s].grass, shade: m.grass ? hex_(tone(m.grass, -.9)) : SHADEC[s], jungle: GCOL[s].jungle }; };
 const hex_ = c => hx(c).toString(16).padStart(6, '0');
 const SOFTG = new Set([G.GRASS, G.JUNGLE]);

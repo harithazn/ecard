@@ -1,4 +1,4 @@
-// ---------- the two hunts of the year: golden coconuts in Bloom, toyols in Monsoon ----------
+// ---------- the two hunts of the year: golden coconuts in spring, small ghosts in autumn ----------
 // The whole village stays. Some of them play against you, the others stand in the square and cheer. The one with the most wins.
 const HUNTSEC = 60, KINGAT = 17, KINGWORTH = 3, FINN = 'aiman', RUNNERS = 9;
 const HUNTHOW = f => f.moving ? 'Run into them to catch them.' : 'Shake a tree that has one, and any bush that trembles. Near the end the King Coconut rolls across the square, and it counts as three.';

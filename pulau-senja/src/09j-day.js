@@ -17,7 +17,7 @@ const heapsOf = lines => { const R = {}; for (const l of lines) { const c = ITEM
 { const plain = tell; tell = (ev, key, n = 1) => { const r = plain(ev, key, n); if (S && S.today && playing) { const D = S.today; if (ev === 'gift') D.gifts++; if ((ev === 'craft' || ev === 'cook') && ITEMS[key]) D.made[ev + ':' + key] = (D.made[ev + ':' + key] || 0) + 1; } return r; }; }
 { const plain = update; update = dt => { plain(dt); if (!playing || !S) return; if (!S.today) dayStart(); if (S.today.last !== MAP.id && !uiOpen && !warping) { S.today.last = MAP.id; if (foggy() && !S.today.at.includes(MAP.id)) S.today.at.push(MAP.id); } }; }
 
-// ---- Jasmine writes at the start of Bloom, early enough to grow something for the Flower Parade. Once per farm
+// ---- Jasmine writes at the start of spring, early enough to grow something for the Flower Parade. Once per farm
 const JASMINE = 'Hello, neighbour. I am Jasmine. I grow flowers, and I would like to see new faces at the Flower Parade.\nHere are two anthurium seeds. Plant them in the next day or two and water them every day. They open in nine days.\nOn day 13 take your best flower to the notice board in the village, before 10 at night. The village gives a prize to the finest one.';
 // ---- a cross on a treasure map must stay a place that can be reached, whatever has been built since
 const huntLost = H => { const m = getMap(H.map); for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { const x = H.x + a, y = H.y + b; if (!SOLIDG.has(m.at(x, y)) && !m.solidSet.has(K(x, y)) && !(H.map === 'farm' && farmBld(x, y))) return false; } return true; };

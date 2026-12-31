@@ -16,7 +16,7 @@ function readTales(text, main) {
     } else console.error('tale line', l.slice(0, 60));
   }
 }
-readTales(LONGTIDE, 1); readTales(HAPPENINGS, 0);
+readTales(ASKS2, 0); for (const id in TALES) TALES[id].fav = 1; // the long mystery and the happenings of the first game are not in this one
 for (const id in FAVOURS) { const [what, ask, thanks] = FAVOURS[id], [i, n] = parseB(what); TALES['fav_' + id] = { id: 'fav_' + id, title: `A Favour for ${NPCS[id].n}`, who: id, via: 'talk', kind: 'open', fav: 1, open: ask, steps: [{ v: 'bring', goal: `Bring ${NPCS[id].n} ${n > 1 ? n + ' ' : ''}${ITEMS[i].n}`, mats: [[i, n]], who: id, say: thanks }], pay: [`${id}+150`, `g${Math.round(Math.min(1500, ITEMS[i].p * n * 1.3 + 40))}`], mem: [], ch: -1 }; }
 // ---------- memory and calendar ----------
 const realDay = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5), PARTGAP = 7.5;

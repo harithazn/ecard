@@ -30,7 +30,7 @@ const SWEET = {
   bold: ['There you are. The day can start now.', 'I beat somebody in an argument about you today. I said you were perfect. They said nobody is. They were wrong.', 'Race you to the well. The loser has to say something nice.'],
   wry: ['Oh, it is you. I was hoping for somebody famous. Kiss on the cheek? Fine. If we must.', 'People keep asking if we are together. I say we are only pretending, and that we are very good at it.', 'I would write you a poem but nothing rhymes with what I mean.'],
   warm: ['Have you eaten? Do not lie. I can tell by your ears.', 'I put a little extra in the pot these days. Just in case somebody walks by.', 'You look tired. Sit here. I will be tired with you.'],
-  dreamy: ['The moon was out this morning. I waved. I thought you might be looking at it too.', 'Everything has been slightly yellow since we met. I mean that in a good way.', 'If you were a season you would be the first week of Bloom.'],
+  dreamy: ['The moon was out this morning. I waved. I thought you might be looking at it too.', 'Everything has been slightly yellow since we met. I mean that in a good way.', 'If you were a season you would be the first week of spring.'],
 };
 const MARRIED = {
   shy: ['Good morning. I am still not used to saying it to you first.', 'The house makes a different sound when you come home. I listen for it.', 'I put our cups next to each other on the shelf. That is all. I wanted to tell somebody.', 'It is raining. We could just stay in. We could be very good at that.'],

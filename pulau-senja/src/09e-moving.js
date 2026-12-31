@@ -5,7 +5,7 @@ const fixSprite = () => ({
   fx_lamp: lampSprite, fx_cart: () => propSpr('cart', 0), fx_hay: () => propSpr('hay', 0), fx_mail: mailSprite, fx_crate: crateSprite, fx_bed: () => houseSprite({ k: 'bed' }), fx_kitchen: () => houseSprite({ k: 'kitchen' }), fx_calendar: () => houseSprite({ k: 'calendar' }), fx_album: () => houseSprite({ k: 'album' }),
 }), fixCv = id => fixSprite()[id]();
 for (const [id, n, wide, x, d] of [
-  ['fx_lamp', 'Lamp Post', 1, { light: 1 }, 'Lights up the ground around it after dark.'], ['fx_cart', 'Harvest Cart', 2, {}, 'Grandfather painted the wheels once a year.'], ['fx_hay', 'Hay Bale', 2, {}, 'Smells of the last dry season.'],
+  ['fx_lamp', 'Lamp Post', 1, { light: 1 }, 'Lights up the ground around it after dark.'], ['fx_cart', 'Harvest Cart', 2, {}, 'Granny Joy paints the wheels once a year.'], ['fx_hay', 'Hay Bale', 2, {}, 'Smells of the last dry season.'],
   ['fx_mail', 'Letter Box', 1, { home: 1 }, 'Letters wait inside, wherever on the farm it stands.'], ['fx_crate', 'Shipping Crate', 2, { home: 1 }, 'What goes in is sold overnight. It works anywhere on the farm.'],
   ['fx_bed', 'My Bed', 2, { kit: 'bed', deep: 3 }, 'Set it down at home to sleep in it.'], ['fx_kitchen', 'My Kitchen', 4, { kit: 'kitchen', deep: 1 }, 'Set it down at home to cook on it.'], ['fx_calendar', 'Tide Calendar', 1, { kit: 'calendar', wall: 1 }, 'Hang it on the back wall at home.'], ['fx_album', 'Decorating Book', 1, { kit: 'album', wall: 1 }, 'Hang it on the back wall at home. It holds your furniture and wallpaper.'],
 ]) item(n, 'fixture', 1, ['rock', '888', 'aaa'], d, { id, place: 1, fix: 1, noSell: 1, wide, src: 'Lift it with an axe or a pickaxe', ...x });
@@ -21,7 +21,7 @@ function kitNo(k, x, y) {
 const refreshHouse = () => { const m = getHouse(); if (S.map === 'house') MAP = m; refreshLights(); hudDirty = 1; };
 
 // ---- the two farm buildings that came with the land
-const SITE = { home: [9, 11], glass: [24, 11] }, siteOf = k => (S && S.site || {})[k] || SITE[k], homeStep = (dx = 0, dy = 0) => { const [x, y] = siteOf('home'); return [x + 3 + dx, y + 1 + dy]; };
+const SITE = { home: [9, 11], glass: [42, 13] }, siteOf = k => (S && S.site || {})[k] || SITE[k], homeStep = (dx = 0, dy = 0) => { const [x, y] = siteOf('home'); return [x + 3 + dx, y + 1 + dy]; };
 function resite(m) { // the land is laid out first and the buildings moved after, so the greenery never changes
   if (m.id !== 'farm' || !S) return m;
   for (const b of m.blds) { const s = siteOf(b.k), d = SITE[b.k]; if (!d || s[0] === b.x && s[1] === b.y) continue; for (let j = 0; j < b.d; j++) for (let i = 0; i < b.w; i++) m.solidSet.delete(K(b.x + i, b.y - j)); m.set(b.x + b.door, b.y + 1, G.GRASS); [b.x, b.y] = s; for (let j = 0; j < b.d; j++) for (let i = 0; i < b.w; i++) m.solidSet.add(K(b.x + i, b.y - j)); m.set(b.x + b.door, b.y + 1, G.DIRT); }
@@ -32,7 +32,7 @@ const propW = p => p.k === 'log' || p.k === 'cart' ? 2 : 1;
 function firstFixtures() {
   if (S.flags.fixtures || MAP.id !== 'farm') return; S.flags.fixtures = 1; const O = objs(), free = (x, y, w) => { for (let i = 0; i < w; i++) { const o = O[K(x + i, y)]; if (SOLIDG.has(MAP.at(x + i, y)) || MAP.solidSet.has(K(x + i, y)) || farmBld(x + i, y) || soil()[K(x + i, y)] || o && ['p', 'px', 'ftree', 'big', 'bigp'].includes(o.t)) return false; } return true; };
   const put = (id, x, y) => { const w = ITEMS[id].wide || 1; for (let r = 0; r < 9; r++) for (let b = -r; b <= r; b++) for (let a = -r; a <= r; a++) if (Math.max(Math.abs(a), Math.abs(b)) === r && free(x + a, y + b, w)) { setSpan(O, x + a, y + b, { t: 'p', id }); return; } };
-  put('fx_crate', 17, 11); put('fx_mail', 8, 12); put('fx_lamp', 19, 11); put('fx_cart', 21, 12); put('fx_hay', 32, 11); for (let x = 8; x < 34; x++) if (x !== 20 && x !== 21 && MAP.at(x, 6) === G.GRASS && free(x, 6, 1)) O[K(x, 6)] = { t: 'p', id: 'fence' }; refreshLights();
+  put('fx_crate', 17, 12); put('fx_lamp', 18, 14); put('fx_cart', 30, 11); put('fx_hay', 33, 12); for (let x = 8; x < 34; x++) if (x !== 20 && x !== 21 && MAP.at(x, 6) === G.GRASS && free(x, 6, 1)) O[K(x, 6)] = { t: 'p', id: 'fence' }; refreshLights();
 }
 
 // ---- what is standing on a tile, and may it be lifted

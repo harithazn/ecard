@@ -22,7 +22,7 @@ function vnoise(x, y, s = 0) {
   const x0 = Math.floor(x), y0 = Math.floor(y), fx = x - x0, fy = y - y0, u = fx * fx * (3 - 2 * fx), v = fy * fy * (3 - 2 * fy);
   return lerp(lerp(hash2(x0, y0, s), hash2(x0 + 1, y0, s), u), lerp(hash2(x0, y0 + 1, s), hash2(x0 + 1, y0 + 1, s), u), v);
 }
-const SEASONS = ['Bloom', 'Sun', 'Monsoon', 'Harvest'], SCODE = 'BSMH', DAYS = 28;
+const SEASONS = ['Spring', 'Summer', 'Autumn', 'Winter'], SCODE = 'BSMH', DAYS = 28;
 const WEEK = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const timeStr = m => { m = Math.floor(m / 10) * 10; let h = Math.floor(m / 60) % 24; const mm = String(m % 60).padStart(2, '0'); return (h % 12 || 12) + ':' + mm + (h < 12 ? ' am' : ' pm'); };
 const seasonNames = c => c === 'BSMH' ? 'any season' : [...c].map(k => SEASONS[SCODE.indexOf(k)]).join(', ');

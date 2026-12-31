@@ -36,7 +36,7 @@ const PROPS = { // each: sprite(v) → Px with its feet on the bottom row
   hydrant: () => { const p = new Px(16, 22); p.rect(5, 6, 6, 14, 'e8382a').rect(5, 6, 2, 14, 'ff7a5a').ell(8, 5, 4, 3, 'e8382a').rect(2, 10, 12, 3, 'c8281e').rect(3, 19, 10, 2, 'b0201a').rect(7, 1, 2, 2, 'ffd23a'); return p.out(); },
 };
 const FLOATY = new Set(['post', 'buoy', 'searock', 'lily', 'lotus', 'duck']);
-const propSpr = (k, v) => spr('prop' + k + v, () => { const s = PROPS[k](v); return s.canvas ? s.canvas() : s; });
+let propSpr = (k, v) => spr('prop' + k + v, () => { const s = PROPS[k](v); return s.canvas ? s.canvas() : s; });
 function dressMap(m) {
   m.props = []; m.balls = []; if (m.indoor || m.dun || m.id === 'greenhouse' || m.id === 'rig') return m; openRim(m); const R = mulberry(m.seed + 7), sea = ['beach', 'bandar', 'coral', 'ember', 'stilt'].includes(m.id), LAND = [G.GRASS, G.JUNGLE], taken = new Set();
   for (const l of m.lights) taken.add(K(...l)); if (m.id === 'farm') for (let y = 8; y < 21; y++) for (let x = 7; x < 34; x++) taken.add(K(x, y));
@@ -64,7 +64,7 @@ function dressMap(m) {
   return m;
 }
 // ---- the big 2x2 obstacles
-const bigSprite = (k, v = 0) => spr('big' + k + v % (k === 'log' ? 4 : /stump|iron/.test(k) ? 3 : 5), () => {
+let bigSprite = (k, v = 0) => spr('big' + k + v % (k === 'log' ? 4 : /stump|iron/.test(k) ? 3 : 5), () => {
   const p = new Px(42, 40);
   if (k === 'stump' || k === 'ironwood') { const iw = k === 'ironwood', p = iw ? stumpArt(42, 42, v % 3, '6a6678', 'aaa2b8') : stumpArt(42, 40, v % 3, '96602e', 'e4b06c', v % 3 !== 1); if (iw) for (const [x, y] of [[14, 20], [27, 19], [21, 25], [31, 27]]) p.line(x, y, x + 1, y + 6, 'c8f0f0').line(x + 1, y + 6, x + (y % 2 ? 0 : 2), y + 9, '8ad0d8'); else { if (v % 3 === 0) p.rect(33, 27, 3, 4, 'f8ecd0').ell(34, 26, 4, 2.6, 'd8402e').set(32, 25, 'fff4e0').set(35, 26, 'fff4e0').rect(29, 31, 2, 2, 'f8ecd0').ell(29.5, 30, 2, 1.4, 'd8402e'); } return p.out(-2.9).canvas(); }
   if (k === 'log') return logArt(46, 42, v % 4, '96602e', 'e4b06c').out(-2.9).canvas();

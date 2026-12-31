@@ -62,16 +62,7 @@ const SCENES = {
   teo4: 'Teo unrolls a cloth. Eleven keys from eleven islands. "Houses I almost bought," he says, and turns one over slowly.', teo8: 'Teo gives you the goose. "She chose you," he says. The goose bites you. You are honoured.',
 };
 // ---------- lighthouse restoration ----------
-const RESTORE = [
-  { n: 'The Harbour', gift: 'Captain Bala can sail to Coral Isle.', flag: 'coral', b: [['Low Tide Basket', ['cowrie_shell', 'conch_shell', 'sand_dollar', 'driftwood']], ['Daily Catch', ['sardine', 'mackerel', 'red_snapper', 'flower_crab']], ['Rope and Timber', ['wood*99', 'hardwood*15', 'plant_fiber*60']]] },
-  { n: 'The Kitchen', gift: 'The farm Glasshouse is repaired. Any crop, any season.', flag: 'greenhouse', b: [['First Harvest', ['kangkung*5', 'tomato*5', 'red_chili*5', 'long_bean*5']], ['Rain Harvest', ['rice*10', 'taro*3', 'eggplant*5', 'pink_lotus']], ['Orchard Basket', ['mango', 'coconut*3', 'banana*3', 'papaya*3']], ['Home Cooking', ['coconut_rice', 'kaya_toast', 'grilled_fish', 'teh_tarik']]] },
-  { n: 'The Engine Room', gift: 'The trishaw stop takes you anywhere on the main island.', flag: 'trishaw', b: [['Metalwork', ['copper_bar*5', 'iron_bar*5', 'gold_bar*3']], ['Miners Tribute', ['amethyst', 'turquoise', 'jade', 'coal*30']], ['Oil and Flame', ['coconut_oil*2', 'damar_resin*5', 'charcoal_block*5']]] },
-  { n: 'The Trophy Hall', gift: 'Maximum health and energy rise by 50.', flag: 'trophy', b: [['Cave Hunter', ['slime_jelly*20', 'bat_wing*10', 'crab_claw_tip*5', 'spider_silk*5']], ['Rare Swimmers', ['giant_gourami', 'betta', 'barramundi', 'squid']], ['Night Collectors', ['firefly', 'hawk_moth', 'lantern_bug', 'atlas_moth']]] },
-  { n: 'The Workshop', gift: 'Captain Bala will brave the route to Ember Isle.', flag: 'ember', b: [['Fine Goods', ['indigo_batik', 'fresh_cheese', 'honey*3', 'fine_smoked_fish']], ['Essence of Sundown', ['hibiscus_essence', 'jasmine_garland', 'ixora_essence']], ['Deep Metal', ['cobalt_bar*5', 'golem_core*3', 'moonstone']], ['Reef Gifts', ['clownfish', 'blue_tang', 'blue_coral', 'orchid_bee']]] },
-  { n: 'The Library', gift: 'All skill experience rises by 25%.', flag: 'library', b: [['Island History', ['cracked_kendi', 'shipwreck_coin', 'stone_adze', 'fern_fossil']], ['Temple History', ['cave_painting_slab', 'bronze_mirror', 'temple_lion']], ['Grandmothers Recipes', ['laksa', 'satay', 'nasi_lemak', 'pumpkin_porridge']]] },
-  { n: 'The Observatory', gift: 'The mist parts. Mist Isle is on the chart.', flag: 'mist', b: [['Fire and Glass', ['orichalcum_bar*5', 'fire_essence*10', 'volcanic_glass*2']], ['Legends', ['mahi_mahi', 'arowana', 'phoenix_betta']], ['Far Orchard', ['golden_mango', 'red_dragon_fruit*5', 'vanilla_pod*5', 'durian*2']], ['Lost Things', ['toyol_sock*3', 'cursed_coin*5', 'ship_bell', 'coral_idol']]] },
-  { n: 'The Great Lamp', gift: 'The lighthouse shines again.', flag: 'lamp', b: [['Light of the Earth', ['starmetal_bar*5', 'diamond', 'prismatic_pearl']], ['Light of the Fields', ['starlight_rice*5', 'moonfruit', 'emberfruit', 'coral_melon']], ['Light of the Deep', ['anglerfish', 'dumbo_octopus', 'mist_marlin']], ['Light of the People', ['feast_of_senja', 'royal_batik', 'golden_pearl', 'first_seed_fruit']]] },
-];
+const RESTORE = [];
 const parseB = s => { const [a, b] = s.split('*'); return [a, +b || 1]; };
 const restoreCount = () => S ? RESTORE.filter((r, i) => r.b.every((_, j) => S.restore[i + '.' + j] === 1)).length : 0;
 // ---------- Old Moss's pearl blessings ----------
@@ -91,33 +82,34 @@ const XPT = [0, 80, 260, 600, 1150, 2000, 3300, 5000, 7300, 10200, 14000, 19000,
 // ---------- story quests: [title, text, goal text, test, reward] ----------
 const has = id => S.found[id] > 0, cnt = c => Object.keys(S.found).filter(i => ITEMS[i] && ITEMS[i].cat === c).length;
 const STORY = [
-  ['A Letter From Grandfather', 'The farm is yours, wild and overgrown. Clear a little space. Use your axe, pickaxe and sickle on trees, rocks and weeds.', 'Collect 20 wood', () => (S.stats.got_wood || 0) >= 20, { g: 40, i: [['kangkung_seeds', 10]] }],
-  ['First Rows', 'Till soil with the hoe, plant the seeds, then water them. Watered crops grow while you sleep.', 'Plant 5 seeds', () => (S.stats.planted || 0) >= 5, { g: 60, i: [['steamed_rice', 3]] }],
-  ['Meet the Kampung', 'Follow the road east to Banana Creek and say hello to a few neighbours.', 'Talk to 5 villagers', () => Object.values(S.npc).filter(n => n.met).length >= 5, { g: 80, i: [['tomato_seeds', 8]] }],
-  ['Something Green', 'Harvest your first crop and drop it in the shipping crate beside your house. It is sold overnight.', 'Ship 5 items', () => (S.stats.shipped || 0) >= 5, { g: 100, i: [['basic_fertilizer', 10]] }],
-  ['Salt on the Line', 'Captain Bala says anyone can fish. Stand by water, select the rod and cast.', 'Catch 3 fish', () => (S.stats.fish || 0) >= 3, { g: 120, i: [['worm_bait', 20]] }],
-  ['The Mountain Hums', 'Echo Caves lie north of the village, in Highridge. Take your parang and some food.', 'Reach floor 5 of Echo Caves', () => S.deep.caves >= 5, { g: 180, i: [['clay_furnace', 1], ['jungle_antidote', 3]] }],
-  ['A Dark Lighthouse', 'Elder Henry wants to show you the Old Lighthouse at the east end of the beach. Look inside.', 'Visit the lighthouse', () => S.flags.sawLight, { g: 150, i: [['scrap_map', 1]] }],
-  ['X Marks the Spot', 'You have a treasure map. Use it from your bag, study the drawing, then dig at the same place in the world.', 'Dig up 1 treasure', () => (S.stats.treasure || 0) >= 1, { g: 250, i: [['lucky_coin', 1]] }],
-  ['Better Metal', 'Smelt 5 copper bars and ask Mei Lin to upgrade any tool.', 'Upgrade a tool', () => (S.stats.upgrades || 0) >= 1, { g: 300, i: [['iron_ore', 15]] }],
-  ['A Roof for Feathers', 'There used to be a henhouse close to your own house. Look at the old place, ask Granny Joy about it, and let Miles build it again.', 'Own an animal', () => animalsAll().length >= 1, { g: 400, i: [['kaya_pot', 1]] }],
-  ['The First Lamp Wing', 'Complete one wing of the lighthouse. Every wing changes the island.', 'Restore 1 wing', () => restoreCount() >= 1, { g: 800, p: 1 }],
-  ['Good Company', 'Give gifts people enjoy. Two each week, and one on birthdays.', 'Reach 4 hearts with 3 villagers', () => heartsN(4) >= 3, { g: 500, i: [['friendship_beads', 1]] }],
-  ['Preserving the Season', 'Machines turn crops into goods worth far more. Try the Preserves Crock.', 'Ship 10 artisan goods', () => (S.stats.ship_artisan || 0) >= 10, { g: 800, i: [['cordial_press', 1]] }],
+  ['Somebody Has To', 'The president asked who would help a village that everybody had forgotten, and you put up your hand. Follow the road east, over the bridge, and say hello.', 'Talk to 5 people', () => Object.values(S.npc).filter(n => n.met).length >= 5, { g: 80, i: [['steamed_rice', 3]] }],
+  ['The Long Table', 'The whole village eats together in the square tonight. There is a chair for you. Nobody has ever kept a chair for a politician before.', 'Eat in the square after six, or go to sleep', () => S.two.wind, { g: 50, i: [['carrot_seeds', 10]] }],
+  ['The Morning After', 'The wind came at night. Granny Joy says that you may have what is left of her farm. What is left is a great deal of mess. Clear a little space with your axe, pickaxe and sickle.', 'Collect 20 wood', () => (S.stats.got_wood || 0) >= 20, { g: 60, i: [['basic_fertilizer', 10]] }],
+  ['First Rows', 'Turn the soil with the hoe, put seeds in it, then water them. What has had water grows while you sleep.', 'Plant 5 seeds', () => (S.stats.planted || 0) >= 5, { g: 60, i: [['steamed_rice', 3]] }],
+  ['The First Roof', 'Pick a broken house. Give it what it needs, then pay Miles and his crew. They build at night, because by day they have opinions.', 'Rebuild 1 place', () => rebuiltCount() >= 1, { g: 150, i: [['jamu_tonic', 3]] }],
+  ['Something Green', 'Harvest your first crop and put it in the crate next to your cabin. It is sold at night.', 'Ship 5 things', () => (S.stats.shipped || 0) >= 5, { g: 100, i: [['basic_fertilizer', 10]] }],
+  ['Salt on the Line', 'Captain Bala does not want to talk to you. He did leave a rod against your door. Stand by the water, choose the rod and cast.', 'Catch 3 fish', () => (S.stats.fish || 0) >= 3, { g: 120, i: [['worm_bait', 20]] }],
+  ['Somewhere to Eat', 'Nobody can sell you a meal until there is a kitchen. Ravi has the recipes, and the spoon, and no roof.', 'Rebuild Ravi\'s Kitchen', () => built('cafe'), { g: 250, i: [['tomato_seeds', 10]] }],
+  ['The Mountain Hums', 'Echo Caves are north of the village, in Highridge. Take a blade and something to eat. Copper starts there.', 'Reach floor 5 of Echo Caves', () => S.deep.caves >= 5, { g: 180, i: [['clay_furnace', 1], ['jungle_antidote', 3]] }],
+  ['A Tool That Can Do More', 'Smelt 5 copper bars and take one of your tools to Mei Lin. Every step gives a tool something new that it could not do before.', 'Make a tool better', () => (S.stats.upgrades || 0) >= 1, { g: 300, i: [['iron_ore', 15]] }],
+  ['Walls With a Hole in Them', 'Captain Bala is mending his boat by himself, and it is going badly. He would never say so.', 'Help Captain Bala with his boat', () => S.two.bala >= 1, { g: 200, i: [['fish_trap', 1]] }],
+  ['A Roof for Feathers', 'Granny Joy remembers where the henhouse used to stand. Look at the old place, ask her about it, and let Miles build it again.', 'Own an animal', () => animalsAll().length >= 1, { g: 400, i: [['preserves_crock', 1]] }],
+  ['X Marks the Spot', 'You have a treasure map. Use it from your bag, look at the drawing, then dig at the same place.', 'Dig up 1 treasure', () => (S.stats.treasure || 0) >= 1, { g: 250, i: [['lucky_coin', 1]] }],
+  ['The Place With Two Faces', 'East of the village the sea comes in every day at noon and goes out again at night. In the morning you can walk there. In the afternoon you can row.', 'See the mangrove', () => S.seen.mangrove, { g: 300, i: [['fish_trap', 2]] }],
+  ['Good Company', 'Find out what people like. Two presents a week each, and one on their birthday.', 'Reach 4 hearts with 3 people', () => heartsN(4) >= 3, { g: 500, i: [['mint_seeds', 8]] }],
+  ['Fire in the Forge', 'Your table at home is slow. With a real forge, Mei Lin can do the same work while you wait.', 'Rebuild Mei Lin\'s Forge', () => built('smith'), { g: 600, i: [['coal', 20]] }],
+  ['Something for the Shelf', 'What you make is worth much more than what you pick. Try the Preserves Crock, and then put its jam into something else.', 'Ship 10 things that you made', () => (S.stats.ship_artisan || 0) >= 10, { g: 800, i: [['cordial_press', 1]] }],
+  ['Wood That Likes the Water', 'Whatever stands in the sea needs water wood, and it only grows in the mangrove. Cut one, plant one. Elder Marlin counts.', 'Find 5 water wood', () => (S.stats.got_water_wood || 0) >= 5, { g: 700, i: [['worm_bait', 30]] }],
   ['Floor Twenty Five', 'Something heavy moves behind the crystal door.', 'Defeat the King Crab', () => S.bosses.caves25, { g: 1200, p: 1 }],
-  ['A Shelf of Wonders', 'Give Nora her walls back, and then something to put on the shelves.', 'Donate 40 items', () => S.museum.length >= 40, { g: 1200, i: [['sailors_map', 2]] }],
-  ['Coral Isle', 'A boat that floats, and a captain who knows the reef. Captain Bala will take you.', 'Visit Coral Isle', () => S.seen.coral, { g: 1000, i: [['vanilla_pod_seeds', 5]] }],
-  ['Sunken Doors', 'North in Greenveil Jungle a temple waits under vines.', 'Reach floor 15 of the Sunken Temple', () => S.deep.temple >= 15, { g: 2000, i: [['royal_jamu', 3]] }],
+  ['Half a Village', 'There are more roofs than tents now. People have started to complain about small things again. It is a good sign.', 'Rebuild 7 places', () => rebuiltCount() >= 7, { g: 1500, p: 1 }],
+  ['A Shelf of Wonders', 'Give Nora her walls back, and then something to put on the shelves.', 'Give the museum 40 things', () => S.museum.length >= 40, { g: 1200, i: [['sailors_map', 2]] }],
+  ['One Year Here', 'On the last day of winter the village votes. The notice board shows who would say yes, and why the others would not.', 'Stand in an election', () => (S.stats.votes || 0) >= 1, { g: 2000, p: 1 }],
   ['The Stone That Watches', 'Halfway down the caves stands a guardian with a blue eye.', 'Defeat the Stone Guardian', () => S.bosses.caves50, { g: 3000, p: 2 }],
-  ['Half the Light', 'The village has started to look up again.', 'Restore 4 wings', () => restoreCount() >= 4, { g: 5000, p: 2 }],
-  ['Ember Isle', 'Smoke on the horizon. Bala agrees to go, on one condition: you row back.', 'Visit Ember Isle', () => S.seen.ember, { g: 2500, i: [['emberfruit_seeds', 3]] }],
-  ['The Drowned King', 'A crown still sits on the lowest throne.', 'Defeat the Priest King', () => S.bosses.temple30, { g: 6000, p: 2 }],
-  ['Into Mount Ember', 'The volcano is not asleep. It is listening.', 'Reach floor 25 of Mount Ember', () => S.deep.volcano >= 25, { g: 7000, i: [['naga_map', 1]] }],
-  ['Song of the Deep', 'At the bottom of Echo Caves someone is still singing.', 'Defeat the Echo Queen', () => S.bosses.caves100, { g: 15000, p: 4 }],
-  ['Mist Isle', 'With the observatory open, the mist finally has a shape.', 'Visit Mist Isle', () => S.seen.mist, { g: 9000, i: [['first_seed_fruit_seeds', 1]] }],
-  ['The Naga', 'She is lonely and very large. Go and say hello.', 'Defeat the Naga of Mount Ember', () => S.bosses.volcano100, { g: 30000, p: 6 }],
-  ['Let There Be Dusk', 'One wing left. The Great Lamp.', 'Restore all 8 wings', () => restoreCount() >= 8, { g: 50000, p: 8, i: [['crown_of_the_island', 1]] }],
-  ['Island Harmony', 'The light is lit. The rest is simply living well.', 'Reach 100% Island Harmony', () => harmony().total >= 100, { g: 100000, p: 20 }],
+  ['A House That Stands Still', 'Granny Joy and Finn have lived in a steel box for nine years. There is a good piece of ground on the west side of the creek. Do not tell them. Talk to Miles.', 'Build Granny Joy and Finn a house', () => S.two.house, { g: 0, p: 2 }],
+  ['Everybody Home', 'The last tent comes down when the last door is hung.', 'Rebuild every place', () => rebuiltCount() >= SITEN, { g: 6000, p: 3 }],
+  ['Song of the Deep', 'At the bottom of Echo Caves somebody is still singing.', 'Defeat the Echo Queen', () => S.bosses.caves100, { g: 15000, p: 4 }],
+  ['The People Decide', 'More than half of the village has to say yes. You cannot buy it, and you cannot hurry it. You know that by now.', 'Win the election', () => S.two.won, { g: 10000, p: 5 }],
+  ['Nobody Is Leaving', 'There is nothing left on the list. You are still here. That was the whole plan.', 'Finish 100% of everything', () => harmony().total >= 100, { g: 100000, p: 20 }],
 ];
 // ---------- achievements: generated ladders with real counters ----------
 const ACH = [];
@@ -135,15 +127,17 @@ lad('Years', 'Live # days on the island', () => S.days, [7, 28, 112, 224, 365], 
 lad('Requests', 'Finish # notice board requests', () => S.stats.board || 0, [5, 25, 100]); lad('Decor', 'Reach # home comfort', () => comfort(), [10, 50, 150], ['Cosy', 'Very Cosy', 'Palace of Cushions']); lad('Fest', 'Win # festival events', () => S.stats.fests || 0, [1, 5, 15]);
 lad('Shipper', 'Ship # different items', () => Object.keys(S.shipped).length, [30, 120, 300, 600]); lad('Orchard', 'Grow # fruit trees', () => Object.values(S.maps.farm.objs).filter(o => o.t === 'ftree').length, [3, 12, 30]);
 // ---------- festivals [season, day] ----------
-const FESTS = [
-  { s: 0, d: 13, n: 'Flower Parade', t: 'contest', cat: ['flower'], text: 'Bring your finest flower. The village judges by beauty, and by quality.' },
-  { s: 0, d: 24, n: 'Coconut Scramble', t: 'scramble', icon: 'coconut', text: 'Golden coconuts are hidden all over the village: behind things, up in the trees and inside the bushes. You have one minute, and so has everybody else. Finn has been training.' },
-  { s: 1, d: 11, n: 'Sundown Regatta Derby', t: 'contest', cat: ['fish'], text: 'One fish. Your best one. Captain Bala holds the scales and a grudge.' },
-  { s: 1, d: 26, n: 'Lantern Drift', t: 'lantern', text: 'Every family sets a lantern on the tide with one wish. Yours is ready.' },
-  { s: 2, d: 16, n: 'Grand Pasar Malam', t: 'market', text: 'The night market has filled the plaza. Rare stalls, rarer smells.' },
-  { s: 2, d: 27, n: 'Toyol Night', t: 'scramble', icon: 'toyol_sock', moving: 1, text: 'The toyols have stolen everybody\'s left sandals. The whole village runs after them for one minute. Catch more than anybody else.' },
-  { s: 3, d: 10, n: 'Kampung Cook-Off', t: 'contest', cat: ['dish'], text: 'One dish, five judges, no mercy. Ravi has sharpened his spoon.' },
-  { s: 3, d: 25, n: 'Feast of Stars', t: 'lantern', text: 'The whole island eats at one long table. Sit anywhere. Stay late.' },
+const FESTS = [ // ten, and every one has a booth. The rules of each are in 14z-two-fests.js
+  { s: 0, d: 12, n: 'New Beginning', t: 'begin', icon: 'country_loaf', text: 'Everybody puts one thing on the long table. You choose four of them, and Ravi cooks whatever that turns out to be.' },
+  { s: 0, d: 24, n: 'The Rain Song', t: 'rain', icon: 'bone_flute', text: 'Pots and pans out in the rain. Everybody that you stand next to adds a line to the song.' },
+  { s: 1, d: 6, n: 'Splash Day', t: 'splash', icon: 'coconut_water', text: 'The hottest day of the year. Nobody goes home dry, and nobody is angry about it.' },
+  { s: 1, d: 14, n: 'The Big Market', t: 'market', icon: 'old_coin', text: 'People come from far away for one day. Buy cheap, talk to everybody, and sell to the right person.' },
+  { s: 1, d: 23, n: 'Ice Cream Day', t: 'ice', icon: 'watermelon_ice', text: 'One flavour is right for each person. Find it, and they will never forget who brought it.' },
+  { s: 2, d: 7, n: 'Fishing Day', t: 'fish', icon: 'mirror_carp', text: 'The biggest, the smallest and the ugliest. All three are worth the same.' },
+  { s: 2, d: 16, n: 'The Big Nap', t: 'nap', icon: 'lucky_plush', text: 'The whole village lies down under the old tree. That is the festival.' },
+  { s: 2, d: 27, n: 'Halloween', t: 'ween', icon: 'ghost_pepper_lantern', text: 'Sweets first, with Finn. After that, things that are white and quick.' },
+  { s: 3, d: 9, n: 'Snow People', t: 'snow', icon: 'wool_shawl', text: 'Build somebody. Anybody. They stay until the last day of winter.' },
+  { s: 3, d: 20, n: 'The Donkey\'s Night Off', t: 'donkey', icon: 'letters_for_bala', text: 'Tonight the donkey rests, and you carry the parcels. Nobody may see you.' },
 ];
 const festToday = () => FESTS.find(f => f.s === S.season && f.d === S.day);
 const BOTTLES = ['If you found this, you are standing where I dreamed of standing. Dig near the water.', 'To whoever reads this: I was happy here once. Take care of the crabs.', 'The third palm lies. The fourth palm tells the truth.', 'We buried it at low tide and forgot which low tide.', 'Tell Bala he still owes me a net.', 'I threw this from Mist Isle. If it reaches you, the mist has holes.', 'Under a lonely rock, a lonely chest. Be kind to both.', 'My darling, the harbour light is out. I will steer by your cooking.'];

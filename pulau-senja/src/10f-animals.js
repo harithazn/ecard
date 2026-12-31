@@ -1,5 +1,5 @@
 // ---------- animals lie down: legs folded under, eyes shut, sides going up and down ----------
-const FOLD = { cow: 6, goat: 7, buffalo: 6, sheep: 5, chicken: 4, duck: 3, quail: 4, peafowl: 6, rabbit: 4, silkworm: 0, cat: 6, blackcat: 6, greycat: 6, dog: 5, spotdog: 5, monkey: 5 };
+const FOLD = { cow: 6, donkey: 7, goat: 7, buffalo: 6, sheep: 5, chicken: 4, duck: 3, quail: 4, peafowl: 6, rabbit: 4, silkworm: 0, cat: 6, blackcat: 6, greycat: 6, dog: 5, spotdog: 5, monkey: 5 };
 function lyingPic(kind, breath) { // the same animal with the middle of its legs taken out, so that the belly rests on the ground
   const n = (FOLD[kind] === undefined ? 4 : FOLD[kind]) - (breath ? 1 : 0), w = hasPic(`a/${kind}/2`) ? wart(`a/${kind}/2`) : animalSprite(kind, 0); if (n <= 0) return w;
   return spr('lie' + kind + breath, () => { const foot = w.art ? w.ay : w.height - 1, c = mk(w.width, w.height), g = c.getContext('2d'), cut_ = foot - 1 - n; g.drawImage(w, 0, 0, w.width, cut_, 0, n, w.width, cut_); g.drawImage(w, 0, foot - 1, w.width, w.height - foot + 1, 0, foot - 1, w.width, w.height - foot + 1); c.ay = w.ay; c.art = w.art; c.wide = w.wide; c.top = (w.top || 0) + n; return c; });

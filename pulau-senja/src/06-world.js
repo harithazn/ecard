@@ -156,7 +156,7 @@ function makeMonster(q, lv, x, y, boss) {
   return { type, c1, c2, drop, name: nm || cap(type), x: x * T + 8, y: y * T + 12, hp, max: hp, dmg: Math.round((5 + lv * .72) * df.dmg * (boss ? 1.35 : 1)), spd: ({ slime: .42, bat: .85, golem: .3, ghost: .55, fire: .6, spider: .8, snake: .75, imp: .9, crab: .5, frog: .5, mushroom: .35, jelly: .4, lion: .7, naga: .55, mimic: 0 }[type] || .5), lv, boss, t: rnd(100), vx: 0, vy: 0, hurt: 0, cd: 60, state: 0, xp: Math.round((4 + lv * 1.1) * (boss ? 14 : 1)) };
 }
 // ---------- ground painter: noise-warped tile borders so coasts and paths look organic ----------
-const GCOL = { Bloom: { grass: '44a81c', jungle: '1f8a30' }, Sun: { grass: '6cb41a', jungle: '3a9224' }, Monsoon: { grass: '2f9e2c', jungle: '127a40' }, Harvest: { grass: 'a8ac22', jungle: '6e9424' },
+const GCOL = { Spring: { grass: '44a81c', jungle: '1f8a30' }, Summer: { grass: '6cb41a', jungle: '3a9224' }, Autumn: { grass: 'c89a34', jungle: 'a8742a' }, Winter: { grass: 'dfeaf4', jungle: 'ccdde9' },
 };
 // ---------- buildings ----------
 function houseSprite(o) {
