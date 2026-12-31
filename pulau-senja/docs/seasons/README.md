@@ -112,7 +112,7 @@ We work on one season at a time. No summer talk until the owner says that spring
   - First spring: the tornado left the square bare, so this is the first thing that lives there again.
 - Owner: besides the main one, one more festival or two, he is not sure whether two is too many. It must be LESS complex: people just walk around and mingle. He asked what could make it special.
 - Suggested: only ONE more, so two in spring. The testers said that too many things happen.
-- Idea, the best one so far: **the Rain Song.** The only festival that needs rain.
+- **DECIDED, the second spring festival: the Rain Song.** Owner: "that's a good one", very simple, people walk around, mingle and enjoy the song. Keep it that simple, add nothing to it. It is the only festival that needs rain (in the first game festivals always have sun, so this one has to order its own rain).
   - First spring: the tornado broke every roof, so there is a pot on the floor under every leak. The rain falls into the pots, every pot sounds different, and somebody starts to laugh, because it sounds like a song.
   - From then on, once every spring, everybody puts pots, cups and bottles outside on purpose, to remember.
   - The player only walks around. Next to each person he hears that person's notes. With every person he stands with, one more part joins the song. At the end the whole village plays together.
