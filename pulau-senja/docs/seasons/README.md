@@ -86,6 +86,12 @@ We work on one season at a time. No autumn talk until the owner says that summer
   - The player finds the tin in the mud. Inside are TWO boat tickets. One has the boy's name on it, the other says "Dad". The boy did not leave him. He wanted to take him along, and he waited at the harbour.
   - Gus sits down in the dry creek and says nothing for a long time. Then he asks the player to help him write a letter. Some time later the boy stands at the gate, with the kitten in his coat (that scene is written already).
   - Careful: Bala's story also has a father and a son. The difference: Bala lost his father for good, Gus can still get his son back. Winter is the sad one, summer the happy one. No letter in the tin, because Bala's story has letters.
+- **Owner's idea for the later years (he is not sure yet): a door.** A door or passage in the dry creek leads to another, magical world. Somebody there sells very rare and very good things. It can only be reached in summer.
+  - Suggested shape, so that it belongs to the creek and stays small: **the place where lost things go.** Everything that water ever took away ends up there: umbrellas, single shoes, toys, a whole boat. One place, not a whole world to build.
+  - Its keeper sells a few very rare things, different every summer. He does not take money. He takes the OLD COINS that lie in the mud of the creek. So looking for things in the creek has a purpose every year.
+  - The door is at the very top of the creek, so it only comes out in the last days of summer, when the water is lowest.
+  - From the second summer on, after the story of Gus. Gus tells the player about it: "My boy always said there is a door up there. I told him not to talk nonsense."
+  - Then the creek garden below is better left out: one use is enough, and the testers said that too many things happen.
 - **Suggested use in the later years (not decided): the creek garden.** The mud on the ground of a creek is the best earth there is. From the second summer the player can plant there. It stays wet by itself, no watering, and the harvest is better than on the farm. He has to bring it in before summer ends, because then the water comes back. People really do this at rivers that go dry. Gus, who shouted at everybody, now says: "Well. Plant something. But quietly."
 
 ## Spring (LOCKED, the clean version is `SPRING.md`. Here is how we got there)
