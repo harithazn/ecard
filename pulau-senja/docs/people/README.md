@@ -1,0 +1,10 @@
+# New bodies for the people (trial, not in the game)
+
+Drawn from scratch by `python3 people.py` (needs Pillow and numpy). Eight people: the player, Granny Joy, Finn, Auntie Rosie, Benny, Mei Lin, the rival mayor, Lani.
+
+- One figure is about 26 to 36 pixels tall; the head is a little under half of it.
+- Shoulders are wider than the waist, the neck is narrow, everybody has their own height and shape.
+- Walking has 8 pictures: feet pass each other, one knee bends, the body drops on each step, arms swing the other way, hair and skirts follow late.
+- `sheet(who)` gives 32 x 42 cells: 8 steps, stand, blink, breathe. Rows: front, left, right, back.
+
+Waiting for the owner to say yes before any of it goes into the game.
