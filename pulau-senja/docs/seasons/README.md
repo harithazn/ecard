@@ -43,15 +43,18 @@ Winter worked because it has five things: a weather, a real job, a place to stay
 - **Owner: autumn must NOT be about winter.** The only link between the two is Captain Bala's quest, nothing else. (REJECTED: "getting ready for winter", saving hay and food, the smoke from the chimneys.)
 - **Owner: Bala is the highlight of winter. Autumn needs its own main person**, and something special of its own.
 - Suggested mood: **the golden forest.** Red and gold leaves, soft light, the first cool wind, and everybody in the village sneezes. The special place of autumn is the forest, with mushrooms and herbs. (Spring: the land. Summer: the creek. Autumn: the forest. Winter: the sea.)
-- Suggested main person (not decided): **Dr. Anjali**, the only doctor of the village.
-  - She is in the first game: she came for one year, that was eleven years ago. She sleeps on her papers.
-  - In autumn everybody has a cold and she runs from house to house. She takes care of everybody, nobody takes care of her. One morning the clinic stays shut: now she is ill herself.
-  - The player takes her bag and goes from house to house in her place. He picks herbs and mushrooms in the golden forest for it. That way he sees every home from the inside, which is the heart of the whole story: a politician who comes close to people.
-  - Funny on the way: Finn only pretends, because of school. The mayor has the smallest cold of all and has already written his last will.
-  - The secret: she has not taken a day off for seven years. The one time she did, Finn was born, and she was not there. She has felt guilty ever since. Granny Joy, who helped him into the world by herself, says: "You missed nothing. He came out screaming, and he has not stopped."
-  - The end: the player does what a politician can do and brings the village a second doctor. For the first time in seven years she sleeps late.
-  - Why she fits: summer and winter are both about fathers and sons, this is something else. It is a real struggle of real villages, and nobody dies.
-  - Once only, like Gus.
+- **Owner: the main event of autumn is a SPOOKY HOUSE MYSTERY.** It must feel like a mystery, not like a job.
+- **Suggested story (not decided): the ghost who bakes.**
+  - At the edge of the golden forest stands an old house. Nobody has lived there for twenty years. In autumn a light goes on in the window every evening. Everybody in the village tells a different story about it, and nobody goes there.
+  - The player goes in with a lantern, in the evening, a bit further each time. A chair that still moves, steps upstairs, a door that shuts by itself. Finn comes along and is very brave, as far as the door.
+  - But some things do not fit a ghost: the oven is warm, there are footprints in flour, and it smells of fresh bread.
+  - The truth: there is no ghost. A woman lives there. Twenty years ago she cooked for the whole village at the spring festival, everybody got a stomach ache, and she was so ashamed that she disappeared in the same night. People think she moved to the city. She plays the ghost so that nobody comes too close.
+  - The turn: nobody in the village is angry. Most of them have forgotten it. She has hidden for twenty years from something that nobody remembers.
+  - It ties up with spring: since then nobody has dared to cook for everybody. That is why the village asked the player, a stranger, to be the cook at the New Beginning Festival. In the next spring she stands next to him at the table.
+  - It ties up with winter: in autumn everybody believes in a ghost and it is a person. In winter nobody thinks of a ghost, and this time it is a real one (Captain Bala's father). The player does not see it coming.
+  - Nobody dies, it is spooky and funny, and small children can play it. No fighting in the house.
+- **Suggested use in the later years: Spooky House Night**, the autumn festival. She has found out that she loves to scare people. Every autumn she and Finn fill the house with new surprises, and the whole village walks through. The mayor screams the loudest.
+- (Not the main event any more, the owner says that it feels like a job. Maybe a side story later.) Dr. Anjali, the only doctor, who has not taken a day off for seven years because she missed the birth of Finn. In the end the player brings a second doctor.
 - Already fixed by the locked winter: if the player has not enough hearts with Captain Bala, there is a special autumn quest that everybody has to do. What it is, is still open.
 - Still open: on which day of the year the election is.
 
