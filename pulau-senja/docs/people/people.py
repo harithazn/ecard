@@ -8,9 +8,10 @@ P={
 'mei':dict(skin='f6c49c',hair='3c3048',top='e2483e',slv='e2483e',leg='56618e',shoe='5e3e38',acc='ffd05a',apron='a86c42',glove='7a4c34'),
 'mayor':dict(skin='f0b48e',hair='4a4a58',top='3d4a8e',slv='3d4a8e',leg='3d4a8e',shoe='2e2a36',acc='d8363c',gold='ffce4a',shirt='ffffff',rose='ff5a6a'),
 'lani':dict(skin='d0905f',hair='a03a5c',top='ff7a9a',slv='ff7a9a',leg='ffc84a',shoe='c06a3c',acc='fff2d0',flower='fff6ea')}
-for k,v in P.items(): v.update(white='ffffff',ink='3a2430',eye={'me':'4a6a3a','mei':'5a3a2a','mayor':'4a6aa0','lani':'4a3a2a'}.get(k,'4a3228'),blush='f0907c' if k not in('finn','benny','lani') else 'd87e56',browm=v['hair'])
-FORM={'me':dict(leg=9,t=9,slv=4,brow=4,smile=1),'joy':dict(leg=5,t=7,slv=5,smile=1),'finn':dict(leg=4,t=6,slv=2,bare=2,smile=1),'rosie':dict(leg=6,t=8,slv=6,brow=0,noear=1,smile=1),'benny':dict(leg=8,t=9,slv=3,nomouth=1,bare=0),
- 'mei':dict(leg=9,t=8,slv=2,glove=1,smile=1),'mayor':dict(leg=8,t=10,slv=9,brow=4,nomouth=1),'lani':dict(leg=9,t=7,slv=1,bare=3,smile=1)}
+def rosy(h): return ''.join('%02x'%int(int(h[i:i+2],16)*.66+t*.34) for i,t in ((0,0xf0),(2,0x86),(4,0x74)))
+for k,v in P.items(): v.update(nose=rosy(v['skin']),white='ffffff',ink='3a2430',eye={'me':'4a6a3a','mei':'5a3a2a','mayor':'4a6aa0','lani':'4a3a2a'}.get(k,'4a3228'),blush='f0907c' if k not in('finn','benny','lani') else 'd87e56',browm=v['hair'])
+FORM={'me':dict(nose=(0,1,1,0),leg=9,t=9,slv=4,brow=4,smile=1),'joy':dict(nose=(0,0,1,1),leg=5,t=7,slv=5,smile=1),'finn':dict(nose=(0,1,0,0),leg=4,t=6,slv=2,bare=2,smile=1),'rosie':dict(nose=(0,0,1,0),leg=6,t=8,slv=6,brow=0,noear=1,smile=1),'benny':dict(nose=(0,1,2,1),leg=8,t=9,slv=3,nomouth=1,bare=0),
+ 'mei':dict(nose=(0,0,1,0),leg=9,t=8,slv=2,glove=1,smile=1),'mayor':dict(nose=(0,1,2,2),leg=8,t=10,slv=9,brow=4,nomouth=1),'lani':dict(nose=(0,1,1,0),leg=9,t=7,slv=1,bare=3,smile=1)}
 SHAPE={'me':(MAN,MANS),'joy':(WOM,WOMS),'finn':(KID+[(-3,2)],KIDS+[(-3,2)]),'rosie':(WIDE,WIDES),'benny':(MAN,MANS),'mei':(WOM,WOMS),'mayor':(BIG,BIGS),'lani':(WOM,WOMS)}
 def dress_front(g,k,y,back):
     p=lambda x,yy,m,t='b':g.p(CX+x,y+yy,m,t)
@@ -116,7 +117,7 @@ def face_extra(g,k,v,y0):
         if v=='f':
             [p(x,9,'hair','b' if x<0 else 'd') for x in range(-3,3)];p(-4,8,'hair','b');p(3,8,'hair','d');[p(x,10,'white','b') for x in (-1,0)];p(-2,10,'skin','x');p(1,10,'skin','x')
         if v=='s':
-            [p(x,9,'hair','b') for x in (2,3,4)];p(1,8,'hair','d');p(5,8,'skin','b');p(4,10,'white','b');p(3,10,'skin','x')
+            [p(x,9,'hair','b') for x in (2,3,4)];p(1,8,'hair','d');p(4,10,'white','b');p(3,10,'skin','x')
     if k=='joy':
         if v=='f': p(-6,8,'gold','b');p(5,8,'gold','b')
         if v=='s': p(-1,8,'gold','b')

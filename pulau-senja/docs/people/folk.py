@@ -82,7 +82,11 @@ def head_front(g,c,cx,y0,blink=0,mood=0):
     g.flat(cx-3,cx+2,y0+11,'skin','d')
 def head_side(g,c,cx,y0,blink=0):
     for j,(a,b) in enumerate([(-4,2),(-5,3),(-5,4),(-5,4),(-5,4),(-5,4),(-5,4),(-5,4),(-5,4),(-4,4),(-3,3),(-2,2)]): g.span(cx+a,cx+b,y0+j,'skin','d','b')
-    g.p(cx+5,y0+8,'skin','b');g.p(cx+4,y0+5,'skin','l');g.p(cx+3,y0+5,'skin','l')
+    g.p(cx+4,y0+5,'skin','l')
+    # the nose sits in the face line itself: soft, a little rosy, and never gets a dark edge
+    ns=c.get('nose',(0,1,1,0));w=[i for i,v in enumerate(ns) if v]
+    for i in w:
+        for q in range(ns[i]): g.p(cx+5+q,y0+6+i,'nose','l' if i==w[0] and len(w)>1 else 'd' if i==w[-1] and len(w)>2 else 'b')
     e=cx+3
     if blink: g.flat(e-1,e,y0+7,'skin','x')
     else: g.p(e,y0+6,'ink','x');g.p(e,y0+7,'eye','b');g.p(e-1,y0+6,'white','b');g.p(e-1,y0+7,'white','b')
@@ -94,13 +98,14 @@ def head_side(g,c,cx,y0,blink=0):
 def head_back(g,c,cx,y0):
     for j,(a,b) in enumerate([(-4,3),(-5,4),(-6,5),(-6,5),(-6,5),(-6,5),(-6,5),(-6,5),(-6,5),(-5,4),(-4,3),(-3,2)]): g.span(cx+a,cx+b,y0+j,'skin','b','d')
 def render(g,pal):
-    R={k:ramp(v) for k,v in pal.items()};O=np.zeros((H,W,4),'uint8')
+    R={k:ramp(v) for k,v in pal.items()}
+    O=np.zeros((H,W,4),'uint8')
     for y in range(H):
         for x in range(W):
             c=g.m[y][x]
             if c: O[y,x,:3]=np.clip(R[c[0]][c[1]],0,255);O[y,x,3]=255
             else:
                 for a,b in ((0,-1),(0,1),(1,0),(-1,0)):
-                    if 0<=y+b<H and 0<=x+a<W and g.m[y+b][x+a]:
+                    if 0<=y+b<H and 0<=x+a<W and g.m[y+b][x+a] and g.m[y+b][x+a][0]!='nose':
                         m,t=g.m[y+b][x+a];m='skin' if m in('white','blush','ink','eye') else m;O[y,x,:3]=np.clip(R[m]['x']*.92,0,255);O[y,x,3]=255;break
     return Image.fromarray(O)

@@ -8,3 +8,5 @@ Drawn from scratch by `python3 people.py` (needs Pillow and numpy). Eight people
 - `sheet(who)` gives 32 x 42 cells: 8 steps, stand, blink, breathe. Rows: front, left, right, back.
 
 Waiting for the owner to say yes before any of it goes into the game.
+
+The side nose is a soft rosy button inside the face line, with no dark edge. The owner wants our people clearly our own, never one to one with another game.
