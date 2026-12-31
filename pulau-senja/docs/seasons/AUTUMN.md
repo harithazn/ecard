@@ -1,4 +1,4 @@
-# Autumn (decided by the owner, 31 December 2026. Only Captain Bala's autumn quest is still open)
+# Autumn (LOCKED by the owner, 31 December 2026)
 Nothing here is in the game yet. The ideas that led here, and the dropped ones, are in `README.md`. Lines with "Detail" were suggested and can still change.
 
 ## The season
@@ -23,12 +23,21 @@ Nothing here is in the game yet. The ideas that led here, and the dropped ones, 
   - **The festival**, straight after it. Everybody wears a ghost costume, no time is shown. The player walks close to small hidden ghosts, and every ghost that is found follows him in a line. Ten were hidden, eleven stand behind him, nobody explains it. Then a hard cut, and he wakes up in his own bed.
   - It has nothing to do with whether the mystery of the house is solved.
 
+## Captain Bala's quest (the only link to winter)
+- For players who have not enough hearts with him before winter. It gives a place to work in winter and nothing more.
+- Suggested: **"I need hands."** In the last week of autumn the donkey brings a very short note: "Need hands. Not friends. Hands. Bala." The player brings wood and rope, rows out with him for the first time and mends the broken part of the boat house with him. At the end: "You can work here in the winter." The locked chest: "That is only for family."
+- **Owner, new: the quest has a real deadline and the player CAN miss it.** It must feel urgent and important. Who misses it loses the boat house for this winter and tries again next year. (This changes the older rule that nobody is locked out, and Bala does not come to the door.)
+  - Why the owner wants it: the first year is already full, nobody has to finish everything in it. By the second year most players will have won Bala's heart anyway.
+  - The winter of somebody who missed it is quiet: fishing from the shore, a little foraging (winter has the least of the year), maybe mining, making friends, and the winter festivals to look forward to. The greenhouse hardly in the first year.
+  - People talk to him about it: "So I heard that you didn't help Bala." It should make him feel a bit guilty, and then they say what he can do now: make friends with Bala, forage, spend time with people.
+- Suggested, so that it is fair: nobody misses it by accident.
+  - Bala stands at the pier in the last week and counts: "Five days. Then I leave." People mention it too.
+  - On the last evening he waits with the lamp on until it is dark. Then the player sees the light of the boat go out to sea without him.
+  - Every person says the guilty line only ONCE, funny rather than hard, and after that talks normally. The same reproach for 28 days would make people stop playing.
+- **Warning for the builder:** the first winter is then the moment where a new player can get bored and stop. The winter festivals have to carry it, and they are not made yet.
+
 ## Still open
-- Captain Bala's autumn quest, for players who have not enough hearts with him (see `../CAPTAIN-BALA.md`). It has to give a place to work in winter and nothing more. Suggested: **"I need hands."**
-  - In the last week of autumn the donkey brings a very short note: "Need hands. Not friends. Hands. Bala."
-  - The player brings him wood and rope, rows out with him for the first time and mends the broken part of the boat house together with him. Bala hardly says a word.
-  - At the end: "You can work here in the winter." Nothing about his father, no key, no carved names. The player sees the locked chest: "That is only for family."
-  - Owner asked: what if the quest was never done and winter starts? Suggested answer: it cannot be missed, because Bala comes himself. On the first morning of winter he stands at the door: "You are late. I brought the wood. Get in the boat." Then the same repair happens on that day, without anything to collect. So everybody has the boat house on day 1 of winter: with enough hearts, with the quest done in autumn, or with Bala at the door.
+- The winter festivals (none yet).
 - Names for the two bakers.
 - On which day of the year the election is.
 - Which things the offerings are (after the crops).

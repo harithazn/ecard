@@ -16,9 +16,9 @@ Nothing here is in the game yet. "Idea" = suggested, not confirmed. Everything e
 1. **After the tornado.** Bala is mending his broken boat alone. The player helps him. That is how they meet. Idea: the mayor comes for one photo and leaves.
 2. **Next morning** the donkey stands at the door with a fish from Bala.
 3. **Spring to autumn.** Bala drops hints about a boat house he already has out at sea. It is partly broken and nobody uses it.
-4. **Before winter, two ways in.** Everybody gets there, nobody is locked out.
+4. **Before winter, two ways in.** (Changed by the owner later: the quest has a deadline and CAN be missed. Then the player has no boat house this winter and tries again next year. See `seasons/AUTUMN.md`.)
    - Enough hearts: Bala takes the player there himself.
-   - Not enough hearts: a special autumn quest that everybody has to do.
+   - Not enough hearts: a special autumn quest, very urgent.
 5. **The two ways do not give the same.** The quest gives a place to work, no more. Bala walks around looking at the sea and will not say why. Only hearts open the rest:
    - he tells why he is really there: he is looking for his father
    - idea: a key and his father's old rowing boat, so the player comes and goes freely
@@ -62,5 +62,4 @@ Nothing here is in the game yet. "Idea" = suggested, not confirmed. Everything e
 - Why Bala never asked the people on the rig, although he can see it every day. Idea: he did go near once. They waved at him to come. He thought that they were chasing him away.
 - Does the ghost come twice in one winter, or the second time a year later?
 - What the oil is for: sold, or used for something in the village.
-- What the autumn quest is.
 - For the writer: after the confession everybody knows that the rig did not dump the waste, so Bala's chats about the rig need a check from then on.

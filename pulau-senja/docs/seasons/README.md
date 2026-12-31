@@ -1,6 +1,6 @@
 # Seasons for Banana Creek 2
 
-**WINTER IS LOCKED, see `../CAPTAIN-BALA.md`. SPRING IS LOCKED, see `SPRING.md`.** **SUMMER IS LOCKED, see `SUMMER.md`.** **AUTUMN is decided, see `AUTUMN.md`,** only Bala's autumn quest is open. Lesson: not every season needs a job, a person and a secret. Keep it simple. Below are all the ideas in the order they came, also the ones that were dropped.
+**WINTER IS LOCKED, see `../CAPTAIN-BALA.md`. SPRING IS LOCKED, see `SPRING.md`.** **SUMMER IS LOCKED, see `SUMMER.md`.** **AUTUMN IS LOCKED, see `AUTUMN.md`.** Still missing: the winter festivals. Lesson: not every season needs a job, a person and a secret. Keep it simple. Below are all the ideas in the order they came, also the ones that were dropped.
 
 ## People and seasons
 - **Owner: not everybody has to be special in every season.**
