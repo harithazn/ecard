@@ -8,6 +8,9 @@ For whoever works on this next. **New here? Read `CONTINUE-HERE.md` first.** New
 4. **A picture alone says nothing.** Always look at it beside a person, three in a row, and in the running game. The sunflower stem was fine alone and a ladder in a row.
 5. **Say it when something is left out.** The owner asked for raylib, the preview used it, the game does not. That was only said later.
 
+## 31 December 2026, three idle actions each for the eight missing villagers (item 1, in progress)
+- Added habits for siti, wan, aiman, Mei Lin, Kai, Barnaby, Otto and Nell. Looked at all 24 poses drawn in the built game beside the people sheet. The pose checks ran without drawing errors. The sleep and scene tests in motion-check are still being worked on.
+
 ## 31 December 2026, twenty dishes had generic pictures (item 1, in progress)
 - Drew all twenty missing icons with the game's own kitchen drawing tools in 05z-two-dishes.js. The closest dishes used to score 0.018 for shape and shading (rain fritters and bahulu). Now the closest score is 0.175 (carrot cake and purple yam cake). Looked at all 73 together, drawn by the running game. Please check the new food.
 - plant-check PASS, 52 crops and 73 dishes. Give it a PNG path to see the sheet. Packed crops have a shared sprout and approved leafy feet up to two tiles across. Check growth, lighting and width for these separately from the old one-tile drawings. Names and build PASS.

@@ -1,6 +1,14 @@
 // ---------- what each person does with their hands. clip, thing, thing in the other hand, then what comes off it (!) ----------
 // the first three are their own; anybody may also look about, stretch, scratch or tap a foot
 const HABITS = {}; for (const l of `harun:talk2|dance !note|hips
+siti:inspect coin|offer sprout|hips
+wan:pour kettle cup !steam|sweep broom !dust|wave
+aiman:hold doll|dance !note|spy spyglass
+mei:knock hammer !chip|inspect hammer|wipe
+kai:look|stretch|drink cup
+barnaby:bow|rub medal cloth|talk2
+otto:doze|yawn|listen
+nell:stir spoon bowl|read book|eat spoon
 rimba:pour kettle cup !steam|listen|pipe flute !note
 bala:haul rope|sew needle rope|look
 jaya:saw saw !dust|inspect plank|strum guitar !note
