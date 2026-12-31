@@ -1,6 +1,6 @@
 # Seasons for Banana Creek 2
 
-**WINTER IS LOCKED, see `../CAPTAIN-BALA.md`. SPRING IS LOCKED, see `SPRING.md`.** **SUMMER IS LOCKED, see `SUMMER.md`.** Autumn is next. Lesson: not every season needs a job, a person and a secret. Keep it simple. Below are all the ideas in the order they came, also the ones that were dropped.
+**WINTER IS LOCKED, see `../CAPTAIN-BALA.md`. SPRING IS LOCKED, see `SPRING.md`.** **SUMMER IS LOCKED, see `SUMMER.md`.** Autumn is in work. Lesson: not every season needs a job, a person and a secret. Keep it simple. Below are all the ideas in the order they came, also the ones that were dropped.
 
 ## People and seasons
 - **Owner: not everybody has to be special in every season.**
@@ -38,6 +38,13 @@ Winter worked because it has five things: a weather, a real job, a place to stay
   - Old Moss: already written, he was a judge, sent a man away and was wrong. He looks for him.
 - The year becomes one story: spring takes, summer celebrates, autumn gives back, winter remembers.
 - Each season also has its own time of day: the afternoon sky, the night, the early morning, the whole day at sea.
+
+## Autumn (IN WORK, nothing decided yet)
+- Suggested mood: **getting ready for winter.** Red and orange leaves everywhere, warm light, the evenings come earlier. The biggest harvest of the year. Everybody fills the store room and helps the neighbour, because the land sleeps in winter (that is locked).
+  - What the player brings in now (hay, jam, wood, food) is what he lives from in winter. So autumn has a reason without a new rule.
+  - After the loud summer it is quiet and close. If every season is richest in one thing, autumn is richest in people.
+- Already fixed by the locked winter: if the player has not enough hearts with Captain Bala, there is a special autumn quest that everybody has to do. What it is, is still open.
+- Still open: on which day of the year the election is.
 
 ## Summer (LOCKED, the clean version is `SUMMER.md`. Here is how we got there)
 - **Owner says yes to the mood: the long days.** Spring gives gifts, summer is the time to work, earn and stay outside late with people.

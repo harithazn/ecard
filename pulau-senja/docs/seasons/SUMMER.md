@@ -24,7 +24,7 @@ Nothing here is in the game yet. The ideas that led here, and the dropped ones, 
   - He has to guess the flavour. It has something to do with what the person likes, so whoever knows the people has a clue. It stays a gamble.
   - He gives first and gets the answer after. They always keep the ice cream. Three answers: they love it, something in between, they do not like it. "Do not like" is said softly, funny or sarcastic, each in their own way.
   - The right flavour gives ONE WHOLE HEART. That is a very big reward, on purpose.
-  - Detail: the whole heart only comes the first time that he finds a person's flavour. In later years the same flavour makes them happy like a normal good gift. Otherwise every person would give a free heart every summer once the flavours are known.
+  - Owner: the whole heart only comes the FIRST time that he finds a person's flavour. In later years the right flavour gives a little more than a favourite gift on a normal day. (In the first game a heart is 250 points and a favourite gift 80, so about 100.)
   - Detail: a wrong flavour costs nothing. What is left over melts in the evening. A flavour that was found is written on that person's page.
 
 ## Left for later, on purpose
