@@ -61,8 +61,13 @@ We work on one season at a time. No summer talk until the owner says that spring
     - It comes about HALFWAY through the season, never in the early days. At the start of spring the player has enough to enjoy: in the first year he learns to farm, in later years he forages. The tree must not distract from that, and it must not make harvesting too easy.
     - It pops up at a random place close to what the player planted, and those plants grow a little faster. Only a small area around it.
     - When spring ends it dies and its magic is over. NOTHING stays behind (the faster ground for the rest of the year is rejected).
+  - **The big thunder night (owner: keep it).** One fixed night in the middle of every spring, so the tree comes every year.
+    - It happens while the player sleeps: he goes to bed, the screen goes black, a short silence, then BANG, very loud. It must not sound cheap.
+    - In the morning there is a message: something happened last night.
+    - Suggested: the message does not say what or where, so the player has to go and look. "Something happened last night. The ground is still warm."
+    - Suggested for the sound: three parts, a hard dry crack, a deep hit, then a long roll that travels away over the hills. It needs enough middle tones, because small phone speakers cannot play deep bass. Always under the player's own volume setting. One single flash at most, never flicker.
+    - It is a NEW sound for Banana Creek 2. The sounds of the first game stay as they are. The owner has to hear it and say yes.
   - Suggested details, not decided:
-    - It comes in the morning after a thunder night in the middle of spring. That night has to be fixed: with the spring weather of the first game (a storm on about 5 days in 100) nearly every second spring would have no thunder at all in its second half.
     - Small area = only the plants right next to it.
   - **The miracle fruit, the owner's rules:** the tree carries ONE fruit in the whole season, and the player chooses what to do with it.
     - Put it on anything that is being made (a cake, the cheese press, any machine), and it is ready faster.
