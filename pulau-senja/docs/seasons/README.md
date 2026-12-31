@@ -57,3 +57,11 @@ Picture: `four-made-up-seasons.png`. A repaint of the trial farm, nothing in the
 - Test to use from now on: if it would fit on a tourist fridge magnet, it is not our identity. Such things may exist (a durian is one crop of many), but they are never the point. The buffalo sled and the ice kacang were the same mistake.
 - Idea: the sled is pulled by whatever animal the player raised himself since spring.
 - Idea for the look: the storm put everything in the WRONG PLACE, and people simply went on living. A boat is somebody's roof, a bus is the café, a bathtub is a flower bed. The place looks like what happened to it, not like a country.
+
+## Winter
+- Owner: fishing season in winter is cool, but it needs something very, very special.
+- Idea: **the sea freezes, and the player can finally walk over the half of the village that the storm threw into it.** The ice is clear. Fish, cars, the school bell, a wedding ring lie under his feet. He follows, cuts a hole and pulls.
+  - Three kinds of catch: fish (money), somebody's lost thing (hearts), and something too heavy for one person (friends come and pull the rope, the more friends the bigger the thing).
+  - A small town of huts stands on the ice for one month only, as really happens on frozen lakes. The player picks his spot and his neighbours.
+  - Week by week the ice reaches further out. In the last days it cracks and everybody runs for the shore with what they can carry.
+  - One shadow bigger than a house passes under the ice from time to time.
