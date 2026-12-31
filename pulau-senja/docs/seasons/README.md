@@ -74,14 +74,19 @@ We work on one season at a time. No autumn talk until the owner says that summer
     - Suggested: if he does NOT shoot a good friend, the friend sometimes shoots him.
     - (Dropped: the watering can, the row of dry faces, everybody liking the player more afterwards.)
   - Why this pair: the spring festivals are both calm, so summer may have a loud one.
-- Suggested, the special thing of summer (nothing decided): **the creek goes low.** (First told with a lake. Owner: "we don't have a lake." Right.)
-  - Checked in the first game: the village is called Banana Creek, but it has no creek, only two small ponds. The farm has two ponds, the jungle has a river, the beach has the sea. So Banana Creek 2 would get the real creek that it is named after, coming down from the jungle, past the farm and the village, to the sea.
-  - It hardly rains in summer, so week by week the water sinks. The player can walk on the ground of the creek, every week a bit further up. In no other season can he go there.
-  - First summer: the tornado threw people's things into the creek: a wedding photo, a cooking pot, Finn's bicycle. The player finds them in the mud, works out whose they are and brings them back. That is how he gets to know people.
-  - Later years: old coins, shells, a piece of an old road. In a very dry year one secret place at the top.
-  - When summer ends the rain fills it again and it is over.
-  - Every season has its own place: spring the land, summer the ground of the creek, winter the sea.
-  - Real life has it: in dry summers old bridges and whole villages come out of the water.
+- **Owner says yes: the creek goes low.** (First told with a lake. Owner: "we don't have a lake." Right. He still calls it the lake sometimes, it is the creek.)
+  - Checked in the first game: the village is called Banana Creek, but it has no creek, only two small ponds. So Banana Creek 2 gets the real creek that it is named after, coming down from the jungle, past the farm and the village, to the sea. It needs a new village map.
+  - It hardly rains in summer, so week by week the water sinks, and the player can walk on the ground of the creek, every week a bit further up. When summer ends the rain fills it again.
+  - Owner: there are several things to find in it, but ONE special thing makes the summer meaningful. It belongs to one villager who has lost something very dear and is grumpy, sad and angry because of it. When the player finds it, that person changes, and a secret story comes out.
+  - Owner: this is NOT something special again every year. It happens once.
+  - Owner: in the years after that the dry creek must not be wasted. It needs another use than finding things.
+- **Suggested person and story (not decided): Gus.** He is in the first game already: "Grumpiest cat owner alive", eleven cats, "I do not like people". The first cat came in the week when his boy left, fourteen years ago. At eight hearts a young man stands at the gate with a suitcase and a kitten.
+  - In summer he shouts at everybody who goes near the creek. In the evening he stands there alone and looks at the ground.
+  - The secret: when his son left they had a fight. The boy gave him a small tin box. Gus was so angry that he threw it into the creek without opening it. He has been sorry ever since and is too ashamed to tell anybody.
+  - The player finds the tin in the mud. Inside are TWO boat tickets. One has the boy's name on it, the other says "Dad". The boy did not leave him. He wanted to take him along, and he waited at the harbour.
+  - Gus sits down in the dry creek and says nothing for a long time. Then he asks the player to help him write a letter. Some time later the boy stands at the gate, with the kitten in his coat (that scene is written already).
+  - Careful: Bala's story also has a father and a son. The difference: Bala lost his father for good, Gus can still get his son back. Winter is the sad one, summer the happy one. No letter in the tin, because Bala's story has letters.
+- **Suggested use in the later years (not decided): the creek garden.** The mud on the ground of a creek is the best earth there is. From the second summer the player can plant there. It stays wet by itself, no watering, and the harvest is better than on the farm. He has to bring it in before summer ends, because then the water comes back. People really do this at rivers that go dry. Gus, who shouted at everybody, now says: "Well. Plant something. But quietly."
 
 ## Spring (LOCKED, the clean version is `SPRING.md`. Here is how we got there)
 - Owner: nature's gifts ARE the speciality of spring. It needs no season story and no season person. The beekeeper and the Jasmine story are REJECTED.
