@@ -28,6 +28,7 @@ Nothing here is in the game yet. The ideas that led here, and the dropped ones, 
   - In the last week of autumn the donkey brings a very short note: "Need hands. Not friends. Hands. Bala."
   - The player brings him wood and rope, rows out with him for the first time and mends the broken part of the boat house together with him. Bala hardly says a word.
   - At the end: "You can work here in the winter." Nothing about his father, no key, no carved names. The player sees the locked chest: "That is only for family."
+  - Owner asked: what if the quest was never done and winter starts? Suggested answer: it cannot be missed, because Bala comes himself. On the first morning of winter he stands at the door: "You are late. I brought the wood. Get in the boat." Then the same repair happens on that day, without anything to collect. So everybody has the boat house on day 1 of winter: with enough hearts, with the quest done in autumn, or with Bala at the door.
 - Names for the two bakers.
 - On which day of the year the election is.
 - Which things the offerings are (after the crops).
