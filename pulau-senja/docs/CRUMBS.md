@@ -8,6 +8,9 @@ For whoever works on this next. **New here? Read `CONTINUE-HERE.md` first.** New
 4. **A picture alone says nothing.** Always look at it beside a person, three in a row, and in the running game. The sunflower stem was fine alone and a ladder in a row.
 5. **Say it when something is left out.** The owner asked for raylib, the preview used it, the game does not. That was only said later.
 
+## 31 December 2026, salmon at the pond (item 1, in progress)
+- The old pond check caught a real crash. Salmon has the slim shape and there was no entry for it in PONDBODY. Added a long, narrow body. Drew all 35 eligible fish at all three levels in the built game, five frames each, with no errors. Looked at ten salmon in a level 3 pond beside the earlier pond picture. Longer swimming and tool checks still in progress.
+
 ## 31 December 2026, the pond cut-off in both languages (item 1, in progress)
 - One English source line still said less than 150. Fixed it and all three Malay entries. In the built game 30 pond fish give ordinary roe, 5 give black roe. Checked all 35 against the price rule. Read both item sources in both languages and looked at a screenshot of the Malay pond panel. They now agree on 60. Names and build passed.
 
