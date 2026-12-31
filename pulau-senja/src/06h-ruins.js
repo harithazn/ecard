@@ -45,4 +45,4 @@ function ruinArt(o, phase) {
   const tx_ = cut + 8, tw = W - tx_ - 4; (o.icon ? campShed : campTent)(p, tx_, by + 1, tw, hsv(hx(rc))[2] < .35 ? 'c8583a' : rc, o.icon ? 'c8945a' : 'f4e4c0', seed); if (!o.icon) { p.rect(tx_ - 7, by - 6, 8, 7, OUTC).rect(tx_ - 6, by - 5, 6, 5, 'b07838').rect(tx_ - 6, by - 3, 6, 1, '7a4a20'); }
   return p.out().canvas();
 }
-const ruinSprite = (o, phase) => spr('ruin' + o.k + phase, () => ruinArt(o, phase));
+let ruinSprite = (o, phase) => spr('ruin' + o.k + phase, () => ruinArt(o, phase));

@@ -36,5 +36,5 @@ const TWIGS = [
   p => { limb(p, [[17, 13], [10, 9], [3, 5]], 2.1, 1.2, '8e5426', 4, { t: -.3 }); limb(p, [[6, 6], [7, 2]], 1.2, .8, '8e5426', 5); limb(p, [[2, 13], [9, 10], [16, 3]], 2, 1.2, 'ac6e34', 6); limb(p, [[13, 6], [18, 7]], 1.1, .7, 'ac6e34', 7); p.rect(1, 12, 2, 2, 'e0a860').rect(17, 12, 1, 3, 'c88e4c'); },
   p => { limb(p, [[16, 12], [10, 11], [3, 12]], 2.5, 1.7, 'a0622c', 8); limb(p, [[8, 10], [4, 5], [5, 2]], 1.6, .8, 'a0622c', 9); limb(p, [[13, 10], [15, 5]], 1.3, .8, 'a0622c', 10); p.rect(16, 11, 2, 3, 'e0a860'); },
 ];
-const twigSprite = v => spr('twig' + v, () => { const p = new Px(20, 17); TWIGS[v](p); return p.out(-2.8).canvas(); });
-const stumpSprite = (v = 0) => spr('stump' + v, () => stumpArt(24, 21, v, '96602e', 'e4b06c').out(-2.8).canvas());
+let twigSprite = v => spr('twig' + v, () => { const p = new Px(20, 17); TWIGS[v](p); return p.out(-2.8).canvas(); });
+let stumpSprite = (v = 0) => spr('stump' + v, () => stumpArt(24, 21, v, '96602e', 'e4b06c').out(-2.8).canvas());

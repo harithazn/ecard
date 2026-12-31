@@ -86,13 +86,14 @@ function* groundSteps(m) {
       default: c = abgr(m.indoor || m.dun ? '1a1020' : hex_(tone(canB, -2.5)));
     }
     // grass blades lean out over anything lower
-    if (d && d < 8 && (t === G.DIRT || t === G.SAND || t === G.MUD || t === G.ASH || t === G.SOIL || t === G.STONE || t === G.ROAD || t === G.DEAD)) { const k = blade(px, py) - (t === G.STONE || t === G.ROAD || t === G.SOIL ? 1 : 0); if (d <= k) c = d === k ? C(L.grass, -2) : (px + py) & 1 ? G0[q] : GL[q]; else if (d <= k + 2 && t !== G.STONE && t !== G.ROAD) c = t === G.DIRT ? D1[q] : c; }
+    if (!HIGROUND(m) && d && d < 8 && (t === G.DIRT || t === G.SAND || t === G.MUD || t === G.ASH || t === G.SOIL || t === G.STONE || t === G.ROAD || t === G.DEAD)) { const k = blade(px, py) - (t === G.STONE || t === G.ROAD || t === G.SOIL ? 1 : 0); if (d <= k) c = d === k ? C(L.grass, -2) : (px + py) & 1 ? G0[q] : GL[q]; else if (d <= k + 2 && t !== G.STONE && t !== G.ROAD) c = t === G.DIRT ? D1[q] : c; }
     // cliffs throw a shadow and drop pebbles
     if (upT[i] === G.CLIFF && up[i] < 7 && t !== G.WATER && t !== G.CLIFF) { const h = hash2(px >> 1, py >> 1, 5); if (up[i] < 5 + (h * 3 | 0)) { const o = c; c = ((o >>> 24) << 24 | ((o >> 16 & 255) * .72 | 0) << 16 | ((o >> 8 & 255) * .62 | 0) << 8 | ((o & 255) * .6 | 0)) >>> 0; } if (h > .87) c = C(rockB, (px & 1) + (py & 1) ? -.6 : .8); }
     px32[i] = c;
   } }
-  yield; if (key && gcache[key]) return gcache[key]; g.putImageData(im, 0, 0); if (!m.indoor && !m.dun && m.id !== 'greenhouse') paintFringe(m, g, W, H); if (key) { gcache[key] = c; gorder.push(key); if (gorder.length > 8) delete gcache[gorder.shift()]; } else m.canvas = c; return c;
+  yield; if (key && gcache[key]) return gcache[key]; g.putImageData(im, 0, 0); if (HIGROUND(m)) { c.px = px32; c.ty = ty; c.shd = shd; } else if (!m.indoor && !m.dun && m.id !== 'greenhouse') paintFringe(m, g, W, H); if (key) { gcache[key] = c; gorder.push(key); if (gorder.length > 8) delete gcache[gorder.shift()]; } else m.canvas = c; return c;
 }
+const HIGROUND = m => !m.indoor && !m.dun && !m.room && m.id !== 'greenhouse' && m.id !== 'under'; // out of doors the land is painted again at twice the detail, in 06m-two-ground.js
 const wetP = t => t === G.WATER || t === G.PLANK || t === G.VOID;
 function dep2(m, px, py, sd) { // how far a grain of sand is from the sea, in tiles
   let f = m.seaD; if (!f) { f = m.seaD = new Float32Array(m.w * m.h).fill(9); for (let i = 0; i < f.length; i++) if (m.g[i] === G.WATER) f[i] = 0; for (let k = 0; k < 2; k++) { for (let i = 0; i < f.length; i++) { if (i % m.w) f[i] = Math.min(f[i], f[i - 1] + 1); if (i >= m.w) f[i] = Math.min(f[i], f[i - m.w] + 1); } for (let i = f.length - 1; i >= 0; i--) { if (i % m.w < m.w - 1) f[i] = Math.min(f[i], f[i + 1] + 1); if (i < f.length - m.w) f[i] = Math.min(f[i], f[i + m.w] + 1); } } }

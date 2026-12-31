@@ -22,7 +22,7 @@ Object.assign(MAPDEFS, {
     m.rect(56, 0, 7, 4, G.GRASS).rect(82, 4, 4, 8, G.GRASS); creek(m, [[59, 0], [60, 6], [68, 9], [77, 8], [86, 8]], 5); m.blob(13, 52, 6, 4, G.WATER);
     m.rect(34, 0, 3, 6, G.DIRT).rect(34, 58, 3, 6, G.DIRT).rect(80, 24, 6, 3, G.DIRT);
     m.path([[35, 5], [35, 25], [35, 59]], 2, G.DIRT).path([[13, 13], [20, 16], [35, 25], [82, 25]], 2, G.DIRT);
-    m.bld({ k: 'home', x: 9, y: 11, w: 7, d: 4, door: 3, act: 'house' }); m.bld({ k: 'container', x: 20, y: 11, w: 8, d: 3, door: 5, act: 'home8', name: 'The steel cabin' });
+    m.bld({ k: 'home', x: 9, y: 11, w: 7, d: 4, door: S && S.houseLv > 1 ? 4 : 3, act: 'house' }); m.bld({ k: 'container', x: 20, y: 11, w: 8, d: 3, door: 5, act: 'home8', name: 'The steel cabin' });
     m.bld({ k: 'glass', x: 42, y: 13, w: 7, d: 4, door: 3, act: 'greenhouse' });
     m.exit(34, 0, 3, 1, 'jungle', 35, 56).exit(34, 63, 3, 1, 'beach', 11, 3).exit(85, 24, 1, 3, 'village', 2, 25); m.farm = 1; m.fish = 'r'; return m;
   },
@@ -32,8 +32,8 @@ Object.assign(MAPDEFS, {
     m.path([[0, 25], [30, 25]], 3, G.DIRT, [G.WATER]).path([[37, 25], [46, 26]], 3, G.DIRT, [G.WATER]).path([[66, 26], [74, 28], [83, 31]], 3, G.DIRT).path([[38, 0], [38, 25]], 3, G.DIRT).path([[40, 21], [78, 21]], 2, G.DIRT).path([[48, 28], [48, 61]], 3, G.DIRT).path([[39, 42], [78, 42]], 2, G.DIRT).path([[38, 57], [70, 57]], 2, G.DIRT);
     m.path([[16, 26], [15, 36], [17, 46], [28, 46]], 2, G.DIRT, [G.WATER]).path([[35, 46], [48, 45]], 2, G.DIRT, [G.WATER]).rect(27, 24, 12, 3, G.PLANK).rect(27, 45, 10, 2, G.PLANK);
     m.square(56, 27.5, 12, 6, G.STONE, [G.GRASS, G.DIRT]); m.blob(9, 34, 5, 3, G.JUNGLE).blob(6, 54, 5, 4, G.JUNGLE).blob(77, 50, 4, 5, G.JUNGLE);
-    for (const [k, x, y, n, wall, roof, ic] of [['store', 4, 20, 'Rosie\'s Seeds', '3a8', 'd64', 'carrot'], ['carpenter', 15, 20, 'Miles\' Workshop', 'c95', '863', 'wood'], ['clinic', 41, 18, 'Clinic', 'eef', '5ab', 'jamu_tonic'], ['hall', 51, 18, 'Village Hall', 'fed', 'b43', 'royal_seal'], ['museum', 61, 18, 'Museum', 'ecb', '954', 'bronze_drum'], ['smith', 71, 18, 'Mei Lin\'s Forge', '998', '556', 'hammer'], ['cafe', 38, 39, 'Ravi\'s Kitchen', 'fc6', 'c43', 'steamed_rice'], ['bakery', 51, 39, 'Bonnie\'s Cakes', 'fbe0c0', 'c87a4a', 'chocolate_cake'], ['dewi', 61, 39, 'Talia\'s Weaving House', '37a', 'fb5', 'royal_batik']]) m.bld({ k, x, y, w: 7, d: 3, door: 3, act: k, name: n, wall, roof, icon: ic });
-    for (const [k, x, y, wall, roof] of [['home1', 38, 54, 'da7', '864'], ['home2', 71, 39, '8c9', '953'], ['home3', 52, 54, 'f9a', '745'], ['home4', 63, 54, 'adf', '864'], ['home5', 18, 43, 'b8a890', '6a5a5a']]) m.bld({ k, x, y, w: 7, d: 3, door: 3, act: k, name: '', wall, roof });
+    for (const [k, x, y, n, wall, roof, ic] of [['store', 4, 20, 'Rosie\'s Seeds', '3a8', 'd64', 'carrot'], ['carpenter', 15, 20, 'Miles\' Workshop', 'c95', '863', 'wood'], ['clinic', 41, 18, 'Clinic', 'eef', '5ab', 'jamu_tonic'], ['hall', 51, 18, 'Village Hall', 'fed', 'b43', 'royal_seal'], ['museum', 61, 18, 'Museum', 'ecb', '954', 'bronze_drum'], ['smith', 71, 18, 'Mei Lin\'s Forge', '998', '556', 'hammer'], ['cafe', 38, 39, 'Ravi\'s Kitchen', 'fc6', 'c43', 'steamed_rice'], ['bakery', 51, 39, 'Bonnie\'s Cakes', 'fbe0c0', 'c87a4a', 'chocolate_cake'], ['dewi', 61, 39, 'Talia\'s Weaving House', '37a', 'fb5', 'royal_batik']]) m.bld({ k, x, y, w: 7, d: 3, door: DOOR2[k] || 3, act: k, name: n, wall, roof, icon: ic });
+    for (const [k, x, y, wall, roof] of [['home1', 38, 54, 'da7', '864'], ['home2', 71, 39, '8c9', '953'], ['home3', 52, 54, 'f9a', '745'], ['home4', 63, 54, 'adf', '864'], ['home5', 18, 43, 'b8a890', '6a5a5a']]) m.bld({ k, x, y, w: 7, d: 3, door: DOOR2[k] || 3, act: k, name: '', wall, roof });
     if (S && S.two && S.two.house) m.bld({ k: 'home9', x: 6, y: 47, w: 7, d: 3, door: 3, act: 'home9', name: 'Granny Joy\'s house', wall: 'f4dca8', roof: 'c8603a' });
     m.bld({ k: 'greattree', x: 55, y: 28, w: 2, d: 1, act: 'greattree', name: 'The old rain tree' }); m.bld({ k: 'board', x: 47, y: 22, w: 2, d: 1, act: 'board', name: 'Notice board' });
     m.exit(0, 24, 1, 3, 'farm', 83, 25).exit(37, 0, 3, 1, 'mountain', 29, 42).exit(47, 61, 3, 1, 'beach', 41, 3).exit(83, 30, 1, 3, 'mangrove', 2, 23);
@@ -43,7 +43,7 @@ Object.assign(MAPDEFS, {
     const m = new GMap('beach', 84, 38, G.SAND); m.rect(0, 0, 84, 2, G.CLIFF); for (let x = 0; x < 84; x++) for (let y = 0; y < 38; y++) { const e = 20 + (vnoise(x * .12, 3, 5) - .5) * 7; if (y > e) m.set(x, y, G.WATER); else if (y < 5 + vnoise(x * .2, 8, 2) * 3 && y > 1) m.set(x, y, G.GRASS); }
     m.rect(0, 0, 2, 38, G.CLIFF).rect(82, 0, 2, 38, G.CLIFF).rect(23, 0, 8, 2, G.SAND); creek(m, [[27, 0], [26, 8], [28, 15], [27, 23]], 5);
     m.path([[11, 0], [11, 12], [24, 12]], 2, G.DIRT, [G.WATER]).path([[30, 12], [41, 12], [41, 0]], 2, G.DIRT, [G.WATER]).path([[41, 12], [58, 12]], 2, G.DIRT).rect(22, 11, 11, 2, G.PLANK); m.rect(40, 13, 3, 18, G.PLANK).rect(36, 28, 11, 3, G.PLANK);
-    m.bld({ k: 'fishshop', x: 49, y: 10, w: 7, d: 3, door: 3, act: 'fishshop', name: 'Captain Bala\'s Shed', wall: '6bc', roof: '357', icon: 'red_snapper' }); m.bld({ k: 'boat', x: 47, y: 30, w: 4, d: 2, act: 'boat', name: 'Captain Bala\'s boat' });
+    m.bld({ k: 'fishshop', x: 49, y: 10, w: 7, d: 3, door: 4, act: 'fishshop', name: 'Captain Bala\'s Shed', wall: '6bc', roof: '357', icon: 'red_snapper' }); m.bld({ k: 'boat', x: 47, y: 30, w: 4, d: 2, act: 'boat', name: 'Captain Bala\'s boat' });
     m.exit(10, 0, 3, 1, 'farm', 35, 61).exit(40, 0, 3, 1, 'village', 48, 59); m.lights = [[39, 14], [42, 22], [36, 28], [47, 11], [57, 11]]; m.fish = 'o'; return m;
   },
   jungle() {
@@ -51,14 +51,14 @@ Object.assign(MAPDEFS, {
     creek(m, [[23, 0], [22, 9], [28, 20], [40, 32], [52, 42], [57, 52], [59, 62]], 5); m.blob(28, 20, 5, 3, G.WATER, [G.JUNGLE]);
     m.path([[35, 61], [35, 46], [37, 34]], 2, G.DIRT, [G.WATER]).path([[37, 34], [44, 27], [50, 20], [79, 20]], 2, G.DIRT, [G.WATER]).path([[36, 46], [12, 46], [11, 30]], 2, G.DIRT).path([[50, 20], [54, 13]], 2, G.DIRT).rect(36, 28, 9, 6, G.JUNGLE); m.rect(37, 26, 3, 9, G.PLANK);
     m.path([[38, 26], [50, 20]], 2, G.DIRT, [G.WATER, G.PLANK]); creek(m, [[23, 0], [22, 9], [28, 20], [40, 32], [52, 42], [57, 52], [59, 62]], 5); m.blob(66, 40, 8, 6, G.GRASS).blob(66, 9, 6, 4, G.GRASS).blob(12, 18, 6, 4, G.GRASS);
-    m.bld({ k: 'oldhouse', x: 8, y: 28, w: 7, d: 3, door: 3, act: 'oldhouse', name: 'The old house', wall: '6a5a6a', roof: '3c3048' }); m.bld({ k: 'hut', x: 52, y: 11, w: 5, d: 3, door: 2, act: 'hut', name: 'Old Moss\'s Hut', wall: '864', roof: '7a4', icon: 'moonfruit' });
+    m.bld({ k: 'oldhouse', x: 8, y: 28, w: 7, d: 3, door: 4, act: 'oldhouse', name: 'The old house', wall: '6a5a6a', roof: '3c3048' }); m.bld({ k: 'hut', x: 52, y: 11, w: 5, d: 3, door: 2, act: 'hut', name: 'Old Moss\'s Hut', wall: '864', roof: '7a4', icon: 'moonfruit' });
     if (S && S.two && S.two.gus >= 4 && S.season === 1 && S.day >= 24) m.bld({ k: 'lostdoor', x: 21, y: 5, w: 3, d: 1, door: 1, act: 'lostdoor', name: 'A door' });
     m.exit(34, 61, 3, 1, 'farm', 35, 3).exit(79, 19, 1, 3, 'mountain', 2, 31); m.lights = [[50, 12], [58, 12], [33, 44], [47, 24]]; m.fish = 'r'; return m;
   },
   mountain() {
     const m = new GMap('mountain', 70, 46, G.GRASS); m.rect(0, 0, 70, 9, G.CLIFF).rect(0, 44, 70, 2, G.CLIFF).rect(68, 0, 2, 46, G.CLIFF).rect(0, 0, 2, 46, G.CLIFF).blob(56, 11, 12, 5, G.CLIFF).blob(6, 12, 6, 5, G.CLIFF);
     m.path([[29, 45], [29, 22], [18, 12]], 2, G.DIRT).path([[0, 31], [29, 31]], 2, G.DIRT).path([[29, 27], [44, 27], [51, 25]], 2, G.DIRT).path([[29, 20], [37, 15]], 2, G.DIRT).blob(39, 13, 5, 3, G.STONE);
-    m.bld({ k: 'cave', x: 16, y: 9, w: 5, d: 3, door: 2, act: 'caves', name: 'Echo Caves', big: 1 }); m.bld({ k: 'home6', x: 48, y: 23, w: 7, d: 3, door: 3, act: 'home6', name: 'Benny\'s place', wall: 'c86a4a', roof: '7a4a34' });
+    m.bld({ k: 'cave', x: 16, y: 9, w: 5, d: 3, door: 2, act: 'caves', name: 'Echo Caves', big: 1 }); m.bld({ k: 'home6', x: 48, y: 23, w: 7, d: 3, door: 4, act: 'home6', name: 'Benny\'s place', wall: 'c86a4a', roof: '7a4a34' });
     for (const [i, [x, y]] of [[36, 11], [41, 11], [44, 14]].entries()) m.bld({ k: 'pillar' + i, x, y, w: 2, d: 1, act: 'ruin', name: 'Old steps' });
     m.exit(28, 45, 3, 1, 'village', 38, 3).exit(0, 30, 1, 3, 'jungle', 77, 20); m.lights = [[15, 11], [21, 11], [46, 25], [35, 16]]; m.fish = null; return m;
   },
@@ -73,7 +73,7 @@ Object.assign(MAPDEFS, {
   // ---- Captain Bala's boat house, far out. Only winter is worth the trip: salmon come through, and the big crabs walk
   sea() {
     const m = new GMap('sea', 72, 50, G.WATER); m.rect(26, 18, 20, 12, G.PLANK).rect(33, 29, 4, 8, G.PLANK).rect(28, 35, 14, 2, G.PLANK).rect(14, 22, 13, 2, G.PLANK).rect(45, 22, 12, 2, G.PLANK);
-    m.bld({ k: 'boathouse', x: 31, y: 21, w: 8, d: 3, door: 4, act: 'boathouse', name: 'The boat house', wall: '7a8a90', roof: '3a4a5a' });
+    m.bld({ k: 'boathouse', x: 31, y: 21, w: 8, d: 3, door: 3, act: 'boathouse', name: 'The boat house', wall: '7a8a90', roof: '3a4a5a' });
     [[13, 19], [19, 19], [47, 19], [53, 19]].forEach(([x, y], i) => m.bld({ k: 'pen' + i, x, y: y + 2, w: 5, d: 3, act: 'pen' + i, name: 'Salmon pen' })); [[10, 32], [18, 40], [30, 44], [46, 42], [58, 36], [62, 14], [8, 12], [36, 7]].forEach(([x, y], i) => m.bld({ k: 'pot' + i, x, y, w: 1, d: 1, act: 'pot' + i, name: 'Crab pot' }));
     m.bld({ k: 'boat', x: 42, y: 36, w: 4, d: 2, act: 'boat', name: 'Captain Bala\'s boat' }); m.bld({ k: 'rowboat', x: 24, y: 36, w: 3, d: 1, act: 'rowboat', name: 'His father\'s rowing boat', cond: () => !P.row });
     m.exit(71, 20, 1, 8, 'rig', 26, 30); m.lights = [[27, 19], [44, 19], [33, 34], [42, 34], [14, 23], [56, 23]]; m.fish = 'w'; return m;

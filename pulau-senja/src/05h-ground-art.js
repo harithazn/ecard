@@ -41,7 +41,7 @@ function mossOn(p, seed, amount = .4, c = '6f9a38') { // it takes the light and 
   const lum = q => (q >> 16) * .3 + (q >> 8 & 255) * .6 + (q & 255) * .1, L = [...p.d].filter(q => q !== -1).map(lum).sort((a, b) => a - b), mid = L[L.length * .6 | 0], top = []; for (let x = 0; x < p.w; x++) { let y = 0; while (y < p.h && p.get(x, y) === -1) y++; top[x] = y; }
   const cover = (x, y) => p.get(x, y) !== -1 && vnoise(x * .17, y * .22, seed + 70) * .8 + hash2(x, y >> 1, seed) * .12 + .2 - (y - top[x]) / p.h * .75 > 1 - amount, Q = []; for (let x = 1; x < p.w - 1; x++) for (let y = 1; y < p.h - 1; y++) if (cover(x, y)) { const l = lum(p.get(x, y)) / mid, t = l > 1.2 ? 1 : l > 1.03 ? .5 : l > .82 ? 0 : l > .6 ? -.9 : -2.2; Q.push([x, y, cover(x, y + 1) ? t : Math.min(t, -1.2)]); }
   for (const [x, y, t] of Q) p.set(x, y, tone(c, t)); return p; }
-const rockSprite = (c, v, ore) => spr('rock' + c + v + (ore || ''), () => {
+let rockSprite = (c, v, ore) => spr('rock' + c + v + (ore || ''), () => {
   const p = rockMass(18, 18, PEBBLEMASS[v % 6], v * 5 + 3, c, 1).out(-2.9), R = mulberry(v + 5); if (ore) for (let i = 0, k = 0; k < 4 && i < 60; i++) { const x = 3 + R() * 11 | 0, y = 5 + R() * 9 | 0; if ([[0, 0], [2, 0], [0, 2], [2, 1]].some(([a, b]) => p.get(x + a, y + b) === -1)) continue; k++; p.rect(x, y, 3, 2, ore).set(x + 1, y - 1, tone(ore, 1.6)).set(x, y, 'ffffff').rect(x + 1, y + 2, 2, 1, tone(ore, -1.8)); }
   return p.canvas();
 });
@@ -82,7 +82,7 @@ function soilSprite(wet, mask, v) {
 }
 const soilMask = (So, x, y) => [[0, -1], [1, 0], [0, 1], [-1, 0], [1, -1], [1, 1], [-1, 1], [-1, -1]].reduce((m, [a, b], i) => m | (So[K(x + a, y + b)] ? 1 << i : 0), 0);
 // ---- New Sundown before you: dead trees and the ruins of the first town
-const deadTreeSprite = v => spr('deadtree' + v, () => {
+let deadTreeSprite = v => spr('deadtree' + v, () => {
   const p = new Px(40, 50), c = ['7c6458', '6e5c5c', '866a50'][v % 3], R = mulberry(v * 53 + 19), H = [25, 20, 28, 13, 23, 17][v % 6], lean = [0, 4, -3, 0, -5, 3][v % 6];
   const limb = (x, y, a, len, th) => { const X = x + Math.cos(a) * len, Y = y + Math.sin(a) * len; p.line(x, y, X, Y, tone(c, -.7), th); p.line(x - (th > 1 ? 1 : 0), y, X, Y, tone(c, .9)); if (len > 4) { limb(X, Y, a - .35 - R() * .4, len * .62, th - 1); limb(X, Y, a + .3 + R() * .5, len * .55, th - 1); } };
   for (const [a, w] of [[-1, 8], [1, 8], [-.3, 5], [.5, 5]]) p.poly([[17, 40], [20 + a * w, 48], [20 + a * w + 2, 48], [23, 40]], tone(c, a < 0 ? .3 : -1));
@@ -90,7 +90,7 @@ const deadTreeSprite = v => spr('deadtree' + v, () => {
   const tx = 20 + lean, ty = 47 - H; if (v % 6 === 3) p.poly([[tx - 4, ty + 1], [tx - 3, ty - 5], [tx - 1, ty - 1], [tx + 1, ty - 7], [tx + 3, ty + 1]], tone(c, .7)); else { limb(tx, ty, -2.3 - R() * .3, 8, 2); limb(tx, ty, -.9 + R() * .3, 9, 2); limb(tx, ty, -1.6, 6, 2); } limb(20 + lean * .3, 46 - H * .55, v % 2 ? -.5 : -2.6, 6, 2);
   p.ell(20, 37, 1.6, 2.2, '2a1c1c', 1); return p.out().canvas();
 });
-const scrapSprite = v => spr('scrapheap' + v, () => {
+let scrapSprite = v => spr('scrapheap' + v, () => {
   const p = new Px(24, 26), wood = 'a06c3c', rust = 'b8582c', brick = 'b8604a';
   if (v % 6 === 0) { for (const [x, y, l, d, k] of [[1, 20, 21, 0, -.5], [3, 16, 19, -1, .2], [1, 12, 17, 1, -.2], [6, 8, 13, -2, .5]]) for (let q = 0; q < l; q++) { const Y = y + Math.round(q / l * d); p.rect(x + q, Y, 1, 4, tone(wood, k + (q > l - 3 ? 1 : 0))).set(x + q, Y, tone(wood, k + 1.1)).set(x + q, Y + 3, tone(wood, k - 1.5)); if (q === 3 || q === l - 5) p.set(x + q, Y + 1, 'e4e4e4'); } }
   if (v % 6 === 1) { p.ell(12, 21, 7, 3.4, rust); for (let y = 7; y < 21; y++) for (let x = -7; x < 7; x++) p.set(12 + x, y, tone(rust, (x < -4 ? 1 : x > 3 ? -1.4 : 0) + (hash2(x + 9, y >> 1, 3) > .8 ? -.9 : 0) + (y === 11 || y === 17 ? 1.1 : y === 12 || y === 18 ? -1.4 : 0))); p.ell(12, 7, 7, 3, tone(rust, .6), 1).ell(12, 7, 5.4, 2, '2c1a18', 1).rect(9, 13, 5, 3, '4a90b0'); }
@@ -102,7 +102,7 @@ const scrapSprite = v => spr('scrapheap' + v, () => {
 });
 // ---- fences join to whatever fence or gate stands beside them. links: right 1, left 2, up 4, down 8
 const fenceLinks = (O, x, y) => [[1, 0], [-1, 0], [0, -1], [0, 1]].reduce((m, [a, b], i) => { const o = O[K(x + a, y + b)]; return m | (o && o.t === 'p' && (o.id === 'fence' || o.id === 'garden_gate' && i < 2) ? 1 << i : 0); }, 0);
-const fenceSprite = (st, m) => spr('fence' + st + '/' + m, () => {
+let fenceSprite = (st, m) => spr('fence' + st + '/' + m, () => {
   const p = new Px(18, 25), [, a, b] = FINISHES.fence[st || 0], rail = (x, w) => { for (const y of [11, 17]) p.rect(x, y, w, 3, b).rect(x, y, w, 1, tone(b, 1.2)).rect(x, y + 2, w, 1, tone(b, -1.2)); };
   if (m & 1) rail(10, 8); if (m & 2) rail(0, 8); if (!m) rail(3, 12);
   const run = m & 8, foot = run ? 16 : 23; if (run) p.rect(7, 16, 4, 9, b).rect(7, 16, 1, 9, tone(b, 1.1)).rect(10, 16, 1, 9, tone(b, -1.2)); if (m & 4) p.rect(7, 5, 4, 4, b).rect(7, 5, 1, 4, tone(b, 1.1)).rect(10, 5, 1, 4, tone(b, -1.2));

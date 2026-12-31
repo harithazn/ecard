@@ -3,7 +3,8 @@
 // What grew or fell there by itself is an obstacle: it breaks, and it wants the right tool.
 const fixSprite = () => ({
   fx_lamp: lampSprite, fx_cart: () => propSpr('cart', 0), fx_hay: () => propSpr('hay', 0), fx_mail: mailSprite, fx_crate: crateSprite, fx_bed: () => houseSprite({ k: 'bed' }), fx_kitchen: () => houseSprite({ k: 'kitchen' }), fx_calendar: () => houseSprite({ k: 'calendar' }), fx_album: () => houseSprite({ k: 'album' }),
-}), fixCv = id => fixSprite()[id]();
+});
+let fixCv = id => fixSprite()[id]();
 for (const [id, n, wide, x, d] of [
   ['fx_lamp', 'Lamp Post', 1, { light: 1 }, 'Lights up the ground around it after dark.'], ['fx_cart', 'Harvest Cart', 2, {}, 'Granny Joy paints the wheels once a year.'], ['fx_hay', 'Hay Bale', 2, {}, 'Smells of the last dry season.'],
   ['fx_mail', 'Letter Box', 1, { home: 1 }, 'Letters wait inside, wherever on the farm it stands.'], ['fx_crate', 'Shipping Crate', 2, { home: 1 }, 'What goes in is sold overnight. It works anywhere on the farm.'],
