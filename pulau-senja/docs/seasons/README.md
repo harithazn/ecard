@@ -25,3 +25,5 @@ Picture: `four-made-up-seasons.png`. A repaint of the trial farm, nothing in the
 - Idea: the sun goes behind the volcano in this season, that is why it is dark. The rival promises big bright lights, which would kill the night crops (not decided).
 - Idea: Bakawali is the star crop. It blooms on one night only (not decided).
 - Owner: plants grow FASTER in the Glow season. Suggestion: only the night crops. They grow while the player watches, done in 2 to 3 nights. Sun crops rest. The number of seeds caught in a night keeps the money fair.
+- Owner: earning a lot in the Glow season is fine, but its fruits go ROTTEN a few game hours after picking.
+- Idea: fresh fruit loses its glow and its price hour by hour, so the light on it is the clock. A night market by the water buys it fresh. Jam or juice made in time keeps for good. A rotten one still becomes compost.
