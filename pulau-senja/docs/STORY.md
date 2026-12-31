@@ -1,0 +1,24 @@
+# Banana Creek 2: the owner's story (31 December 2026)
+Nothing here is in the game yet. "Owner" = decided by the owner. "Idea" = suggested, not yet confirmed.
+
+## The heart
+- Owner: a good president has just won. He asks who will help a village. The player is a politician who is angry that others only talk. He wants to be a good one.
+- Owner: politicians are not close to people and do not understand their struggle. The game is the answer to that.
+- Idea: he volunteers, he does not inherit the job. First promise: "I won't sleep in a better bed than you." His own house is built last.
+- Idea: people never tell him the real problem. He finds it by spending a day in their life.
+- Rule: a made-up country and party. He works, he does not give speeches.
+- The owner finds the sunken ship too common. The ship part of the old mystery needs a new idea.
+
+## The start
+- Owner: the tornado comes the day AFTER the player arrives.
+- Owner: the early part of the game is about half farming, half getting hooked on people. Only the early part, not the whole game.
+- Owner: maybe a villager lives on the same farm, and the farm is hit too. Idea: Granny Joy and Finn (not confirmed).
+- Idea: day 1 the village is whole, with a dinner in the square. The three plant one seed. After the storm only the seed stands. A truck comes to take him home and he does not get in.
+- Idea: the first crops are not sold. They go into one big pot in the square, and people who come to eat start to talk.
+
+## How the days work
+- Owner: the player decides who to spend time with. Nothing blocks him. Idea: a chat is free, helping somebody takes the afternoon, so time is the only limit. Waiting makes a person a little sad, never lost for good.
+- Owner: two clocks. STORY events wait until the player triggers them (for example the first 1,000 gold). CALENDAR events come on their date and keep running.
+
+## Already in the code
+- Story steps that wait for a goal: `STORY` in `src/07-content.js`. Festivals on a date: `FESTS`. The village whole and broken: `SITES`, `ruined()`.
