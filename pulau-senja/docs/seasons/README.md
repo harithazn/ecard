@@ -1,6 +1,6 @@
 # Seasons for Banana Creek 2
 
-**WINTER IS LOCKED, see `../CAPTAIN-BALA.md`. SPRING IS LOCKED, see "Spring" below.** Summer and autumn are still open. Lesson: not every season needs a job, a person and a secret. Keep it simple. Below are all the ideas in the order they came, also the ones that were dropped.
+**WINTER IS LOCKED, see `../CAPTAIN-BALA.md`. ** Spring is in work, see "Spring" below. Summer and autumn come after it. Lesson: not every season needs a job, a person and a secret. Keep it simple. Below are all the ideas in the order they came, also the ones that were dropped.
 
 The owner noticed that a tropical year looks the same all the time. In the first game only the grass colour really changes, so that is true there.
 
@@ -32,8 +32,8 @@ Winter worked because it has five things: a weather, a real job, a place to stay
 - The year becomes one story: spring takes, summer celebrates, autumn gives back, winter remembers.
 - Each season also has its own time of day: the afternoon sky, the night, the early morning, the whole day at sea.
 
-## Spring (LOCKED)
-We work on one season at a time. Spring is done, summer is next.
+## Spring (IN WORK, not locked: the owner is not finished with it)
+We work on one season at a time. No summer talk until the owner says that spring is done.
 - Owner: nature's gifts ARE the speciality of spring. It needs no season story and no season person. The beekeeper and the Jasmine story are REJECTED.
 - Owner, the MOOD is decided: life comes back after winter. Every place looks beautiful, with flowers everywhere.
 - Owner: spring has the most rain of the year, with a lot of storms and thunder. But the player never FIGHTS the weather, and spring is not a season of disaster. The monsters are already the enemy.
@@ -46,6 +46,8 @@ We work on one season at a time. Spring is done, summer is next.
 - Owner: trees grow back mostly in spring. Not fast, not out of nowhere: a few at random places, day by day.
 - Owner: monsters come later, we do not plan them now.
 - Owner about "thunder wakes things up": "yeah, something like that".
+- Idea, a normal spring day: thunder at night, in the morning the crops are already watered, so the morning is FREE. The player goes out to see what woke up, fills his bag with wild things, feeds the animals by hand if it still rains, and has time left for people. Rain gives time.
+- Still open: what exactly wakes up, what the lightning power is used for, the spring festival, how the first spring (right after the tornado) differs from the later ones.
 - Idea so that the other seasons do not feel poorer: every season is richest in ONE thing. Spring gives free gifts from nature, summer gives money, autumn gives hearts, winter gives the story.
 - What the first game does today:
   - Plain rain stops nothing. In a storm Bala's boat does not leave the island and no new insects come out. Festivals always have sun.
