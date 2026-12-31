@@ -70,6 +70,7 @@ We work on one season at a time. No summer talk until the owner says that spring
 - Owner: the first festival must be about FOOD. (So Planting Day below is not it.)
 - Owner: in the first year the player has nothing good yet, so something very simple must be enough. In the second year he can bring something really good.
 - Owner: the player must feel like the politician who GIVES something to the people and does good. Not like somebody playing a party game. (So the bun game below is not it either.)
+- **DECIDED ORDER: the dishes are locked LAST.** Owner: a dish ties the whole game together (crops, wild things, fish, animals). So first the seasons, then crops and wild things, then fish and animals, and only then the list of dishes. The five years, their ingredients and the 194 dishes below only prove that the rule works. They are examples, not the list.
 - **Everybody Eats, the owner's version (this is the plan now).** The festival is about feeding everyone, and the player is the cook.
   - Owner: the VILLAGERS bring the ingredients. The player may add something from his own bag, but does not have to.
   - Owner: almost everybody is there. He talks to them first: "You are cooking today, right? I brought this. Do you think it will make the food better?"
@@ -108,6 +109,7 @@ We work on one season at a time. No summer talk until the owner says that spring
   - The better the thing he brings, the more beautiful the plant.
   - Small joke: the mayor brings a plastic flower.
   - First spring: the tornado left the square bare, so this is the first thing that lives there again.
+- Idea for a second one: **the morning after the big thunder.** Once in spring there is one huge thunder night. In the morning the whole village walks out together to see what woke up. In the first spring everybody is still afraid, and the player is the one who opens the door first.
 - Idea for a second one: **Swap Day.** After winter everybody cleans the house. No money: you bring one thing and swap it, again and again, and learn who needs what.
 - In the first game spring has the Flower Parade (bring your best flower, judged) and the Coconut Scramble (find coconuts in one minute). The new festival would take the place of the Flower Parade.
 
