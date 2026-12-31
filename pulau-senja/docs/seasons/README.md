@@ -66,6 +66,13 @@ We work on one season at a time. No autumn talk until the owner says that summer
       - About ten customers, no clock running. He can close the booth whenever he wants.
     - In between somebody comes who wants something and has not enough money, for example Finn with three coins. He can ask the full price, take the three coins, or give it away. Nobody tells him what is right.
   - **Splash Day** (small, silly). It is the hottest day, and the whole village has a water fight. The player uses his own WATERING CAN, the tool he has had since the first day. No points, no winner. The only one who stays dry is the mayor in his suit, so in the end everybody goes for him together, and he laughs for the first time.
+    - Owner asked what the player really DOES there. Suggested answer, not decided:
+      1. One thing to do: make everybody wet. A small row of faces shows who is still dry.
+      2. He walks up to somebody and waters them, with the same button as his crops. They shout, laugh and splash back. Being wet costs nothing.
+      3. When the can is empty he fills it at the fountain or at one of the buckets.
+      4. The fun is in the people, each one is different: Finn sits in a tree and throws from above, Granny Joy waits quietly behind a chair with a bucket, Dr. Anjali says that she is working and then gets him from behind.
+      5. When everybody is wet the mayor comes out in his suit to give a speech. All go quiet and look at the player. He throws first, then everybody.
+      - About three to five minutes. It cannot be lost, and there is no clock. Everybody likes the player a little more afterwards.
   - Why this pair: the spring festivals are both calm, so summer may have a loud one.
 
 ## Spring (LOCKED, the clean version is `SPRING.md`. Here is how we got there)
