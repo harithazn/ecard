@@ -49,9 +49,13 @@ We work on one season at a time. No summer talk until the owner says that spring
 - Idea, a normal spring day: thunder at night, in the morning the crops are already watered, so the morning is FREE. The player goes out to see what woke up, fills his bag with wild things, feeds the animals by hand if it still rains, and has time left for people. Rain gives time.
 - **What the thunder wakes up.** Owner agrees: a flower field with berries, a tree that everybody thought was dead and now blooms, baby animals that follow the player for a while. Mostly something small, so that there is always a reason to look.
   - Owner: NO old seed that the player plants himself. Instead something appears on his farm by itself.
-  - Suggested: **the mystery sprout.** One morning a strange little plant stands on an empty spot of the farm. Nobody knows what it is. Each thunder night it grows one step, and in the last days of spring it opens. It is a CROP, not a tree: a tree would stand there for ever and needs a long time, a crop gives its surprise in the same spring. The player picks it once and gets a few seeds of it.
-  - It only comes up on empty ground, never on crops, paths or buildings. The first game already has such a rule for wild trees and grass (`farmReach` in `src/09o-regrow.js`).
-- Still open: which plants the mystery sprout can be (later, with the crops), what the lightning power is used for, the spring festival, how the first spring (right after the tornado) differs from the later ones.
+  - Owner: it is a TREE. It stands on the farm only in spring, at a random place, and is gone in every other season. He asked for an idea what is special about it.
+  - Suggested: **the Thunder Tree.** It drinks lightning.
+    - After every thunder night ONE glowing fruit hangs on it. No thunder, no fruit.
+    - The fruit has lightning inside: eat it and the energy is full, or put it into a machine and the machine is finished at once. So the player chooses, and thunder gives power, as the owner wanted.
+    - On the last day of spring it loses all its flowers at once and is gone. The ground where it stood stays special for the rest of the year: what is planted there grows faster. Next spring it stands somewhere else, so the farm is a little different every year.
+  - For the builder: it needs an empty spot of at least three by three (never on crops, paths or buildings, like the wild trees in `src/09o-regrow.js`), a place at the edge if the farm is full, and an axe does nothing to it.
+- Still open: what else the lightning power is used for (Storm Mast), the spring festival, how the first spring (right after the tornado) differs from the later ones.
 - Idea so that the other seasons do not feel poorer: every season is richest in ONE thing. Spring gives free gifts from nature, summer gives money, autumn gives hearts, winter gives the story.
 - What the first game does today:
   - Plain rain stops nothing. In a storm Bala's boat does not leave the island and no new insects come out. Festivals always have sun.
