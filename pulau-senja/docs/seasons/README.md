@@ -1,6 +1,6 @@
 # Seasons for Banana Creek 2
 
-**WINTER IS LOCKED, see `../CAPTAIN-BALA.md`. ** Spring is in work, see "Spring" below. Summer and autumn come after it. Lesson: not every season needs a job, a person and a secret. Keep it simple. Below are all the ideas in the order they came, also the ones that were dropped.
+**WINTER IS LOCKED, see `../CAPTAIN-BALA.md`. SPRING IS LOCKED, see `SPRING.md`.** Summer is in work, autumn comes after it. Lesson: not every season needs a job, a person and a secret. Keep it simple. Below are all the ideas in the order they came, also the ones that were dropped.
 
 ## People and seasons
 - **Owner: not everybody has to be special in every season.**
@@ -39,8 +39,14 @@ Winter worked because it has five things: a weather, a real job, a place to stay
 - The year becomes one story: spring takes, summer celebrates, autumn gives back, winter remembers.
 - Each season also has its own time of day: the afternoon sky, the night, the early morning, the whole day at sea.
 
-## Spring (IN WORK, not locked: the owner is not finished with it)
-We work on one season at a time. No summer talk until the owner says that spring is done.
+## Summer (IN WORK, nothing decided yet)
+We work on one season at a time. No autumn talk until the owner says that summer is done.
+- Suggested mood: **the long days.** Spring gives gifts, summer is the time to work, earn and stay outside late with people.
+  - The sun goes down much later than in the other seasons (in the first game it gets dark at the same time all year). In the evening the whole village sits outside.
+  - Almost no rain, so the player waters by himself. Crops grow fast and there is a lot to sell.
+  - The owner's big farmers' market fits here, because this is when everybody has the most to sell.
+
+## Spring (LOCKED, the clean version is `SPRING.md`. Here is how we got there)
 - Owner: nature's gifts ARE the speciality of spring. It needs no season story and no season person. The beekeeper and the Jasmine story are REJECTED.
 - Owner, the MOOD is decided: life comes back after winter. Every place looks beautiful, with flowers everywhere.
 - Owner: spring has the most rain of the year, with a lot of storms and thunder. But the player never FIGHTS the weather, and spring is not a season of disaster. The monsters are already the enemy.
