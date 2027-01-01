@@ -25,6 +25,12 @@ For whoever works on this next. **New here? Read `CONTINUE-HERE.md` first.** New
 - Fertilizer by drone too, if it is not too complicated (there are several kinds, so how does it know which plant gets which?). If it is, water only.
 - They asked for the list of today's watering tools first. **Wait for their answer before building anything.**
 
+**Not built, waiting for the owner's yes: fewer tools and machines.** Owner: "assemble all tools and do some merging or eliminate. Its weird to have so many tools for one purposes". The proposal as a picture: `docs/preview/tools-merge-plan.png`.
+- The 7 hand tools stay. Small Smokehouse, Churn, Crock and Mill stay beside the big farm buildings.
+- 32 machines become 22. Furnace takes Charcoal Kiln and Alloy Crucible. Mill takes Stone Crusher and Pigment Mortar. Sawmill Bench and Cabinet Bench become one Woodwork Bench. Oven takes Roaster. Press takes Sugar Boiler. Ferment Barrel takes Bean Vat. Apothecary Table takes Essence Still. Tailor's Table takes Dye Table. Everything they make stays, and new recipes open on the merged machine with the skill level.
+- Away: Great Sprinkler, Cloud Jar, Moisture Moss, Forest Antidote. One Fertilizer instead of Basic and Rich, one Bomb instead of two.
+- An old save must turn a merged machine into the new one and give back what was in it.
+
 **How watering works today:**
 - Can: Old 1 square (holds 40), Copper 3 (55), Iron 6 (75, rain fills it), Gold 12 (95, also fruit trees), Starmetal 25 (120, moonlight after dark).
 - Sprinkler, every morning: Simple 4 (Farming 2), Good 8 (Farming 6), Great 24 (Farming 9).
