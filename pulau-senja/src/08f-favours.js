@@ -27,7 +27,7 @@ function dawnAsks() {
     else { const it = ITEMS[wanted()], n = it.p < 10 ? ri(8, 20) : it.p < 60 ? ri(1, 4) : 1; S.asks.push({ who: id, id: it.id, n, g: Math.round((it.p * n * 1.4 + 55) * (ef('haggle') ? 1.25 : 1) / 10) * 10, exp: askUntil(it.id, ri(3, 6)) }); }
   }
 }
-function askDone(a) { if (a.id) { if (countInv(a.id) < a.n) return false; takeFrom(S.inv, a.id, a.n); } S.asks = S.asks.filter(q => q !== a); earn(a.g); S.helped = S.helped || {}; S.helped[a.who] = (S.helped[a.who] || 0) + 1; befriend(a.who, 35); if (a.to) befriend(a.to, 15); S.stats.asks = (S.stats.asks || 0) + 1; hudDirty = 1; return true; }
+function askDone(a) { if (!S.asks.includes(a)) return false; if (a.id) { if (countInv(a.id) < a.n) return false; takeFrom(S.inv, a.id, a.n); } S.asks = S.asks.filter(q => q !== a); earn(a.g); S.helped = S.helped || {}; S.helped[a.who] = (S.helped[a.who] || 0) + 1; befriend(a.who, 35); if (a.to) befriend(a.to, 15); S.stats.asks = (S.stats.asks || 0) + 1; hudDirty = 1; return true; }
 const askLine = a => a.to ? `Carry ${PARCELS[a.p]} to ${NPCS[a.to].n}` : `Bring ${a.n} ${ITEMS[a.id].n} to ${NPCS[a.who].n}`, daysLeft = e => { const d = e - S.days; return d < 1 ? 'today is the last day' : d === 1 ? '1 day left' : `${d} days left`; };
 lad('Errands', 'Finish # favours for people', () => S.stats.asks || 0, [5, 30, 120], ['Good Neighbour', 'Everybody\'s Legs', 'The Village Runs on You']);
 // ---- everything worth doing, in the order that matters today

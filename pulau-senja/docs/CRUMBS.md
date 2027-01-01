@@ -9,6 +9,14 @@ For whoever works on this next. **New here? Read `CONTINUE-HERE.md` first.** New
 5. **Say it when something is left out.** The owner asked for raylib, the preview used it, the game does not. That was only said later.
 
 
+## 1 January 2027, evening (UTC): the big test, part four: 134 ways to break it, every door, every counter
+
+- `tools/full/break.js ROUND PART` tries out what could go wrong, each one for real. Parts: `bag` (20), `time` (25), `body` (15), `save` (22), `world` (17), `hands` (15, real keys, mouse, fingers in round 3), `close0` and `close1` (20, the page is really closed at the worst moment and opened with the button on the title). `ONLY=regex` runs single ones. 134 ways, all hold now.
+- `places.js ROUND` opens every thing and every door of every room. `village.js ROUND a|b` does the counters, the rebuilding, the blessings, the calendar.
+- What was broken and is fixed (numbers 27 to 35 in `tools/full/BUGS.md`): locked in behind a broken road; wall pictures behind counters; Marlin's map out of reach; the cheap machine every day; three nights with three presses; 8 percent lost at home; a save with unknown things in it stopped the picture; closing the game on Halloween night or on the donkey's night lost the night.
+- New in the code: `tidySave(s)` in `08-state.js` throws out what the game does not know when a farm is opened. Energy may go down to -20, that is meant so.
+- Still to do: rounds 2 and 3 of the groups that have only round 1, the report for the owner, a new release. The download still has the old bugs until then.
+
 ## 1 January 2027, later (UTC): the big test, part three
 
 The owner asked for a test of everything, three rounds, with the ending of each thing. The tests are in `tools/full/`, one file per subject, the bugs are in `tools/full/BUGS.md` (26 so far, all fixed here).

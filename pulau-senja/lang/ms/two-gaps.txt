@@ -287,3 +287,4 @@ There is no clean way to eat it.	Tiada cara bersih untuk memakannya.
 Uncle	Pak Cik
 What.	Apa.
 to	hingga
+Nose for Gold {0}/{1}	Hidung Emas {0}/{1}

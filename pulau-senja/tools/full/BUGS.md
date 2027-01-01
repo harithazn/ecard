@@ -24,3 +24,12 @@
 24. Palm Sugar and Coconut Cordial were in the item list, but nothing in this game makes them (sugarcane gives sugar, coconut gives oil). Taken out. FIXED
 25. 100% could never be reached: it counted your own bed, the lamp post and a letter box that this game does not have. FIXED
 26. The page of the Snowdrop said "It lies about in , in Winter". Now it says where: under heaps of snow and on the far bank. FIXED
+27. Inside Old Moss's hut, Nell's house and Elder Marlin's house the door did not let you out while the road outside was still broken: the message about the fallen tree came instead. FIXED
+28. Things on the wall behind a counter or a desk (herbs at the clinic, Mei Lin's sword, the porthole in the boat house, Benny's hay) could not be looked at. Now you look at them over the counter. FIXED
+29. Elder Marlin's old map hung in a corner that nobody could walk into: a pole stood in the way. FIXED
+30. Old Cog's cheap machine of the week could be bought again every day. Now it is one a week, and it says "Sold" until the next. FIXED
+31. Malay: the blessing "Hidung Emas" was called "Hidung untuk Emas" on Old Moss's page. FIXED
+32. Falling asleep on your feet inside your own house cost 8% of your coins "on the way". At home it costs nothing now. FIXED
+33. A farm with things in it that the game does not know any more (a mod that was taken out, a file changed by hand) could stop the bag page or the whole picture. Now only those things go and the rest stays. FIXED
+34. Closing the game in the middle of Halloween night or the Donkey's Night Off lost that night for the whole year: the sheet and the parcels said it was over. Now they wait for you again. FIXED
+35. Pressing Sleep several times quickly made several nights go by. Now one press is one night. FIXED

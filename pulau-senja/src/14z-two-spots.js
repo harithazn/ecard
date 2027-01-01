@@ -26,6 +26,9 @@ function smallBoat() {
 { const plain = buildingAct; buildingAct = a => { if (a === 'greattree') return openRainTree(); if (a === 'tidepole') return openTidePole(); if (a === 'rowboat' && MAP.id === 'mangrove') return smallBoat(); return plain(a); }; }
 // a thing that only has something to say, says it
 { const plain = useDoor; useDoor = b => { if (b && !b.act && b.look && b.k !== 'folk' && b.k !== 'fit') { sfx('ui'); toast(b.look, null); return; } return plain(b); }; }
+// a picture or a shelf on the wall behind a counter: you look at it across the counter
+{ const plain = interactInfo; interactInfo = () => { const r = plain(); if (r || uiOpen || !playing || !MAP || !MAP.room) return r; const [tx, ty] = target(), [dx, dy] = DV[P.dir]; if (!solid(tx, ty)) return r;
+  for (let i = 1; i < 3; i++) { const x = tx + dx * i, y = ty + dy * i, b = MAP.blds.find(q => (q.look || q.lab) && q.k === 'fit' && (!q.cond || q.cond()) && x >= q.x && x < q.x + (q.w || 1) && y <= q.y && y > q.y - (q.d || 1)); if (b) return { label: b.lab || 'Look', p: 1, fn: () => useDoor(b) }; } return r; }; }
 // the mangrove is full on the very first visit too, not only from the second morning on
 { const plain = tideDay; tideDay = () => { S.two.tided = S.days; plain(); }; }
 { const plain = enterMap; enterMap = function (id, ...a) { if (id === 'mangrove' && S && S.two && S.two.tided !== S.days) tideDay(); return plain.call(this, id, ...a); }; }

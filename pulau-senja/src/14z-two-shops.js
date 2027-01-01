@@ -24,7 +24,7 @@ SHOPHOURS.push('flowers', 'bench'); for (const k in TENTGOODS) if (!SHOPS[k]) de
 for (const k of ['cafe', 'bakery', 'dewi', 'clinic']) { const plain = SHOPS[k][2]; SHOPS[k][2] = () => { const L = plain(); return ruined(k) ? L.map(([n, g]) => [n, TENTGOODS[k].includes(n) ? g : g.filter(q => TENTGOODS[k].includes(q.id))]).filter(s => s[1].length) : L; }; }
 // ---- Old Cog: one machine a week for half of what is in it
 const hashInt = (a, n) => Math.floor(mulberry(strSeed('cog' + a))() * n);
-function cogDeal() { if (S.two.cog === Math.floor(S.days / 7)) return []; const L = Object.keys(CRAFTS).filter(i => inTwo(i) && MACHINES[i] && CRAFTS[i].mats.length); const id = L[hashInt(Math.floor(S.days / 7), L.length)]; if (!id) return []; const g = Math.round(CRAFTS[id].mats.reduce((a, [i, n]) => a + (ITEMS[i] ? buyPrice(i) : 20) * n, 0) * .5 / 10) * 10; return [{ id, g: Math.max(120, g), lim: 1, cog: 1 }]; }
+function cogDeal() { const L = Object.keys(CRAFTS).filter(i => inTwo(i) && MACHINES[i] && CRAFTS[i].mats.length); const id = L[hashInt(Math.floor(S.days / 7), L.length)]; if (!id) return []; const g = Math.round(CRAFTS[id].mats.reduce((a, [i, n]) => a + (ITEMS[i] ? buyPrice(i) : 20) * n, 0) * .5 / 10) * 10; return [{ id, g: Math.max(120, g), lim: 1, cog: 1, gone: S.two.cog === Math.floor(S.days / 7) }]; }
 // ---- what stands at the bottom of each window
 const footSay = t => h('span', { class: 'mut' }, t), noTent = (k, L) => ruined(k) ? [null] : L;
 const SHOPFOOT = {

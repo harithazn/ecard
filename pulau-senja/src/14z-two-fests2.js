@@ -206,3 +206,5 @@ ${seen ? `(You were seen ${seen === 1 ? 'once' : `${seen} times`}. Nobody will e
 }
 
 { const plain = npcMark; npcMark = id => { if (nightPlay) return ''; const f = festHere(); return f && f.t === 'market' && festSt().open && !festSt().shut ? festSt().at === id && atTable(id) ? '!' : '' : plain(id); }; }
+// the game was closed in the middle of one of the two nights: the sheet and the parcels wait for you again
+{ const plain = beginGame; beginGame = (s, fresh) => { const f = s && s.two && s.two.f; if (!fresh && f && f.d === s.days && s.festDone !== s.days && s.two.eleven !== s.days + 1) { f.ghost = 0; f.bag = 0; } return plain(s, fresh); }; }

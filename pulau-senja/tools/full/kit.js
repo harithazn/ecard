@@ -37,10 +37,11 @@ module.exports = async (name, fn, o = {}) => {
   const g = await open({ seed: round * 101 + 7, scenes: 0, ...(round === 3 ? { w: 844, h: 390, touch: 1 } : { w: 1000, h: 600 }), ...o }); let rows = [], err = ''; const save = L => { const dir = path.join(out, String(round)); fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(path.join(dir, name + part + '.json'), JSON.stringify(L)); };
   try {
     await g.fresh(); await g.E(HELP); await g.E('(()=>{window.qaTexts=new Set();const plain=tr;tr=s=>{if(typeof s==="string"&&s.length>3&&qaTexts.size<30000)qaTexts.add(s);return plain(s)};return 1})()'); if (round === 2) await g.E(`(useLang('ms'),OPT.lang='ms',1)`); await g.E(`(QA.round=${round},QA.part=${JSON.stringify(part)},S.why=0,S.flags.page=1,QA.meet(),1)`);
-    const keep = setInterval(() => g.E('QA.rows').then(r => { if (r) rows = r; }).catch(() => { }), 4000); const stop = async () => { clearInterval(keep); save(rows.concat([['test stopped', name + part, 0, 'it took too long and was stopped here']])); process.exit(1); }; process.on('SIGTERM', stop);
-    await fn(g, { round, part, E: g.E, p: g.p, run: code => g.p.evaluate(c => window.__(c), `(async()=>{${code}\n})()`) });
+    const helpers = []; const reopen = async (how = 'reload') => { const L = await g.E('QA.rows'); g.p.qaOld = (g.p.qaOld || []).concat(L); await g.p.reload(); await g.p.waitForTimeout(900); await g.E(HELP); await g.E(`(window.qaTexts=new Set(),QA.round=${round},S.why=0,1)`); for (const h of helpers) await g.p.evaluate(c => window.__(c), `(async()=>{${h}\n})()`); };
+    const keep = setInterval(() => g.E('QA.rows').then(r => { if (r) rows = (g.p.qaOld || []).concat(r); }).catch(() => { }), 4000); const stop = async () => { clearInterval(keep); save(rows.concat([['test stopped', name + part, 0, 'it took too long and was stopped here']])); process.exit(1); }; process.on('SIGTERM', stop);
+    await fn(g, { round, part, E: g.E, p: g.p, reopen, helper: async h => { helpers.push(h); await g.p.evaluate(c => window.__(c), `(async()=>{${h}\n})()`); }, run: code => g.p.evaluate(c => window.__(c), `(async()=>{${code}\n})()`) });
   } catch (e) { err = String(e.stack || e).slice(0, 600); }
-  try { rows = await g.E('QA.rows') || rows; } catch (e) { err += ' rows lost ' + String(e).slice(0, 200); }
+  try { rows = (g.p.qaOld || []).concat(await g.E('QA.rows') || rows); } catch (e) { err += ' rows lost ' + String(e).slice(0, 200); }
   try { const T = await g.E('[...qaTexts]'), dir = path.join(out, 'texts'); fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(path.join(dir, `${round}-${name}${part}.txt`), T.map(t => t.replace(/\n/g, ' / ')).join('\n')); } catch (e) { }
   for (const e of [...new Set(g.errs)]) rows.push(['error in the page', name + part, 0, e.slice(0, 600)]); if (err) rows.push(['test stopped', name + part, 0, err]);
   save(rows);
