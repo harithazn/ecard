@@ -348,8 +348,8 @@ def plating(t, D):
     s = Scene(); mood(s, 'gold'); s.rimCol = (.12, .62, .60); s.L = nrm(V(-.55, .85, -.35)); table(s, -.02, A=H('#5a2230'), B=H('#33121f')); s.sctr = V(0, .4, 0); s.srad = 3.6; m = plane(2.9, 12, 2, 2); m['v'][:, 6:8] = m['v'][:, 6:8][:, ::-1]*[4, 1]; s.add(CL.setdefault('c', m), T(0, .0, 0)@R('y', -.42), mat=13, A=H('#7a1226'), B=H('#eab04a'), q=(1., 0, 0, 0), hatch=0, rim=0); banana(s, .01); leafplate(s, .10)
     tm = [0, 2*B, 3*B, 4*B, 5*B, 6*B, 7*B]; s2 = Scene(); dish(s, t, tm)
     for d in s.draws[3+0:]: pass
-    l = ease_io((t-B*.28)/.95); wig = .05*np.sin(t*30)*smooth(.0, .1, t)*smooth(.42, .3, t); y = 3.2*(1-ease_in((t+.25)/.25, 2)) if t < 0 else 5.2*l
-    if l < .98: s.add(bowl(), T(RC[0]+.5*l, .24+.72+y, RC[2])@R('y', wig*4)@R('x', np.pi+.35*l)@Sc(.76, .78, .76), mat=12, A=H('#143c40'), B=H('#0d282c'), C=H('#f0b040'), q=(.90, 1.03, 28, 0), spec=.5, rim=.25)
+    l = ease_io((t-B*.28)/.95); wig = .05*np.sin(t*30)*smooth(.0, .1, t)*smooth(.42, .3, t); y = 3.2*(1-ease_in((t+.25)/.25, 2)) if t < 0 else 9.5*l**1.35
+    if l < .97: s.add(bowl(), T(RC[0]+.5*l, .24+.72+y, RC[2])@R('y', wig*4)@R('x', np.pi+.35*l)@Sc(.76, .78, .76), mat=12, A=H('#143c40'), B=H('#0d282c'), C=H('#f0b040'), q=(.90, 1.03, 28, 0), spec=.5, rim=.25)
     side_bowls(s, t, t-4.5*B, t-5*B, t-5.5*B); u = glide(t/D); s.eye = lerp(V(.1, 7.6, 1.5), V(-.2, 14.2, 1.5), u); s.tgt = lerp(V(-.35, .2, -.3), V(0, .1, 0), u); s.fov = 33; s.roll = -.50+.62*u; s.aper = 5; s.focus = np.linalg.norm(s.eye-V(0, .4, 0)); shake(s, t, [2*B, 3*B, 4*B], .02)
     steam(s, t+2, (-.5, .8, -.4), 7, 1.6, .6, .7, a=.22*smooth(.8, 1.6, t)); embers(s, t, 40, (0, 2, 0), (5, 4, 6), 17, .3, (1., .8, .4), .014); return s
 CL = {}
