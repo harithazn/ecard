@@ -42,6 +42,8 @@ const { open } = require('./lab');
     require('fs').writeFileSync(process.argv[2],Buffer.from(png.split(',')[1],'base64'));
   }
   console.log(`${r.n[0]} crops, ${r.n[1]} dishes. Closest pairs (0 = same shape):`); for (const k in r.res) console.log(' ', k, r.res[k].map(x => x.join(' ')).join(' | '));
+  // every row of a field is seen: a plant with others in front of it has a picture too (for a while the new pictures had none)
+  r.bad.push(...await g.E(`(()=>{const o=[];for(const c of Object.values(CROPS))if(inTwo(c.id))for(const st of [0,1,2,3,4])for(const rank of [0,1,2,3]){const q=rowSprite(c.id,st,4,rank,0),d=(q.hi||q).getContext('2d').getImageData(0,0,(q.hi||q).width,(q.hi||q).height).data;let n=0;for(let i=3;i<d.length;i+=4)if(d[i]>120)n++;if(n<8)o.push(c.id+' cannot be seen, step '+st+', row '+rank)}return o})()`));
   r.bad.forEach(b => console.log('BAD', b)); g.errs.forEach(e => console.log('ERROR', e)); await g.close();
   const ok = !r.bad.length && !g.errs.length; console.log(ok ? 'PASS' : 'FAIL'); process.exit(ok ? 0 : 1);
 })().catch(e => { console.error(String(e).slice(0, 600)); process.exit(1); });

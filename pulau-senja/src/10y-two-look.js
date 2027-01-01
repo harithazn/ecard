@@ -55,8 +55,8 @@ const CROPPIC = { sunflower: 'd/sunf', cabbage: 'c/cabb', eggplant: 'c/eggp', pi
 // Small painted things (crops, flowers, animals, what lies on the ground) have their own light and shade drawn in. The light of the world may only touch their edge, or a carrot turns brown
 const softly = c => { if (c) c.body = 1; return c; };
 const cropTwo = k => spr('crop2' + k, () => { const q = two(k), m = mk(PLW * 2, PLH * 2); m.getContext('2d').drawImage(q.hi, PLW - Math.round(q.ax * 2), (PBY + 2) * 2 - Math.round(q.ay * 2)); return softly(fine(m)); });
-{ const pr = rowSprite, pc = cropSprite, none = () => spr('crop2none', () => mk(PLW, PLH)), pick2 = (id, st, max, f) => { const k = CROPPIC[id]; if (!twoOn) return null; if (st < max && !(st > 1 && !k)) return 'd/' + (!st ? 'seed' : st === 1 ? 'sprA' : st / max < .56 ? 'sprB' : id === 'sunflower' ? 'sunb' : 'sprC') + (f ? 1 : 0); return k && k + (f ? 1 : 0); };
-  rowSprite = (id, stage, max, rank, fl) => { const k = pick2(id, stage, max, fl); return k ? rank ? none() : cropTwo(k) : softly(pr(id, stage, max, rank, fl)); }; cropSprite = (id, stage, max) => { const k = pick2(id, stage, max, 0); return k ? cropTwo(k) : softly(pc(id, stage, max)); }; }
+{ const pr = rowSprite, pc = cropSprite, pick2 = (id, st, max, f) => { const k = CROPPIC[id]; if (!twoOn) return null; if (st < max && !(st > 1 && !k)) return 'd/' + (!st ? 'seed' : st === 1 ? 'sprA' : st / max < .56 ? 'sprB' : id === 'sunflower' ? 'sunb' : 'sprC') + (f ? 1 : 0); return k && k + (f ? 1 : 0); };
+  rowSprite = (id, stage, max, rank, fl) => { const k = pick2(id, stage, max, fl); return k ? cropTwo(k) : softly(pr(id, stage, max, rank, fl)); }; cropSprite = (id, stage, max) => { const k = pick2(id, stage, max, 0); return k ? cropTwo(k) : softly(pc(id, stage, max)); }; }
 // ---- what you carry and what lies on the ground: a good half of a person high, so that you can see what it is
 // A picture made larger by any amount without blur: blown up nine times with its corners cut, then each new dot takes the colour that covers most of it
 function grown(c, W) {

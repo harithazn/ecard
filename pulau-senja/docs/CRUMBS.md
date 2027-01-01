@@ -9,6 +9,14 @@ For whoever works on this next. **New here? Read `CONTINUE-HERE.md` first.** New
 5. **Say it when something is left out.** The owner asked for raylib, the preview used it, the game does not. That was only said later.
 
 
+## 2 January 2027, late night: the last look before the draft goes out
+
+- **A bad one, repaired: in a field with several rows only the front row was drawn.** The others grew and could be picked, but nobody saw them. It came with the new crop pictures (`rowSprite` in `10y-two-look.js`). Every check passed, because every check asked for the front row or for the data. `plant-check` now asks for every row. Lesson: look at a field that is three deep, not at one plant.
+- Corn: its coat is a quiet green now (`HUSK` in `tools/art/crops2.py`). No fireflies in the snow.
+- **`node tools/look/donkey.js [folder]`** plays the whole donkey's night: Wick, seven parcels, somebody sees you, a window, your own door. It passes.
+- `node tools/look/year.js 224`: two whole years, twenty festivals, no errors.
+- All ten festivals looked at on a phone screen (844 x 390): everything fits.
+
 ## 2 January 2027, night: the help book is the one of this game
 
 - **The wiki is rewritten for Banana Creek 2:** 1,036 pages, 60 maps and rooms, every item, person, tale, festival and big story, in English and Malay. The chapters are `tools/wiki/*.js`. They read the built game, so numbers and prices cannot get old. What a person has to write by hand (how to reach a goal, what happens at a festival) is in `30-stages.js`, `40-places.js`, `70-year.js` and `80-how.js`. A new story goal without a line in `GOALHOW` stops the build.

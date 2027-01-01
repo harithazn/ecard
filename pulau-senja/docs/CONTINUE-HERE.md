@@ -28,9 +28,9 @@ The checks need Node with Playwright and Chromium. Drawing pictures needs Python
 ## What to do next, in this order
 1. **The game, the help book (wiki) and the Malay are complete** (2 January). All checks pass except the two below. New text needs a Malay line, see the crumb "the whole game in Malay".
 2. **Known, small:** `ways-check` trips over the card of the night, `source-check` does not know the crab pot and five dishes, `powers-play-test.js` has two old hats.
-3. **Never played from start to end by hand:** the donkey's night, Gus's two scenes, a whole second year.
+3. **Never played from start to end by a person:** everything. Machines played two years and the donkey's night without errors. Gus's two scenes were only looked at in parts.
 4. **Dead code of the first game** in `14-shops.js`, `14y-hunt.js` and others that nobody can reach. It can go, it does no harm.
-5. **Look at it:** grass that bends when you walk through, corn leaves are bright, a pond that is being dug.
+5. **Look at it:** grass that bends when you walk through, a pond that is being dug.
 6. Later, when the owner says so: the move to raylib, a voice, more places.
 
 To make a download: `node build.js`, then `ANDROID_JAR=... node apps/build-apps.js`, then `node tools/wiki-build.js`, then `node build.js` once more, because the wiki lies in the zip. Commit `dist` only then.

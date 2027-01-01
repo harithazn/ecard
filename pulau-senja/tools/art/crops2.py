@@ -43,12 +43,13 @@ def cob(p,x,y,z=5):
             t=3.7-i*.36-(j%2)*1.25+((i+j//2)%2)*.55
             if abs(i)>h-1 and h>2: t=1.0 if i>0 else 2.2
             p.dot(x+i,y-6+j,COBC[int(np.clip(round(t),0,6))],z)
+HUSK=ramp('2c6424','3c7c28','4e9430','68aa3c','88be50','a8d070','cce49c')
 def corn(v):
     p=Q(30,46);x=15;p.stem(x-1,43,x-1,9,PALY,3,3)
     for a,y,L in ((2.7,38,13),(.44,36,13),(2.35,24,14),(.79,22,14),(2.1,15,11),(1.04,14,11)): blade(p,x+(np.cos(a)>0)*1,y,a+v*.05,L,PALG,3+(np.cos(a)<0)*.7,2.3,.8)
     cx,cy=x+(-2 if v else 2),27;cob(p,cx,cy);p.st(cx,cy-9,['.a.b.a.','..aba..','..bab..','...a...'],KEY(a='c8703c',b='8c4424'),6)
-    for a,L,dx in ((2.05,13,-2),(1.09,13,2),(2.5,10,-1),(.64,10,1)): p.leaf(cx+dx,cy+11,a,L,5,LIME,3.0+(np.cos(a)<0)*.8,6)
-    p.leaf(cx,cy+11,1.57,7,5.4,LIME,3.2,7)
+    for a,L,dx in ((2.05,13,-2),(1.09,13,2),(2.5,10,-1),(.64,10,1)): p.leaf(cx+dx,cy+11,a,L,5,HUSK,3.0+(np.cos(a)<0)*.8,6)
+    p.leaf(cx,cy+11,1.57,7,5.4,HUSK,3.2,7)
     for a in (1.57,1.12,2.02,.72,2.42): blade(p,x,9,a,9,ramp('8c5c14','b07c1c','d4a030','ecc04c','f8dc78','fff0a8','fff8d0'),3,.45,.3,3)
     return p.done(.8)
 # ---- carrot: an orange cone going down into the soil, fine feathery leaves going up
