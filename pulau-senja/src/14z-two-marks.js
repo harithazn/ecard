@@ -16,7 +16,7 @@
   lad('Digger', 'Dig up # treasures', () => S.stats.treasure || 0, [1, 10, 50], ['X Marks', 'Map Reader', 'More Holes Than Farm']);
   lad('Curator', 'Give # finds to the museum', () => S.museum.length, [10, 40, 80, MUSN], ['A Lonely Shelf', 'Nora Dusts Twice', 'People Ask for Directions', 'No Empty Hook']);
   lad('Friend', 'Reach 8 hearts with # people', () => heartsN(8), [1, 5, 12, 20, 28], ['A Friend', 'A Full Table', 'Two Full Tables', 'Everybody Knows Your Name', 'They Save You a Chair']);
-  lad('Helper', 'Hear # stories to the end', () => own(S.helped), [3, 10, 20, 27], ['You Asked', 'You Stayed', 'You Came Back', 'There When It Mattered']);
+  lad('Helper', 'Hear # stories to the end', () => Object.values(S.favs).filter(v => v === 2).length, [3, 10, 20, 28], ['You Asked', 'You Stayed', 'You Came Back', 'There When It Mattered']);
   lad('Errands', 'Finish # favours for people', () => S.stats.asks || 0, [5, 30, 120], ['Good Neighbour', 'Everybody\'s Legs', 'The Village Runs on You']);
   lad('Requests', 'Finish # notes from the board', () => S.stats.board || 0, [5, 25, 100], ['You Can Read', 'The Board Is Empty', 'A New Board, Please']);
   lad('Rancher', 'Own # animals', () => animalsAll().length, [2, 10, 24], ['A Pair', 'Loud Mornings', 'They Outnumber You']);
@@ -36,3 +36,6 @@
   n('two_wed', 'Two Names on the Door', 'Get married', () => S.spouse ? 1 : 0, 1);
 }
 if (ITEMS.monsoon_bow) ITEMS.monsoon_bow.n = 'Storm Bow';
+// Gus, Otto and Nell do not ask for a favour: their long story is the favour. Without this their last scene never came, and the mark over their heads never went away
+const bigFavours = () => { if (!S || !S.two) return; if (S.two.gus >= 3) S.favs.kasim = 2; if (S.two.bakers) S.favs.otto = S.favs.nell = 2; };
+TWODAWN.push(bigFavours); { const plain = talkTo; talkTo = (...a) => { bigFavours(); return plain(...a); }; }

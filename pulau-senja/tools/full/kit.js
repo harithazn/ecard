@@ -3,7 +3,7 @@
 // The lines go to FULL_OUT (a folder) as ROUND/NAME.json. node tools/full/report.js makes one page out of them.
 const fs = require('fs'), path = require('path'), { open } = require('../lab.js');
 const HELP = `(()=>{window.QA={rows:[],
-add:(k,n,ok,end)=>{QA.rows.push([k,String(n),ok?1:0,String(end===undefined?'':end).replace(/\\s+/g,' ').slice(0,400)]);return ok},
+add:(k,n,ok,end)=>{QA.rows.push([k,String(n),ok?1:0,String(end===undefined?'':end).replace(/\\s+/g,' ').slice(0,1800)]);return ok},
 wait:ms=>new Promise(r=>setTimeout(r,ms)),
 Q:()=>document.querySelector('#panel'),
 words:()=>{const p=QA.Q();return p&&uiOpen?p.innerText.replace(/\\s+/g,' ').trim():''},
@@ -42,6 +42,6 @@ module.exports = async (name, fn, o = {}) => {
   try { rows = await g.E('QA.rows') || []; } catch (e) { rows = []; err += ' rows lost ' + String(e).slice(0, 200); }
   for (const e of [...new Set(g.errs)]) rows.push(['error in the page', name + part, 0, e.slice(0, 600)]); if (err) rows.push(['test stopped', name + part, 0, err]);
   const dir = path.join(out, String(round)); fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(path.join(dir, name + part + '.json'), JSON.stringify(rows));
-  const bad = rows.filter(r => !r[2]); console.log(`${bad.length ? 'FAIL' : 'PASS'} ${name}${part} round ${round}: ${rows.length} things, ${bad.length} wrong, ${Math.round((Date.now() - t0) / 1000)} s`); for (const b of bad.slice(0, +process.env.SHOW || 25)) console.log('   ', b[0], '|', b[1], '|', b[3].slice(0, 260));
+  const bad = rows.filter(r => !r[2]); console.log(`${bad.length ? 'FAIL' : 'PASS'} ${name}${part} round ${round}: ${rows.length} things, ${bad.length} wrong, ${Math.round((Date.now() - t0) / 1000)} s`); for (const b of bad.slice(0, +process.env.SHOW || 25)) console.log('   ', b[0], '|', b[1], '|', (b[3].match(/\*\* .*? \*\*/g) || [b[3]]).join(' ').slice(0, 420));
   await g.close(); process.exit(bad.length ? 1 : 0);
 };

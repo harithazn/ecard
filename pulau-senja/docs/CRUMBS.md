@@ -9,6 +9,14 @@ For whoever works on this next. **New here? Read `CONTINUE-HERE.md` first.** New
 5. **Say it when something is left out.** The owner asked for raylib, the preview used it, the game does not. That was only said later.
 
 
+## 1 January 2027, night (UTC): the big test, part two: furniture, festivals, people, love
+- `tools/full/`: `furniture.js w|f`, `festivals.js ROUND YEAR` (all ten, five years, every booth and game to its end), `people.js ROUND p1|p2|p3|r|l1..l5` (28 people: hello, favour, both heart scenes, presents, birthday; errands and board; all five women from garland to one year married). All pass in rounds 1, 2 and 3 (festivals so far only round 1).
+- Every bug found so far and what was done: `tools/full/BUGS.md` (11, all fixed).
+- New rule in the code: `about(id)` in `08f-favours.js` = can the player meet this person yet. Nell before `S.two.bakers` and Bala before `S.two.bala` are not. Use it before somebody asks, writes or is asked for.
+- Gus, Otto and Nell have no favour tale: their long story sets `S.favs` (end of `14z-two-marks.js`).
+- Shared helpers for tests that run in the page: `tools/full/flow.page.js` (`qaFlow` plays scenes and windows by itself, `qaSleep`, `qaWalk`, `qaFace`).
+- Still to come: mysteries, story chapters, rebuilding, menus and saves, 101 ways to break it, report.
+
 ## 1 January 2027, late (UTC): the big test from A to Z has begun
 
 - The owner asked for **everything** tested one by one, three rounds, with how each thing ends, festivals over five years, furniture too, and 101 ways in which the game could break, each one tried.

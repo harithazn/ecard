@@ -1205,7 +1205,7 @@ I feel the same	Saya pun rasa begitu
 I would like to stay friends	Saya nak kita kekal berkawan
 {0} nods, twice. "Friends is good. I like being your friend. I just needed to put it down somewhere."	{0} angguk dua kali. "Kawan pun bagus. Saya suka jadi kawan awak. Saya cuma perlu luahkan."
 The next day, everything is only a little bit awkward. The day after that it is not.	Esoknya semua orang rasa kekok sedikit. Lusanya dah tak lagi.
-An evening in {0}	Satu malam di {0}
+An evening at {0}	Satu malam di {0}
 "How did you know?" says {0}. "This is my favourite place on the island."	"Macam mana awak tahu?" kata {0}. "Inilah tempat kegemaran saya di pulau ini."
 It is not quite what {0} would have said, and that seems to be part of the charm.	Bukan itu yang {0} akan pilih, tapi mungkin sebab itulah ia manis.
 One more thing	Satu lagi
