@@ -11,3 +11,6 @@ const TRICKS = {
 { const hide = Object.getPrototypeOf(ITEMS), away = id => { const v = ITEMS[id]; delete ITEMS[id]; Object.defineProperty(hide, id, { value: v, enumerable: false, writable: true, configurable: true }); };
   for (const t in TOOLS) { const star = ITEMS[t + '_6'], it = ITEMS[t + '_4']; if (t !== 'net') Object.assign(it, { n: `Starmetal ${TOOLS[t][0]}`, art: [...star.art.slice(0, 3), 6], src: 'Mei Lin\'s forge upgrade' }); for (const l of t === 'net' ? [1, 2, 3, 4, 5, 6] : [5, 6]) away(`${t}_${l}`);
     TRICKS[t].forEach((d, l) => { ITEMS[`${t}_${l}`].d = d; }); } }
+// what you hold against a chair or a fence to give it another look: only things that exist here
+{ const look = (L, n, name, mat) => { const q = L.find(s => s[0] === n); q[0] = name; q[3] = mat; };
+  look(FINISHES.home, 'Bamboo', 'Light Wood', 'plank'); look(FINISHES.home, 'Coral', 'Coral', 'sunset_coral'); look(FINISHES.home, 'Volcanic', 'Coal Black', 'coal'); look(FINISHES.home, 'Royal Sundown', 'Red Silk', 'silk_cloth'); look(FINISHES.fence, 'Bamboo', 'Light Wood', 'plank'); }

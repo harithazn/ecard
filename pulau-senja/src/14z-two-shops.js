@@ -94,3 +94,10 @@ const standIn = id => { if (inTwo(id) || !ITEMS[id]) return id; if (SAMEAS[id]) 
 { const plain = dropItem; dropItem = (x, y, id, n, q) => plain(x, y, standIn(id), n, q); }
 { const plain = chestLoot; chestLoot = tier => { const L = plain(tier); for (const q of L) q[0] = standIn(q[0]); return L; }; }
 SHOPDEX = null;
+// a quail laid a plain egg and a peafowl gave a ball of wool: neither had a reason to be here. Farms that have one keep it
+{ const hide = {}; for (const k of ['quail', 'peafowl']) { Object.defineProperty(hide, k, { value: ANIMALS[k] }); delete ANIMALS[k]; } Object.setPrototypeOf(ANIMALS, hide); BUILDS.coop.d_ = 'Home for hens, ducks, rabbits and silkworms.'; }
+// names and lines that still spoke about the places of the first game
+for (const [k, n] of [['seat', 'Woven Stool'], ['chair', 'Kitchen Chair'], ['waukite', 'Moon Kite'], ['bartop', 'Long Bar'], ['snowglobe', 'Snow Globe']]) WARES[k].n = n;
+RANGES.find(r => r[0] === 'Jungle')[0] = 'Forest';
+Object.assign(WILD.hardtree, JSON.parse(JSON.stringify(WILD.hardtree).replace(/Jungle/g, 'Forest').replace(/jungle/g, 'forest')));
+BOTTLES[BOTTLES.findIndex(t => /Mist Isle/.test(t))] = 'I threw this from a ship in the fog. If it reaches you, the fog has holes.';

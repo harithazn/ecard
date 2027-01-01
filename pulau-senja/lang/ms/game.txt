@@ -4363,3 +4363,18 @@ The vote	Undian
 Eat here	Makan di sini
 Forge it	Tempa
 Already tidy.	Sudah kemas.
+Home for hens, ducks, rabbits and silkworms.	Rumah untuk ayam, itik, arnab dan ulat sutera.
+Light Wood	Kayu Cerah
+Coal Black	Hitam Arang
+Red Silk	Sutera Merah
+Every better tool learns a new trick. Look at it in your bag.	Setiap alat yang lebih baik ada helah baharu. Tengok dalam beg awak.
+Woven Stool	Bangku Anyam
+Kitchen Chair	Kerusi Dapur
+Moon Kite	Layang-layang Bulan
+Long Bar	Bar Panjang
+Snow Globe	Bebola Salji
+Forest	Hutan
+Old Forest Tree	Pokok Hutan Tua
+About half of the big trees in the forest are hardwood. A plain axe bounces off.	Lebih kurang separuh pokok besar di hutan ialah kayu keras. Kapak biasa melantun balik.
+Greenveil Forest.	Hutan Greenveil.
+I threw this from a ship in the fog. If it reaches you, the fog has holes.	Saya baling botol ini dari sebuah kapal dalam kabus. Kalau sampai kepada awak, maknanya kabus itu berlubang.
