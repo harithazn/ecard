@@ -59,7 +59,8 @@ A real phone, a real PC, an iPhone, a weak phone. How anything sounds. Whether i
 - The winter: snow on the land, the frozen creek with holes, sliding, footprints, heaps, bare trees. The trees without dark outlines. The sounds of steps in snow and of cracking ice.
 - The redrawn farm buildings (Processing Shed, Pickle House, Dairy, Smokery), the old places on a new farm and the building stages.
 - Windows in the player's house, prices, the final lists of crops and dishes, the new whole map.
-- **The engine, open question.** The game has its own (JavaScript and WebGL). The owner thought that raylib or Godot was agreed. They were advised to finish first, test on the weakest phone, and move to raylib if it is slow. Wait for their word; do not start a move without it.
+- **The engine is decided:** finish on our own, try a move to raylib afterwards.
+- **Drones, open:** the owner wants a watering drone as the last step after the sprinklers. See CRUMBS, 1 January 2027, night. Wait for their answer.
 
 ## Making the files for players
 ```

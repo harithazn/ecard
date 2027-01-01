@@ -10,4 +10,4 @@ const TRICKS = {
 };
 { const hide = Object.getPrototypeOf(ITEMS), away = id => { const v = ITEMS[id]; delete ITEMS[id]; Object.defineProperty(hide, id, { value: v, enumerable: false, writable: true, configurable: true }); };
   for (const t in TOOLS) { const star = ITEMS[t + '_6'], it = ITEMS[t + '_4']; if (t !== 'net') Object.assign(it, { n: `Starmetal ${TOOLS[t][0]}`, art: [...star.art.slice(0, 3), 6], src: 'Mei Lin\'s forge upgrade' }); for (const l of t === 'net' ? [1, 2, 3, 4, 5, 6] : [5, 6]) away(`${t}_${l}`);
-    TRICKS[t].forEach((d, l) => { ITEMS[`${t}_${l}`].d = d + (['axe', 'pick', 'hoe'].includes(t) && (l === 1 || l === 2) ? ` It wears out after ${l * 200} uses, and you can make a new one yourself.` : ''); }); } }
+    TRICKS[t].forEach((d, l) => { ITEMS[`${t}_${l}`].d = d; }); } }

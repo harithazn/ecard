@@ -8,6 +8,30 @@ For whoever works on this next. **New here? Read `CONTINUE-HERE.md` first.** New
 4. **A picture alone says nothing.** Always look at it beside a person, three in a row, and in the running game. The sunflower stem was fine alone and a ladder in a row.
 5. **Say it when something is left out.** The owner asked for raylib, the preview used it, the game does not. That was only said later.
 
+
+## 1 January 2027, night: no tool ever breaks, and the watering plan
+
+**Done: tools never break.** The owner's wish: "I don't want it to be able to be broken." Copper and iron axe, pickaxe and hoe used to break after 200 and 400 uses. The whole rule is out of `src/09-game.js`, `12-ui-core.js` (the health bar), `13-screens.js` (the Tools tab on the Craft page, where a broken one was made again), `13c-sheets.js`, the tool texts and the Malay. A tool is now only upgraded, with Mei Lin's lessons or her forge. An old save keeps its tools. Checked by `tools/pond-wear-check.js`. The first game (the testers') still has the old rule: do not touch it.
+
+**Fixed: treasure maps.** A Sailor's Map could point to a place that is not in this game (the old city, the islands) and nothing happened when it was used. `startHunt` in `src/09-game.js` now only names places that exist. 300 maps drawn without an error.
+
+**The download on this branch is from before these two changes.**
+
+**The engine is decided.** Owner: finish on ours first, "and then later on we try to move it and see how will it go". So: no move before the game is finished.
+
+**Not built, the owner is still thinking: drones.** What they said:
+- The sprinkler must not be the strongest way to water. Order: watering can, then sprinkler, then a better sprinkler, then **the drone as the last step**.
+- The drone has its own station on the farm and runs on a battery. The player fills it with water, perhaps with the watering can. When it is empty it flies home to its station.
+- Fertilizer by drone too, if it is not too complicated (there are several kinds, so how does it know which plant gets which?). If it is, water only.
+- They asked for the list of today's watering tools first. **Wait for their answer before building anything.**
+
+**How watering works today:**
+- Can: Old 1 square (holds 40), Copper 3 (55), Iron 6 (75, rain fills it), Gold 12 (95, also fruit trees), Starmetal 25 (120, moonlight after dark).
+- Sprinkler, every morning: Simple 4 (Farming 2), Good 8 (Farming 6), Great 24 (Farming 9).
+- Whole field: Rain Totem (rain tomorrow, Foraging 10), Cloud Jar (three times, Farming 7).
+- Helps: Moisture Moss, the book A Year of Rice, a partner on some mornings.
+- A battery exists already: the Storm Cell (from a Storm Mast or a Parts Bench). One runs the Golem Farmhand for fourteen days.
+
 ## 1 January 2027, later that night: fishing works differently now, and all 51 fish have new pictures
 **Fishing** (`src/03y-two-fish.js` = the lists, `src/14z-two-fishing.js` = the rules, `src/14o-fish-ring.js` = the ring):
 - The shadows in the water are the real fish (`shoal`). Their shape and length tell you what it is. Some leap. They keep to the bank or to the deep, leave when their hour is over, and flee when the float falls on their head. The old `pondFish` are gone wherever there is real water.
@@ -165,7 +189,7 @@ The owner saw old rooms in the game and said: look back at the style we did for 
 - **Pickaxe:** 1 iron. 2 knock, and rocks with something in them answer; the one over the ladder answers in gold. 3 the crack goes through three more rocks. 4 the whole vein comes.
 - **Sickle:** 1 four weeds make one feed. 2 hold and walk. 3 it plants the seed again out of your bag. 4 everything ripe that touches comes too.
 - **Rod:** 1 casts 9 squares, not 5. 2 you see the fish before you pull. 3 a second hook, one time in three. 4 mostly brings fish that you have never caught.
-- **Still true:** copper and iron axe, pickaxe and hoe wear out after 200 and 400 uses and can be made by hand. Owner's wish.
+- ~~Copper and iron tools wear out~~ Taken out on 1 January 2027, owner's wish: no tool ever breaks.
 - **Metals:** the last tool step needs 3 starmetal bars, not 5. Starmetal ore: under floor 75 of the caves, in the temple and volcano, and in the star rock on the farm, which an old gold pickaxe opens.
 - **How it works:** things that happen a moment later go through `soonDo(seconds, fn)`. It runs on the map it was asked on, `fn(on)` says if you are still there. Marks that must be seen in the dark go into `motionTop`, not `festDraw`.
 - **Tried in the running game:** furrow with sowing and weeds, water with moonlight, four trees in a row, a tree that comes back, fruit tree, knock and ladder rock, crack, ripe field with seeds put back, hay, both hooks, forge, lessons, tool table, item pages, phone size. `year.js 116`: no errors. Not tried: feeling of it by hand on a phone, Malay.

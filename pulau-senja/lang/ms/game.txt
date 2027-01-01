@@ -200,7 +200,6 @@ Mei Lin's forge upgrade	Naik taraf di bengkel besi Mei Lin
 Starting kit	Kelengkapan mula
 Dewa means god. Hold it to the end, and rain falls on every plant around you, near and far. It never runs dry.	Tahan sampai habis, dan hujan turun ke atas semua tanaman di sekeliling awak, dekat dan jauh. Airnya tidak pernah habis.
 Waters a whole field at once. It holds 2,500 squares of water, and then it must be filled.	Menyiram seluruh ladang sekali gus. Muat air untuk 2,500 petak, dan selepas itu perlu diisi semula.
-It wears out after {0} uses, and you can make a new one yourself.	Ia rosak selepas {0} kali guna, dan awak boleh buat yang baru sendiri.
 Adventurers' Lodge	Rumah Pengembara
 Dungeon chests	Peti dalam gua
 Now and then, on a very lucky day, somebody gives you one	Kadang-kadang, pada hari yang sangat bertuah, ada orang beri satu kepada awak
@@ -1645,9 +1644,6 @@ Hot	Panas
 Warm	Hangat
 Cool	Sejuk
 Watering can filled.	Penyiram dah penuh.
-Your {0} is nearly worn out.	{0} awak hampir rosak.
-Your {0} broke. You take out the spare.	{0} awak dah patah. Awak guna yang simpanan.
-Your {0} broke. You still have the {1}. Make a new one on the Craft page.	{0} awak dah patah. Awak masih ada {1}. Buat yang baru di halaman Buat.
 The can is empty. Fill it at any water.	Penyiram dah kosong. Isi di mana-mana air.
 watering can	penyiram
 Take your {0} in your hand first{1}.	Pegang {0} di tangan dulu{1}.
@@ -2186,7 +2182,6 @@ Go on	Teruskan
 You receive	Awak dapat
 You receive{0}	Awak dapat{0}
 Water	Air
-Tool health	Keadaan alat
 {0}: {1} of {2}	{0}: {1} daripada {2}
 , {0} {1} of {2}	, {0} {1} daripada {2}
 Empty slot	Ruang kosong
@@ -2272,8 +2267,6 @@ Machines	Mesin
 Field	Ladang
 Placed	Diletak
 Pockets	Poket
-Good for {0} uses, and then it breaks.	Tahan {0} kali guna, lepas itu rosak.
-Mei Lin makes your first one at the forge. After that you can make your own.	Mei Lin buat yang pertama di bengkel besi. Lepas itu awak boleh buat sendiri.
 Make one	Buat satu
 Take it	Ambil
 Made {0} {1}.	Dah buat {0} {1}.
@@ -2412,7 +2405,6 @@ Remove	Buang
 Removed. It is gone after the next start.	Dah dibuang. Ia hilang bila permainan dibuka semula.
 No mods added.	Belum ada mod.
 Your new {0} is ready.	{0} baru awak dah siap.
-A spare {0} is in your bag.	{0} simpanan ada dalam beg awak.
 From the mod	Daripada mod
 From the mod {0}	Daripada mod {0}
 {0} Seeds	Benih {0}
@@ -2587,7 +2579,6 @@ It is in your bag on the first day.	Ia ada dalam beg awak pada hari pertama.
 Upgrade	Naik taraf
 Mei Lin teaches the {0} lesson for {1} coins. After that, a Tool Table does the work in {2} day{3}, or the forge does it faster once it is rebuilt.	Mei Lin ajar pelajaran {0} dengan {1} syiling. Lepas itu, Meja Alat siapkan dalam {2} hari{3}, atau bengkel besi lebih cepat bila dah dibina semula.
 Order it	Tempah
-In your Craft page, once you have had one from Mei Lin.	Di halaman Buat, selepas awak dapat satu daripada Mei Lin.
 Lift it	Angkat
 It belongs to your house or your land. Use Move Things to pick it up.	Ia sebahagian daripada rumah atau tanah awak. Guna Alihkan Barang untuk mengangkatnya.
 Buy it	Beli
