@@ -9,6 +9,16 @@ For whoever works on this next. **New here? Read `CONTINUE-HERE.md` first.** New
 5. **Say it when something is left out.** The owner asked for raylib, the preview used it, the game does not. That was only said later.
 
 
+## 1 January 2027, evening: the windows lost most of their words
+The owner: "I feel like menus and non chat related is too texty". People still talk as before; windows do not.
+- **Pictures instead of words:** `src/12b-signs.js` holds 36 small painted signs (heart, bolt, clock, seasons, lock, gift, the menu pages). `sign('clock')` gives the picture, `fact('clock', '6 days', 'Ripe in')` a picture with a number (the third word is for screen readers), `facts([...])` a row of them.
+- **The pane of a thing** (`detail` in `12-ui-core.js`): name, one short line (`brief(it)`), signs with numbers, small pictures of what it is used for. The magnifying glass opens the whole sheet, where the full text still is. Shops use `shopLine(it)`.
+- The menu pages are pictures now; the name of the page is in the title. Health, energy, water and the weather on the screen are pictures too.
+- Long pop-up notes are cut to one short sentence. Story notes (what you see when you look at something) stayed.
+- **Rule for new windows:** no sentence that explains the window. A picture, a number, a label of one to three words. If a thing needs more, it goes on the sheet or in a folded "Hint".
+- `node tools/look/words.js [part parts]` counts: words in long sentences over all windows went from about 1,600 to about 560. What is left: item jokes, achievements, the folded "Look closer" of broken houses.
+- 220 short Malay lines for all of this are in `lang/ms/game.txt`.
+
 ## 1 January 2027, later: fewer machines, one fertilizer, one bomb, and the drone
 
 The owner said: "Yes, do the merges then build the drone". Both are in the game and tested. The download is packed again after this.

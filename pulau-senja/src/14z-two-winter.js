@@ -22,9 +22,9 @@ TWODAWN.push(() => {
 let iceHp = {};
 { const plain = hitObj; hitObj = (x, y, tool, pow) => {
   if ((tool === 'pick' || tool === 'axe') && MAP.ice && MAP.at(x, y) === G.ICE && !objs()[K(x, y)]) {
-    const k = MAP.id + K(x, y), cx = x * T + 8, cy = y * T + 8; if (!canHole(MAP, x, y)) { toast('Too close to the other hole. The ice would break under you.', 'pickaxe_0' in ITEMS ? 'pickaxe_0' : 'stone'); return false; } if (npcs.some(n => dist(n.x, n.y - 4, cx, cy) < 14)) return false;
+    const k = MAP.id + K(x, y), cx = x * T + 8, cy = y * T + 8; if (!canHole(MAP, x, y)) { toast('Too close to the other hole.', 'pickaxe_0' in ITEMS ? 'pickaxe_0' : 'stone'); return false; } if (npcs.some(n => dist(n.x, n.y - 4, cx, cy) < 14)) return false;
     iceHp[k] = (iceHp[k] === undefined ? 4 : iceHp[k]) - Math.max(1, pow * .8); sfx('crack_ice', cx, cy); fx.burst(cx, cy, ['#ffffff', '#cfe8f6', '#8fc0de'], 8); if (iceHp[k] > 0) { shake = Math.max(shake, 1); return true; }
-    delete iceHp[k]; MAP.holes.add(K(x, y)); ((S.two.holes = S.two.holes || {})[MAP.id] = S.two.holes[MAP.id] || []).push(K(x, y)); if (gpu) gpu.maskKey = ''; sfx('splash', cx, cy); for (let i = 0; i < 3; i++) fx.water(cx, cy); shake = Math.max(shake, 3); if (!S.seen.hole) { S.seen.hole = 1; toast('A hole. You can fish in it, and fill your can. It closes again overnight.', 'stone'); } return true;
+    delete iceHp[k]; MAP.holes.add(K(x, y)); ((S.two.holes = S.two.holes || {})[MAP.id] = S.two.holes[MAP.id] || []).push(K(x, y)); if (gpu) gpu.maskKey = ''; sfx('splash', cx, cy); for (let i = 0; i < 3; i++) fx.water(cx, cy); shake = Math.max(shake, 3); if (!S.seen.hole) { S.seen.hole = 1; toast('A hole for fishing, until tonight.', 'stone'); } return true;
   } return plain(x, y, tool, pow); }; }
 { const plain = tapWork; tapWork = (x, y) => { const it = heldItem(); if (it && it.tool === 'pick' && MAP.ice && MAP.at(x, y) === G.ICE && dist(x, y, ...tileP()) < 2.3 && canHole(MAP, x, y) && !(x === tileP()[0] && y === tileP()[1])) return { more: 1 }; return plain(x, y); }; }
 { const plain = placeItem; placeItem = (x, y) => { if (MAP.ice && MAP.at(x, y) === G.ICE) { toast('It would be gone when the ice melts.', held().id); sfx('no'); return; } return plain(x, y); }; }

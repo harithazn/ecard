@@ -4139,3 +4139,226 @@ Battery	Bateri
 There is {0} in it. It takes one kind at a time.	Ada {0} di dalamnya. Ia hanya terima satu jenis pada satu masa.
 Your plants drink from a can, and your back tells everybody about it. I have drawn you something with leaves for wings. It carries the water, and it carries the fertilizer too. You can make the Drone Station now. Ada looked at my drawing and said that it needs a cloud inside, or it will never believe that it can fly. I have learned not to argue with her. She sends you the seeds.	Tanaman awak minum dari bekas siraman, dan belakang awak mengadu kepada semua orang. Saya sudah lukis sesuatu yang bersayap daun. Ia bawa air, dan ia bawa baja juga. Awak sudah boleh buat Stesen Dron. Ada tengok lukisan saya dan kata ia perlukan awan di dalam, kalau tidak ia takkan percaya yang ia boleh terbang. Saya sudah belajar supaya tidak bertengkar dengan dia. Dia kirimkan benihnya.
 I took your Cloud Jar apart, because I have a better idea for the cloud. Here it is back. Keep it until you hear from me.	Saya sudah buka Balang Awan awak, sebab saya ada idea yang lebih baik untuk awan itu. Ini dia, saya pulangkan. Simpan sampai awak dengar khabar daripada saya.
+Cheats and mods	Tipu dan mod
+Story	Cerita
+{0} a week	{0} seminggu
+a week	seminggu
+every {0}	setiap {0}
+{0}% seen	{0}% dilihat
++1 in {0}	+1 dalam {0}
+not found yet	belum dijumpai
+1 to 0, Q, R, mouse wheel	1 hingga 0, Q, R, roda tetikus
+{0} min	{0} min
+A cutting of {0}. Join it to another plant.	Keratan {0}. Cantumkan dengan pokok lain.
+A hole for fishing, until tonight.	Lubang untuk memancing, sampai malam ini.
+A storage box comes with the house.	Ada kotak simpanan di rumah.
+Achievements {0}/{1}	Pencapaian {0}/{1}
+Add	Tambah
+All day	Sepanjang hari
+All gone	Habis
+All places	Semua tempat
+All watered	Semua sudah disiram
+Arrange	Susun
+Auntie Rosie gets a new crate tonight.	Mak Cik Rosie dapat peti baru malam ini.
+Bait	Umpan
+Bigger in {0}	Lebih besar dalam {0}
+Birthday	Hari jadi
+Bring 5 grain for 15 feed.	Bawa 5 bijirin untuk 15 makanan haiwan.
+Bring a fish.	Bawa seekor ikan.
+Bring materials to a broken house to rebuild it	Bawa bahan ke rumah yang rosak untuk membinanya semula
+Buzz on a bite	Bergetar bila ikan makan
+Cancel	Batal
+Cast further	Baling lebih jauh
+Clear it all	Bersihkan semua
+Clear the old stones away?	Bersihkan batu-batu lama?
+Closed days	Hari tutup
+Closed on {0}s.	Tutup setiap {0}.
+Collect all	Kutip semua
+Collect {0} Fertilizer	Kutip {0} Baja
+Computer	Komputer
+Cook 5	Masak 5
+Copy code	Salin kod
+Daylight	Waktu siang
+Dig, plant, water every day	Cangkul, tanam, siram setiap hari
+Digging costs no energy today.	Mencangkul tidak guna tenaga hari ini.
+Dinner time at Granny Joy's.	Masa makan malam di rumah Nenek Joy.
+Each tool: {0}, {1} bars, 5 coal	Setiap alat: {0}, {1} jongkong, 5 arang batu
+Eats {0}	Makan {0}
+Empty. Benny has animals.	Kosong. Benny ada haiwan.
+Every	Setiap
+Every night the crabs move on by the same number of buoys. On Monday they turn.	Setiap malam ketam bergerak dengan bilangan boya yang sama. Pada hari Isnin ia berpatah balik.
+Everybody likes other gifts	Setiap orang suka hadiah yang lain
+Everything about it	Semua tentangnya
+Extra sparkle	Kilauan tambahan
+Feed: {0}	Makanan: {0}
+Fish Pond {0}/{1}	Kolam Ikan {0}/{1}
+For fish that eat {0}	Untuk ikan yang makan {0}
+Found {0}%	Dijumpai {0}%
+Frozen. Break a hole with your pickaxe.	Beku. Pecahkan lubang dengan beliung.
+Garland, 5 flowers	Kalungan, 5 bunga
+Gifts this week	Hadiah minggu ini
+Give all	Beri semua
+Granny Joy's plan {0}/{1}	Pelan Nenek Joy {0}/{1}
+Hates	Benci
+Here	Di sini
+High water	Air pasang
+Hint	Petunjuk
+Hold Space	Tahan Space
+Hold the button: bigger ring. Let go: smaller. Keep it green	Tahan butang: gelang besar. Lepas: kecil. Pastikan hijau
+Hold the red button	Tahan butang merah
+Hold your finger down	Tahan jari awak
+Hold: bigger ring. Let go: smaller. Keep it green.	Tahan: gelang besar. Lepas: kecil. Pastikan hijau.
+Hold: ring grows. Let go: it shrinks. Keep it green	Tahan: gelang membesar. Lepas: mengecil. Pastikan hijau
+In the trees	Di atas pokok
+It eats crops, fish, stones, flowers and bugs.	Ia makan hasil tanaman, ikan, batu, bunga dan serangga.
+It got away. Keep the ring green.	Terlepas. Pastikan gelang hijau.
+It looked and swam away. Try other bait.	Ia tengok lalu pergi. Cuba umpan lain.
+It needs a friend	Ia perlukan kawan
+Keep it in your bag. It works by itself.	Simpan dalam beg. Ia berfungsi sendiri.
+Kitchen {0}/{1}	Dapur {0}/{1}
+Lay a cooked meal here before bed.	Letak makanan di sini sebelum tidur.
+Learned	Sudah tahu
+Levels	Tahap
+Lives in	Tinggal di
+Load code	Muat kod
+Locked	Berkunci
+Look at the old stones first.	Tengok batu-batu lama dahulu.
+Low water	Air surut
+Make	Buat
+Make things by hand	Buat dengan tangan sendiri
+Mastered	Mahir
+Meet people first.	Kenal orang dahulu.
+Miles can move {0}.	Miles boleh alihkan {0}.
+More rooms, better bed	Lebih banyak bilik, katil lebih baik
+Needs 2 fish	Perlu 2 ikan
+Needs a Storm Cell	Perlu Sel Ribut
+Needs room in a {0}	Perlu ruang dalam {0}
+Needs water	Perlu air
+Never delivered	Tidak pernah dihantar
+Next crate	Peti seterusnya
+Nights	Malam
+No map down here.	Tiada peta di bawah ini.
+Nobody is home. Needs {0} hearts with {1}.	Tiada orang di rumah. Perlu {0} hati dengan {1}.
+Nobody yet. The village is east.	Belum ada sesiapa. Kampung di sebelah timur.
+None left	Habis
+Not for a pond	Bukan untuk kolam
+Nothing in your bag goes in here.	Tiada apa dalam beg yang boleh masuk di sini.
+Nothing today.	Tiada hari ini.
+Nothing yet. Miles and Talia sell things.	Belum ada apa-apa. Miles dan Talia menjualnya.
+Nothing yet. Try another day.	Belum ada apa-apa. Cuba hari lain.
+On the mud	Di atas lumpur
+On the mud until {0}.	Di atas lumpur sampai {0}.
+On the other device: Menu, Options, Save to a file.	Di peranti lain: Menu, Tetapan, Simpan ke fail.
+One for each person. Who likes what?	Satu untuk setiap orang. Siapa suka apa?
+One kind of fish, up to {0}.	Satu jenis ikan, sampai {0}.
+Only one kind: {0}.	Satu jenis sahaja: {0}.
+Only the boat	Bot sahaja
+Only walk	Jalan sahaja
+Open a file	Buka fail
+Opens at	Dibuka pada
+Pay the crew	Bayar pekerja
+People {0}/{1}	Orang {0}/{1}
+Phone	Telefon
+Pick a place.	Pilih tempat.
+Pinch	Cubit skrin
+Plain hook	Mata kail kosong
+Put things in the crate to sell them	Masukkan barang dalam peti untuk menjualnya
+Rain today	Hujan hari ini
+Ready in {0}	Siap dalam {0}
+Rebuilding	Bina semula
+Rebuilding {0}/{1}	Bina semula {0}/{1}
+Red button	Butang merah
+Ripe in	Masak dalam
+Rumours	Khabar angin
+Save and close	Simpan dan tutup
+Save and quit	Simpan dan keluar
+Save to a file	Simpan ke fail
+Saved	Sudah disimpan
+Saved in Downloads.	Disimpan dalam Downloads.
+Scenes	Babak
+Sleep before 2 am. It saves the game	Tidur sebelum 2 pagi. Permainan disimpan
+Sold out today.	Habis hari ini.
+Sold tonight	Dijual malam ini
+Space or click	Space atau klik
+Space or click does things	Space atau klik untuk buat kerja
+Starts at 6:10 am	Mula 6:10 pagi
+Step into the water next to it.	Masuk ke air di sebelahnya.
+Still hot. Tomorrow.	Masih panas. Esok.
+Stop	Henti
+Swap plants	Tukar tumbuhan
+Take four things. You are the cook.	Ambil empat benda. Awak tukang masaknya.
+Take out	Keluarkan
+Talked	Sudah bercakap
+Tap a thing to sell it.	Tekan barang untuk menjualnya.
+Tap it twice in the bar	Tekan dua kali di bar
+Tap the rod again to choose the bait.	Tekan joran sekali lagi untuk pilih umpan.
+Tap to walk	Tekan untuk berjalan
+The bell rings. They open the box.	Loceng berbunyi. Mereka buka peti undi.
+The crew is busy. Free {0}.	Pekerja sibuk. Lapang {0}.
+The donkey brings the post. He likes carrots	Keldai membawa surat. Dia suka lobak merah
+The drone has no power.	Dron kehabisan kuasa.
+The front first	Bahagian depan dahulu
+The journal shows what to do	Jurnal menunjukkan apa yang perlu dibuat
+The prizes are out. You had no fish in it. Captain Bala noticed.	Hadiah sudah diberi. Awak tiada ikan. Kapten Bala perasan.
+The red button does things	Butang merah untuk buat kerja
+The sea is in. The little boat floats.	Air sudah pasang. Bot kecil terapung.
+The small boat. Step into the water next to it.	Bot kecil. Masuk ke air di sebelahnya.
+The vote is {0}. Friends, roofs and coins count.	Undian {0}. Kawan, bumbung dan syiling dikira.
+The wall {0}/{1}	Dinding {0}/{1}
+The water was quicker. You are in the little boat now.	Air lebih pantas. Awak di dalam bot kecil sekarang.
+Then again every	Kemudian setiap
+They melt at 7 pm	Cair pada pukul 7 malam
+This browser blocks saving for local files. Use "Save to a file" in Options.	Pelayar ini menghalang simpanan. Guna "Simpan ke fail" dalam Tetapan.
+Throw away {0}?	Buang {0}?
+Timber	Kayu
+To-do list on screen	Senarai kerja di skrin
+Today at 5 pm, in the square	Hari ini 5 petang, di dataran
+Today, 5 pm	Hari ini, 5 petang
+Tonight: {0}	Malam ini: {0}
+Too close to the other hole.	Terlalu dekat dengan lubang lain.
+Try bugs, small fish, grain or fruit.	Cuba serangga, ikan kecil, bijirin atau buah.
+Two gates at most.	Paling banyak dua pintu gerbang.
+Use as bait	Jadikan umpan
+Waiting for your answer	Menunggu jawapan awak
+Wants to ask you something	Mahu tanya sesuatu
+What counts	Apa yang dikira
+What flies in {0} {1}/{2}	Yang terbang pada {0} {1}/{2}
+When it is rebuilt	Bila siap dibina
+Where to look	Di mana mencarinya
+Who is it?	Siapa itu?
+Whole plan	Pelan penuh
+Wild plants: {0}	Tumbuhan liar: {0}
+Wild things	Benda liar
+Work costs energy. Food gives it back	Kerja guna tenaga. Makanan memulihkannya
+Works twice as long	Kesannya dua kali lebih lama
+You have {0}	Awak ada {0}
+You helped: a night sooner	Awak membantu: siap semalam awal
+Your things were moved out of the way.	Barang awak dialihkan ke tepi.
+yes today. Enough!	ya hari ini. Cukup!
+yes today. You need {0}.	ya hari ini. Perlu {0}.
+{0} in water: {1} days, no watering.	{0} di dalam air: {1} hari, tidak perlu siram.
+{0} in your hands, until 7 pm	{0} di tangan, sampai 7 malam
+{0} is on the hook.	{0} sudah di mata kail.
+{0} left	{0} lagi
+{0} more crop	{0} tanaman lagi
+{0} more crops	{0} tanaman lagi
+{0} more find on show	{0} penemuan lagi dipamerkan
+{0} more finds on show	{0} penemuan lagi dipamerkan
+{0} on dry ground: {1} days. Beside water: {2}.	{0} di tanah kering: {1} hari. Di tepi air: {2}.
+{0} ready	{0} siap
+{0} thing to clear	{0} benda perlu dibersihkan
+{0} things to clear	{0} benda perlu dibersihkan
+{0}, you have {1}	{0}, awak ada {1}
+{0} plants	{0} pokok
+{0}: ready {1}	{0}: siap {1}
+{0}: your {1} is too weak. Needs the {2}.	{0}: {1} awak terlalu lemah. Perlu {2}.
+Its drone waters and feeds the whole field. Pour water into the tank, and every morning it waters all the plants that are dry, however far. Put in one kind of fertilizer, and it feeds them too. A Storm Cell lasts for fourteen days of flying.	Dronnya menyiram dan membaja seluruh ladang. Tuang air ke dalam tangkinya, dan setiap pagi ia menyiram semua tanaman yang kering, sejauh mana pun. Masukkan satu jenis baja, dan ia membaja sekali. Satu Sel Ribut cukup untuk empat belas hari terbang.
+Any season	Semua musim
+Working	Sedang bekerja
+Spring	Musim Bunga
+Summer	Musim Panas
+Autumn	Musim Luruh
+Winter	Musim Sejuk
+The vote	Undian
+Eat here	Makan di sini
+Forge it	Tempa

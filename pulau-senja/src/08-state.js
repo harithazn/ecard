@@ -34,7 +34,7 @@ function saveGame(quiet) {
   if (MAP && MAP.dun) { const h = DUN[MAP.dun].home; c.map = h[0]; c.x = h[1] * T + 8; c.y = (h[2] + 1) * T; }
   if (typeof lift !== 'undefined' && lift) [c.map, c.x, c.y, c.dir] = lift.back;
   const text = JSON.stringify(c), old = loadSlot(S.slot, 1); if (old && old.days !== c.days) { try { if (APP) APP.put('creek2_back_' + S.slot, JSON.stringify(old)); else localStorage.setItem('creek2_back_' + S.slot, JSON.stringify(old)); } catch (e) { /* no room for a second copy, the farm itself comes first */ } } // yesterday's farm, kept beside today's
-  const ok = lsSet('creek2_slot_' + S.slot, text); if (!quiet) toast(ok ? 'Game saved.' : APP ? 'The save could not be written. Is the disk full?' : 'This browser blocks saving for local files. Use "Save a copy to a file" in Options.', 'book_save'); return ok;
+  const ok = lsSet('creek2_slot_' + S.slot, text); if (!quiet) toast(ok ? 'Game saved.' : APP ? 'The save could not be written. Is the disk full?' : 'This browser blocks saving for local files. Use "Save to a file" in Options.', 'book_save'); return ok;
 }
 const readSave = k => { try { const s = JSON.parse(lsGet(k)); return s && s.look && Array.isArray(s.inv) && s.days > 0 && s.npc && s.maps ? s : null; } catch (e) { return null; } };
 const loadSlot = (slot, only) => { const s = readSave('creek2_slot_' + slot); if (s || only) return s; const b = lsGet('creek2_slot_' + slot) && readSave('creek2_back_' + slot); if (b) b.rescued = 1; return b || null; }; // a damaged farm comes back as it was the day before

@@ -24,7 +24,7 @@ function spotNo(it, x, y) { // null when a thing may stand here
   const D = MAP.indoor && MAP.door; return D && D[0] === x && D[1] === y ? 'That would block the way out.' : null;
 }
 { const plain = placeItem; placeItem = (x, y) => { const it = heldItem(), no = it && !it.fix && spotNo(it, x, y); if (no) { toast(no, it.id); sfx('no'); return; } return plain(x, y); }; }
-for (const it of Object.values(ITEMS)) if (it.place) { if (!it.fix) it.d += ' ' + spotRule(it)[1]; else if (/^fx_(cart|hay)$/.test(it.id)) it.d += ' Decoration only. Place it on your farm.'; else if (it.id === 'fx_lamp') it.d += ' Place it on your farm.'; }
+for (const it of Object.values(ITEMS)) if (it.place) { it.plain = it.d; if (!it.fix) it.d += ' ' + spotRule(it)[1]; else if (/^fx_(cart|hay)$/.test(it.id)) it.d += ' Decoration only. Place it on your farm.'; else if (it.id === 'fx_lamp') it.d += ' Place it on your farm.'; }
 
 // ---- the same two questions for every piece in the home catalogue: where does it go, and what does it do
 const WAREWORD = { Pandan: MEANS.Pandan, Kampung: MEANS.Kampung, Batik: MEANS.Batik, Wau: 'A wau is a big paper kite.' };

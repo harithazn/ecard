@@ -81,7 +81,7 @@ function needTier(o, k) {
   if (o.t === 'rock') return MAP.dun && k === MAP.ladderRock ? 0 : o.gem ? clamp(Math.floor((GEMS[o.ore] || {}).pw / 22) || 0, 0, 4) : ORETIER[o.ore] || 0;
   return o.hard && (o.t === 'tree' || o.t === 'stump') ? 1 : 0;
 }
-let bounced = 0; function clank(tool, tier, name, cx, cy, o) { bounced = 1; sfx('clank', cx, cy); fx.burst(cx, cy, ['#ffffff', '#ffe9a0'], 4); o.sh = 4; if (clock - clankAt > 2) { clankAt = clock; toast(`${name}: your ${tool === 'axe' ? 'axe' : 'pickaxe'} bounces off. It takes the ${ITEMS[tool + '_' + tier].n} or better.`, tool + '_' + tier); } return true; }
+let bounced = 0; function clank(tool, tier, name, cx, cy, o) { bounced = 1; sfx('clank', cx, cy); fx.burst(cx, cy, ['#ffffff', '#ffe9a0'], 4); o.sh = 4; if (clock - clankAt > 2) { clankAt = clock; toast(`${name}: your ${tool === 'axe' ? 'axe' : 'pickaxe'} is too weak. Needs the ${ITEMS[tool + '_' + tier].n}.`, tool + '_' + tier); } return true; }
 function hitBig(x, y, o, tool, pow) {
   const B = BIG[o.k], cx = (x + 1) * T, cy = (y + 1) * T; if (tool !== B.tool) return false;
   if (hitTier < B.tier && !S.cheat.onehit) return clank(tool, B.tier, B.n, cx, cy, o);
@@ -205,7 +205,7 @@ function primary(first) { // main action button
 function useTool(tool, tx, ty, first) {
   hitTier = tool.tier || 0; bounced = 0;
   const t = tool.tool;
-  if (t === 'rod') { if (!first) return; if (castSpot(tool, 1)) pullBack(tool); else { toast(MAP.ice ? 'The creek is frozen. Break a hole with your pickaxe, or find one.' : 'Face some water to cast.', tool.id); actCd = .3; } return; }
+  if (t === 'rod') { if (!first) return; if (castSpot(tool, 1)) pullBack(tool); else { toast(MAP.ice ? 'Frozen. Break a hole with your pickaxe.' : 'Face some water to cast.', tool.id); actCd = .3; } return; }
   if (t === 'net') { swing(tool, .34); swingNet(tool); return; }
   if (S.energy <= -20 && !S.cheat.energy) return;
   if ((t === 'hoe' || t === 'can') && tool.tier > 6 && first && !needHit(t, tx, ty)) { P.charge = 0; P.chTool = tool; return; }
@@ -221,9 +221,9 @@ function releasePrimary() { if (P.charge < 0) return; const tool = P.chTool; if 
 function applyFert(x, y) { const s = soil()[K(x, y)]; if (!s) { toast('Use fertilizer on tilled soil.', held().id); return false; } if (s.f) { toast(`This soil already has ${ITEMS[s.f] ? ITEMS[s.f].n : 'fertilizer'}.`, s.f); return false; } s.f = held().id; useHeld(); sfx('plant'); return true; }
 function placeItem(x, y) {
   const it = heldItem(), k = K(x, y); if (MAP.dun && !/torch|campfire/.test(it.id)) { toast('Not in here. The cave shifts overnight.', it.id); return; } const [px, py] = tileP(), path = it.kind === 'path';
-  if (MAP.room) { toast('Not in somebody else\'s house.', it.id); return; } if (MAP.id === 'farm' && lotAt(x, y)) { toast(lotAt(x, y) === 'job' ? 'The crew is building here.' : 'Something used to stand here. Look at the old stones first.', it.id); sfx('no'); return; } if (objs()[k] || (solid(x, y) || (x === px && y === py && !path)) || soil()[k] || (!MAP.indoor && MAP.exits.some(e => x >= e.x && x < e.x + e.w && y >= e.y && y < e.y + e.h))) { toast('No room there.', it.id); sfx('no'); return; }
+  if (MAP.room) { toast('Not in somebody else\'s house.', it.id); return; } if (MAP.id === 'farm' && lotAt(x, y)) { toast(lotAt(x, y) === 'job' ? 'The crew is building here.' : 'Look at the old stones first.', it.id); sfx('no'); return; } if (objs()[k] || (solid(x, y) || (x === px && y === py && !path)) || soil()[k] || (!MAP.indoor && MAP.exits.some(e => x >= e.x && x < e.x + e.w && y >= e.y && y < e.y + e.h))) { toast('No room there.', it.id); sfx('no'); return; }
   if (it.id === 'fish_trap' && ![[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => MAP.at(x + a, y + b) === G.WATER)) { toast('Set the trap right beside water.', it.id); return; }
-  if (it.id === 'twin_gate' && gatesAt().length > 1) { toast('Two gates are already standing. Take one down first.', it.id); return; } const o = { t: 'p', id: it.id }; if (it.fin && (S.finish || {})[it.id] !== undefined) o.st = S.finish[it.id]; if (it.kind === 'chest') o.inv = Array(36).fill(null); if ((pieceOf(it) || it.wide > 1) && !freeFor(x, y, spanOf(o), 1)) { toast('It needs more room than that.', it.id); sfx('no'); return; } setSpan(objs(), x, y, o); startAuto(o); useHeld(); tell('place', it.id); sfx(placeSound(it)); refreshLights();
+  if (it.id === 'twin_gate' && gatesAt().length > 1) { toast('Two gates at most.', it.id); return; } const o = { t: 'p', id: it.id }; if (it.fin && (S.finish || {})[it.id] !== undefined) o.st = S.finish[it.id]; if (it.kind === 'chest') o.inv = Array(36).fill(null); if ((pieceOf(it) || it.wide > 1) && !freeFor(x, y, spanOf(o), 1)) { toast('It needs more room than that.', it.id); sfx('no'); return; } setSpan(objs(), x, y, o); startAuto(o); useHeld(); tell('place', it.id); sfx(placeSound(it)); refreshLights();
 }
 const wayShut = w => { if (!WAYS[w] || S.cheat.free) return ''; const [k, l] = WAYS[w][0].split(':'); return lvl(k) >= +l ? '' : `Opens at ${SKILLS[k]} level ${l}.`; }; // the work of a machine that went into another one waits for the level that the old one wanted
 const machineSpeed = () => 1 - Math.min(.45, (S.perks.craft || 0) * .06 + (S.blds.some(b => b.k === 'shed') ? .15 : 0));
@@ -302,7 +302,7 @@ function useFromBag(i) {
   const s = S.inv[i]; if (!s) return; const it = ITEMS[s.id];
   if (it.cat === 'hat') return equip(i, 'hat'); if (it.cat === 'boots') return equip(i, 'boots'); if (it.cat === 'charm') return equip(i, !S.equip.charm1 ? 'charm1' : !S.equip.charm2 ? 'charm2' : 'charm1');
   if (it.cat === 'book') { take1(i); readBook(it); return; }
-  if (it.map !== undefined && it.cat === 'treasure') { if (S.hunt) { openHunt(); return; } if (startHunt(it.map)) { take1(i); openHunt(); } else { toast('You cannot place this drawing yet. Try it again on another day.', it.id); sfx('no'); } return; }
+  if (it.map !== undefined && it.cat === 'treasure') { if (S.hunt) { openHunt(); return; } if (startHunt(it.map)) { take1(i); openHunt(); } else { toast('Nothing yet. Try another day.', it.id); sfx('no'); } return; }
   if (it.bottle) { take1(i); const m = pick(BOTTLES); infoBox('Message in a bottle', m); if (chance(.55)) give('scrap_map'); else if (chance(.5)) give(pick(Object.values(BOOKS).filter(b => b.tier === 1)).id); else give('white_pearl'); return; }
   if (it.kind === 'totem') { if (MAP.dun === undefined || MAP.dun) { /* totems work anywhere */ } if (it.id === 'rain_totem') { S.tomorrow = 'rain'; toast('Clouds gather for tomorrow.', it.id); } else { const d = { home_totem: ['farm', ...homeStep(0, 1)], sea_totem: ['beach', 41, 11], hill_totem: ['mountain', 29, 24] }[it.id]; fade(() => enterMap(...d, 0)); } take1(i); sfx('secret'); return; }
   if (it.ride) { if (!outdoor()) { toast('She will not fit indoors.', it.id); return; } P.ride = P.ride ? 0 : 1; sfx('bell'); return; }
@@ -310,7 +310,7 @@ function useFromBag(i) {
   if (it.e || it.heal) { confirmBox(`Eat ${it.n}?`, 'Eat', () => eat(i)); return; } idleSay(it);
 }
 const idleTold = new Set(); // a thing that does nothing in the hand says so, once
-function idleSay(it) { if (it.kind === 'bait' || it.kind === 'tackle') { toast('Just keep it in your bag. It works by itself when you fish.', it.id); return; } if (idleTold.has(it.id)) return; idleTold.add(it.id); toast('Pick it in your bag to see what it is for.', it.id); }
+function idleSay(it) { if (it.kind === 'bait' || it.kind === 'tackle') { toast('Keep it in your bag. It works by itself.', it.id); return; } if (idleTold.has(it.id)) return; idleTold.add(it.id); toast('Pick it in your bag to see what it is for.', it.id); }
 function take1(i) { S.inv[i].n--; if (!S.inv[i].n) S.inv[i] = null; hudDirty = 1; }
 function equip(i, slot) { if (slot === 'boots' && afloat()) { toast('Get back on dry land first.'); return; } const s = S.inv[i], old = S.equip[slot]; S.equip[slot] = s.id; S.inv[i] = old ? { id: old, n: 1, q: 0 } : null; dirtyEff(); sfx('place'); hudDirty = 1; lookKey(); }
 function unequip(slot) { const id = S.equip[slot]; if (!id) return; if (slot === 'boots' && afloat()) { toast('Get back on dry land first.'); return; } if (addTo(S.inv, id, 1) === 0) { S.equip[slot] = null; dirtyEff(); lookKey(); hudDirty = 1; } else toast('Your bag is full.'); }

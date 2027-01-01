@@ -12,4 +12,4 @@ function settle(id) { // returns how many things were carried
   for (const k of Object.keys(So)) { const [x, y] = unK(k), q = So[k]; if (!shut(x, y) && TILLABLE.has(m.at(x, y))) continue; if (!q.c) { delete So[k]; continue; } const at = near(x, y, [1, 1]); if (at) { delete So[k]; So[K(...at)] = q; n++; } }
   return n;
 }
-{ const plain = enterMap; enterMap = function (id, x, y, d) { const n = settle(id); plain(id, x, y, d); if (n) toast('Some of your things stood in the way here. They were carried to open ground close by.', 'wood'); }; }
+{ const plain = enterMap; enterMap = function (id, x, y, d) { const n = settle(id); plain(id, x, y, d); if (n) toast('Your things were moved out of the way.', 'wood'); }; }

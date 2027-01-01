@@ -19,7 +19,7 @@ let padMap = null, padT = 0, padHere = null; const wetSeed = () => { const it = 
 function paddyHere() {
   if (padMap === MAP.id && padHere && Math.abs(clock - padT) < .3) return padHere; padMap = MAP.id; padT = clock; const So = soil(); padHere = paddyOf(MAP.id, !!wetSeed()); for (const k of padHere.wet) if (!So[k].w) So[k].w = 1; return padHere;
 }
-{ const plain = plant; plant = (x, y, sown) => { const ok = plain(x, y, sown), s = ok && soil()[K(x, y)]; if (s && WETCROP.has(s.c)) { padHere = null; const c = CROPS[s.c], inIt = paddyHere().wet.has(K(x, y)), bit = inIt ? 1 : 2; if (!((S.padSaid || 0) & bit)) { S.padSaid = (S.padSaid || 0) | bit; toast(inIt ? `${c.n} stands in water here: no watering, ripe in ${wetDays(c)} days.` : `${c.n} on dry ground: ${c.days} days, water it daily. Beside a pond, or beside plants that stand in water: ${wetDays(c)} days, no watering.`, c.id); } } return ok; }; }
+{ const plain = plant; plant = (x, y, sown) => { const ok = plain(x, y, sown), s = ok && soil()[K(x, y)]; if (s && WETCROP.has(s.c)) { padHere = null; const c = CROPS[s.c], inIt = paddyHere().wet.has(K(x, y)), bit = inIt ? 1 : 2; if (!((S.padSaid || 0) & bit)) { S.padSaid = (S.padSaid || 0) | bit; toast(inIt ? `${c.n} in water: ${wetDays(c)} days, no watering.` : `${c.n} on dry ground: ${c.days} days. Beside water: ${wetDays(c)}.`, c.id); } } return ok; }; }
 // ---- the picture: shallow water over mud, inside a low rim of earth. mask: which of the eight squares round it hold water too, in the order of soilMask
 const PADNEAR = [[0, -1], [1, 0], [0, 1], [-1, 0], [1, -1], [1, 1], [-1, 1], [-1, -1]];
 const padSprite = (mask, v, n) => spr('paddy' + mask + '/' + v + '/' + n, () => {

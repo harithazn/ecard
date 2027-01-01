@@ -12,4 +12,4 @@ if (APP) {
 const appFull = on => { OPT.wide = on ? 1 : 0; saveOpts(); APP.full(!!on); };
 const appClose = () => { appSave(); APP.quit(); };
 // what the phone's Back button opens while you play
-function breakTime() { panel({ title: 'Take a break?', cls: 'small', body: [h('p', null, 'Your farm is saved exactly as it is now.'), h('div', { class: 'acts' }, btn('Keep playing', () => closeUI(1), 'main'), btn('Go to the title', () => { appSave(); closeUI(1); showTitle(); }), btn('Close the game', () => appClose()))] }); }
+function breakTime() { panel({ title: 'Take a break?', cls: 'small', body: [facts([fact('tick', 'Saved')]), h('div', { class: 'acts' }, btn('Keep playing', () => closeUI(1), 'main'), btn('Go to the title', () => { appSave(); closeUI(1); showTitle(); }), btn('Close the game', () => appClose()))] }); }

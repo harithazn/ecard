@@ -98,7 +98,7 @@ function useFurniture(o) {
   const h = held(), it = heldItem(), once = (k, msg) => { if (o[k] === S.days) { toast(msg, o.id); return false; } o[k] = S.days; return true; };
   switch (o.id) {
     case 'chair': if (S.time > 1440) { toast('Too late to sit up. Go to bed.', o.id); return; } passTime(60); heal(4, 10); sfx('place_soft'); toast('An hour goes by, pleasantly.', o.id); return;
-    case 'table': if (o.dish) { give(o.dish.id, 1, o.dish.q); delete o.dish; return; } if (!it || !it.buff) { toast('Hold a cooked meal that gives you something, and lay it here before bed.', o.id); return; } o.dish = { id: h.id, q: h.q || 0 }; useHeld(); sfx('place'); toast(`${it.n} is ready for the morning.`, it.id); return;
+    case 'table': if (o.dish) { give(o.dish.id, 1, o.dish.q); delete o.dish; return; } if (!it || !it.buff) { toast('Lay a cooked meal here before bed.', o.id); return; } o.dish = { id: h.id, q: h.q || 0 }; useHeld(); sfx('place'); toast(`${it.n} is ready for the morning.`, it.id); return;
     case 'floor_lamp': o.off = o.off ? 0 : 1; refreshLights(); sfx('type'); return;
     case 'daybed': if (!once('day', 'You are not sleepy again yet.')) return; passTime(120); heal(20, 45); sfx('sleep'); toast('Two hours, gone like a cloud.', o.id); return;
     case 'bookshelf': { if (!once('day', 'One chapter a day. It needs to sink in.')) return; const sk = Object.keys(SKILLS).sort((a, b) => S.skills[a] - S.skills[b])[0]; gainXP(sk, 30 + lvl(sk) * 25); sfx('page'); toast(`You read about ${SKILLS[sk].toLowerCase()}.`, o.id); return; }
@@ -156,7 +156,7 @@ function useGadget(it) {
   switch (it.id) {
     case 'grafting_knife': {
       if (!s || !s.c) { toast('Face a plant.', it.id); return; } const c = CROPS[s.c];
-      if (!S.cut) { if (!isRipe(s)) { toast('Take the cutting from a ripe plant.', it.id); return; } if (c.req || c.kind === 'X') { toast(`${c.n} will not be cut.`, c.id); return; } S.cut = c.id; if (c.re) s.g = c.days - c.re; else { delete s.c; s.g = 0; } sfx('cut'); toast(`You have a cutting of ${c.n}. Join it to another plant.`, c.id); return; }
+      if (!S.cut) { if (!isRipe(s)) { toast('Take the cutting from a ripe plant.', it.id); return; } if (c.req || c.kind === 'X') { toast(`${c.n} will not be cut.`, c.id); return; } S.cut = c.id; if (c.re) s.g = c.days - c.re; else { delete s.c; s.g = 0; } sfx('cut'); toast(`A cutting of ${c.n}. Join it to another plant.`, c.id); return; }
       if (s.j) { toast('That one already carries a graft.', it.id); return; } if (s.c === S.cut) { toast('It needs a different kind of plant.', it.id); return; } if (isRipe(s) && !c.re) { toast('Too late in its life. Pick a younger plant.', it.id); return; } s.j = S.cut; s.jg = 0; s.jn = 3; S.cut = null; sfx('plant'); fx.burst(tx * T + 8, ty * T + 4, ['#8d6', '#fff'], 12); toast(`${c.n} now carries ${CROPS[s.j].n} too.`, s.j); return; }
     case 'potting_trowel': {
       if (S.potted) { if (S.potted.tree) { if (o || s || !canTill(tx, ty) || !['farm', 'coral', 'city'].includes(MAP.id)) { toast('Set the tree on open ground on your own land.', it.id); return; } objs()[k] = S.potted.tree; } else { if (!s || s.c) { toast('Set it into empty tilled soil.', it.id); return; } const c = CROPS[S.potted.soil.c]; if (!inSeason(c) && !domed({ objs: objs() }, tx, ty)) { toast(`${c.n} will not live here in this season.`, c.id); return; } soil()[k] = { ...S.potted.soil, w: s.w }; } S.potted = null; sfx('plant'); return; }

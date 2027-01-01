@@ -48,7 +48,7 @@ let toldAt = -99;
   if (tool !== 'axe' && tool !== 'pick' || MAP.room || MAP.dun) return plain(x, y, tool, pow); const cx = x * T + 8, cy = y * T + 8, m = movableAt(x, y);
   if (m && m.t === 'kit') { const k = m.b.k; (S.kit = S.kit || {})[k] = 0; sfx('chop'); fx.burst(cx, cy, ['#d8a060', '#a86a34'], 8); refreshHouse(); dropItem(cx, Math.max(cy, 4 * T + 10), 'fx_' + k); return true; }
   if (m && m.t === 'd') { const { o } = m; sfx('chop'); fx.burst(cx, cy, ['#d8a060', '#a86a34'], 6); startDeco(null); if (o.top) { const t = o.top; delete o.top; backIn(...t); } else { clearSpan(objs(), m.x, m.y); backIn(o.id, o.r); } return true; }
-  if (m && m.t === 'big') { sfx('chop'); fx.burst(cx, cy, ['#d8a060', '#a86a34'], 4); if (!(clock - toldAt < 6)) { toldAt = clock; toast(`Miles the carpenter can move ${m.f ? 'the ' + m.n : m.n}. Ask at the workshop.`, 'wood'); } return true; }
+  if (m && m.t === 'big') { sfx('chop'); fx.burst(cx, cy, ['#d8a060', '#a86a34'], 4); if (!(clock - toldAt < 6)) { toldAt = clock; toast(`Miles can move ${m.f ? 'the ' + m.n : m.n}.`, 'wood'); } return true; }
   const p = !m && natAt(x, y); if (p) { if (NATURAL[p.k] !== tool) return false; p.hits = (p.hits || 0) + pow; sfx(tool === 'pick' ? 'mine' : 'chop'); fx.burst(cx, cy, tool === 'pick' ? ['#bbb', '#888'] : ['#6b4', '#a86'], 6); if (p.hits >= (p.k === 'log' || p.k === 'boulder' ? 5 : 2)) { (S.gone = S.gone || {})[K(p.tx, p.ty)] = 1; MAP.props = MAP.props.filter(q => q !== p); for (let i = 0; i < propW(p); i++) MAP.solidSet.delete(K(p.tx + i, p.ty)); if (p.k === 'boulder') dropItem(cx, cy, 'stone', ri(4, 7)); else if (p.k === 'log') dropItem(cx, cy, 'wood', ri(6, 9)); else dropItem(cx, cy, 'plant_fiber', ri(2, 4)); sfx('break'); } return true; }
   return plain(x, y, tool, pow);
 }; }
@@ -94,8 +94,8 @@ function dawnMove() {
   if (m.f) { m.f.x = x; m.f.y = y; } else (S.site = S.site || {})[m.b.k] = [x, y]; S.move = null; for (const id of ['farm', 'house', 'greenhouse']) delete MAPS[id]; for (const k in gcache) if (k.startsWith('farm')) delete gcache[k]; if (MAP.id === 'farm') MAP = getMap('farm'); return [`Miles's crew came in the night. ${cap(m.n)} ${m.b && m.b.k === 'home' ? 'has moved, with you asleep in it' : 'stands in its new place'}.`];
 }
 function openMoves() {
-  const j = moveJob(); panel({ title: 'Move a building', icon: 'wood', cls: 'small', body: [h('p', null, j ? `The crew is booked tonight for ${j.n}. They move one building a night.` : 'Choose a building, then show the crew where it should go. It will be there in the morning. Moving is free.'),
-    h('div', { class: 'choices' }, moveList().map(m => h('button', { type: 'button', onclick: () => startLift(m) }, h('b', null, cap(m.n)), j && j.key === m.key ? h('span', null, 'Moving tonight. Tap to choose another spot.') : null)))], foot: [j ? btn('Call it off', () => { S.move = null; openMoves(); }) : null, btn('Back', () => openCarpenter(1))] });
+  const j = moveJob(); panel({ title: 'Move a building', icon: 'wood', cls: 'small', body: [j ? h('p', null, `Tonight: ${j.n}`) : null,
+    h('div', { class: 'choices' }, moveList().map(m => h('button', { type: 'button', onclick: () => startLift(m) }, h('b', null, cap(m.n)), j && j.key === m.key ? h('span', null, 'Tonight') : null)))], foot: [j ? btn('Cancel', () => { S.move = null; openMoves(); }) : null, btn('Back', () => openCarpenter(1))] });
 }
 
 // ---- setting a fixture down, and drawing it

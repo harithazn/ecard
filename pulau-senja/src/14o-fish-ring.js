@@ -12,7 +12,7 @@ function ringSetup(F, sk, tk, tier) { // sizes are in picture pixels, speeds in 
 function startReel(id, f) {
   const F = FISH[id], sk = skb('fishing'), tk = f.tackle || (S.inv.find(s => s && ITEMS[s.id].kind === 'tackle') || {}).id; f.st = 'reel'; const chest = chance((.09 + sk * .004) * (tk === 'treasure_lure' ? 2 : 1) * (ef('chesty') ? 2 : 1) * (prof('chestf') ? 2 : 1));
   reel = { id, F, ...ringSetup(F, sk, tk, f.tool.tier), way: (FISHWAY[id] || {}).fight || 'plain', far: 0, ph: 0, inky: 0, inkT: 2.4, jt: 2.6, calm: 0, zap: 0, was: [], c: 15, goal: 15, wait: .8, r: 8, rv: 0, p: .3, t: 0, off: 0, met: 0, fit: 0, chest: chest ? rnd(.55, .85) : 0, got: 0, snd: 0 };
-  sfx('reel'); input.a = 0; if (!S.flags.ringTip) { S.flags.ringTip = 1; toast('Hold to make the ring bigger, let go to make it smaller. Green: it fits right around the circle. Red: the ring is too small.', f.tool.id); }
+  sfx('reel'); input.a = 0; if (!S.flags.ringTip) { S.flags.ringTip = 1; toast('Hold: bigger ring. Let go: smaller. Keep it green.', f.tool.id); }
 }
 // Every kind moves its circle in its own way, and never faster than the ring can follow. Words for it: FIGHTS in 03y-two-fish.js
 function fightMove(r, dt) {
@@ -54,5 +54,5 @@ function reelTick(dt) {
   if (r.fit) { r.met = 1; r.p += dt / r.fill; if ((r.snd -= dt) < 0) { r.snd = .24; sfx('reel'); } } else { if (r.t > 1.5 && !(r.calm > 0)) r.p -= dt / r.drain; if (r.met) r.off += dt; } if (r.fit && !was && r.t > 1.5) buzz(12);
   if (r.chest && !r.got && r.p > r.chest) { r.got = 1; sfx('gift'); toast('Something heavy is caught on the line.', 'sealed_chest'); }
   const end = fn => { reel = null; input.a = 0; actCd = .3; fn(); };
-  if (r.p >= 1) end(() => caughtFish(r.id, r.off < .7, r.got)); else if (r.p <= 0) end(() => { fishing = null; sfx('snapline'); toast('It got away. Keep the ring right around the circle.'); });
+  if (r.p >= 1) end(() => caughtFish(r.id, r.off < .7, r.got)); else if (r.p <= 0) end(() => { fishing = null; sfx('snapline'); toast('It got away. Keep the ring green.'); });
 }

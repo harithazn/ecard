@@ -16,12 +16,12 @@ const clockSay = m => `${(Math.floor(m / 60) + 11) % 12 + 1} ${m % 1440 >= 720 ?
 function openTidePole() {
   const low = tideLow(), hi = [...new Set(TIDEHIGHS[S.season])], sh = [...new Set(TIDELOWS)], left = (low ? TIDEAT[1] : TIDEAT[0] + (S.time >= TIDEAT[1] ? 1440 : 0)) - S.time, h1 = Math.floor(left / 60), O = objsOf('mangrove'), shells = Object.values(low ? O : S.two.under || {}).filter(o => o.shell).length, high = Object.values(O).filter(o => o.hi).length;
   const row = (t, n, L) => h('article', null, h('div', null, h('b', null, t), h('p', null, n)), h('div', { class: 'buy' }, L.map(i => ico(i, 24))));
-  panel({ title: 'The tide pole', cls: 'small', body: [h('p', null, low ? 'Low water. You can walk on the mud.' : 'High water. The small boat floats.', ' ', h('b', null, `The sea ${low ? 'comes in' : 'goes out'} at ${clockSay(low ? TIDEAT[1] : TIDEAT[0])}`), h1 > 0 ? `, in about ${h1} hour${h1 > 1 ? 's' : ''}.` : ', very soon.'), h('div', { class: 'stock' }, row('On the mud, until noon', shells ? `${shells} left today.` : 'All picked up for today.', sh.slice(0, 5)), row('Up in the trees, from the boat', high ? `${high} left today.` : 'All picked for today.', hi)), S.npc.laut && S.npc.laut.met ? h('p', { class: 'mut' }, 'Some of the notches are older than Elder Marlin. The newest one is the highest.') : null] });
+  panel({ title: 'The tide pole', cls: 'small', body: [facts([fact('drop', low ? 'Low water' : 'High water'), fact('clock', `${low ? 'High' : 'Low'} at ${clockSay(low ? TIDEAT[1] : TIDEAT[0])}`)]), h('div', { class: 'stock' }, row('On the mud', shells ? `${shells} left` : 'None left', sh.slice(0, 5)), row('In the trees', high ? `${high} left` : 'None left', hi))] });
 }
 function smallBoat() {
-  if (tideLow()) { toast(`It lies on the mud and waits. The sea comes in at ${clockSay(TIDEAT[1])}.`, 'driftwood'); return; }
+  if (tideLow()) { toast(`On the mud until ${clockSay(TIDEAT[1])}.`, 'driftwood'); return; }
   const b = MAP.blds.find(q => q.k === 'rowboat'); let best = null; for (let y = b.y - 6; y < b.y + 9; y++) for (let x = b.x - 6; x < b.x + 10; x++) if (MAP.at(x, y) === G.WATER && [[1, 0], [-1, 0], [0, 1], [0, -1]].filter(([p, q]) => MAP.at(x + p, y + q) === G.WATER).length > 2) { const d = dist(x, y, b.x + 1, b.y + 1); if (!best || d < best[0]) best = [d, x, y]; }
-  if (!best) { toast('Step into the water next to it, and it is under you.', 'driftwood'); return; } P.x = best[1] * T + 8; P.y = best[2] * T + 8; P.row = 1; sfx('splash');
+  if (!best) { toast('Step into the water next to it.', 'driftwood'); return; } P.x = best[1] * T + 8; P.y = best[2] * T + 8; P.row = 1; sfx('splash');
 }
 { const plain = buildingAct; buildingAct = a => { if (a === 'greattree') return openRainTree(); if (a === 'tidepole') return openTidePole(); if (a === 'rowboat' && MAP.id === 'mangrove') return smallBoat(); return plain(a); }; }
 // a thing that only has something to say, says it
