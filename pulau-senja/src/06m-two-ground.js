@@ -56,8 +56,8 @@ function* paintWater(m, c, W, H, px, ty, spots) {
     const edge = []; for (let i = W * 6; i < S.length - W * 6; i++) if (!S[i] && e[i] <= 1.5 && (ty[i] === G.GRASS || ty[i] === G.JUNGLE || ty[i] === G.MUD || ty[i] === G.DIRT)) edge.push(i); const got = [];
     for (let n = edge.length / 70 | 0; n > 0; n--) { const i = edge[R() * edge.length | 0], X = i % W, Y = i / W | 0, near = 2 + (R() * 4 | 0); for (let k = 0; k < near; k++) { const x = X + (R() - .5) * 16, y = Y + (R() - .5) * 8, j = (y | 0) * W + (x | 0); if (e[j] < 3.4 && d[j] < 3) got.push([x, y, [2.4, 3, 4, 5.2, 6][R() * 5 | 0]]); } }
     got.sort((a, b) => a[1] - b[1]); for (const [x, y, r] of got) { for (let j = 0; j < 2; j++) for (let i = -(r | 0); i <= r; i++) { const k = ((y + r * .7 | 0) + j) * W + (x + i + 1 | 0); if (px[k] !== undefined) px[k] = mixed(px[k], 0, 0, 0, .34); } stoneAt(px, W, H, x, y, r, r * .78, STONES3[R() * 3 | 0]); } yield;
-    if (m.id !== 'mangrove') for (let n = Math.max(2, in_.length / 2600 | 0); n > 0; n--) { const i = any_(k => d[k] > 7 && d[k] < 18); if (i < 0) break; const x = i % W, y = i / W | 0; for (let k = 0, N = 1 + (R() * 3 | 0); k < N; k++) { const X = x + (k ? (R() - .5) * 30 | 0 : 0), Y = y + (k ? (R() - .5) * 18 | 0 : 0), r = 4 + (R() * 3 | 0), q = Y * W + X; if (!(d[q] > r + 1)) continue; lilyPad(px, W, H, wet, X, Y, r, (R() - .5) * 5); if (r > 4 && R() < .5) spots.push(['lotus' + (R() * 2 | 0), X, Y]); } }
-    for (let n = edge.length / 60 | 0; n > 0; n--) { const i = edge[R() * edge.length | 0]; spots.push([['reed0', 'reed1', 'reed0', 'reed2', 'wfern0', 'wfern1'][R() * 6 | 0], i % W, (i / W | 0) + 3]); }
+    if (m.id !== 'mangrove' && !coldNow()) for (let n = Math.max(2, in_.length / 2600 | 0); n > 0; n--) { const i = any_(k => d[k] > 7 && d[k] < 18); if (i < 0) break; const x = i % W, y = i / W | 0; for (let k = 0, N = 1 + (R() * 3 | 0); k < N; k++) { const X = x + (k ? (R() - .5) * 30 | 0 : 0), Y = y + (k ? (R() - .5) * 18 | 0 : 0), r = 4 + (R() * 3 | 0), q = Y * W + X; if (!(d[q] > r + 1)) continue; lilyPad(px, W, H, wet, X, Y, r, (R() - .5) * 5); if (r > 4 && R() < .5) spots.push(['lotus' + (R() * 2 | 0), X, Y]); } }
+    for (let n = coldNow() ? 0 : edge.length / 60 | 0; n > 0; n--) { const i = edge[R() * edge.length | 0]; spots.push([['reed0', 'reed1', 'reed0', 'reed2', 'wfern0', 'wfern1'][R() * 6 | 0], i % W, (i / W | 0) + 3]); }
   }
   return { d, e, S };
 }
@@ -92,12 +92,13 @@ function* paintGrass(m, c, W, H, px, ty, shd, water) {
   for (let y = 4; y < H2; y += 2) { if (!(y & 63)) yield; for (let x = 2; x < W2; x += 2) { const i = y * W2 + x, a = tt[i - 4 * W2 - 2] ? .55 : 0, b = tt[i - 2 * W2] ? .45 : 0, s = a + b; if (!s) continue; for (const j of [i, i + 1, i + W2, i + W2 + 1]) if (!tt[j] && j < out.length) out[j] = mixed(out[j], 60, 34, 60, .3 * s); } }
   return out;
 }
+const coldNow = () => !!S && S.season === 3;
 const HIKEEP = 3, hiOrder = [];
 { const plain = groundSteps; groundSteps = function* (m) {
   const c = yield* plain(m); if (!HIGROUND(m) || c.hi) return c; const key = groundKey(m); if (key && gcache[key] === c) delete gcache[key];
   const W = c.width, H = c.height, px = c.px, ty = c.ty, spots = []; yield* paintWater(m, c, W, H, px, ty, spots); yield* paintSquare(m, W, H, px, ty); const out = yield* paintGrass(m, c, W, H, px, ty, c.shd);
   const q = mk(W * 2, H * 2), g = q.getContext('2d'), im = g.createImageData(W * 2, H * 2); new Uint32Array(im.data.buffer).set(out); g.putImageData(im, 0, 0); yield;
-  spots.sort((a, b) => a[2] - b[2]); for (const [k, x, y] of spots) { const s = two('g/' + k); if (s) g.drawImage(s.hi, x * 2 - s.ax * 2, y * 2 - s.ay * 2); }
+  spots.sort((a, b) => a[2] - b[2]); for (const [k, x, y] of spots) { let s = two('g/' + k); if (s && S && S.season === 2) s = leafTo(s, 'late'); if (s) g.drawImage(s.hi, x * 2 - s.ax * 2, y * 2 - s.ay * 2); }
   const s = c.getContext('2d'); s.imageSmoothingEnabled = false; s.drawImage(q, 0, 0, W, H); c.hi = q; c.px = c.ty = c.shd = null;
   if (key) { gcache[key] = c; const k = hiOrder.indexOf(key); if (k >= 0) hiOrder.splice(k, 1); hiOrder.push(key); while (hiOrder.length > HIKEEP) { const o = hiOrder.shift(); if (gcache[o]) { delete gcache[o]; const n = gorder.indexOf(o); if (n >= 0) gorder.splice(n, 1); } } } else m.canvas = c;
   return c; }; }

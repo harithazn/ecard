@@ -99,6 +99,7 @@ function moveBody(b, dx, dy, r, fly) { if (b === P && !P.ride && playing) { if (
 // ---------- items on the ground ----------
 let fullAt = -9, pickAt = -9;
 // ---------- farming ----------
+let iceWalk = (mx, my) => [mx, my]; // the real one is in 14z-two-winter.js
 function areaTiles(lv, dir, tx, ty) { const [dx, dy] = DV[dir], out = [], L = [[0, 1], [0, 3], [0, 5], [1, 3], [1, 5], [2, 5], [3, 7], [3, 9], [4, 11], [5, 14], [7, 18]][lv]; for (let f = 0; f < L[1]; f++) for (let s = -L[0]; s <= L[0]; s++) out.push([tx + dx * f + (dy ? s : 0), ty + dy * f + (dx ? s : 0)]); return out; }
 const canTill = (x, y) => TILLABLE.has(MAP.at(x, y)) && !objs()[K(x, y)] && !MAP.solidSet.has(K(x, y)) && !(MAP.id === 'farm' && (farmBld(x, y) || lotAt(x, y)));
 function cropStage(s) { const c = CROPS[s.c]; if (!c) return [0, 4]; const max = 4; return [s.g >= c.days ? max : Math.min(max - 1, Math.floor(s.g / c.days * max)), max]; }
@@ -212,7 +213,7 @@ function primary(first) { // main action button
 function useTool(tool, tx, ty, first) {
   hitTier = tool.tier || 0; bounced = 0;
   const t = tool.tool;
-  if (t === 'rod') { if (!first) return; if (castSpot(tool, 1)) pullBack(tool); else { toast('Face some water to cast.', tool.id); actCd = .3; } return; }
+  if (t === 'rod') { if (!first) return; if (castSpot(tool, 1)) pullBack(tool); else { toast(MAP.ice ? 'The creek is frozen. Break a hole with your pickaxe, or find one.' : 'Face some water to cast.', tool.id); actCd = .3; } return; }
   if (t === 'net') { swing(tool, .34); swingNet(tool); return; }
   if (S.energy <= -20 && !S.cheat.energy) return;
   if ((t === 'hoe' || t === 'can') && tool.tier > 6 && first && !needHit(t, tx, ty)) { P.charge = 0; P.chTool = tool; return; }
@@ -418,12 +419,13 @@ function update(dt) {
   if (actCd > 0) actCd -= dt; if (P.inv > 0) P.inv -= dt; if (P.swing > 0) { P.swing -= dt; if (blowAt && P.swDur - P.swing >= blowAt.t) land(); } else if (blowAt) land(); if (P.charge >= 0) { P.charge += dt; if (!input.a) releasePrimary(); } moveTick();
   // movement
   let mx = input.mx, my = input.my; const l = Math.hypot(mx, my); if (l > 1) { mx /= l; my /= l; } if (fishing || P.swing > 0 && P.swTool && !ITEMS[P.swTool].wtype) { mx = my = 0; } if (P.charge >= 0 && !ef('lightstep')) { const k = P.chTool.wtype ? .65 : .3; mx *= k; my *= k; }
+  if (S.season === 3) [mx, my] = iceWalk(mx, my, f); else P.glide = -1;
   if (Math.abs(P.kx) + Math.abs(P.ky) > .1) { moveBody(P, P.kx * f, P.ky * f, 4.5); P.kx *= Math.pow(.8, f); P.ky *= Math.pow(.8, f); }
   if (mx || my) {
     const [ux, uy] = tileP(), on = objs()[K(ux, uy)], pth = MAP.at(ux, uy) === G.DIRT || MAP.at(ux, uy) === G.STONE || on && on.t === 'p' && ITEMS[on.id].kind === 'path' || ef('trail'); const sp = 1.32 * (1 + ef('spd') / 100 + (on && on.id === 'crystal_path' ? .25 : pth ? .08 : 0) + (ef('rainwalk') && onStorm() && outdoor() ? .15 : 0) + (prof('pathf') && outdoor() ? .06 : 0) + (P.ride ? .55 : 0) + (S.cheat.speed ? .9 : 0)) * (P.swing > 0 && !ef('lightstep') ? .45 : 1) * (TWEAK.moveSpeed || 1) * (S.energy < 0 ? .7 : 1);
-    if (Math.abs(mx) > Math.abs(my) * 1.05) P.dir = mx > 0 ? 2 : 1; else P.dir = my > 0 ? 0 : 3; const ox = P.x, oy = P.y; moveBody(P, mx * sp * f, my * sp * f, 4.5);
+    if (Math.abs(mx) > Math.abs(my) * 1.05) P.dir = mx > 0 ? 2 : 1; else P.dir = my > 0 ? 0 : 3; if (P.glide >= 0) P.dir = P.glide; const ox = P.x, oy = P.y; moveBody(P, mx * sp * f, my * sp * f, 4.5);
     if (P.x === ox && P.y === oy) { if (!(P.kickCd > 0)) kickAhead(); for (const s of [-1, 1]) if (mx && !my || Math.abs(mx) > .9) { if (canStand(P.x + Math.sign(mx) * 3, P.y + s * 7)) { moveBody(P, 0, s * sp * f * .8); break; } } else if (my && !mx || Math.abs(my) > .9) { if (canStand(P.x + s * 7, P.y + Math.sign(my) * 3)) { moveBody(P, s * sp * f * .8, 0); break; } } }
-    if (Math.abs(P.y - oy) < .05 && my < -.5 && P.dir === 3) { P.bump += dt; if (P.bump > .16) { P.bump = -1.2; const b = MAP.blds.find(b => b.door !== undefined && Math.abs((P.x / T | 0) - b.x - b.door) <= (b.big ? 1 : 0) && ((P.y - 2) / T | 0) - 1 === b.y); if (b) { useDoor(b); } } } else if (P.bump > 0) P.bump = 0; if (P.bump < 0) P.bump += dt; P.mv = 1; { const was = P.fr; P.gait = (P.gait + sp * f * Math.min(1, Math.hypot(mx, my)) / (P.ride ? 48 : 35)) % 1; P.fr = Math.floor(P.gait * 4); if (P.fr !== was && P.fr % 2 && !P.ride) sfx('step'); }
+    if (Math.abs(P.y - oy) < .05 && my < -.5 && P.dir === 3) { P.bump += dt; if (P.bump > .16) { P.bump = -1.2; const b = MAP.blds.find(b => b.door !== undefined && Math.abs((P.x / T | 0) - b.x - b.door) <= (b.big ? 1 : 0) && ((P.y - 2) / T | 0) - 1 === b.y); if (b) { useDoor(b); } } } else if (P.bump > 0) P.bump = 0; if (P.bump < 0) P.bump += dt; P.mv = 1; { const was = P.fr; P.gait = (P.gait + sp * f * Math.min(1, Math.hypot(mx, my)) / (P.ride ? 48 : 35)) % 1; P.fr = Math.floor(P.gait * 4); if (P.glide >= 0 && P.coast) { P.mv = P.fr = 0; } else if (P.fr !== was && P.fr % 2 && !P.ride) sfx('step'); }
     const e = MAP.exits.find(e => ux >= e.x && ux < e.x + e.w && uy >= e.y && uy < e.y + e.h); if (e && !mapOpen(e.to)) { P.x = clamp(P.x, (e.x < 2 ? e.x + 3 : 0) * T + 8, (e.x > MAP.w - 3 ? e.x - 3 : MAP.w) * T + 8); P.y = clamp(P.y, (e.y < 2 ? e.y + 3 : 0) * T + 12, (e.y > MAP.h - 3 ? e.y - 3 : MAP.h) * T + 12); openRoad(e.to); return; } if (e) { fade(() => e.to === 'farm' && MAP.id === 'house' ? enterMap('farm', ...homeStep(0, 1)) : enterMap(e.to, e.tx, e.ty)); return; }
   } else { P.mv = 0; P.fr = 0; P.gait = 0; if (P.bump < 0) P.bump += dt; }
   S.x = P.x; S.y = P.y; S.dir = P.dir; if ((P.swing > 0 || actCd > 0) && input.aNew) { input.kept = (input.kept || 0) + dt; if (input.kept > .3) input.aNew = input.kept = 0; } else { input.kept = 0; if (input.a || input.aNew) primary(input.aNew); input.aNew = 0; } // a tap made a moment too early still counts

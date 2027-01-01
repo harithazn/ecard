@@ -8,6 +8,18 @@ For whoever works on this next. **New here? Read `CONTINUE-HERE.md` first.** New
 4. **A picture alone says nothing.** Always look at it beside a person, three in a row, and in the running game. The sunflower stem was fine alone and a ladder in a row.
 5. **Say it when something is left out.** The owner asked for raylib, the preview used it, the game does not. That was only said later.
 
+## 1 January 2027, late: a real winter, leaves that fall, and trees in many colours
+The owner asked: not only white grass, but snow on the land, small hills of snow, footprints, a frozen creek ("it is important"), leaves that fall in autumn, bare trees in winter. And: no sharp dark outline on trees, rich colours, but the same look.
+- **Ground** (`src/06n-two-snow.js`): drifts of snow on grass, earth and the stone square, frozen earth between, tracks of boots, cats and birds. In autumn fallen leaves lie on the grass and the roads.
+- **The creek freezes** on farm, village and forest (`src/14z-two-winter.js`). You can walk on it and you slide a little. Each map has up to four holes; a pickaxe or an axe cuts new ones, and they close overnight. Fish and fill the can at a hole. Nothing can be put down on ice. The sea and the mangrove do not freeze.
+- **The far bank**, north-east of the farm (62 to 85, 3 to 6), can only be reached over the ice. Snowdrops and winterberries grow there. The news on winter day 3 hints at it.
+- **Heaps** of snow in winter and of leaves in autumn. Wade through and they fall apart; up to three small finds a day. They are back in the morning.
+- **Footprints** of everybody stay for about seven minutes, for less than one minute while it snows.
+- **Two new finds:** Snowdrop (under snow heaps and on the far bank; Jasmine loves it) and Winterberry (farm, village, forest, mountain).
+- **Trees** (`src/06o-two-trees.js`, `richTree(picture, ramp)`): the drawings are the same, twice as fine. A dark line becomes a deep shade of the leaf beside it. Warm light from the upper left, cool shade below. All seasons use it. Want another colour? Add a row to `TREERAMP`.
+- **Autumn:** crowns thin out from day 9 to day 27 until the branches show. **Winter:** broad trees are bare with snow on the branches; pines, palms and some forest trees keep their leaves. Bare trees, dry plants and heaps come from `tools/art/winter.py`, packed as `w/NAME`.
+- Checked: all maps reachable as before, no new way into closed places except the far bank, holes can be fished from four sides, frames in winter are no slower than in summer (software drawing, not on a phone). The new step and crack sounds were never listened to.
+
 ## 1 January 2027, night: the faces in the talk window fit the new people
 - `tools/art/faces.py` (git) makes them from the first drawings in `art/npc/ID/`: **Captain Bala** has his white cap, grey beard and dark blue coat, **Elder Henry** lost the hat and has white hair and a bow tie, **Mayor Barnaby**, **Otto** and **Nell** have a real face now (before, the computer made one up, and Otto had red eyes), **Teo** the purple turban, **Miles** orange overalls, **Ada** blue. First drawings are never changed: the new ones are `ID_new.png`, and `ID.json` says which one is used.
 - The other way round for five little figures (`src/10x-two-folk.js`): Kai has long golden hair, Old Moss long hair, Gus no hat, Ada one pony tail, Otto a round hat. **For the owner to look at.**

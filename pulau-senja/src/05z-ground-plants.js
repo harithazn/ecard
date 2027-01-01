@@ -48,7 +48,7 @@ function bananaLeaf(p, x, y, g, len, wd, c, m, fall, tears) {
   pts.forEach(([X, Y, ux, uy], i) => { const t = i / len, w = t < .08 ? .6 : Math.sin(Math.min(1, (t - .04) * 1.02 + .1) * Math.PI) ** .7 * wd; for (let k = -w; k <= w; k += .5) { const s = k * (ux > 0 ? 1 : -1) < 0, cut = tears.includes(i) && Math.abs(k) > w * .35, edge = Math.abs(k) > w - 1; p.set(X - uy * k + ux * Math.abs(k) * .35, Y + ux * k + uy * Math.abs(k) * .35, cut ? tone(c, m - 2.7) : tone(c, m + (s ? .8 : -.7) + (edge ? (s ? .7 : -.6) : 0) + ((i + (Math.abs(k) >> 1)) % 4 === 0 ? -.45 : 0))); } });
   pts.forEach(([X, Y], i) => { if (i < len - 2) { p.set(X, Y, tone('d8f08a', m * .6)); if (i < len * .4) p.set(X, Y + 1, tone(c, m - 1.4)); } });
 }
-const bananaPlant = (v, st = 2) => spr('bananaplant' + v % 3 + st, () => { // st 0 leaves only, 1 the purple bud, 2 the whole bunch
+let bananaPlant = (v, st = 2) => spr('bananaplant' + v % 3 + st, () => { // st 0 leaves only, 1 the purple bud, 2 the whole bunch
   const p = new Px(72, 92), a = new Pen(p), f = v % 3 === 1 ? -1 : 1, cx = 36, by = 88, top = by - 40, X = d => cx + d * f, G = g => f > 0 ? g : Math.PI - g, L = (g, l, w, m, d, t) => bananaLeaf(p, X(0), top + 2, G(g), l, w, '4db436', m, d, t);
   L(-2.35, 34, 5.4, -1.7, .05, [12, 20, 26]); L(-.75, 34, 5.4, -1.8, .05, [10, 18, 25]); L(-1.35, 34, 5.2, -1, .02, [15, 23]);
   bananaLeaf(p, X(-11), by - 13, G(-1.75), 17, 3.2, '6ac83c', -.2, .02, [9]); bananaLeaf(p, X(-11), by - 13, G(-2.6), 13, 2.8, '6ac83c', -.6, .08, []); limb(p, [[X(-9), by], [X(-11), by - 13]], 2.4, 1.4, '9cc458', 3, { knob: .1 });

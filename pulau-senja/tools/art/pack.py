@@ -49,6 +49,7 @@ for k in beast.A:
     for i in range(n//2): q=L[f'a/{k}/{i}'];L[f'a/{k}/{i}']=(q[0],q[1],int(ys.max())+1)
 for p in sorted(glob.glob('two/g_*.png')): flat('g/'+p[6:-4],p[:-4])
 for p in sorted(glob.glob('two/p_*.png')): flat('p/'+p[6:-4],p[:-4])
+for p in sorted(glob.glob('wt/*.png')): a=load(p);put('w/'+p[3:-4],a,a.shape[1]/2,a.shape[0]-(17 if 'hole' in p else 6))
 # ---- true sizes, measured against a grown-up of 76 dots: what the kit built again, what was drawn in double dots and shrinks to single ones, and the big animals
 for p in sorted(glob.glob('p3/*_pv.png')): k=p[3:-7];L.pop('p/'+k+'*',0);vox('p/'+k,'p3/'+k)
 def sub(a):   # the double dots of a picture, once each
@@ -84,7 +85,7 @@ for p in sorted(glob.glob('o3/x_*.json')):   # the insides of every other room: 
     k=p[5:-5];j=json.load(open(p));put('x/'+k,load(p[:-5]+'.png'),j['ax'],j['ay'])
     if os.path.exists(p[:-5]+'_w.png'): put('x/'+k+'*',load(p[:-5]+'_w.png'),j['ax'],j['ay'])
 # ---- sheets, 256 colours each: things that look alike share a sheet
-GR=[('builds',lambda k:k[0]=='b' and '!' not in k),('broken',lambda k:k[0]=='b' and '!' in k),('rooms',lambda k:k[0]=='r'),('rooms2',lambda k:k[0]=='x' and k[2:4]!='w_'),('walls',lambda k:k[:4]=='x/w_'),('things',lambda k:k[0] in 'pag'),('crops',lambda k:k[0] in 'cd')]
+GR=[('builds',lambda k:k[0]=='b' and '!' not in k),('broken',lambda k:k[0]=='b' and '!' in k),('rooms',lambda k:k[0]=='r'),('rooms2',lambda k:k[0]=='x' and k[2:4]!='w_'),('walls',lambda k:k[:4]=='x/w_'),('things',lambda k:k[0] in 'pag'),('crops',lambda k:k[0] in 'cd'),('winter',lambda k:k[0]=='w')]
 M={};A=[]
 for name,ok in GR:
     ks=[k for k in L if ok(k)]
