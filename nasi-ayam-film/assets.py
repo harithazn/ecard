@@ -65,6 +65,10 @@ def box(x, y, z, bev=.04):
                 g = []
                 for e, w in ((-1, 0), (1, 0), (1, 1), (-1, 1)): p = np.zeros(3); p[a3] = e*(h[a3]-bev); p[a1] = s1*(h[a1]-(0 if w == 0 else bev)); p[a2] = s2*(h[a2]-(bev if w == 0 else 0)); g.append(p)
                 n = np.zeros(3); n[a1] = s1; n[a2] = s2; fs.append((g, nrm(n)))
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            for sz in (-1, 1): # corner caps
+                S3 = V(sx, sy, sz); g = [S3*(h-bev+bev*np.eye(3)[k]) for k in range(3)]; fs.append((g+[g[2]], nrm(S3)))
     P = np.array([p for g, _ in fs for p in g]); N = np.array([n for g, n in fs for _ in g]); q = np.arange(len(fs))[:, None]*4; return pack(P, N, np.tile([[0, 0], [1, 0], [1, 1], [0, 1]], (len(fs), 1)), None, (q+np.array([[0, 1, 2, 0, 2, 3]])).reshape(-1, 3))
 def ellipsoid(a, b, c, nu=10, nv=8):
     t = np.linspace(0, np.pi, nu); f = np.linspace(0, 2*np.pi, nv+1); x = np.cos(t)[:, None]*np.ones(nv+1); y = np.sin(t)[:, None]*np.cos(f); z = np.sin(t)[:, None]*np.sin(f); d = np.stack([x, y, z], -1)

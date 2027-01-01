@@ -20,6 +20,17 @@ Vertical 1080x1920, 30 fps, no text and no voice. Everything is made by the code
 
 The cooking order follows Che Nom's nasi ayam goreng: https://resepichenom.com/resepi/nasi-ayam-sedap
 
+## v2: narrated daylight version
+
+`v2/` holds the 82 second narrated film: `script.py` (narration), `voice.py` (speech), `shaders.py` (soft daylight look), `shots.py`, `audio.py`, `check_speech.py` (transcribes the mix and compares it with the script).
+
+    cd v2
+    TTS_DIR=tts python3 voice.py narration
+    CUE=narration/cue.json ./final.sh frames
+    CUE=narration/cue.json SAMPLES=samples python3 audio.py mix.wav
+
+`TTS_DIR` holds `kokoro.onnx` (Kokoro-82M, Apache-2.0), the `kokoro-js` npm package as `kjs/package`, and a faster-whisper model as `wh`.
+
 ## Credit
 
 Instrument recordings: tonejs-instruments, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). The licence asks for credit wherever the film is posted.

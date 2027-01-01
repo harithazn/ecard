@@ -1,0 +1,21 @@
+"""Narration. Each shot has phrases; the number after a phrase is the breath that follows it, in seconds."""
+LINES = [
+ ('sink', [("If you boil chicken, and tip the water down the sink,", .10), ("you just threw away the nasi ayam.", .45)]),
+ ('ginger', [("So let's start again.", .28), ("Slice some ginger,", .12)]),
+ ('pot', [("and drop it in with the chicken.", .30), ("Boil it first, before it goes anywhere near the oil.", .35), ("Now the inside is cooked, and the water is stock.", .40)]),
+ ('mortar', [("Next, pound garlic and more ginger.", .30), ("Bruising them lets the flavor out.", .35)]),
+ ('marinade', [("Stir that into dark soy and oyster sauce,", .15), ("and pour it all over.", .50)]),
+ ('ricefall', [("Now, the rice.", .25), ("It's going to drink whatever you give it,", .12)]),
+ ('butter', [("so give it butter first,", .15), ("with star anise and cardamom.", .40)]),
+ ('stock', [("Then the stock.", .25), ("Not water.", .25), ("You already have something better.", .40), ("A knot of pandan, lid on, and leave it alone.", .40)]),
+ ('plunge', [("Back to the chicken.", .25), ("It goes into hot oil, and it gets loud.", .35), ("Those bubbles are water, leaving the skin.", .30)]),
+ ('frying', [("When the bubbles calm down, the skin is crisp.", .35), ("Lift it out.", .55)]),
+ ('soup', [("The rest of the stock?", .25), ("One blended onion, and that's your soup.", .40)]),
+ ('whirl', [("Chili, garlic and lime, spun into a sauce.", .40)]),
+ ('cucumber', [("And cucumber, because something has to stay calm.", .40)]),
+ ('reveal', [("Now lift the lid.", .45), ("Every grain tastes like chicken,", .18), ("and there's no chicken in it.", .50)]),
+ ('honey', [("One thin coat of honey, while it's still hot.", .60)]),
+ ('thecut', [("And listen.", 1.60), ("Crisp outside.", .25), ("Still juicy inside.", .50)]),
+ ('plating', [("Rice.", .45), ("Chicken.", .45), ("Something cool.", .35), ("Something green.", .55)]),
+ ('hero', [("A little dark sauce on top.", .40), ("One chicken, one pot of water,", .22), ("and nothing went down the sink.", 1.1)]),
+]
