@@ -4,6 +4,8 @@ extends RefCounted
 ## Vertex colour R marks bevels (the shader paints them as highlights), B is a per-part random value.
 
 const PAINT := 0
+## Bevel value marking a face that is kept for the outline but never painted.
+const HIDDEN := 2.0
 const METAL := 1
 const WOOD := 2
 const ORGANIC := 3
@@ -90,6 +92,18 @@ const PALETTE := {
 	"bronze": [METAL, "b07a3c", "4e2440", "ffe09a", "3f8f7c"],
 	"granite": [SOIL, "8a83a8", "443a6c", "dcd4f4", "443a6c"],
 	"moss": [LEAF, "6a9a3c", "1f5a4c", "d2ec7c", "1f5a4c"],
+	"leaf_gold": [LEAF, "f0a028", "9c3a2c", "ffe68a", "9c3a2c"],
+	"leaf_red": [LEAF, "dc4a2c", "74204a", "ffa868", "74204a"],
+	"leaf_pine": [LEAF, "1f7a5c", "12305a", "7cd6a0", "12305a"],
+	"blossom": [LEAF, "ffb3cc", "b8508c", "fff0f4", "b8508c"],
+	"soil_wet": [SOIL, "4a2434", "1e0e26", "8a4a56", "1e0e26"],
+	"green_tin": [PAINT, "4d8f5e", "1b4658", "b6e690", "9a5430"],
+	"snow": [ORGANIC, "e6ecff", "8c98e0", "ffffff", "8c98e0"],
+	"cloth_navy": [ORGANIC, "2c3b78", "18164a", "7c94e0", "18164a"],
+	"cloth_teal": [ORGANIC, "2a8f94", "17385e", "90ece0", "17385e"],
+	"roof_slate": [WOOD, "5a6494", "2a2658", "b4c0f0", "2a2658"],
+	"roof_moss": [WOOD, "5f8a4a", "1f4a50", "c2e48a", "1f4a50"],
+	"fur": [ORGANIC, "f2e6d0", "a07a90", "ffffff", "a07a90"],
 	"lens_off": [ORGANIC, "54405a", "241634", "a88aa8", "241634"],
 	"lens_red": [ORGANIC, "7a1c34", "3a0c2c", "ff8a7a", "3a0c2c"],
 	"lens_green": [ORGANIC, "1c5a4c", "0c2a38", "7ae8b0", "0c2a38"],
@@ -104,6 +118,10 @@ static var _line: ShaderMaterial
 var root: Node3D
 ## When set, every part uses this colour. Used for statues.
 var cast_in := ""
+## In the game world: no display stand under the model.
+var bare := false
+## Build figures in a straight pose with their limbs in separate groups.
+var rig := false
 var rng := RandomNumberGenerator.new()
 var _pos: PackedVector3Array
 var _nrm: PackedVector3Array
@@ -164,6 +182,8 @@ func group(pos := Vector3.ZERO, rot_deg := Vector3.ZERO, label := "Group") -> Me
 	root.add_child(n)
 	var k := MeshKit.new(n, rng.randi())
 	k.cast_in = cast_in
+	k.bare = bare
+	k.rig = rig
 	return k
 
 
@@ -204,6 +224,8 @@ func _commit(id: String, xf: Transform3D, stretch: Vector3, line := 1.0, wonk :=
 			p += Vector3(sin(p.y * 5.0 + phase.x), sin(p.x * 5.0 + phase.y), sin(p.y * 4.0 + phase.z)) * wonk
 		out[i] = xf * p
 	for i in _pos.size():
+		if _edge[i] == HIDDEN:
+			continue
 		st.set_custom(0, Color(_pos[i].x * stretch.x, _pos[i].y * stretch.y, _pos[i].z * stretch.z))
 		st.set_color(Color(_edge[i], 0.0, rand))
 		st.set_normal((nb * _nrm[i]).normalized())
@@ -352,8 +374,13 @@ func cyl(r: float, h: float, id: String, xf := Transform3D.IDENTITY, segs := 24,
 
 
 func ball(r: Vector3, id: String, xf := Transform3D.IDENTITY, lumps := 0, depth := 0.0, line := 1.0) -> MeshInstance3D:
-	var rings := 12
-	var segs := 24
+	# Small balls (seeds, rivets, berries) do not need many faces.
+	var big := maxf(r.x, maxf(r.y, r.z))
+	var rings := 5 if big < 0.03 else (7 if big < 0.065 else (9 if big < 0.12 else 12))
+	var segs := 8 if big < 0.03 else (12 if big < 0.065 else (16 if big < 0.12 else 24))
+	if lumps > 0:
+		rings = maxi(rings, 9)
+		segs = maxi(segs, lumps * 4 if lumps * 4 > 16 else 16)
 	var f := func(i: int, s: int) -> Vector3:
 		var v := -PI * 0.5 + PI * i / rings
 		var a := TAU * (s % segs) / segs
@@ -463,15 +490,19 @@ func leaf(path: PackedVector3Array, width: float, id: String, belly := 0.45, up 
 		var nr: Vector3 = (a[4] - a[5] * 0.35).normalized()
 		_quad(a[0], a[1], b[1], b[0], nl, 0.55)
 		_quad(a[1], a[2], b[2], b[1], nr, 0.0)
-		_quad(a[0], a[3], b[3], b[0], (-a[4] - a[5]).normalized(), 0.0)
-		_quad(a[3], a[2], b[2], b[3], (-a[4] + a[5]).normalized(), 0.0)
+		# From the game camera you never see under a leaf that lies flat, only under upright ones.
+		var under := HIDDEN if bare and (path[n - 1] - path[0]).normalized().y < 0.30 and up.y > 0.9 else 0.0
+		_quad(a[0], a[3], b[3], b[0], (-a[4] - a[5]).normalized(), under)
+		_quad(a[3], a[2], b[2], b[3], (-a[4] + a[5]).normalized(), under)
 	return _commit(id, Transform3D.IDENTITY, Vector3.ONE, line)
 
 
 func blade(from: Vector3, dir: Vector3, length: float, width: float, droop: float, id: String, belly := 0.45, line := 0.8) -> void:
 	var p := PackedVector3Array()
-	for i in 7:
-		var t := i / 6.0
+	# In the game world leaves are small on screen, so four points are plenty.
+	var steps := 3 if bare else 6
+	for i in steps + 1:
+		var t := float(i) / steps
 		p.append(from + dir.normalized() * length * t + Vector3.DOWN * droop * t * t)
 	leaf(p, width, id, belly, Vector3.UP, line)
 
@@ -509,6 +540,8 @@ func drop(pos: Vector3, r: float, dir := Vector3.DOWN) -> void:
 
 ## Irregular patch of ground the item stands on.
 func plinth(r: Vector2, tufts := 8, turf := "turf") -> void:
+	if bare:
+		return
 	var n := 26
 	var poly := PackedVector2Array()
 	var wob := rng.randf() * TAU
@@ -547,6 +580,8 @@ func plinth(r: Vector2, tufts := 8, turf := "turf") -> void:
 
 ## Man-made floor for indoor pieces: a slab of square tiles.
 func slab(w: float, d: float, id := "tile", step := 0.5) -> void:
+	if bare:
+		return
 	box(Vector3(w, 0.16, d), "iron", at(Vector3(0, -0.11, 0)), 0.03, 1.5)
 	var nx := int(round(w / step))
 	var nz := int(round(d / step))

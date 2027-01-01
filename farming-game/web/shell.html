@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Come When You Can</title>
+<meta name="claude:search" content="A playable cosy farming game in the browser, in the style of Stardew Valley with inked, painted 3D art. Grow crops from shop fruit, rebuild a village, make friends, fish, explore old robot warehouses and follow an old teaching robot's story to its end. Works with keyboard, mouse, gamepad or touch.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<style>
+@font-face{font-family:Title;src:url(title.ttf)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#150b27;color:#fdeecb;overflow:hidden;font:18px/1.45 "Trebuchet MS",system-ui,sans-serif;touch-action:none}
+canvas{display:block;position:absolute;inset:0;width:100%;height:100%;outline:none}
+#cover{position:absolute;inset:0;display:grid;place-items:end start;background:#150b27 url(cover.jpg) center/cover no-repeat;padding:clamp(20px,5vw,64px)}
+#card{background:rgba(21,11,39,.93);border:2px solid #b9803a;padding:22px 28px;max-width:470px;width:100%}
+h1{font:700 clamp(34px,6vw,56px)/1.02 Title,Georgia,serif;margin:0 0 10px}
+p{margin:0 0 14px;color:#d6c9f2}
+#bar{height:14px;background:#35215c;border:1px solid #6a4c9c}
+#fill{height:100%;width:0;background:#ffc247}
+#note{margin:8px 0 0;font-size:16px}
+button{font:700 20px/1 "Trebuchet MS",system-ui,sans-serif;color:#fff;background:#4a2f7e;border:2px solid #ffc247;min-height:48px;padding:0 26px;cursor:pointer}
+button:hover{background:#5e3f9c}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<canvas id="canvas" tabindex="0">This game needs a browser that can show 3D graphics.</canvas>
+<main id="cover">
+  <div id="card">
+    <h1>Come When You Can</h1>
+    <p id="say">A farm, a village and an old robot who remembers how things were done. Your farm is saved in this browser each time you sleep.</p>
+    <div id="bar" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100"><div id="fill"></div></div>
+    <button id="go" hidden>Play</button>
+    <p id="note">Loading</p>
+  </div>
+</main>
+<script src="$GODOT_URL"></script>
+<script>
+{
+const config = $GODOT_CONFIG;
+const $ = id => document.getElementById(id);
+const note = t => { $('note').textContent = t; };
+const fail = t => { $('bar').hidden = true; $('go').hidden = true; note(t); };
+const mb = n => (n / 1048576).toFixed(0);
+const engine = new Engine(config);
+
+const missing = Engine.getMissingFeatures({ threads: false });
+if (missing.length) {
+  fail('This browser is missing something the game needs: ' + missing.join(', '));
+} else {
+  // Fetch everything first, then wait for a click, because browsers only allow sound after one.
+  const onProgress = (now, all) => {
+    const k = all > 0 ? Math.min(1, now / all) : 0;
+    $('fill').style.width = (k * 100).toFixed(1) + '%';
+    $('bar').setAttribute('aria-valuenow', Math.round(k * 100));
+    note(all > 0 ? `Loading ${mb(now)} of ${mb(all)} MB` : `Loading ${mb(now)} MB`);
+  };
+  engine.config.update({ onProgress });
+  Promise.all([engine.init(config.executable), engine.preloadFile(config.executable + '.pck')]).then(() => {
+    $('bar').hidden = true;
+    $('go').hidden = false;
+    note('Keyboard, mouse, gamepad or touch.');
+    $('go').focus();
+  }).catch(e => fail('Could not load the game. ' + (e && e.message ? e.message : 'Reload the page to try again.')));
+  $('go').addEventListener('click', () => {
+    $('go').hidden = true;
+    note('Opening the valley');
+    engine.start({ args: ['--main-pack', config.executable + '.pck'], canvas: $('canvas') }).then(() => {
+      $('cover').remove();
+      $('canvas').focus();
+    }).catch(e => fail('The game could not start. ' + (e && e.message ? e.message : e)));
+  });
+}
+}
+</script>
+</body>
+</html>

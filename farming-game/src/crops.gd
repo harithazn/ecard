@@ -156,7 +156,7 @@ static func _apple_tree(k: MeshKit) -> void:
 	k.fruit(0.058, "apple", Vector3(0.34, 0.052, 0.56), 4, false)
 
 
-static func _cob(k: MeshKit, xf: Transform3D, h: float, r: float) -> void:
+static func _cob(k: MeshKit, xf: Transform3D, h: float, r: float, plain := false) -> void:
 	k.lathe([Vector2(0, 0), Vector2(r * 0.8, 0), Vector2(r * 0.92, h * 0.4), Vector2(r * 0.66, h * 0.82), Vector2(0, h)], "orange", xf, 16, 0.0, 0.8)
 	var hues := ["yellow", "red", "pumpkin", "tomato_purple", "yellow", "cream", "pumpkin"]
 	for row in 11:
@@ -164,7 +164,7 @@ static func _cob(k: MeshKit, xf: Transform3D, h: float, r: float) -> void:
 		var rr := r * (0.86 + 0.14 * sin(t * PI)) * (1.0 - pow(t, 5.0) * 0.6)
 		for i in 10:
 			var a := TAU * (i + 0.5 * (row % 2)) / 10
-			k.ball(Vector3(r * 0.30, h * 0.052, r * 0.24), hues[k.rng.randi() % 7], xf * Transform3D(Basis(Vector3.UP, -a + PI * 0.5), Vector3(cos(a) * rr, t * h * 0.96, sin(a) * rr)), 0, 0, 0.35)
+			k.ball(Vector3(r * 0.30, h * 0.052, r * 0.24), "yellow" if plain else hues[k.rng.randi() % 7], xf * Transform3D(Basis(Vector3.UP, -a + PI * 0.5), Vector3(cos(a) * rr, t * h * 0.96, sin(a) * rr)), 0, 0, 0.35)
 
 
 static func _ember_corn(k: MeshKit) -> void:

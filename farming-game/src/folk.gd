@@ -5,6 +5,18 @@ extends RefCounted
 const FACE := 20.0
 
 
+## On a display stand figures turn towards the viewer. In the game they face straight ahead.
+static func face_angle(k: MeshKit) -> float:
+	return 0.0 if k.bare else FACE
+
+
+static func _anvil(an: MeshKit) -> void:
+	an.cyl(0.19, 0.34, "wood_dark", MeshKit.at(Vector3(0, 0.17, 0)), 18, 0.02)
+	an.box(Vector3(0.20, 0.08, 0.16), "iron", MeshKit.at(Vector3(0, 0.38, 0)), 0.015)
+	an.prism(PackedVector2Array([Vector2(-0.16, 0.42), Vector2(0.14, 0.42), Vector2(0.30, 0.50), Vector2(0.28, 0.54), Vector2(-0.18, 0.54)]), 0.15, 0.015, "iron")
+	an.box(Vector3(0.20, 0.025, 0.05), "amber_on", MeshKit.at(Vector3(-0.02, 0.556, 0.0), Vector3(0, 18, 0)), 0.006, 0.6)
+
+
 static func build(id: String, k: MeshKit) -> void:
 	match id:
 		"robot_asleep":
@@ -13,7 +25,7 @@ static func build(id: String, k: MeshKit) -> void:
 			old_robot(k.group(Vector3(0, 0, -0.10), Vector3(0, FACE, 0), "Robot"), false)
 		"robot_awake":
 			k.plinth(Vector2(0.95, 0.85), 8)
-			old_robot(k.group(Vector3.ZERO, Vector3(0, FACE, 0), "Robot"), true)
+			old_robot(k.group(Vector3.ZERO, Vector3(0, face_angle(k), 0), "Robot"), true)
 		"shopkeeper_bot":
 			k.slab(1.9, 1.5)
 			shopkeeper(k.group(Vector3(0, 0, -0.10), Vector3(0, 12, 0), "Robot"), true)
@@ -24,6 +36,10 @@ static func build(id: String, k: MeshKit) -> void:
 		"carpenter": _carpenter(k)
 		"smith": _smith(k)
 		"gardener": _gardener(k)
+		"cook": _cook(k)
+		"fisher": _fisher(k)
+		"librarian": _librarian(k)
+		"shopkeeper": _shopkeeper_person(k)
 		_: push_error("Unknown character: %s" % id)
 
 
@@ -47,7 +63,12 @@ static func old_robot(k: MeshKit, awake: bool) -> void:
 	var b := k.group(Vector3.ZERO if awake else Vector3(0, -0.44, -0.16), Vector3.ZERO if awake else Vector3(-7, 0, 5), "Body")
 	# Legs and boots.
 	for s: float in [-1.0, 1.0]:
-		if awake:
+		if awake and k.rig:
+			var lg := k.group(Vector3(0.16 * s, 0.56, 0), Vector3.ZERO, "LegL" if s > 0 else "LegR")
+			_limb(lg, Vector3.ZERO, Vector3(0.02 * s, -0.22, 0.03), Vector3(0.02 * s, -0.44, 0), 0.062, "rubber", "steel")
+			lg.box(Vector3(0.22, 0.13, 0.34), "red", MeshKit.at(Vector3(0.03 * s, -0.495, 0.05), Vector3(0, 8 * s, 0)), 0.035)
+			lg.box(Vector3(0.23, 0.05, 0.12), "iron", MeshKit.at(Vector3(0.04 * s, -0.515, 0.19), Vector3(0, 8 * s, 0)), 0.015, 0.8)
+		elif awake:
 			_limb(k, Vector3(0.15 * s, 0.56, 0), Vector3(0.18 * s, 0.34, 0.03), Vector3(0.18 * s, 0.12, 0), 0.062, "rubber", "steel")
 			k.box(Vector3(0.22, 0.13, 0.34), "red", MeshKit.at(Vector3(0.19 * s, 0.065, 0.05), Vector3(0, 8 * s, 0)), 0.035)
 			k.box(Vector3(0.23, 0.05, 0.12), "iron", MeshKit.at(Vector3(0.20 * s, 0.045, 0.19), Vector3(0, 8 * s, 0)), 0.015, 0.8)
@@ -179,7 +200,7 @@ static func shopkeeper(k: MeshKit, with_counter: bool) -> void:
 
 static func _tidy_bot(k: MeshKit) -> void:
 	k.slab(1.9, 1.6)
-	var b := k.group(Vector3(-0.05, 0, 0), Vector3(0, FACE, 0), "Robot")
+	var b := k.group(Vector3.ZERO if k.bare else Vector3(-0.05, 0, 0), Vector3(0, face_angle(k), 0), "Robot")
 	for s: float in [-1.0, 1.0]:
 		for z: float in [-0.28, 0.20]:
 			b.cyl(0.13, 0.12, "rubber", MeshKit.at(Vector3(0.44 * s, 0.13, z), Vector3(0, 0, 90)), 18)
@@ -256,7 +277,10 @@ static func _parcel(k: MeshKit, xf: Transform3D, size: Vector3) -> void:
 static func _person(k: MeshKit, o: Dictionary) -> MeshKit:
 	var w: float = o.get("bulk", 1.0)
 	for s: float in [-1.0, 1.0]:
-		var step: float = 0.05 * s
+		var step: float = 0.0 if k.rig else 0.05 * s
+		if k.rig:
+			_rig_leg(k.group(Vector3(0.095 * s * w, 0.84, 0), Vector3.ZERO, "LegL" if s > 0 else "LegR"), s, w, o)
+			continue
 		k.tube(MeshKit.smooth_path([Vector3(0.095 * s * w, 0.84, 0), Vector3(0.125 * s * w, 0.48, 0.04 + step), Vector3(0.135 * s * w, 0.14, step * 1.4)], 4), 0.108 * w, o.legs, 0.72, 14)
 		k.lathe([Vector2(0, 0), Vector2(0.095, 0), Vector2(0.090, 0.12), Vector2(0.105, 0.22), Vector2(0, 0.22)], o.boots, MeshKit.at(Vector3(0.137 * s * w, 0.03, step * 1.4)), 16, 0.012)
 		k.ball(Vector3(0.088, 0.072, 0.15), o.boots, MeshKit.at(Vector3(0.142 * s * w, 0.065, 0.075 + step * 1.4), Vector3(0, 9 * s, 0)))
@@ -266,6 +290,11 @@ static func _person(k: MeshKit, o: Dictionary) -> MeshKit:
 		var s := 1.0 if side == "l" else -1.0
 		var arm: Array = o[side]
 		var sh := Vector3(0.205 * s * w, 1.255, 0)
+		var body := k
+		if k.rig:
+			k = k.group(sh, Vector3.ZERO, "ArmL" if s > 0 else "ArmR")
+			sh = Vector3.ZERO
+			arm = [Vector3(0.075 * s, -0.25, 0.01), Vector3(0.085 * s, -0.47, 0.08)]
 		k.ball(Vector3.ONE * 0.088 * w, o.top, MeshKit.at(sh))
 		k.tube(MeshKit.smooth_path([sh, (sh + arm[0]) * 0.5 + Vector3(0.012 * s, 0, 0), arm[0]], 4), 0.074 * w, o.top, 0.95, 12)
 		var rolled: bool = o.get("sleeve", "long") == "rolled"
@@ -275,10 +304,18 @@ static func _person(k: MeshKit, o: Dictionary) -> MeshKit:
 		var d: Vector3 = (arm[1] - arm[0]).normalized()
 		k.ball(Vector3(0.056, 0.066, 0.050), o.skin, Transform3D(MeshKit.between(Vector3.ZERO, d).basis, arm[1] + d * 0.03))
 		k.ball(Vector3(0.020, 0.040, 0.020), o.skin, MeshKit.at(arm[1] + Vector3(-0.045 * s, 0.035, 0.03)), 0, 0, 0.7)
+		k = body
 	k.cyl(0.066, 0.13, o.skin, MeshKit.at(Vector3(0, 1.385, 0.005)), 14, 0.004)
 	var h := k.group(Vector3(0, 1.42, 0.01), o.get("tilt", Vector3.ZERO), "Head")
 	_face(h, o)
 	return h
+
+
+static func _rig_leg(k: MeshKit, s: float, w: float, o: Dictionary) -> void:
+	k.tube(MeshKit.smooth_path([Vector3.ZERO, Vector3(0.02 * s, -0.36, 0.01), Vector3(0.03 * s, -0.70, 0)], 4), 0.108 * w, o.legs, 0.72, 14)
+	k.lathe([Vector2(0, 0), Vector2(0.095, 0), Vector2(0.090, 0.12), Vector2(0.105, 0.22), Vector2(0, 0.22)], o.boots, MeshKit.at(Vector3(0.035 * s, -0.81, 0)), 16, 0.012)
+	k.ball(Vector3(0.088, 0.072, 0.15), o.boots, MeshKit.at(Vector3(0.04 * s, -0.775, 0.075), Vector3(0, 7 * s, 0)))
+	k.box(Vector3(0.17, 0.035, 0.30), "black", MeshKit.at(Vector3(0.04 * s, -0.823, 0.055), Vector3(0, 7 * s, 0)), 0.01, 0.8)
 
 
 static func _face(h: MeshKit, o: Dictionary) -> void:
@@ -316,7 +353,7 @@ static func _hair_cap(h: MeshKit, id: String, back := 0.0) -> void:
 
 static func _newcomer(k: MeshKit) -> void:
 	k.plinth(Vector2(0.80, 0.75), 7)
-	k = k.group(Vector3.ZERO, Vector3(0, FACE, 0), "Person")
+	k = k.group(Vector3.ZERO, Vector3(0, face_angle(k), 0), "Person")
 	var h := _person(k, {"skin": "skin_tan", "hair": "hair_dark", "top": "cloth_blue", "legs": "cloth_grey", "boots": "cream", "tilt": Vector3(5, 10, 0),
 		"r": [Vector3(-0.38, 1.02, 0.06), Vector3(-0.22, 1.02, 0.30)], "l": [Vector3(0.36, 0.98, -0.04), Vector3(0.40, 0.74, 0.10)]})
 	_hair_cap(h, "hair_dark", 0.16)
@@ -330,6 +367,8 @@ static func _newcomer(k: MeshKit) -> void:
 	k.cyl(0.085, 0.48, "cloth_red", MeshKit.at(Vector3(0, 1.345, -0.26), Vector3(0, 0, 90)), 18, 0.02)
 	for s: float in [-1.0, 1.0]:
 		k.tube(MeshKit.smooth_path([Vector3(0.12 * s, 1.34, -0.10), Vector3(0.135 * s, 1.345, 0.07), Vector3(0.145 * s, 1.16, 0.168), Vector3(0.15 * s, 0.94, 0.10), Vector3(0.16 * s, 0.90, -0.12)]), 0.022, "leather", 1.0, 8, false, 0.8)
+	if k.rig:
+		return
 	# The photo of the farm.
 	var ph := MeshKit.at(Vector3(-0.17, 1.09, 0.355), Vector3(-28, 16, 6))
 	k.box(Vector3(0.20, 0.16, 0.008), "cloth_cream", ph, 0.002, 0.9)
@@ -346,7 +385,7 @@ static func _apron(k: MeshKit, id: String, w: float) -> void:
 
 static func _baker(k: MeshKit) -> void:
 	k.plinth(Vector2(0.82, 0.78), 7)
-	k = k.group(Vector3.ZERO, Vector3(0, FACE, 0), "Person")
+	k = k.group(Vector3.ZERO, Vector3(0, face_angle(k), 0), "Person")
 	var h := _person(k, {"skin": "skin_deep", "hair": "hair_dark", "top": "cloth_plum", "legs": "cloth_grey", "boots": "leather", "bulk": 1.18, "sleeve": "rolled",
 		"r": [Vector3(-0.42, 0.98, 0.04), Vector3(-0.26, 1.00, 0.34)], "l": [Vector3(0.42, 0.98, 0.04), Vector3(0.26, 1.00, 0.34)]})
 	_apron(k, "cloth_cream", 1.18)
@@ -358,6 +397,8 @@ static func _baker(k: MeshKit) -> void:
 	h.blade(Vector3(0.02, 0.47, 0.07), Vector3(-0.8, 0.9, 0.2), 0.19, 0.075, 0.02, "cloth_gold", 0.6)
 	for s: float in [-1.0, 1.0]:
 		h.ball(Vector3.ONE * 0.016, "brass", MeshKit.at(Vector3(0.175 * s, 0.13, 0.0)), 0, 0, 0.6)
+	if k.rig:
+		return
 	# Tray of loaves, still steaming.
 	k.box(Vector3(0.66, 0.035, 0.36), "wood", MeshKit.at(Vector3(0, 1.00, 0.52)), 0.012)
 	for p: Array in [[-0.20, 0.50, 20], [0.02, 0.46, 12], [0.22, 0.52, 28], [-0.08, 0.60, 15]]:
@@ -369,7 +410,7 @@ static func _baker(k: MeshKit) -> void:
 
 static func _carpenter(k: MeshKit) -> void:
 	k.plinth(Vector2(0.90, 0.78), 7)
-	k = k.group(Vector3.ZERO, Vector3(0, FACE, 0), "Person")
+	k = k.group(Vector3.ZERO, Vector3(0, face_angle(k), 0), "Person")
 	var h := _person(k, {"skin": "skin_light", "hair": "hair_rust", "top": "cloth_green", "legs": "cloth_blue", "boots": "leather", "bulk": 1.02, "sleeve": "rolled", "tilt": Vector3(0, 6, -3),
 		"r": [Vector3(-0.40, 1.06, 0.14), Vector3(-0.30, 1.34, 0.20)], "l": [Vector3(0.40, 0.99, -0.02), Vector3(0.30, 0.82, 0.18)]})
 	_hair_cap(h, "hair_rust")
@@ -379,13 +420,16 @@ static func _carpenter(k: MeshKit) -> void:
 	k.ring(0.030, 0.012, "red", MeshKit.at(Vector3(0.165, 1.10, 0.19), Vector3(20, 0, 0)), 14, 0.6)
 	h.rod(Vector3(0.185, 0.20, 0.14), Vector3(0.170, 0.25, -0.08), 0.011, "yellow", 1.0, 0.7)
 	# Plank on the shoulder.
-	k.box(Vector3(0.18, 0.055, 1.9), "wood", MeshKit.at(Vector3(-0.27, 1.425, 0.10), Vector3(-4, 10, 4)), 0.012, 1.0, 0.004)
+	if not k.rig:
+		k.box(Vector3(0.18, 0.055, 1.9), "wood", MeshKit.at(Vector3(-0.27, 1.425, 0.10), Vector3(-4, 10, 4)), 0.012, 1.0, 0.004)
 	# Tool belt.
 	k.ring(0.212, 0.026, "leather", Transform3D(Basis.from_scale(Vector3(1, 1, 0.76)), Vector3(0, 0.84, 0)), 28)
 	k.box(Vector3(0.06, 0.055, 0.02), "brass", MeshKit.at(Vector3(0, 0.84, 0.185)), 0.008, 0.8)
 	k.box(Vector3(0.13, 0.15, 0.07), "leather", MeshKit.at(Vector3(-0.17, 0.76, 0.135), Vector3(0, -34, 0)), 0.02)
 	k.rod(Vector3(-0.19, 0.80, 0.14), Vector3(-0.20, 0.96, 0.16), 0.014, "red", 1.0, 0.7)
 	k.rod(Vector3(-0.15, 0.80, 0.16), Vector3(-0.145, 0.92, 0.18), 0.012, "steel", 1.0, 0.7)
+	if k.rig:
+		return
 	# Hand saw hanging from the left hand.
 	k.box(Vector3(0.035, 0.13, 0.09), "wood_dark", MeshKit.at(Vector3(0.30, 0.77, 0.22)), 0.012)
 	k.prism(PackedVector2Array([Vector2(-0.055, 0.0), Vector2(0.055, 0.0), Vector2(0.025, -0.46), Vector2(-0.025, -0.46)]), 0.012, 0.003, "steel", Transform3D(Basis(Vector3.UP, 0.9), Vector3(0.30, 0.71, 0.22)))
@@ -394,13 +438,10 @@ static func _carpenter(k: MeshKit) -> void:
 static func _smith(k: MeshKit) -> void:
 	k.plinth(Vector2(0.90, 0.82), 7)
 	# Stump anvil beside them.
-	var an := k.group(Vector3(0.52, 0, 0.26), Vector3(0, -20, 0), "Anvil")
-	an.cyl(0.19, 0.34, "wood_dark", MeshKit.at(Vector3(0, 0.17, 0)), 18, 0.02)
-	an.box(Vector3(0.20, 0.08, 0.16), "iron", MeshKit.at(Vector3(0, 0.38, 0)), 0.015)
-	an.prism(PackedVector2Array([Vector2(-0.16, 0.42), Vector2(0.14, 0.42), Vector2(0.30, 0.50), Vector2(0.28, 0.54), Vector2(-0.18, 0.54)]), 0.15, 0.015, "iron")
-	an.box(Vector3(0.20, 0.025, 0.05), "amber_on", MeshKit.at(Vector3(-0.02, 0.556, 0.0), Vector3(0, 18, 0)), 0.006, 0.6)
-	k.light(Vector3(0.50, 0.78, 0.36), "ff8a3c", 1.1, 1.0)
-	k = k.group(Vector3(-0.10, 0, -0.08), Vector3(0, FACE, 0), "Person")
+	if not k.rig:
+		_anvil(k.group(Vector3(0.52, 0, 0.26), Vector3(0, -20, 0), "Anvil"))
+		k.light(Vector3(0.50, 0.78, 0.36), "ff8a3c", 1.1, 1.0)
+	k = k.group(Vector3.ZERO if k.rig else Vector3(-0.10, 0, -0.08), Vector3(0, face_angle(k), 0), "Person")
 	var h := _person(k, {"skin": "skin_brown", "hair": "hair_dark", "top": "cloth_cream", "legs": "cloth_grey", "boots": "black", "bulk": 1.28, "sleeve": "rolled",
 		"r": [Vector3(-0.47, 1.04, 0.02), Vector3(-0.42, 1.34, 0.18)], "l": [Vector3(0.46, 0.98, -0.02), Vector3(0.34, 0.80, 0.22)]})
 	_apron(k, "leather", 1.28)
@@ -414,6 +455,8 @@ static func _smith(k: MeshKit) -> void:
 		h.lathe([Vector2(0, 0), Vector2(0.054, 0), Vector2(0.054, 0.035), Vector2(0.040, 0.045), Vector2(0, 0.035)], "brass", g, 18, 0.005, 0.8)
 		h.ball(Vector3(0.038, 0.012, 0.038), "teal", g * MeshKit.at(Vector3(0, 0.038, 0)), 0, 0, 0.3)
 	h.ring(0.176, 0.016, "leather", MeshKit.at(Vector3(0, 0.330, -0.02), Vector3(-8, 0, 0)), 26, 0.6)
+	if k.rig:
+		return
 	# Hammer, raised.
 	k.rod(Vector3(-0.43, 1.28, 0.16), Vector3(-0.38, 1.74, 0.28), 0.022, "wood")
 	k.box(Vector3(0.12, 0.12, 0.28), "steel", MeshKit.at(Vector3(-0.375, 1.77, 0.29), Vector3(-14, 8, -6)), 0.022)
@@ -421,10 +464,11 @@ static func _smith(k: MeshKit) -> void:
 
 static func _gardener(k: MeshKit) -> void:
 	k.plinth(Vector2(0.85, 0.78), 7)
-	k.flower(Vector3(0.58, 0, 0.30), 0.34, "petal_pink", 8, 0.07)
-	k.flower(Vector3(0.48, 0, 0.46), 0.24, "petal", 8, 0.06)
-	k.flower(Vector3(-0.56, 0, 0.34), 0.28, "petal", 8, 0.065)
-	k = k.group(Vector3.ZERO, Vector3(0, FACE, 0), "Person")
+	if not k.rig:
+		k.flower(Vector3(0.58, 0, 0.30), 0.34, "petal_pink", 8, 0.07)
+		k.flower(Vector3(0.48, 0, 0.46), 0.24, "petal", 8, 0.06)
+		k.flower(Vector3(-0.56, 0, 0.34), 0.28, "petal", 8, 0.065)
+	k = k.group(Vector3.ZERO, Vector3(0, face_angle(k), 0), "Person")
 	# Long skirt first, so the boots just show.
 	var h := _person(k, {"skin": "skin_light", "hair": "hair_grey", "top": "cloth_cream", "legs": "cloth_red", "boots": "cloth_green", "bulk": 1.04, "sleeve": "rolled", "tilt": Vector3(3, 0, 6),
 		"r": [Vector3(-0.37, 1.00, 0.08), Vector3(-0.18, 0.95, 0.33)], "l": [Vector3(0.39, 1.06, 0.10), Vector3(0.36, 1.26, 0.28)]})
@@ -438,6 +482,8 @@ static func _gardener(k: MeshKit) -> void:
 		h.ring(0.044, 0.006, "brass", MeshKit.at(Vector3(0.063 * s, 0.200, 0.168), Vector3(90, 0, 0)), 20, 0.0)
 	FarmItems._hat(h, MeshKit.at(Vector3(0, 0.345, -0.02), Vector3(-9, 20, 3)), 1.08)
 	h.flower(Vector3(0.17, 0.37, 0.08), 0.04, "petal_pink", 7, 0.05)
+	if k.rig:
+		return
 	# Basket on the arm, cut flowers, secateurs.
 	var bk := MeshKit.at(Vector3(-0.20, 0.74, 0.40), Vector3(0, 10, 0))
 	k.lathe([Vector2(0, 0), Vector2(0.13, 0), Vector2(0.19, 0.14), Vector2(0.165, 0.14), Vector2(0.14, 0.08), Vector2(0, 0.08)], "wood", bk, 22, 0.012, 1.0, Vector2(1.15, 0.85))
@@ -448,3 +494,102 @@ static func _gardener(k: MeshKit) -> void:
 	for s: float in [-1.0, 1.0]:
 		k.rod(Vector3(0.36, 1.24, 0.30), Vector3(0.36 + 0.035 * s, 1.14, 0.36), 0.013, "red", 1.0, 0.7)
 		k.prism(PackedVector2Array([Vector2(0, 0), Vector2(0.028 * s, 0.05), Vector2(0.006 * s, 0.13)]), 0.012, 0.002, "steel", MeshKit.at(Vector3(0.36, 1.27, 0.29), Vector3(-20, 0, 0)), PackedByteArray(), Vector3.ONE, 0.6)
+
+
+static func _cook(k: MeshKit) -> void:
+	k.plinth(Vector2(0.82, 0.78), 7)
+	k = k.group(Vector3.ZERO, Vector3(0, face_angle(k), 0), "Person")
+	var h := _person(k, {"skin": "skin_tan", "hair": "hair_dark", "top": "cloth_cream", "legs": "cloth_navy", "boots": "black", "bulk": 0.98, "tilt": Vector3(-3, -8, 0),
+		"r": [Vector3(-0.42, 1.03, 0.06), Vector3(-0.30, 1.20, 0.30)], "l": [Vector3(0.36, 0.98, 0.05), Vector3(0.20, 1.02, 0.28)]})
+	_apron(k, "cloth_teal", 1.0)
+	for i in 3:
+		for s: float in [-1.0, 1.0]:
+			k.ball(Vector3.ONE * 0.016, "brass", MeshKit.at(Vector3(0.045 * s, 1.30 - i * 0.02, 0.150 + i * 0.008)), 0, 0, 0.4)
+	h.ball(Vector3(0.182, 0.150, 0.182), "hair_dark", MeshKit.at(Vector3(0, 0.275, -0.040), Vector3(-10, 0, 0)))
+	# Tall hat, worn with conviction. Thin moustache, same.
+	h.lathe([Vector2(0, 0.34), Vector2(0.165, 0.34), Vector2(0.165, 0.43), Vector2(0.205, 0.50), Vector2(0.215, 0.58), Vector2(0.16, 0.64), Vector2(0, 0.655)], "cloth_cream", MeshKit.at(Vector3(0, 0, -0.02), Vector3(-7, 0, 5)), 22, 0.014)
+	for s: float in [-1.0, 1.0]:
+		h.leaf(MeshKit.smooth_path([Vector3(0.006 * s, 0.130, 0.160), Vector3(0.055 * s, 0.132, 0.156), Vector3(0.098 * s, 0.160, 0.130)]), 0.012, "hair_dark", 0.35, Vector3(0, 0.3, 1), 0.5)
+	k.ring(0.118, 0.030, "cloth_red", MeshKit.at(Vector3(0, 1.365, 0.01), Vector3(10, 0, 0)), 22)
+	if k.rig:
+		return
+	k.rod(Vector3(-0.29, 1.18, 0.33), Vector3(-0.20, 1.50, 0.40), 0.016, "wood")
+	k.ball(Vector3(0.05, 0.065, 0.025), "wood", MeshKit.at(Vector3(-0.19, 1.54, 0.41), Vector3(-10, 0, -14)))
+	k.lathe([Vector2(0, 0), Vector2(0.12, 0), Vector2(0.16, 0.10), Vector2(0.145, 0.10), Vector2(0.11, 0.05), Vector2(0, 0.05)], "copper", MeshKit.at(Vector3(0.12, 1.02, 0.42)), 22, 0.008)
+	k.cyl(0.13, 0.02, "tomato_purple", MeshKit.at(Vector3(0.12, 1.095, 0.42)), 20, 0.002)
+
+
+static func _fisher(k: MeshKit) -> void:
+	k.plinth(Vector2(0.85, 0.78), 7)
+	k = k.group(Vector3.ZERO, Vector3(0, face_angle(k), 0), "Person")
+	var h := _person(k, {"skin": "skin_brown", "hair": "hair_grey", "top": "cloth_navy", "legs": "cloth_gold", "boots": "cloth_green", "bulk": 1.12, "tilt": Vector3(4, 0, 0),
+		"r": [Vector3(-0.42, 1.00, 0.08), Vector3(-0.34, 1.02, 0.32)], "l": [Vector3(0.42, 0.97, -0.02), Vector3(0.36, 0.74, 0.10)]})
+	# Waders with a bib, and a roll-neck jumper.
+	k.prism(PackedVector2Array([Vector2(-0.19, 0.78), Vector2(0.19, 0.78), Vector2(0.14, 1.16), Vector2(-0.14, 1.16)]), 0.03, 0.010, "cloth_gold", MeshKit.at(Vector3(0, 0, 0.178)))
+	k.ring(0.228, 0.045, "cloth_gold", Transform3D(Basis.from_scale(Vector3(1, 1, 0.76)), Vector3(0, 0.82, 0)), 28)
+	for s: float in [-1.0, 1.0]:
+		k.tube(MeshKit.smooth_path([Vector3(0.12 * s, 1.14, 0.19), Vector3(0.14 * s, 1.34, 0.09), Vector3(0.12 * s, 1.30, -0.12), Vector3(0.10 * s, 0.94, -0.17)]), 0.018, "leather", 1.0, 8, false, 0.7)
+	k.ring(0.108, 0.045, "cloth_navy", MeshKit.at(Vector3(0, 1.365, 0.01), Vector3(6, 0, 0)), 22)
+	# Grey beard, woollen hat with a hook stuck in it.
+	h.ball(Vector3(0.135, 0.120, 0.100), "hair_grey", MeshKit.at(Vector3(0, 0.025, 0.066)))
+	for s: float in [-1.0, 1.0]:
+		h.leaf(MeshKit.smooth_path([Vector3(0.004 * s, 0.128, 0.170), Vector3(0.05 * s, 0.118, 0.168), Vector3(0.115 * s, 0.072, 0.130)]), 0.030, "hair_grey", 0.4, Vector3(0, 0.3, 1), 0.6)
+		h.ball(Vector3(0.030, 0.070, 0.050), "hair_grey", MeshKit.at(Vector3(0.150 * s, 0.160, 0.005)), 0, 0, 0.6)
+	h.ball(Vector3(0.188, 0.165, 0.188), "cloth_red", MeshKit.at(Vector3(0, 0.335, -0.030), Vector3(-10, 0, 0)))
+	h.ring(0.172, 0.034, "cloth_red", MeshKit.at(Vector3(0, 0.290, -0.022), Vector3(-9, 0, 0)), 26, 0.8)
+	h.ring(0.022, 0.006, "steel", MeshKit.at(Vector3(0.12, 0.335, 0.140), Vector3(90, 30, 0)), 12, 0.3)
+	if k.rig:
+		return
+	k.rod(Vector3(-0.36, 0.92, 0.30), Vector3(-0.60, 2.05, 0.62), 0.018, "wood", 0.4)
+	k.cyl(0.045, 0.05, "brass", MeshKit.at(Vector3(-0.38, 1.10, 0.40), Vector3(90, 0, 0)), 14, 0.008)
+	k.lathe([Vector2(0, 0), Vector2(0.10, 0), Vector2(0.13, 0.20), Vector2(0.115, 0.20), Vector2(0, 0.14)], "steel", MeshKit.at(Vector3(0.38, 0.44, 0.12)), 18, 0.008)
+	k.ball(Vector3(0.10, 0.06, 0.15), "leather", MeshKit.at(Vector3(0.38, 0.66, 0.12), Vector3(-50, 0, 0)))
+
+
+static func _librarian(k: MeshKit) -> void:
+	k.plinth(Vector2(0.80, 0.75), 7)
+	k = k.group(Vector3.ZERO, Vector3(0, face_angle(k), 0), "Person")
+	var h := _person(k, {"skin": "skin_light", "hair": "hair_dark", "top": "cloth_plum", "legs": "cloth_grey", "boots": "leather", "bulk": 0.94, "tilt": Vector3(6, -6, 0),
+		"r": [Vector3(-0.35, 1.00, 0.06), Vector3(-0.12, 1.04, 0.28)], "l": [Vector3(0.35, 1.00, 0.06), Vector3(0.14, 1.00, 0.28)]})
+	# Long cardigan over a cream collar.
+	k.lathe([Vector2(0, 0.42), Vector2(0.235, 0.42), Vector2(0.240, 0.48), Vector2(0.198, 0.92), Vector2(0, 0.92)], "cloth_plum", Transform3D.IDENTITY, 24, 0.014, 1.0, Vector2(1, 0.80))
+	k.tube(MeshKit.smooth_path([Vector3(0, 1.30, 0.145), Vector3(0, 1.14, 0.165), Vector3(0, 0.90, 0.160), Vector3(0, 0.46, 0.192)]), 0.016, "cloth_gold", 1.0, 6, false, 0.5)
+	for s: float in [-1.0, 1.0]:
+		k.prism(PackedVector2Array([Vector2(0, 0), Vector2(0.085 * s, 0.02), Vector2(0.05 * s, -0.075)]), 0.02, 0.004, "cloth_cream", MeshKit.at(Vector3(0.012 * s, 1.335, 0.118), Vector3(-25, 0, 0)), PackedByteArray(), Vector3.ONE, 0.6)
+	# Hair up, pencil through it, big round glasses.
+	h.ball(Vector3(0.188, 0.180, 0.186), "hair_dark", MeshKit.at(Vector3(0, 0.275, -0.040), Vector3(-12, 0, 0)))
+	h.ball(Vector3(0.095, 0.085, 0.090), "hair_dark", MeshKit.at(Vector3(0.02, 0.475, -0.07)))
+	h.rod(Vector3(-0.12, 0.46, -0.02), Vector3(0.16, 0.50, -0.10), 0.010, "yellow", 1.0, 0.7)
+	for s: float in [-1.0, 1.0]:
+		h.blade(Vector3(0.02 * s, 0.395, 0.100), Vector3(1.0 * s, -0.62, 0.30), 0.17, 0.040, 0.03, "hair_dark", 0.5, 0.6)
+		h.ring(0.052, 0.0075, "brass", MeshKit.at(Vector3(0.067 * s, 0.203, 0.166), Vector3(90, 0, 0)), 22, 0.3)
+	h.rod(Vector3(-0.016, 0.208, 0.172), Vector3(0.016, 0.208, 0.172), 0.006, "brass", 1.0, 0.3)
+	if k.rig:
+		return
+	for i in 4:
+		k.box(Vector3(0.30 - i * 0.02, 0.055, 0.22), ["cloth_red", "cloth_teal", "cloth_gold", "cloth_navy"][i], MeshKit.at(Vector3(0.01, 1.02 + i * 0.058, 0.36), Vector3(0, [0, 7, -5, 12][i], 0)), 0.010)
+
+
+static func _shopkeeper_person(k: MeshKit) -> void:
+	k.plinth(Vector2(0.80, 0.75), 7)
+	k = k.group(Vector3.ZERO, Vector3(0, face_angle(k), 0), "Person")
+	var h := _person(k, {"skin": "skin_deep", "hair": "hair_rust", "top": "cloth_cream", "legs": "cloth_navy", "boots": "red", "bulk": 0.94, "sleeve": "rolled", "tilt": Vector3(-4, 8, 4),
+		"r": [Vector3(-0.38, 1.06, 0.06), Vector3(-0.44, 1.36, 0.18)], "l": [Vector3(0.36, 0.98, 0.05), Vector3(0.18, 0.98, 0.28)]})
+	_apron(k, "cloth_navy", 0.96)
+	for i in 4:
+		k.box(Vector3(0.20, 0.018, 0.012), "cloth_cream", MeshKit.at(Vector3(0, 0.62 + i * 0.13, 0.183)), 0.002, 0.0)
+	# The robot's bow tie, kept in use. A cloud of curls.
+	for s: float in [-1.0, 1.0]:
+		k.prism(PackedVector2Array([Vector2(0, -0.014), Vector2(0.085, -0.045), Vector2(0.085, 0.045), Vector2(0, 0.014)]), 0.03, 0.006, "red", MeshKit.at(Vector3(0, 1.315, 0.145), Vector3(-16, 0, 0)) * Transform3D(Basis.from_scale(Vector3(s, 1, 1)), Vector3.ZERO), PackedByteArray(), Vector3.ONE, 0.8)
+	h.ball(Vector3(0.185, 0.165, 0.180), "hair_rust", MeshKit.at(Vector3(0, 0.290, -0.045)))
+	for i in 24:
+		var a := i * 2.4
+		var v := 0.10 + 0.88 * i / 23.0
+		var q := Vector3(cos(a) * sqrt(1.0 - v * v * 0.8), v, sin(a) * sqrt(1.0 - v * v * 0.8))
+		if q.z > 0.55 and q.y < 0.55:
+			continue
+		h.ball(Vector3.ONE * 0.068, "hair_rust", MeshKit.at(Vector3(0, 0.27, -0.03) + q * Vector3(0.185, 0.185, 0.175)), 0, 0, 0.8)
+	h.rod(Vector3(0.188, 0.235, 0.10), Vector3(0.182, 0.27, -0.06), 0.010, "yellow", 1.0, 0.6)
+	if k.rig:
+		return
+	k.fruit(0.085, "tomato", Vector3(0.10, 1.05, 0.33), 5)

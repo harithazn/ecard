@@ -148,6 +148,8 @@ static func _drone_can(k: MeshKit) -> void:
 		var a := TAU * i / 7 if i < 7 else TAU * i / 3
 		var r := 0.085 if i < 7 else 0.035
 		b.ball(Vector3(0.012, 0.006, 0.012), "black", rose * MeshKit.at(Vector3(cos(a) * r, 0.160, sin(a) * r)), 0, 0, 0.0)
+	if k.bare:
+		return
 	# A few drops on their way to the seedlings.
 	for d in [[1.08, 0.66, 0.10, 0.030], [1.10, 0.50, -0.06, 0.026], [1.02, 0.52, 0.03, 0.022], [1.06, 0.34, 0.12, 0.028], [1.13, 0.30, -0.02, 0.024]]:
 		b.drop(Vector3(d[0], d[1], d[2]), d[3])
