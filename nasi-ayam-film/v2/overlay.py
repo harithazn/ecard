@@ -66,7 +66,7 @@ if __name__ == '__main__':
         ev = plan(); fr = sys.argv[3]; pick = [f+int(k*u) for n, f, k, _ in TL for u in (.35, .75)]; im = [np.asarray(draw(Image.open(f'{fr}/{i:05d}.jpg').convert('RGB'), i/30., ev).resize((270, 480), Image.LANCZOS)) for i in pick]; Image.fromarray(np.concatenate([np.concatenate(im[j:j+10], 1) for j in range(0, 40, 10)], 0)).save(sys.argv[2], quality=90)
     elif sys.argv[1] == 'seg': # one part of the film: seg FRAMES OUT from to
         ev = plan(); fr, out, a, b = sys.argv[2], sys.argv[3], int(sys.argv[4]), int(sys.argv[5]); ps = []
-        for h, br, o in [(1920, '8M', out)]+([(H, '10M', out.replace('.mp4', '_tall.mp4'))] if H > 1920 else []): # 9:16 is the middle of the tall picture
+        for h, br, o in [(1920, '8M', out)]+([(H, os.environ.get('TALL_RATE', '10M'), out.replace('.mp4', '_tall.mp4'))] if H > 1920 else []): # 9:16 is the middle of the tall picture
             ps.append((h, subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'1080x{h}', '-r', '30', '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-threads', '1', '-b:v', br, '-maxrate', '14M', '-bufsize', '20M', '-pix_fmt', 'yuv420p', '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', o], stdin=subprocess.PIPE)))
         for i in range(a, b):
             x = np.asarray(draw(Image.open(f'{fr}/{i:05d}.jpg').convert('RGB'), i/30., ev))
