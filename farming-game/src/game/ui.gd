@@ -446,6 +446,9 @@ func backdrop(id: String) -> void:
 
 
 ## Shows lines one at a time. Lines starting with "@" are the player's.
+const FACE_W := 312.0
+
+
 func say(who: String, lines: Array) -> void:
 	for raw: String in lines:
 		var mine := raw.begins_with("@")
@@ -468,12 +471,12 @@ func say(who: String, lines: Array) -> void:
 			var f := TextureRect.new()
 			f.texture = Art.face(face_id)
 			f.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-			f.size = Vector2(238, 238)
-			f.position = Vector2(-4 if not mine else w - 236, -70)
+			f.size = Vector2(FACE_W, FACE_W * 630.0 / 532.0)
+			f.position = Vector2(-6.0 if not mine else w - FACE_W + 6.0, 171.0 - f.size.y)
 			f.flip_h = mine
 			f.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			box.add_child(f)
-			left = 236.0 if not mine else 30.0
+			left = FACE_W + 8.0 if not mine else 30.0
 			var name_bar := UiKit.stroke(Color("2f6a9c") if mine else Color("a8472c"), face_id.length() * 1.3)
 			name_bar.size = Vector2(300, 52)
 			name_bar.position = Vector2(left - 26, -28)
@@ -481,9 +484,9 @@ func say(who: String, lines: Array) -> void:
 			var nm := UiKit.label(Game.S.name if mine else who_name(who), 28, UiKit.CREAM, UiKit.title_font())
 			nm.position = Vector2(left + 4, -23)
 			box.add_child(nm)
-		speech_text = UiKit.label(line, 24, UiKit.CREAM, null, w - left - (30 if not mine else 236))
+		speech_text = UiKit.label(line, 24, UiKit.CREAM, null, w - left - (30.0 if not mine else FACE_W + 8.0))
 		speech_text.position = Vector2(left, 32)
-		speech_text.size = Vector2(w - left - (30 if not mine else 236), 120)
+		speech_text.size = Vector2(w - left - (30.0 if not mine else FACE_W + 8.0), 120)
 		box.add_child(speech_text)
 		var more := Arrow.new()
 		more.position = Vector2(w - 42, 142)
@@ -956,7 +959,7 @@ func _tab_people(body: Node) -> void:
 		h.add_theme_constant_override("separation", 14)
 		pc.add_child(h)
 		var f := TextureRect.new()
-		f.texture = Art.face(who)
+		f.texture = Art.head(who)
 		f.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		f.custom_minimum_size = Vector2(92, 92)
 		h.add_child(f)

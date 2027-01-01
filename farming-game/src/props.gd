@@ -6,7 +6,7 @@ extends RefCounted
 static func ids() -> Array:
 	var out := ["cottage", "old_shed_closed", "old_shed_open", "market_auto", "market_people", "works_door", "coop", "monument", "monument_site", "jetty", "board", "fountain", "well", "bin", "table", "bench", "street_lamp",
 		"rock_0", "rock_1", "scrap", "lump", "weed_0", "weed_1", "tall_grass", "tall_grass_dry", "ivy", "chest", "sprinkler", "composter", "jam_pot", "beehive", "cold_frame", "lamp", "path", "fence",
-		"soil", "soil_wet", "crop_dead", "hen", "goat", "trough", "tractor", "crate", "heap_0", "heap_1", "heap_2", "lever", "bulb_on", "bulb_off", "hatch_shut", "hatch_open", "stairs", "special_5", "special_10", "special_15",
+		"soil", "soil_wet", "crop_dead", "trough", "tractor", "crate", "heap_0", "heap_1", "heap_2", "lever", "bulb_on", "bulb_off", "hatch_shut", "hatch_open", "stairs", "special_5", "special_10", "special_15",
 		"wall_0", "wall_1", "wall_2", "edge_0", "edge_1", "edge_2", "reeds", "lily", "boulder_0", "boulder_1", "bush", "stall", "lantern", "feast_table", "fair_table", "bunting", "bunting_pole", "robin", "butterfly", "parcel_hidden", "float", "puff", "tuft_0", "tuft_1", "tuft_2", "tuft_3", "spark", "tidy_bot", "shop_bot", "pile", "petal_patch", "marker"]
 	for b: String in ["bakery", "workshop", "forge", "kitchen", "library", "garden", "boathouse"]:
 		out.append_array([b + "_ruin", b + "_ok"])

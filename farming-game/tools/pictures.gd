@@ -5,6 +5,7 @@ extends SceneTree
 const SIZE := Vector2i(1280, 800)
 var vp: SubViewport
 var cam: Camera3D
+var people := []
 
 
 func _initialize() -> void:
@@ -36,6 +37,7 @@ func _stage(sky: String, sun_col: String, sun: float, height: float, turn: float
 	l.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
 	l.directional_shadow_max_distance = 120
 	vp.add_child(l)
+	RenderingServer.global_shader_parameter_set("sun_dir", l.basis.z)
 	var e := Environment.new()
 	e.background_mode = Environment.BG_COLOR
 	e.background_color = Color(sky)
@@ -61,6 +63,24 @@ func _put(art: GDScript, id: String, p: Vector3, yaw := 0.0, k := 1.0) -> Node3D
 	n.scale = Vector3.ONE * k
 	vp.add_child(n)
 	return n
+
+
+## A drawn person, seen from in front or behind, standing square to this picture's camera.
+func _person(id: String, p: Vector3, back: bool, mirror := 1.0, size := 1.0) -> Node3D:
+	var a: Node3D = load("res://src/game/actor.gd").new()
+	a.setup(id)
+	a.position = p
+	a.scale = Vector3.ONE * size
+	a.stand.scale.y = 1.0
+	people.append(a)
+	vp.add_child(a)
+	# Only after it joins the scene, which is when Godot would switch its movement on.
+	a.set_process(false)
+	a._show("B" if back else "F")
+	a.paper.scale.x = mirror
+	for m: MeshInstance3D in a.pieces:
+		m.set_instance_shader_parameter("foot", p)
+	return a
 
 
 func _floor(cols: Array, map := "") -> ShaderMaterial:
@@ -89,6 +109,12 @@ func _shoot(id: String, from: Vector3, to: Vector3, fov: float, frame := false) 
 	cam.position = from
 	cam.look_at(to)
 	cam.current = true
+	var paint: ShaderMaterial = load("res://src/game/art.gd").cutout()
+	paint.set_shader_parameter("camera_yaw", cam.rotation.y)
+	paint.set_shader_parameter("squash", 1.0)
+	for a: Node3D in people:
+		a.stand.rotation.y = cam.rotation.y
+	people.clear()
 	for i in 3:
 		await RenderingServer.frame_post_draw
 	var img := vp.get_texture().get_image()
@@ -137,7 +163,7 @@ func _city(art: GDScript) -> void:
 		for c: Node in k.root.get_children():
 			if c is MeshInstance3D:
 				c.visible = false
-	_put(art, "who_newcomer", Vector3(0.1, 0, 11.0), 180)
+	_person("newcomer", Vector3(0.1, 0, 11.0), true)
 	await _shoot("city", Vector3(0.9, 2.1, 19.5), Vector3(0.0, 4.6, 0), 42)
 
 
@@ -146,8 +172,8 @@ func _photo(art: GDScript) -> void:
 	_floor(["6aa850", "3c7a58", "b0c860"])
 	_put(art, "cottage", Vector3(-2.6, 0, -3.5), 14)
 	_put(art, "tractor", Vector3(2.5, 0, 0.2), 118)
-	var f := _put(art, "who_gardener", Vector3(0.1, 0, 1.3), 24)
-	(f.find_child("ArmR", true, false) as Node3D).rotation = Vector3(0, 0, -2.5)
+	var f := _person("gardener", Vector3(0.1, 0, 1.3), false, 1.0, 1.25)
+	f.joints.ArmL.node.rotation.z = 2.35
 	for i in 9:
 		_put(art, "crop_pumpkin_2" if i % 3 else "crop_corn_2", Vector3(-4.6 + i * 1.05, 0, 3.6 + 0.3 * (i % 2)), i * 40)
 	for p: Array in [[-7.0, -6, 1.2], [-4.4, -9, 1.3], [1.2, -8.5, 1.35], [4.8, -6.5, 1.2], [7.6, -8.5, 1.4], [9.2, -4.0, 1.1]]:
@@ -160,7 +186,7 @@ func _photo(art: GDScript) -> void:
 func _road(art: GDScript) -> void:
 	_stage("8a7ab8", "ffd0a0", 1.3, 26, -60, "6a62b0", 0.85, 0.2)
 	_floor(["4aa05a", "2a6a60", "86c45c", "c8a586", "84646a"], "res://baked/valley_map.png")
-	_put(art, "who_newcomer", Vector3(40.5, 0, 23.6), -96)
+	_person("newcomer", Vector3(40.5, 0, 23.6), true, -1.0)
 	_put(art, "cottage", Vector3(17, 0, 18.5))
 	_put(art, "old_shed_closed", Vector3(10, 0, 18.5))
 	_put(art, "street_lamp", Vector3(38.5, 0, 21.4))
@@ -177,9 +203,8 @@ func _road(art: GDScript) -> void:
 func _hill(art: GDScript) -> void:
 	_stage("3c2a66", "ff9a62", 0.85, 12, -128, "4a3c92", 0.72, 1.0)
 	_floor(["3f7a58", "24504e", "74a050", "a07a70", "5c4458"])
-	var bot := _put(art, "who_robot", Vector3(-0.9, 0, 0), 180)
-	bot.rotation.x = 0.0
-	_put(art, "who_newcomer", Vector3(0.75, 0, 0.1), 180)
+	_person("robot", Vector3(-0.95, 0, 0), true)
+	_person("newcomer", Vector3(0.75, 0, 0.1), true, -1.0)
 	_put(art, "bench", Vector3(3.1, 0, 0.3), 180)
 	_put(art, "petal_patch", Vector3(-2.6, 0, 0.6))
 	_put(art, "petal_patch", Vector3(1.9, 0, 1.0), 90)

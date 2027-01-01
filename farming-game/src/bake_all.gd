@@ -1,9 +1,9 @@
 extends Node
 ## Builds every world model once and saves it, so the game starts quickly.
-## Step 1, no window needed: godot --headless --path . res://scenes/bake.tscn -- --models [--part=0/4] [--only=hen,goat]
+## People, animals and tools in hand are drawn, not modelled: see tools/cast.
+## Step 1, no window needed: godot --headless --path . res://scenes/bake.tscn -- --models [--part=0/4] [--only=cottage,bench]
 ## Step 2, needs a screen:   godot --path . res://scenes/bake.tscn -- --icons
 
-const PEOPLE := ["newcomer", "baker", "carpenter", "smith", "gardener", "cook", "fisher", "librarian", "shopkeeper"]
 const ICON := 96
 const ICON_COLUMNS := 16
 
@@ -17,7 +17,6 @@ func _ready() -> void:
 		_models(args)
 	if "--icons" in args:
 		await _icons()
-		await _portraits()
 	get_tree().quit()
 
 
@@ -45,13 +44,6 @@ func _materials() -> void:
 
 static func jobs() -> Array:
 	var out := Props.ids()
-	for p: String in PEOPLE:
-		out.append("who_" + p)
-	out.append("who_robot")
-	out.append("who_robot_asleep")
-	for t: String in DB.TOOLS:
-		for tier in 4:
-			out.append("tool_%s_%d" % [t, tier])
 	for id: String in DB.ITEMS:
 		if DB.ITEMS[id].k in ["forage", "junk", "fish", "crop", "find"]:
 			out.append("item_" + id)
@@ -63,18 +55,7 @@ static func make(id: String) -> Node3D:
 	n.name = id.to_pascal_case()
 	var k := MeshKit.new(n, hash(id) % 9973)
 	k.bare = true
-	if id.begins_with("who_"):
-		k.rig = true
-		match id:
-			"who_robot": Folk.old_robot(k, true)
-			"who_robot_asleep":
-				k.rig = false
-				Folk._ground_dressing_asleep(k)
-				Folk.old_robot(k.group(Vector3(0, 0, -0.10), Vector3(0, 20, 0), "Robot"), false)
-			_: Folk.build(id.trim_prefix("who_"), k)
-	elif id.begins_with("tool_"):
-		Props.tool(k, id.trim_prefix("tool_").left(-2), int(id.right(1)))
-	elif id.begins_with("item_"):
+	if id.begins_with("item_"):
 		Props.item(k, id.trim_prefix("item_"))
 	else:
 		Props.build(id, k)
@@ -162,33 +143,3 @@ func _icons() -> void:
 	f.store_string(JSON.stringify(index))
 	MeshKit.line_material().set_shader_parameter("width", 0.0052)
 	print("icons: ", ids.size())
-
-
-func _portraits() -> void:
-	var who := PEOPLE.duplicate()
-	who.append("robot")
-	who.append("bot")
-	var vp := _viewport(Vector2i(480, 480))
-	vp.add_child(Stage.lights("portrait"))
-	var cam := Camera3D.new()
-	cam.fov = 18
-	vp.add_child(cam)
-	for w: String in who:
-		var n := Node3D.new()
-		var k := MeshKit.new(n, 5)
-		k.bare = true
-		match w:
-			"robot": Folk.old_robot(k, true)
-			"bot": Folk.shopkeeper(k, false)
-			_: Folk.build(w, k)
-		vp.add_child(n)
-		var look := Vector3(0, 1.50, 0) if not w in ["robot", "bot"] else Vector3(0, 1.38, 0)
-		var high := 1.02 if not w in ["robot", "bot"] else 1.25
-		var b := Basis.from_euler(Vector3(deg_to_rad(-6), deg_to_rad(20), 0))
-		cam.transform = Transform3D(b, look + b.z * high * 0.5 / tan(deg_to_rad(9)))
-		cam.current = true
-		var img: Image = await _shoot(vp)
-		img.resize(320, 320, Image.INTERPOLATE_LANCZOS)
-		img.save_png("res://baked/face_%s.png" % w)
-		n.free()
-	print("portraits: ", who.size())

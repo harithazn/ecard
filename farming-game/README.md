@@ -4,6 +4,8 @@ A calm farming game. You leave the city for a farm in an old photograph, wake a 
 
 ![The Harvest Fair](renders/game/fair.png)
 
+![Everybody who lives here](renders/sheets/cast.png)
+
 Open the folder in Godot 4.8 and press Play.
 
 ## Controls
@@ -37,7 +39,12 @@ How it compares with Stardew Valley: [BENCHMARK.md](BENCHMARK.md).
 
 ## Change the art or sound
 
-Models are built in code, then baked so the game loads quickly. After editing one:
+The people, animals and hand tools are drawings. `tools/cast/portraits.py` holds the speaking portraits and `figures.py` the jointed figures that walk about. After changing one:
+
+    pip install skia-python pillow numpy
+    python tools/cast/pack.py
+
+Buildings, trees and everything else are modelled in code, then baked so the game loads quickly:
 
     godot --headless --path . res://scenes/bake.tscn -- --models --only=cottage
     godot --path . res://scenes/bake.tscn -- --icons
@@ -49,11 +56,12 @@ Models are built in code, then baked so the game loads quickly. After editing on
 - `src/game/db.gd`, `story.gd`, `map.gd`: items, words and the valley
 - `src/game/game.gd`: every rule, with no drawing in it
 - `src/game/world.gd`, `works_view.gd`, `ui.gd`, `main.gd`: what you see and press
-- `src/props.gd`, `folk.gd`, `crops.gd`, `places.gd`, `farm_items.gd`: the models
+- `src/game/actor.gd`: how a drawn figure walks, turns and swings a tool
+- `src/props.gd`, `crops.gd`, `places.gd`, `farm_items.gd`: the models
 - `shaders/`: paint, outlines, ground and river
 
 ## The first art sheets
 
-The 40 models the game grew from are in `renders/sheets/` and `renders/sprites/`. Open `scenes/viewer.tscn` to turn them round under day, dusk and night light. `raylib/relight.py` shows the same models lit in raylib.
+The 40 models the game grew from are in `renders/sheets/` and `renders/sprites/`. The modelled people there were replaced by the drawn cast. Open `scenes/viewer.tscn` to turn them round under day, dusk and night light. `raylib/relight.py` shows the same models lit in raylib.
 
 Fonts are Almendra and Alegreya Sans, under the SIL Open Font License (see `fonts/`).

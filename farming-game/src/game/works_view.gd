@@ -24,6 +24,7 @@ func open(depth: int, game_main: Node) -> void:
 	plan = Works.new(depth, Game.rng.randi())
 	var band := Works.band(depth)
 	sun.rotation_degrees = Vector3(-58, -38, 0)
+	RenderingServer.global_shader_parameter_set("sun_dir", sun.basis.z)
 	sun.light_color = Color(["c8a8ff", "7fa0ff", "cfe4ff"][band])
 	sun.light_energy = [0.85, 0.72, 0.95][band] * Art.sun_scale
 	sun.shadow_enabled = true

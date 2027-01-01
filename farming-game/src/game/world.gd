@@ -298,6 +298,7 @@ func _daylight(_delta: float) -> void:
 	sun.light_color = Color(a[1]).lerp(Color(b[1]), k).lerp(Color("a8b4e0"), 0.0 if wet == 1.0 else 0.55)
 	sun.light_energy = lerpf(a[2], b[2], k) * (wet if Game.S.weather != "snow" else 0.82) * Art.sun_scale
 	sun.rotation_degrees = Vector3(-lerpf(a[3], b[3], k), lerpf(a[4], b[4], k), 0)
+	RenderingServer.global_shader_parameter_set("sun_dir", sun.basis.z)
 	env.ambient_light_color = Color(a[5]).lerp(Color(b[5]), k)
 	env.ambient_light_energy = lerpf(a[6], b[6], k) * (1.08 if wet < 1.0 else 1.0) * Art.shade_scale
 	env.background_color = Color(a[7]).lerp(Color(b[7]), k)
@@ -619,7 +620,7 @@ func _mark(id: String, on: Node3D, show: bool) -> void:
 		var m := Art.model("marker")
 		if on:
 			on.add_child(m)
-			m.position = Vector3(0, 2.55, 0)
+			m.position = Vector3(0, 3.05, 0)
 		else:
 			add_child(m)
 			m.position = Vector3(9.5, 2.2, 20.2)
