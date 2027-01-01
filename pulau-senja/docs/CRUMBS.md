@@ -9,6 +9,15 @@ For whoever works on this next. **New here? Read `CONTINUE-HERE.md` first.** New
 5. **Say it when something is left out.** The owner asked for raylib, the preview used it, the game does not. That was only said later.
 
 
+## 1 January 2027, late night (UTC): films of the ten festivals
+The owner asked for clips of all festivals, ready for TikTok. They are made by a tool, so they can be made again after every change.
+- `tools/clips/`: `rig.js` films the real game picture by picture (1080 x 1920, 30 a second, with its own music and sounds), `show.page.js` has the words and the helpers (`clip.walk`, `clip.say`, `clip.cap`, ...), `festivals.js` has one script per festival, `join.js` + `best.json` make the film with all ten, `posts.txt` has a text for every post.
+- `node tools/clips/festivals.js look FOLDER ween` gives a few still pictures in a minute and a half. `node tools/clips/festivals.js film FOLDER ween` makes the film, 3 to 5 minutes. Not more than three at the same time. Look first, film then.
+- The time in there is not real time. Every picture is 1/30 second of the game, however slow the computer is. The sound goes into an offline mixer with the same clock.
+- The films themselves are not in git (10 to 50 MB each). The owner has them.
+- Trap: a new browser session for the pictures made them half the size. `sharp()` in `rig.js` puts that right, and the log says so if it ever comes back.
+- Filming found three things that were wrong in the game, 41 to 43 in `tools/full/BUGS.md`: the donkey's present stood behind the lamp post, the water gun could not be seen, "the 5 Honey". All fixed.
+
 ## 1 January 2027, night (UTC): the big test is finished, new download
 
 - Three rounds of everything: 1 on a PC in English, 2 on a PC in Malay, 3 on a phone screen held sideways with fingers. Every part passes in every round. 40 bugs found, all 40 fixed here (`tools/full/BUGS.md`).

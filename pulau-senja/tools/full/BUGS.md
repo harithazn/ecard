@@ -38,3 +38,6 @@
 38. The card of the Windmill in the building list still said that it grinds cassava, which cannot be grown here. FIXED
 39. A wife could leave "Satay" or "Nasi Lemak" on the table. Neither is in this game, so another thing was in the bag. Now it is Chili Crab or Pumpkin Porridge. FIXED
 40. Five texts named things that are not in this game: Star Fertilizer, Rich Fertilizer, Bamboo Board, palm sugar. FIXED
+41. The Donkey's Night Off: the present at your own door, and the hoof print next to it, stood behind the lamp post that every farm has from the first day. You could hardly see them. Now they stand beside the door in the first free place, and the print is darker. Found while filming. FIXED
+42. Splash Day: the water was gone in a third of a second and there was no gun in your hand. Now you hold it, and the water runs for most of a second. Found while filming. FIXED
+43. The Big Market: "The 5 Honey! At last!" Now it is "The Honey! At last!", and the number is with the price: "Hana offers 880 coins for 5 of them." FIXED

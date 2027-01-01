@@ -65,6 +65,7 @@ Somebody is hoping for something at the next market: {0}.	Ada orang berharap ses
 {0} for {1}	{0} untuk {1}
 There are {0} different things in your box. When you start, people will come over, one after the other. They only want what is in the box, and they say what they will pay.	Ada {0} barang berlainan dalam kotak awak. Bila awak mula, orang akan datang seorang demi seorang. Mereka hanya nak apa yang ada dalam kotak, dan mereka akan sebut harga.
 {0} offers {1} coins.	{0} tawar {1} syiling.
+{0} offers {1} coins for {2} of them.	{0} tawar {1} syiling untuk {2}.
 Sell for {0}	Jual pada {0}
 You sold {0}, and you have {1} coins that you did not have this morning. Benny brings the box home tonight, with whatever is left in it.	Awak jual {0}, dan ada {1} syiling yang pagi tadi awak tak ada. Malam ini Benny hantar kotak balik, dengan apa yang tinggal di dalamnya.
 The Big Market is in three days. There {0} in your market box.	Pasar Besar tiga hari lagi. {0} dalam kotak pasar awak.
