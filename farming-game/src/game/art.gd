@@ -7,6 +7,8 @@ static var _icons := {}
 static var _index := {}
 static var _atlas: Texture2D
 static var _ready_done := false
+## Milliseconds of game time, for anything that sways. Follows the frames, so filmed footage moves as smoothly as play.
+static var clock := 0.0
 
 
 ## The browser renderer adds light together after gamma, so the sun needs turning down a little.

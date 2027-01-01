@@ -29,7 +29,7 @@ void fragment() {
 	// Anything whose foot is nearer the camera than the player opens up, so nobody gets lost behind a tree.
 	vec3 to_cam = normalize(CAMERA_POSITION_WORLD - focus.xyz);
 	vec3 off = v_world - focus.xyz;
-	if (focus.w > 0.5 && v_front > 0.25 && v_world.y > 0.04 && length(off - to_cam * dot(off, to_cam)) < 1.20 + 0.08 * sin(v_world.y * 9.0 + v_world.x * 7.0)) {
+	if (focus.w > 0.5 && v_front > 0.25 && v_world.y > 0.04 && length(off - to_cam * dot(off, to_cam)) < 1.48 + 0.08 * sin(v_world.y * 9.0 + v_world.x * 7.0)) {
 		if (!IN_SHADOW_PASS) {
 			discard;
 		}

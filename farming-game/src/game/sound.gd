@@ -7,6 +7,8 @@ var music_b := AudioStreamPlayer.new()
 var rain := AudioStreamPlayer.new()
 var track := ""
 var cache := {}
+
+signal played(id: String, db: float, pitch: float)
 var music_volume := 0.7
 var sound_volume := 0.8
 
@@ -33,6 +35,7 @@ func play(id: String, db := 0.0, vary := 0.0) -> void:
 	var s := _stream(id)
 	if s == null or sound_volume <= 0.01:
 		return
+	played.emit(id, db, 1.0)
 	for p: AudioStreamPlayer in players:
 		if not p.playing:
 			p.stream = s
@@ -68,6 +71,7 @@ func wet(on: bool) -> void:
 
 
 func _process(delta: float) -> void:
+	Art.clock += delta * 1000.0
 	var loud := linear_to_db(maxf(0.0001, music_volume)) - 7.0
 	music_a.volume_db = move_toward(music_a.volume_db, loud if music_a.stream else -60.0, delta * 28.0)
 	music_b.volume_db = move_toward(music_b.volume_db, -60.0, delta * 24.0)

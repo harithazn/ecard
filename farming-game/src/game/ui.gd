@@ -206,7 +206,7 @@ class Guide extends Control:
 		if t.x < 0:
 			return
 		var to := Vector3(t.x + 0.5, 0, t.y + 0.5)
-		var bob := sin(Time.get_ticks_msec() * 0.005) * 5.0
+		var bob := sin(Art.clock * 0.005) * 5.0
 		var flat := Vector2(to.x - h.position.x, to.z - h.position.z)
 		if flat.length() < 2.2:
 			return
@@ -507,7 +507,7 @@ class Arrow extends Control:
 		queue_redraw()
 
 	func _draw() -> void:
-		var y := sin(Time.get_ticks_msec() * 0.006) * 3.0
+		var y := sin(Art.clock * 0.006) * 3.0
 		draw_colored_polygon(PackedVector2Array([Vector2(0, y), Vector2(18, y), Vector2(9, 11 + y)]), UiKit.GOLD)
 
 

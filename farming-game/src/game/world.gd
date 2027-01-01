@@ -646,7 +646,7 @@ func _walk_people(delta: float) -> void:
 			a.speed = 0.0
 			if d2.length() < 2.6:
 				a.look_towards(d2)
-			elif fmod(Time.get_ticks_msec() * 0.001 + a.idle_seed * 3.0, 9.0) < 0.02:
+			elif fmod(Art.clock * 0.001 + a.idle_seed * 3.0, 9.0) < 0.02:
 				a.face = randf_range(-1.0, 1.4)
 			continue
 		var t: Vector2i = p.path[0]
@@ -719,7 +719,7 @@ func _critters(delta: float) -> void:
 			c.at = hero.position + Vector3(randf_range(-9, 9), 0, randf_range(-7, 7))
 		if (c.at as Vector3).distance_to(hero.position) > 13.0:
 			c.at = hero.position + Vector3(randf_range(-10, 10), 0, randf_range(-8, 8))
-		var t: float = Time.get_ticks_msec() * 0.001 + c.seed
+		var t: float = Art.clock * 0.001 + c.seed
 		var n: Node3D = c.node
 		n.position = c.at + Vector3(sin(t * 0.7) * 1.4 + sin(t * 1.9) * 0.4, 0.8 + 0.35 * sin(t * 2.3), cos(t * 0.53) * 1.3)
 		if kind == "butterfly":
@@ -752,7 +752,7 @@ func _process(delta: float) -> void:
 	for m: String in markers:
 		var n: Node3D = markers[m]
 		n.rotation.y += delta * 2.0
-		n.position.y += sin(Time.get_ticks_msec() * 0.004) * delta * 0.25
+		n.position.y += sin(Art.clock * 0.004) * delta * 0.25
 	if weather_fx:
 		weather_fx.position = hero.position + Vector3(2.0, 8.0, 1.0)
 	_slow -= delta

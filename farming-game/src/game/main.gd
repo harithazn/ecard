@@ -599,7 +599,7 @@ func start_fishing(t: Vector2i, hero: Hero) -> void:
 	while wait > 0.0:
 		await get_tree().process_frame
 		wait -= get_process_delta_time()
-		bob.position.y = -0.20 + sin(Time.get_ticks_msec() * 0.004) * 0.025
+		bob.position.y = -0.20 + sin(Art.clock * 0.004) * 0.025
 		if Input.is_action_just_pressed("cancel"):
 			gone = true
 			break
@@ -612,7 +612,7 @@ func start_fishing(t: Vector2i, hero: Hero) -> void:
 		while left > 0.0 and not struck:
 			await get_tree().process_frame
 			left -= get_process_delta_time()
-			bob.position.y = -0.34 + sin(Time.get_ticks_msec() * 0.03) * 0.05
+			bob.position.y = -0.34 + sin(Art.clock * 0.03) * 0.05
 			struck = Input.is_action_just_pressed("use") or Input.is_action_just_pressed("interact") or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
 		ui.set_prompt("")
 		if not struck:

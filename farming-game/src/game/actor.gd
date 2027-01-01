@@ -125,7 +125,8 @@ func _process(delta: float) -> void:
 	var a := face - deg_to_rad(Hero.YAW)
 	var across := sin(a)
 	var towards := cos(a)
-	if absf(across) > 0.2:
+	# Only a clear step left or right turns the paper over. Facing straight up or down the map does not.
+	if absf(across) > 0.6:
 		side = signf(across)
 	if has_back:
 		if towards > -0.25:
@@ -145,7 +146,7 @@ func _pose(delta: float) -> void:
 	phase += delta * speed * 3.1
 	var amount := clampf(speed / 3.0, 0.0, 1.0)
 	var s := sin(phase) * 0.62 * amount
-	var t := Time.get_ticks_msec() * 0.001 + idle_seed
+	var t := Art.clock * 0.001 + idle_seed
 	var breath := sin(t * 1.9) * 0.022
 	paper.position.y = absf(sin(phase)) * 0.05 * amount
 	_turn("LegL", s)
