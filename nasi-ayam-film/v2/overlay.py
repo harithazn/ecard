@@ -4,7 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import shots
 from script import LINES
-TL, N = shots.timeline(); T = {n: (f/30., k/30.) for n, f, k, _ in TL}; CUE = os.environ['CUE']; cue = json.load(open(CUE)); FONT = os.environ['FONT']; WJ = os.path.join(os.path.dirname(CUE), 'words.json'); W, H = 1080, 1920
+TL, N = shots.timeline(); T = {n: (f/30., k/30.) for n, f, k, _ in TL}; CUE = os.environ['CUE']; cue = json.load(open(CUE)); FONT = os.environ['FONT']; WJ = os.path.join(os.path.dirname(CUE), 'words.json'); W, H = 1080, int(os.environ.get('HEIGHT', '1920')); DY = (H-1920)//2
 CREAM, DARK, TAG = (253, 248, 234), (28, 44, 36), (30, 72, 54)
 # amounts are the ones listed for Che Nom's nasi ayam goreng
 TAGS = [('sink', .25, None, "Don't pour this away"), ('pot', .9, None, 'Boil first, fry later'), ('potclose', .2, None, "This is stock"), ('mortar', .5, None, 'Garlic + ginger'), ('marinade', .4, None, '1 tbsp of each sauce'), ('ricefall', .2, None, '3 cups rice'), ('butter', .3, None, '2 tbsp butter'), ('stock', .2, 4.2, '4 cups stock, not water'), ('stock', 4.4, None, '+ pandan'), ('frying', .2, None, 'Fewer bubbles = crisp'), ('soup', .3, None, 'Stock + 1 onion = soup'), ('whirl', .15, None, 'Chili + garlic + lime'), ('honey', .2, None, 'Honey while hot')]
@@ -21,7 +21,7 @@ def words():
             for w, (a, b) in zip(tok, tm): out.append([w, round(t+min(a, d), 3), round(t+min(b, d), 3)])
             t += d+g
     json.dump(out, open(WJ, 'w')); print(len(out), 'words,', est, 'phrases timed by length'); print(all(b[1] >= a[1]-.001 for a, b in zip(out, out[1:])), 'in order')
-WEAK = set("the a an of to and in on is are it it's that's there's your you some so if one for with near into something".split()); KEEP = {('nasi', 'ayam'), ('star', 'anise'), ('oyster', 'sauce'), ('dark', 'soy'), ('hot', 'oil'), ('give', 'it'), ('still', 'hot'), ('the', 'chicken')}
+WEAK = set("the a an of to and in on is are it it's that's there's your you some so if one for with near into something".split()); KEEP = {('strange', 'part'), ('hardest', 'part'), ('come', 'back'), ('drown', 'it'), ('pour', 'it'), ('cook', 'it'), ('still', 'flows'), ('milk', 'next'), ('nasi', 'ayam'), ('star', 'anise'), ('oyster', 'sauce'), ('dark', 'soy'), ('hot', 'oil'), ('give', 'it'), ('still', 'hot'), ('the', 'chicken')}
 def chunks():
     """split each spoken phrase into the best-reading groups: short, not ending on a weak word, names kept whole"""
     ws = json.load(open(WJ)); c, i = [], 0; n = lambda w: re.sub(r"[^a-z']", '', w.lower())
@@ -33,7 +33,7 @@ def chunks():
             for a in range(max(0, e-4), e):
                 if a not in best: continue
                 tx = ' '.join(w[0] for w in seg[a:e]); dur = (seg[e][1] if e < len(seg) else seg[e-1][2]+.2)-seg[a][1]
-                if len(tx) > 19 and e-a > 1: continue
+                if len(tx) > 20 and e-a > 1: continue
                 k = best[a][0]+1+abs(len(tx)-11)*.09+(3 if e < len(seg) and n(seg[e-1][0]) in WEAK else 0)+(9 if e < len(seg) and (n(seg[e-1][0]), n(seg[e][0])) in KEEP else 0)+(4 if dur < .32 else 0)
                 if e not in best or k < best[e][0]: best[e] = (k, a)
         e, cut = len(seg), []
@@ -58,13 +58,18 @@ def draw(im, t, ev):
         if a <= t < b:
             u = min(1, (t-a)/(.10 if kind == 'c' else .22)); e = 1-(1-u)**3; al = min(1, .35+u) if kind == 'c' else e*min(1, (b-t)/.14); sc = (.90+.10*e) if kind == 'c' else 1.; q = o if sc > .999 else o.resize((int(o.width*sc), int(o.height*sc)), Image.BILINEAR)
             if al < .999: q = q.copy(); q.putalpha(q.getchannel('A').point(lambda v: int(v*al)))
-            im.paste(q, (W//2-q.width//2, int(y-q.height//2-(0 if kind == 'c' else (1-e)*26))), q)
+            im.paste(q, (W//2-q.width//2, int(DY+y-q.height//2-(0 if kind == 'c' else (1-e)*26))), q)
     return im
 if __name__ == '__main__':
     if sys.argv[1] == 'words': words(); print([c[0] for c in chunks()]); d = [c[2]-c[1] for c in chunks()]; print('shortest %.2fs longest %.2fs' % (min(d), max(d)))
     elif sys.argv[1] == 'sheet':
         ev = plan(); fr = sys.argv[3]; pick = [f+int(k*u) for n, f, k, _ in TL for u in (.35, .75)]; im = [np.asarray(draw(Image.open(f'{fr}/{i:05d}.jpg').convert('RGB'), i/30., ev).resize((270, 480), Image.LANCZOS)) for i in pick]; Image.fromarray(np.concatenate([np.concatenate(im[j:j+10], 1) for j in range(0, 40, 10)], 0)).save(sys.argv[2], quality=90)
     elif sys.argv[1] == 'seg': # one part of the film: seg FRAMES OUT from to
-        ev = plan(); fr, out, a, b = sys.argv[2], sys.argv[3], int(sys.argv[4]), int(sys.argv[5]); p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '1080x1920', '-r', '30', '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-threads', '1', '-b:v', '8M', '-maxrate', '12M', '-bufsize', '18M', '-pix_fmt', 'yuv420p', '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', out], stdin=subprocess.PIPE)
-        for i in range(a, b): p.stdin.write(draw(Image.open(f'{fr}/{i:05d}.jpg').convert('RGB'), i/30., ev).tobytes())
-        p.stdin.close(); sys.exit(p.wait())
+        ev = plan(); fr, out, a, b = sys.argv[2], sys.argv[3], int(sys.argv[4]), int(sys.argv[5]); ps = []
+        for h, br, o in [(1920, '8M', out)]+([(H, '10M', out.replace('.mp4', '_tall.mp4'))] if H > 1920 else []): # 9:16 is the middle of the tall picture
+            ps.append((h, subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'1080x{h}', '-r', '30', '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-threads', '1', '-b:v', br, '-maxrate', '14M', '-bufsize', '20M', '-pix_fmt', 'yuv420p', '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', o], stdin=subprocess.PIPE)))
+        for i in range(a, b):
+            x = np.asarray(draw(Image.open(f'{fr}/{i:05d}.jpg').convert('RGB'), i/30., ev))
+            for h, p in ps: k = (H-h)//2; p.stdin.write(x[k:k+h].tobytes())
+        for _, p in ps: p.stdin.close()
+        sys.exit(max(p.wait() for _, p in ps))

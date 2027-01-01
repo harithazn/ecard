@@ -25,4 +25,4 @@ if __name__ == '__main__':
             if j % m != k: continue
             p = f'{d}/{f0+i:05d}.jpg'
             if os.path.exists(p): continue
-            im = Image.fromarray(one(r, name, f0, n, fn, i)); im = im.resize((1080, 1920), Image.LANCZOS) if r.w > 1080 else im; im.save(p+'.tmp', 'JPEG', quality=96, subsampling=0); os.replace(p+'.tmp', p)
+            im = Image.fromarray(one(r, name, f0, n, fn, i)); im = im.resize((1080, H0), Image.LANCZOS) if r.w > 1080 else im; im.save(p+'.tmp', 'JPEG', quality=96, subsampling=0); os.replace(p+'.tmp', p)

@@ -2,7 +2,7 @@
 import os, numpy as np, moderngl
 import shaders as S
 SS = float(os.environ.get('SS', '1.5'))
-W0, H0 = 1080, 1920
+W0, H0 = 1080, int(os.environ.get('HEIGHT', '1920')) # taller than 1920 adds picture above and below, the width never changes
 
 def V(*a): return np.array(a, 'f8')
 def nrm(v): v = np.asarray(v, 'f8'); return v/ (np.linalg.norm(v, axis=-1, keepdims=True)+1e-12)
@@ -41,7 +41,7 @@ class Scene:
         if len(d['inst']): s.draws.append(d)
     def fxadd(s, pos, typ, sx, sy=None, rot=0., seed=0., col=(1, 1, 1), a=1.):
         pos = np.atleast_2d(np.asarray(pos, 'f4')); n = len(pos); o = np.zeros((n, 12), 'f4'); o[:, :3] = pos; o[:, 3] = typ; o[:, 4] = sx; o[:, 5] = sx if sy is None else sy
-        o[:, 6] = rot; o[:, 7] = seed; o[:, 8:11] = col; o[:, 11] = a; s.fx.append(o)
+        o[:, 6] = rot; o[:, 7] = seed; o[:, 8:11] = col; o[:, 11] = a; len(o) and s.fx.append(o)
 
 def look(eye, tgt, roll=0.):
     f = nrm(tgt-eye); up = V(0, 1, 0)
@@ -78,7 +78,7 @@ class Renderer:
         return s.cache[k][0], s.cache[k][1], False
     def frame(s, sc, frame=0):
         c = s.c; c.disable(moderngl.BLEND); c.enable(moderngl.DEPTH_TEST)
-        vw, r, u = look(sc.eye, sc.tgt, sc.roll); VP = (persp(sc.fov, W0/H0, .05, 80)@vw)
+        vw, r, u = look(sc.eye, sc.tgt, sc.roll); VP = (persp(2*np.degrees(np.arctan(np.tan(np.radians(sc.fov)/2)*H0/1920.)), W0/H0, .05, 80)@vw)
         le = sc.sctr+sc.L*12; lv, _, _ = look(le, sc.sctr); o = np.diag([1/sc.srad, 1/sc.srad, -2/24., 1.]); o[2, 3] = -1.; SVP = o@lv
         objs = []
         for d in sc.draws:
@@ -98,7 +98,7 @@ class Renderer:
             s.set(p, **{k: v for k, v in ob[0].items() if k not in ('mesh', 'inst', 'shadow')}); ob[5].render(instances=len(ob[0]['inst']))
         c.disable(moderngl.DEPTH_TEST); c.depth_func = '<'
         for n, t in enumerate(s.g): t.use(n)
-        s.f1.use(); s.set(s.pink, g0=0, g1=1, g2=2, boil=int(sc.time*8) % 7, scl=s.ss, inkCol=sc.ink, ao=sc.ao); s.q[s.pink].render()
+        s.f1.use(); s.set(s.pink, g0=0, g1=1, g2=2, boil=int(sc.time*8) % 7, scl=s.ss, inkCol=sc.ink, ao=sc.ao*1920./H0); s.q[s.pink].render()
         s.f2.use(); s.t1.use(0); s.set(s.pdof, focus=sc.focus or np.linalg.norm(sc.tgt-sc.eye), aper=sc.aper, scl=s.ss); s.q[s.pdof].render()
         if sc.fx:
             a = np.concatenate(sc.fx); dist = np.linalg.norm(a[:, :3]-sc.eye, axis=1); a = a[np.argsort(-dist)]; ib = c.buffer(a.tobytes())
