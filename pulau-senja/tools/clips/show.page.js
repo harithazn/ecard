@@ -7,7 +7,7 @@
 #tk .cap{position:absolute;left:34px;right:34px;top:118px;text-align:center;font-weight:600;font-size:45px;line-height:1.06;letter-spacing:-.5px;text-wrap:balance}
 #tk .cap,#tk .big{text-shadow:${[[-4, 0], [4, 0], [0, -4], [0, 4], [-4, -2], [-4, 2], [4, -2], [4, 2], [-2, -4], [2, -4], [-2, 4], [2, 4], [0, 8], [-4, 6], [4, 6], [-2, 8], [2, 8]].map(([x, y]) => `${x}px ${y}px 0 #2b1420`).join()}}
 #tk .cap b,#tk .big b{color:#ffd84a;font-weight:600}
-#tk .low{top:auto;bottom:236px}#tk .cap img{width:182px;height:182px;margin-top:14px;image-rendering:pixelated;filter:drop-shadow(0 6px 0 #2b1420)}
+#tk .count{font-size:64px}#tk .count i{font-style:normal;font-size:34px;color:#ffe9b0}#tk .low{top:auto;bottom:236px}#tk .cap img{width:182px;height:182px;margin-top:14px;image-rendering:pixelated;filter:drop-shadow(0 6px 0 #2b1420)}
 #tk .tag{position:absolute;left:50%;top:70px;transform:translateX(-50%);white-space:nowrap;background:#fff3cf;color:#4a2314;font-weight:600;font-size:21px;line-height:1;padding:9px 16px 10px;box-shadow:0 -4px 0 #fff3cf,0 4px 0 #fff3cf,-4px 0 0 #4a2314,4px 0 0 #4a2314,0 -8px 0 #4a2314,0 8px 0 #4a2314,0 12px 0 rgba(43,20,32,.45)}
 #tk .say{position:absolute;left:26px;right:26px;bottom:232px;display:flex;gap:14px;align-items:center;background:#fff3cf;color:#3a1a10;padding:12px 16px;min-height:96px;font-size:27px;line-height:1.14;box-shadow:0 -4px 0 #fff3cf,0 4px 0 #fff3cf,-4px 0 0 #4a2314,4px 0 0 #4a2314,0 -8px 0 #4a2314,0 8px 0 #4a2314,0 14px 0 rgba(43,20,32,.4)}
 #tk .say{justify-content:flex-start}#tk .say>div{flex:1}#tk .say img{width:96px;height:96px;image-rendering:pixelated;flex:none}#tk .say strong{display:block;color:#a8362a;font-weight:600;font-size:22px}
@@ -34,6 +34,12 @@ body.veil #panel{visibility:hidden!important}body.veil #cv{filter:none!important
     cap(s, low, pic) { const e = s ? words('cap pop' + (low ? ' low' : ''), s) : null; if (e && pic) e.append(h('br'), pic); put('cap', e); }, tag(s) { put('tag', s ? words('tag', s) : null); },
     say(id, s, ms) { put('say', s ? h('div', { class: 'say pop' }, id ? face(id, 96) : null, h('div', null, id ? h('strong', null, NPCS[id] ? NPCS[id].n : id) : null, s)) : null); if (s && id && NPCS[id]) speak(id, s); },
     end(s, n) { put('end', s ? h('div', { class: 'end pop' }, words('big', s), words('tag', n)) : null); },
+    // a number that only nods when it goes up
+    count(s) { let e = document.querySelector('#tk .count'); if (!s) { if (e) e.remove(); return; } if (!e) { e = h('div', { class: 'cap count' }); document.querySelector('#tk').append(e); } e.innerHTML = s; for (const a of e.getAnimations()) a.cancel(); e.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.14)' }, { transform: 'scale(1)' }], { duration: 260, easing: 'steps(5)' }); },
+    // the camera drifts to where it is told, a little every picture. goal(x, y) in squares
+    drift(x, y, k = .05) { clip.goal = [x * 16 + 8, y * 16 + 8, k]; if (clip.drifting) return; clip.drifting = 1; if (!window.CT) window.CT = clip.goal.slice(0, 2); (async () => { while (clip.drifting && !clip.done) { const g = clip.goal; window.CT = [CT[0] + (g[0] - CT[0]) * g[2], CT[1] + (g[1] - CT[1]) * g[2]]; camSnap = 1; await clip.sec(.033); } })(); },
+    // the camera goes slowly nearer or further away
+    async glide(z, sec) { const a = CAM.to, n = Math.round(sec * 30); for (let i = 1; i <= n && !clip.done; i++) { const q = i / n; clip.zoom(a + (z - a) * q * q * (3 - 2 * q)); await clip.sec(.033); } },
     log: s => console.log('clip:' + (typeof s === 'string' ? s : JSON.stringify(s))),
     look(x, y) { window.CT = x === undefined ? null : [x * 16 + 8, y * 16 + 8]; }, zoom(z, now) { CAM.to = clamp(z, .5, 1.75); if (now) { CAM.z = CAM.to; gpuView(); camSnap = 1; } },
     near: z => 6 / (zoomBase * 1.375) ? clamp(zoomBase * 1.375 / 6, 1, 1.75) : 1,

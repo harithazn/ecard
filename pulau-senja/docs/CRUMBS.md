@@ -9,6 +9,12 @@ For whoever works on this next. **New here? Read `CONTINUE-HERE.md` first.** New
 5. **Say it when something is left out.** The owner asked for raylib, the preview used it, the game does not. That was only said later.
 
 
+## 1 January 2027, after the festival films (UTC): a calm film of the harvest, and an old farm to film in
+The owner asked for a satisfying farming clip: fifty of the same crop, no rush, on a farm that looks played for years ("That is not a very good setup" about a bare field).
+- `node tools/clips/farm.js film FOLDER harvest` makes it. `ROWS=1 node tools/clips/farm.js look FOLDER harvest` shows the whole story in stills with only one row picked, in about two minutes. `look FOLDER farm` shows only the farm.
+- `tools/clips/old-farm.page.js` has `oldFarm(crop, season, day, time)`: house with every upgrade, barn, coop, pond, rice store, orchard, bees, flower beds, a row of machines, paths, fence, lamps, and the drone that really waters the flowers. Use it for every picture of a farm that somebody lives in. The bare starting farm is not a good picture.
+- New camera helpers in `show.page.js`: `clip.drift(x, y)` floats after the farmer, `clip.glide(zoom, seconds)` goes slowly nearer or away, `clip.count(text)` is the number at the top. Zoom .5 is near, 1.75 is far.
+
 ## 1 January 2027, late night (UTC): films of the ten festivals
 The owner asked for clips of all festivals, ready for TikTok. They are made by a tool, so they can be made again after every change.
 - `tools/clips/`: `rig.js` films the real game picture by picture (1080 x 1920, 30 a second, with its own music and sounds), `show.page.js` has the words and the helpers (`clip.walk`, `clip.say`, `clip.cap`, ...), `festivals.js` has one script per festival, `join.js` + `best.json` make the film with all ten, `posts.txt` has a text for every post.
@@ -16,6 +22,7 @@ The owner asked for clips of all festivals, ready for TikTok. They are made by a
 - The time in there is not real time. Every picture is 1/30 second of the game, however slow the computer is. The sound goes into an offline mixer with the same clock.
 - The films themselves are not in git (10 to 50 MB each). The owner has them.
 - Trap: a new browser session for the pictures made them half the size. `sharp()` in `rig.js` puts that right, and the log says so if it ever comes back.
+- **New download** in `dist/` (zip, exe, apk) with the three repairs below. Splash Day, The Big Market and The Donkey's Night Off were tested again after them: years 1 to 5, in English, in Malay and on a phone screen, 15 runs, 0 wrong.
 - Filming found three things that were wrong in the game, 41 to 43 in `tools/full/BUGS.md`: the donkey's present stood behind the lamp post, the water gun could not be seen, "the 5 Honey". All fixed.
 
 ## 1 January 2027, night (UTC): the big test is finished, new download
