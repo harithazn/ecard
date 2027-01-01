@@ -1,15 +1,14 @@
 # the drone and the station it lives on, at their true size, into p3/: python drone.py [names]. One tile is 32 dots, a grown-up is 76 dots tall
 import sys;import big,props;from props import *;from big import *;from vx import *;from big import B
 shoot=big.shoot
-for n,h,k in [('shell','f4e4c0',{}),('shell2','e0b878',{}),('aqua','3aa8b8',dict(d=.75,l=.5)),('tank','4ab8e8',dict(d=.75,l=.55)),('air','cfe8ea',dict(d=.85,l=.5)),('leafy','6ab83e',{}),('leafy2','4a9a38',{}),('coral','f0705a',{}),('brassy','e8b040',dict(d=.8,l=.6)),('coppery','d8783c',dict(d=.75,l=.55)),('sack','c89a5c',{}),('soily','6a4630',{}),('ink2','2a2030',{}),('shine','ffffff',{})]:
+for n,h,k in [('shell','f4e4c0',{}),('shell2','e0b878',{}),('aqua','3aa8b8',dict(d=.75,l=.5)),('tank','4ab8e8',dict(d=.75,l=.55)),('air','cfe8ea',dict(d=.85,l=.5)),('leafy','6ab83e',{}),('leafy2','4a9a38',{}),('coral','f0705a',{}),('brassy','e8b040',dict(d=.8,l=.6)),('coppery','d8783c',dict(d=.75,l=.55)),('sack','c89a5c',{}),('soily','6a4630',{}),('ink2','2a2030',{}),('shine','ffffff',{}),('gleam','f2fbff',dict(d=.9,l=.6))]:
     if n not in M: M[n]=mat(n,h,**k)
 F={}
 def station(level):   # a glass tank on a stone foot, and a round place to land on top of it. level: how much water is in it, 0 to 4
     def d(b):
         b.cyl(100,0,0,4,16,'stone2',lambda X,Y,Z:rt(X//6,Y//5,3)+(Z==3)*1);b.cyl(100,0,4,7,14,'stone',lambda X,Y,Z:rt(X//5,Y//4,5)+(Z==6)*1)
         z0,z1=9,31;w=z0+round((z1-z0-2)*level/4)
-        b.cyl(100,0,z0,z1,11.5,lambda X,Y,Z:np.where(Z<w,M['tank'],M['air']),lambda X,Y,Z:(X<93)*1+(X<91)*1-(X>107)*1-(X>109)*1+((Z==w-1)&(level>0))*2)
-        b.put(93,95,-13,-11,z0+3,z1-4,'shine',1)
+        b.cyl(100,0,z0,z1,11.5,lambda X,Y,Z:np.where((X>=93)&(X<95)&(Z>z0+3)&(Z<z1-4),M['gleam'],np.where(Z<w,M['tank'],M['air'])),lambda X,Y,Z:(X<93)*1+(X<91)*1-(X>107)*1-(X>109)*1+((Z==w-1)&(level>0))*2)
         for z in (7,30): b.cyl(100,0,z,z+3,13,'coppery',lambda X,Y,Z,z=z:(X<94)*1-(X>107)*1+(Z==z+2)*1)
         for x in (88,110): b.put(x,x+2,-4,-2,9,31,'coppery',lambda X,Y,Z,x=x:(X==x)*1)
         tube(b,(113,-2,14),(118,-4,14),1.7,'coppery',0);b.put(116,119,-5,-2,15,19,'brassy',1);tube(b,(118,-4,14),(118,-5,10),1.4,'coppery',-1)             # a tap
