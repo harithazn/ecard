@@ -12,6 +12,7 @@ function readLex(text) { // one line each: key, words, key in small letters. A l
 }
 const small1 = s => s.charAt(0).toLowerCase() + s.slice(1), big1 = s => s.charAt(0).toUpperCase() + s.slice(1), hasWord = s => /[A-Za-z]{2}/.test(s) || /^[A-Za-z]$/.test(s);
 const DAYBIT = (h, ap) => { const H = h % 12 + (ap === 'pm' ? 12 : 0); return H < 1 ? 'malam' : H < 12 ? 'pagi' : H < 14 ? 'tengah hari' : H < 19 ? 'petang' : 'malam'; };
+let THINGNAMES = null; const isThing = n => { if (!THINGNAMES || !THINGNAMES.size) THINGNAMES = new Set(typeof ITEMS === 'undefined' ? [] : Object.values(ITEMS).map(i => i.n)); return THINGNAMES.has(n); };
 // [the words, are they all known]
 function trBit(s, deep = 0) {
   if (!hasWord(s) || trOwn.has(s)) return [s, 1]; const hit = LEX.get(lexKey(s)); if (hit !== undefined) return [hit, 1];
@@ -20,6 +21,7 @@ function trBit(s, deep = 0) {
   const low = LEXLOW.get(lexKey(s.toLowerCase())); if (low !== undefined) return [s === s.toLowerCase() ? low.toLowerCase() : low, 1]; if (deep > 6) return [s, 0];
   let m = /^(\d{1,2})(:\d\d)? ?(am|pm)$/.exec(s); if (m) return [`${m[1]}${m[2] || ''} ${DAYBIT(+m[1], m[3])}`, 1];
   m = /^([\d,]+) of ([\d,]+)$/.exec(s); if (m) return [`${m[1]} ${LEX.get(lexKey('of')) || 'of'} ${m[2]}`, 1];
+  m = /^(\d[\d,]*) (.+)$/.exec(s); if (m && isThing(m[2])) { const r = trBit(m[2], deep + 1); return [`${m[1]} ${r[0]}`, r[1]]; } // "2 Okra Seeds" are two bags, not seeds of two
   let best = null; for (const p of LEXPAT) { if (p.weak || !s.includes(p.key)) continue; const q = p.re.exec(s); if (!q || (p.w < 16 && !p.long && q.some((x, i) => i && /[.:!?] /.test(x.replace('Dr. ', ''))))) continue; let ok = 1; const got = {}; p.ids.forEach((id, i) => { const r = trBit(q[i + 1], deep + 1); got[id] = r[0]; ok &= r[1]; }); const say = p.out.replace(/\{(\d+)\}/g, (_, i) => got[i] === undefined ? '' : got[i]); if (ok) return [say, 1]; if (!best && p.w > 11) best = say; }
   const all = (L, by) => { let ok = 1; const o = L.map(x => { const r = trBit(x, deep + 1); ok &= r[1]; return r[0]; }); return ok ? [by(o), 1] : null; }; let r;
   if ((m = /^([+-]?[\d,.]+%?) (.+)$/.exec(s)) && (r = all([m[2]], o => `${m[1]} ${o[0]}`))) return r; if ((m = /^(.+?) (x[\d,]+|[+-]?[\d,.]+%?|\d+\/\d+)$/.exec(s)) && (r = all([m[1]], o => `${o[0]} ${m[2]}`))) return r;

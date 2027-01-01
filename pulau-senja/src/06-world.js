@@ -147,7 +147,7 @@ function dungeonFloor(id, f) {
 function dungeonRock(id, f, lv, rc) {
   const tiers = id === 'caves' ? [[1, 0], [20, 1], [45, 2], [75, 5]] : id === 'temple' ? [[1, 1], [1, 2], [30, 5]] : [[1, 2], [50, 5]], av = tiers.filter(t => f >= t[0]).map(t => t[1]);
   const o = { t: 'rock', c: rc, v: ri(0, 5), hp: Math.round(3 + lv * .34) };
-  if (chance(.2)) { o.ore = ORES[chance(.6) ? av[av.length - 1] : pick(av)]; if (o.ore === 'starmetal_ore' && chance(.65)) o.ore = 'gold_ore'; if (o.ore === 'copper_ore' && chance(.3) || o.ore === 'iron_ore' && chance(.15)) o.ore = 'tin_ore'; else if ((o.ore === 'iron_ore' && lv > 14 || o.ore === 'gold_ore') && chance(.3)) o.ore = 'silver_ore'; o.hp = Math.round(o.hp * 1.3); } else if (chance(.05)) o.ore = 'coal'; else if (chance(.05 + lv * .0006)) { const gs = Object.values(GEMS).filter(g => g.pw > 0 && g.pw <= lv + 3 && g.pw >= lv * .35 - 6); if (gs.length) { o.ore = pick(gs).id; o.gem = 1; } }
+  if (chance(.2)) { o.ore = ORES[chance(.6) ? av[av.length - 1] : pick(av)]; if (o.ore === 'starmetal_ore' && chance(.65)) o.ore = 'gold_ore'; if (o.ore === 'copper_ore' && chance(.3) || o.ore === 'iron_ore' && chance(.15)) o.ore = 'tin_ore'; else if ((o.ore === 'iron_ore' && lv > 14 || o.ore === 'gold_ore') && chance(.3)) o.ore = 'silver_ore'; o.hp = Math.round(o.hp * 1.3); } else if (chance(.05)) o.ore = 'coal'; else if (chance(.05 + lv * .0006)) { const gs = Object.values(GEMS).filter(g => g.pw > 0 && g.pw <= Math.max(lv + 3, f * .64) && g.pw >= lv * .35 - 6); if (gs.length) { o.ore = pick(gs).id; o.gem = 1; } }
   return o;
 }
 function makeMonster(q, lv, x, y, boss) {

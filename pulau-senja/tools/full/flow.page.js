@@ -7,6 +7,7 @@ window.qaFlow = async (until, choose, max = 12000, dt = .05) => {
     if (until && until()) return 1;
     if (cut) { const s = cut.shots[cut.i]; if (s && s.say) qaHear(tr(s.say)); cutTick(cut.long / 3); window.cutsSeen = (window.cutsSeen || 0) + 1; continue; }
     if (uiOpen) {
+      if (nightfall && !nightfall.page) { nightfall.recap(); continue; } // you sleep: one tap, and the card comes
       const w = QA.words(); same = w === last ? same + 1 : 0; last = w; qaHear(w);
       const r = choose && choose(w), B = QA.btns().filter(b => !/^[×x]$/i.test(b.textContent.trim()) && !b.closest('.tabs'));
       if (r === 'stop') return 1; const b = r && r.click ? r : (r instanceof RegExp ? B.find(b => r.test(b.textContent.trim())) : null) || B.find(b => b.dataset.k === 'chat') || B.find(b => b.closest('.opts,.acts,.foot')) || B[0];

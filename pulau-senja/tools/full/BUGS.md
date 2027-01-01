@@ -33,3 +33,5 @@
 33. A farm with things in it that the game does not know any more (a mod that was taken out, a file changed by hand) could stop the bag page or the whole picture. Now only those things go and the rest stays. FIXED
 34. Closing the game in the middle of Halloween night or the Donkey's Night Off lost that night for the whole year: the sheet and the parcels said it was over. Now they wait for you again. FIXED
 35. Pressing Sleep several times quickly made several nights go by. Now one press is one night. FIXED
+36. Rubies and diamonds never lay in a rock in the caves (only bosses, chests and one trader had them). Now rubies begin at floor 88 and diamonds at floor 94. FIXED
+37. Malay: "2 Okra Seeds" was "Benih 2 Bendi" (seeds of two okra) and "2 Potato Crisps" was "Kerepek 2 Ubi Kentang". The number now stays in front: "2 Benih Bendi". FIXED

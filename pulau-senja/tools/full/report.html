@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Banana Creek 2 big test</title>
+<meta name="claude:search" content="Test report for the farming game Banana Creek 2. It says how every festival, story and side story ends, lists the bugs that were found and fixed, and has a search for every single thing that was tried. Yellow and dark brown, with a picture from the game on top.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600&family=Nunito+Sans:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1e1512);--ink:light-dark(#2b1b12,#fbeede);--soft:light-dark(#6b5444,#cbb5a2);--sun:light-dark(#ffcf3f,#4a3510);--sunink:light-dark(#2b1b12,#ffe08a);--line:light-dark(#e6d9cb,#45342a);--zone:light-dark(#fff3cf,#2b1f17);--ok:light-dark(#1f6b3c,#8fd6a0);--bad:light-dark(#b3261e,#ff9c8f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Pixelify Sans","Nunito Sans",sans-serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(28px,4vw,36px);margin-bottom:8px}
+p{margin:0 0 12px;max-width:66ch}a{color:inherit}html{scroll-padding-top:16px}
+img{display:block;width:100%;height:clamp(200px,42vh,420px);object-fit:cover;object-position:50% 45%;image-rendering:pixelated}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+.top{background:var(--sun);color:var(--sunink)}.top p{font-size:18px;margin-top:12px}
+.fig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 32px;margin-top:24px}.fig p{font-size:16px;margin:0}.fig b{display:block;font:600 clamp(34px,6vw,52px)/1 "Pixelify Sans","Nunito Sans",sans-serif}
+nav{display:flex;gap:8px 20px;flex-wrap:wrap;padding:8px max(5vw,16px);border-bottom:2px solid var(--line)}nav a{min-height:44px;display:flex;align-items:center;font-weight:700}
+.zone{background:var(--zone)}
+table{border-collapse:collapse;width:100%;margin-top:16px}th,td{text-align:start;vertical-align:top;padding:12px 20px 12px 0;border-top:1px solid var(--line)}thead th{border:0;padding-block:0 8px;color:var(--soft);font-size:14px}tbody th{width:22%}.stack:not(.two) td:nth-child(2){width:30%;color:var(--soft)}
+.num td,.num th:not(:first-child){text-align:end;font-variant-numeric:tabular-nums;width:auto;white-space:nowrap}.num td{color:var(--ok)}.num td.bad{color:var(--bad);font-weight:700}.num tbody th{width:auto;font-weight:400}.num tr>:last-child{padding-right:0}
+ol{columns:2 420px;column-gap:48px;padding-left:28px;margin:16px 0 0}li{break-inside:avoid;margin-bottom:10px;padding-left:4px}ol li::marker{font-weight:700}ul{padding-left:22px;max-width:66ch}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,280px);gap:12px;margin-top:16px}label{font-size:14px;font-weight:700;display:grid;gap:4px}
+input,select,button{font:inherit;font-size:16px;min-height:46px;color:var(--ink);background:var(--bg);border:2px solid var(--soft);border-radius:4px;padding:8px 12px;width:100%}button{width:auto;font-weight:700;background:var(--sun);color:var(--sunink);border-color:var(--sunink);cursor:pointer;margin-top:16px}button[hidden]{display:none}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#n{margin:16px 0 0;color:var(--soft)}#list{margin:8px 0 0}#list div{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,7fr);gap:4px 24px;padding:10px 0;border-top:1px solid var(--line)}#list dt{font-weight:700;overflow-wrap:anywhere}#list dd{margin:0;overflow-wrap:anywhere}#list small{display:block;font-weight:400;font-size:13px;color:var(--soft)}
+@media(max-width:600px){.fig{gap:12px}.fig p{font-size:14px}form{grid-template-columns:minmax(0,1fr)}#list div{grid-template-columns:minmax(0,1fr)}.num{font-size:13px}.num td,.num th{padding-right:10px}.num tbody th{white-space:normal}
+.stack thead{display:none}.stack tr{display:block;padding-block:12px;border-top:1px solid var(--line)}.stack th,.stack td{display:block;border:0;padding:2px 0;width:auto!important}}
+</style></head><body>
+<img src="hero.jpg" alt="Banana Creek 2: the village square in the evening, with the people of the village on it">
+<header class="band top"><div class="in"><h1>Everything tested, three times</h1><p>Banana Creek 2 from A to Z: every tool, dish, machine, monster, piece of furniture and festival, played with the real buttons. Round 1 on a computer in English, round 2 in Malay, round 3 on a phone screen.</p><div class="fig">{{FIG}}</div></div></header>
+<nav aria-label="Parts of this page"><a href="#festivals">Festivals</a><a href="#stories">Stories</a><a href="#people">People</a><a href="#rest">Everything else</a><a href="#bugs">Bugs</a><a href="#search">Search every thing</a><a href="#not">Not tested</a></nav>
+<main>
+<section class="band" id="festivals"><div class="in"><h2>How the ten festivals end</h2><p>Each one was played in five different years. Every festival has a booth, and the first time it gives 5 more energy for good.</p>{{FESTS}}</div></section>
+<section class="band zone" id="stories"><div class="in"><h2>How the long stories and mysteries end</h2>{{LONG}}</div></section>
+<section class="band" id="people"><div class="in"><h2>How the side stories end</h2><p>Everybody also has a scene at 4 hearts and one at 8 hearts. All of them came.</p>{{FAV}}</div></section>
+<section class="band zone" id="rest"><div class="in"><h2>Everything else</h2>{{MORE}}<h2 style="margin-top:40px">What passed in each round</h2>{{GROUPS}}</div></section>
+<section class="band" id="bugs"><div class="in"><h2>The bugs, all fixed</h2>{{BUGS}}</div></section>
+<section class="band zone" id="search"><div class="in"><h2>Search every single thing</h2><form id="f"><label>What are you looking for?<input id="q" type="search" placeholder="sugar, slime, sofa" autocomplete="off"></label><label>Group<select id="g"><option value="">All groups</option>{{OPTS}}</select></label></form><p id="n" role="status">Loading the list</p><dl id="list"></dl><button id="more" type="button" hidden>Show 60 more</button></div></section>
+<section class="band" id="not"><div class="in"><h2>What I could not test</h2>{{NOT}}</div></section>
+</main>
+<script>
+{
+const $ = i => document.getElementById(i), q = $('q'), g = $('g'), list = $('list'), n = $('n'), more = $('more'); let all = [], hits = [], shown = 0;
+const row = ([gr, t, e]) => { const d = document.createElement('div'), a = document.createElement('dt'), b = document.createElement('dd'), s = document.createElement('small'); a.textContent = t; s.textContent = gr; a.append(s); b.textContent = e; d.append(a, b); return d; };
+const page = () => { list.append(...hits.slice(shown, shown + 60).map(row)); shown = Math.min(hits.length, shown + 60); more.hidden = shown >= hits.length; n.textContent = hits.length ? `${hits.length.toLocaleString('en-US')} found, ${shown} shown` : 'Nothing found. Try one word, for example "sugar".'; };
+const find = () => { const w = q.value.toLowerCase().split(/\s+/).filter(Boolean); hits = all.filter(r => (!g.value || r[0] === g.value) && w.every(x => (r[1] + ' ' + r[2]).toLowerCase().includes(x))); shown = 0; list.replaceChildren(); page(); };
+$('f').addEventListener('submit', e => e.preventDefault()); q.addEventListener('input', find); g.addEventListener('change', find); more.addEventListener('click', page);
+fetch('things.json').then(r => r.json()).then(L => { all = L; find(); }).catch(() => { n.textContent = 'The list did not load. Open the page again.'; });
+}
+</script></body></html>
