@@ -37,6 +37,13 @@ How it compares with Stardew Valley: [BENCHMARK.md](BENCHMARK.md).
     cp fonts/Almendra-Bold.ttf build/web/title.ttf && cp web/cover.jpg build/web/
     godot --headless --path . --export-release Windows build/windows/ComeWhenYouCan.exe
 
+## Film the trailer
+
+`tools/clip.gd` plays and films one shot, and `tools/clip.py` cuts the shots together with the game's own sounds. Repeat the first line for each name in `SHOTS`.
+
+    godot --path . --fixed-fps 30 --resolution 1920x1080 --script tools/clip.gd -- arrive shots/arrive
+    python tools/clip.py shots trailer.mp4
+
 ## Change the art or sound
 
 The people, animals and hand tools are drawings. `tools/cast/portraits.py` holds the speaking portraits and `figures.py` the jointed figures that walk about. After changing one:
