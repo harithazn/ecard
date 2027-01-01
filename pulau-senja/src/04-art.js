@@ -290,6 +290,7 @@ function icon(id, small) {
   { const w = it && wartIcon(id, small); if (w) return iconCache[key] = w; }
   const pic = it && (picOf(it) || !small && !art.rows && bagPic(it));
   if (pic) { const N = small ? 16 : 26, q = new Px(N, N); pic(new Pen(q, small ? .6 : 1, small ? .6 : 1, small ? .62 : 1), q); return iconCache[key] = q.out(-2.8).canvas(); }
+  if (id === 'drone_station' && !small) { const c = droneIcon(); if (c) return iconCache[key] = c; }
   const big = it && it.place && typeof placedSprite === 'function' ? placedSprite(it) : null;
   if (big) { const c = document.createElement('canvas'); c.width = c.height = 32; const g = c.getContext('2d'); g.imageSmoothingEnabled = false; const s = Math.min(1, 32 / Math.max(big.w, big.h)); g.drawImage(big.canvas(), (32 - big.w * s) / 2, (32 - big.h * s) / 2, big.w * s, big.h * s); return iconCache[key] = c; }
   (ICON[art[0]] || ICON.rock)(p, art[1], art[2], art, id); p.out();

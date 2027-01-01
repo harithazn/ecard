@@ -4084,3 +4084,58 @@ Shade	Cerah
 Worn	Haus
 A favour for {0}	Pertolongan untuk {0}
 {0} days.	{0} hari.
+Drone Station	Stesen Dron
+A drone lives on it. Pour water into the tank, and every morning it waters all the plants that are dry, however far. Put in one kind of fertilizer, and it feeds them too. A Storm Cell lasts for fourteen days of flying.	Ada dron yang tinggal di sini. Tuang air ke dalam tangkinya, dan setiap pagi ia menyiram semua tanaman yang kering, sejauh mana pun. Masukkan satu jenis baja, dan ia membaja sekali. Satu Sel Ribut cukup untuk empat belas hari terbang.
+Furnace	Relau
+Woodwork Bench	Meja Kayu
+Fertilizer	Baja
+Tailor's Table	Meja Jahit
+Bomb	Bom
+Metals, glass and bricks	Logam, kaca dan bata
+Charcoal	Arang
+Stone and shells	Batu dan cangkerang
+Dyes, inks and wax	Pewarna, dakwat dan lilin
+Roasting	Memanggang
+Grain	Bijirin
+Timber and paper	Kayu dan kertas
+Baking	Membakar
+Sauces	Sos
+Remedies	Ubat
+Clothes	Pakaian
+Melts 5 ore with 1 coal. It also burns wood to charcoal, casts glass, and joins two metals into a better one.	Meleburkan 5 bijih dengan 1 arang batu. Ia juga membakar kayu jadi arang, membuat kaca, dan mencampur dua logam jadi logam yang lebih baik.
+Grinds what you give it: grain and coconut, stone and shells, flowers and roots for dye.	Mengisar apa sahaja: bijirin dan kelapa, batu dan cangkerang, bunga dan akar untuk pewarna.
+Wood into planks, beams and paper. Then planks into furniture, for a fraction of the shop price.	Kayu jadi papan, alang dan kertas. Kemudian papan jadi perabot, jauh lebih murah daripada di kedai.
+Bread, pastry and cakes that keep. It also roasts coffee, tea and cacao.	Roti, pastri dan kek yang tahan lama. Ia juga memanggang kopi, teh dan koko.
+Fruit into bottled cordial, nuts and seeds into oil, sugarcane into sugar.	Buah jadi kordial dalam botol, kekacang dan biji jadi minyak, tebu jadi gula.
+Beans into tofu and tempeh. Beans, small fish and prawns into sauces.	Kacang jadi tauhu dan tempe. Kacang, ikan kecil dan udang jadi sos.
+Wild plants, spices and monster drops into remedies, and flowers into essence.	Tumbuhan liar, rempah dan barang raksasa jadi ubat, dan bunga jadi pati.
+Cloth, thread and dye into fine clothing. It also makes batik: cloth patterned with hot wax and dye.	Kain, benang dan pewarna jadi pakaian cantik. Ia juga membuat batik: kain bercorak dengan lilin panas dan pewarna.
+Much better chance of fine crops.	Peluang hasil bermutu jauh lebih tinggi.
+Clears a circle of rock.	Memecahkan batu di sekelilingnya.
+The drone has no power. It waits at its station.	Dron kehabisan kuasa. Ia menunggu di stesennya.
+The drone has no water. It waits at its station.	Dron kehabisan air. Ia menunggu di stesennya.
+The drone has no fertilizer left. It goes on with water only.	Dron kehabisan baja. Ia terus menyiram dengan air sahaja.
+It has no power. It wants a Storm Cell.	Ia tiada kuasa. Ia perlukan Sel Ribut.
+It has no water. Pour some in with your watering can.	Ia tiada air. Tuang air dengan bekas siraman awak.
+It starts at ten past six.	Ia mula pada pukul enam sepuluh.
+It is working.	Ia sedang bekerja.
+It is raining. It stays in and watches.	Hari hujan. Ia duduk di rumah dan memerhati.
+Everything is watered. It is resting.	Semua sudah disiram. Ia sedang berehat.
+You have no watering can with you.	Awak tidak bawa bekas siraman.
+Your watering can is empty.	Bekas siraman awak kosong.
+Pour in	Tuang
+Put in more	Tambah lagi
+Take it out	Keluarkan
+You have none	Awak tiada
+Water for {0} plants.	Air untuk {0} tanaman.
+Enough for {0} plants. The tank holds water for {1}.	Cukup untuk {0} tanaman. Tangki muat air untuk {1}.
+{0} of {1}. It goes to plants that have none yet.	{0} daripada {1}. Untuk tanaman yang belum dibaja.
+Choose one kind. You can also leave it empty.	Pilih satu jenis. Boleh juga dibiarkan kosong.
+Empty. You have none with you, and it also works without.	Kosong. Awak tiada baja sekarang, dan ia tetap boleh bekerja tanpanya.
+{0} days of flying. A day at home costs nothing.	{0} hari terbang. Sehari di rumah tidak guna kuasa.
+{0} day of flying. A day at home costs nothing.	{0} hari terbang. Sehari di rumah tidak guna kuasa.
+Empty. It runs on a Storm Cell.	Kosong. Ia guna Sel Ribut.
+Battery	Bateri
+There is {0} in it. It takes one kind at a time.	Ada {0} di dalamnya. Ia hanya terima satu jenis pada satu masa.
+Your plants drink from a can, and your back tells everybody about it. I have drawn you something with leaves for wings. It carries the water, and it carries the fertilizer too. You can make the Drone Station now. Ada looked at my drawing and said that it needs a cloud inside, or it will never believe that it can fly. I have learned not to argue with her. She sends you the seeds.	Tanaman awak minum dari bekas siraman, dan belakang awak mengadu kepada semua orang. Saya sudah lukis sesuatu yang bersayap daun. Ia bawa air, dan ia bawa baja juga. Awak sudah boleh buat Stesen Dron. Ada tengok lukisan saya dan kata ia perlukan awan di dalam, kalau tidak ia takkan percaya yang ia boleh terbang. Saya sudah belajar supaya tidak bertengkar dengan dia. Dia kirimkan benihnya.
+I took your Cloud Jar apart, because I have a better idea for the cloud. Here it is back. Keep it until you hear from me.	Saya sudah buka Balang Awan awak, sebab saya ada idea yang lebih baik untuk awan itu. Ini dia, saya pulangkan. Simpan sampai awak dengar khabar daripada saya.

@@ -63,7 +63,7 @@ const shelfNew = id => !!(S.plan.fresh && S.days - S.plan.fresh.d < 4 && S.plan.
 // ---------- what every level of a farm building can do ----------
 const LEVELS = {
   coop: ['Room for 4 small animals', 'Room for 8, and nest boxes: collect everything with one press', 'Room for 12, and a warm corner where a chick sometimes hatches'],
-  barn: ['Room for 4 large animals', 'Room for 8, and a compost heap that makes Rich Fertilizer every night', 'Room for 12, and milking stalls: collect everything with one press'],
+  barn: ['Room for 4 large animals', 'Room for 8, and a compost heap that makes Fertilizer every night', 'Room for 12, and milking stalls: collect everything with one press'],
   pond: ['Room for 4 fish of one kind', 'Room for 8, and it waters every crop within 4 steps in the morning', 'Room for 12, a waterfall, and a second kind of fish'],
 };
 const HEAPMAX = 30, roomIn = b => BUILDS[b.k].cap * (b.lv || 1) - (b.an || []).length;

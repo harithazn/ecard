@@ -60,7 +60,7 @@ A real phone, a real PC, an iPhone, a weak phone. How anything sounds. Whether i
 - The redrawn farm buildings (Processing Shed, Pickle House, Dairy, Smokery), the old places on a new farm and the building stages.
 - Windows in the player's house, prices, the final lists of crops and dishes, the new whole map.
 - **The engine is decided:** finish on our own, try a move to raylib afterwards.
-- **Drones, open:** the owner wants a watering drone as the last step after the sprinklers. See CRUMBS, 1 January 2027, night. Wait for their answer.
+- **The drone and the merged machines are built** (1 January 2027). See the top of CRUMBS. Numbers and look wait for the owner.
 
 ## Making the files for players
 ```

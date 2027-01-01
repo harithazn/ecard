@@ -14,8 +14,8 @@ const STANDS = { // zones, what the description says, what the refusal says
   torch: [['house', 'base', 'glass', 'out', 'cave'], 'Place it anywhere, even in a cave.', ''],
   camp: [['out', 'cave'], 'Place it outdoors or in a cave. Never indoors.', 'No open fires indoors. Put it outside.'],
 };
-const SPOTOF = { clay_furnace: 'fire', charcoal_kiln: 'fire', smokehouse: 'fire', alloy_crucible: 'fire', clay_oven: 'fire', sugar_boiler: 'fire', campfire: 'camp', bamboo_torch: 'torch', ageing_cask: 'base', ferment_barrel: 'base', cheese_churn: 'base', bean_vat: 'base', mushroom_log: 'shade',
-  beehive_box: 'out', fish_trap: 'out', drying_rack: 'out', stone_crusher: 'out', sawmill_bench: 'out', recycler: 'out', stone_lantern: 'out', fence: 'out', garden_gate: 'out', garden_path: 'out', crystal_path: 'out', asphalt_road: 'out', storm_mast: 'out', cloud_jar: 'out', mini_shipping_box: 'out', twin_gate: 'out',
+const SPOTOF = { drone_station: 'grow', clay_furnace: 'fire', smokehouse: 'fire', clay_oven: 'fire', campfire: 'camp', bamboo_torch: 'torch', ageing_cask: 'base', ferment_barrel: 'base', cheese_churn: 'base', mushroom_log: 'shade',
+  beehive_box: 'out', fish_trap: 'out', drying_rack: 'out', recycler: 'out', stone_lantern: 'out', fence: 'out', garden_gate: 'out', garden_path: 'out', crystal_path: 'out', asphalt_road: 'out', storm_mast: 'out', cloud_jar: 'out', mini_shipping_box: 'out', twin_gate: 'out',
   scarecrow: 'grow', season_dome: 'grow', golem_farmhand: 'grow', chair: 'seat', table: 'house', cabinet: 'home' };
 const spotRule = it => STANDS[SPOTOF[it.id] || (it.kind === 'sprinkler' ? 'grow' : it.cat === 'furniture' ? 'house' : 'bench')];
 const zonesHere = () => MAP.dun ? ['cave'] : MAP.id === 'house' ? ['house'] : MAP.base ? ['base'] : MAP.id === 'greenhouse' ? ['glass'] : MAP.room || MAP.indoor ? [] : MAP.id === 'farm' ? ['out', 'farm'] : ['out'];

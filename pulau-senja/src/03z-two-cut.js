@@ -50,9 +50,10 @@ const CUT = { items: {}, tables: 0 };
   for (const i of Object.values(ITEMS)) if (['furniture', 'fixture'].includes(i.cat)) KEEP.add(i.id);
   // ---- what things are made of now
   const parse2 = s => s.split(',').map(q => { const [a, b] = q.split('*'); return [a, +b || 1]; });
+  for (const c of CHAINS) if (MERGED[c.m]) { c.way = c.m; c.m = MERGED[c.m]; }
   for (const l of CHAIN2.split(';')) { const [out, need] = l.split(':'), c = CHAINS.find(c => c.out === out); if (!c) { miss.push('chain ' + out); continue; } c.need = parse2(need); ITEMS[out].src = `${ITEMS[c.m].n}: ${c.need.map(([i, q]) => (q > 1 ? q + ' ' : '') + ingName(i)).join(', ')}`; }
   for (const l of CRAFT2.split(';')) { const [out, need] = l.split(':'); if (CRAFTS[out]) CRAFTS[out].mats = parse2(need); else miss.push('craft ' + out); }
-  addChain('clay_oven', 'potato_crisps', [['potato', 2], ['cooking_oil', 1]], 2, 2); addChain('stone_crusher', 'starmetal_ore', [['starfall_pumpkin', 1]], 8, 4);
+  addChain('clay_oven', 'potato_crisps', [['potato', 2], ['cooking_oil', 1]], 2, 2); addChain('rice_mill', 'starmetal_ore', [['starfall_pumpkin', 1]], 8, 4).way = 'stone_crusher'; addChain('ferment_barrel', 'soy_sauce', [['soybean', 1]], 2, 20);
   // ---- dishes
   const oldD = { ...DISHES }; for (const k in DISHES) delete DISHES[k];
   for (const [n, ings, buff, from, d, more] of DISH2) {
@@ -63,6 +64,11 @@ const CUT = { items: {}, tables: 0 };
   }
   DISHES.bubur_lambuk.many = 5;
   for (const l of NAMES2.split(';')) { const [id, n] = l.split(':'); if (ITEMS[id]) ITEMS[id].n = n; else miss.push('name ' + id); }
+  // ---- what the merged machines say about themselves
+  for (const [id, d] of Object.entries({ clay_furnace: 'Melts 5 ore with 1 coal. It also burns wood to charcoal, casts glass, and joins two metals into a better one.', rice_mill: 'Grinds what you give it: grain and coconut, stone and shells, flowers and roots for dye.', sawmill_bench: 'Wood into planks, beams and paper. Then planks into furniture, for a fraction of the shop price.', clay_oven: 'Bread, pastry and cakes that keep. It also roasts coffee, tea and cacao.', cordial_press: 'Fruit into bottled cordial, nuts and seeds into oil, sugarcane into sugar.', ferment_barrel: 'Beans into tofu and tempeh. Beans, small fish and prawns into sauces.', apothecary_table: 'Wild plants, spices and monster drops into remedies, and flowers into essence.', tailors_table: 'Cloth, thread and dye into fine clothing. It also makes batik: cloth patterned with hot wax and dye.', basic_fertilizer: 'Much better chance of fine crops.', palm_bomb: 'Clears a circle of rock.' })) ITEMS[id].d = d;
+  const learn = (id, unlock, p) => { CRAFTS[id].unlock = unlock; const [k, l] = unlock.split(':'); ITEMS[id].src = `Crafting, ${SKILLS[k]} level ${l}`; if (p) ITEMS[id].p = p; }; learn('cordial_press', 'farming:3'); learn('jamu_tonic', 'foraging:1', 60); learn('basic_fertilizer', 'farming:1', 4);
+  const OLDWORDS = [[/Charcoal Kiln|Alloy Crucible|Clay Furnace/g, 'Furnace'], [/Stone Crusher|Pigment Mortar|Rice Mill/g, 'Mill'], [/Cabinet Bench|Sawmill Bench/g, 'Woodwork Bench'], [/Roaster|Clay Oven/g, 'Oven'], [/Sugar Boiler|Cordial Press/g, 'Press'], [/Bean Vat/g, 'Ferment Barrel'], [/Essence Still/g, 'Apothecary Table'], [/(Batik )?Dye Table|Tailors Table/g, 'Tailor\'s Table']];
+  for (const i of Object.values(ITEMS)) for (const k of ['src', 'd']) if (i[k]) for (const [re, to] of OLDWORDS) i[k] = i[k].replace(re, to);
   // ---- and now the cut
   const proto = (T, keep) => { const P = {}; for (const k of Object.keys(T)) if (!keep(k)) { Object.defineProperty(P, k, { value: T[k], enumerable: false, writable: true, configurable: true }); delete T[k]; } Object.setPrototypeOf(T, P); return P; };
   for (const i of Object.values(ITEMS)) if (i.cat === 'tool' && i.art[3] <= 6) KEEP.add(i.id);
@@ -71,7 +77,7 @@ const CUT = { items: {}, tables: 0 };
   for (const T of [GEMS, ARTIFACTS, CRAFTS, MACHINES, WEAPONS, HATS, CHARMS, BOOTS, DROPS, BOOKS]) proto(T, k => Object.hasOwn(ITEMS, k));
   const ok2 = ([w]) => w[0] === '@' ? Object.keys(ITEMS).some(i => isWild(w, i)) : Object.hasOwn(ITEMS, w);
   for (let i = CHAINS.length - 1; i >= 0; i--) { const c = CHAINS[i]; if (Object.hasOwn(ITEMS, c.out) && !c.need.every(ok2)) miss.push(`chain ${c.out} needs ${c.need.filter(q => !ok2(q)).map(q => q[0])}`); if (!Object.hasOwn(ITEMS, c.out) || !Object.hasOwn(ITEMS, c.m) || !c.need.every(ok2)) CHAINS.splice(i, 1); }
-  for (const m in CHAINFOR) CHAINFOR[m] = CHAINS.filter(c => c.m === m);
+  for (const m in CHAINFOR) delete CHAINFOR[m]; for (const c of CHAINS) (CHAINFOR[c.m] = CHAINFOR[c.m] || []).push(c);
   for (const c of Object.values(CRAFTS)) if (!c.mats.every(ok2)) miss.push(`craft ${c.id} needs ${c.mats.filter(q => !ok2(q)).map(q => q[0])}`);
   for (const d of Object.values(DISHES)) if (!d.ings.every(ok2)) miss.push(`dish ${d.id} needs ${d.ings.filter(q => !ok2(q)).map(q => q[0])}`);
   if (miss.length) console.error('two: ' + miss.join('; '));
@@ -79,5 +85,7 @@ const CUT = { items: {}, tables: 0 };
 const inTwo = id => Object.hasOwn(ITEMS, id);
 // fewer machines, each with more to do: the Press also makes oil, the Mill also makes flour and coconut milk, the Crock also makes kaya, the Barrel also makes soy sauce and three day rice
 { const plain = process; process = (m, id) => {
-  const H = 60, D = 1200, o = (out, mins, n = 1, use = 1) => ({ out, mins, n, use }), T = { cordial_press: { coconut: o('coconut_oil', 3 * H), sunflower: o('cooking_oil', 3 * H, 2), peanut: o('cooking_oil', 3 * H) }, rice_mill: { rice: o('milled_rice', 2 * H), milled_rice: o('rice_flour', H), coconut: o('coconut_milk', H) }, sugar_boiler: { sugarcane: o('sugar', 4 * H, 2) }, bean_vat: { soybean: o('tofu', 8 * H), tofu: o('tempeh', D) }, ferment_barrel: { soybean: o('soy_sauce', D, 2), rice: o('three_day_rice', 3 * D) } }[m];
+  const H = 60, D = 1200, o = (out, mins, n = 1, use = 1) => ({ out, mins, n, use }), T = { cordial_press: { coconut: o('coconut_oil', 3 * H), sunflower: o('cooking_oil', 3 * H, 2), peanut: o('cooking_oil', 3 * H) }, rice_mill: { rice: o('milled_rice', 2 * H), milled_rice: o('rice_flour', H), coconut: o('coconut_milk', H) }, sugar_boiler: { sugarcane: o('sugar', 4 * H, 2) }, bean_vat: { soybean: o('tofu', 8 * H), tofu: o('tempeh', D) }, ferment_barrel: { rice: o('three_day_rice', 3 * D) } }[m];
   const r = T && T[id] || (m === 'preserves_crock' && isWild('@egg', id) ? o('kaya_spread', 3 * H) : plain(m, id)); return r && inTwo(r.out) ? r : null; }; }
+// a machine also does the work of the ones that went into it
+{ const plain = process; process = (m, id) => { let r = plain(m, id); if (r) return r; for (const w in MERGED) if (MERGED[w] === m && (r = plain(w, id))) return { ...r, way: w }; return null; }; }

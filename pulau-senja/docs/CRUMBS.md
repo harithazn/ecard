@@ -9,6 +9,40 @@ For whoever works on this next. **New here? Read `CONTINUE-HERE.md` first.** New
 5. **Say it when something is left out.** The owner asked for raylib, the preview used it, the game does not. That was only said later.
 
 
+## 1 January 2027, later: fewer machines, one fertilizer, one bomb, and the drone
+
+The owner said: "Yes, do the merges then build the drone". Both are in the game and tested. The download is packed again after this.
+
+**Merged: 32 machines are 22 now.** `MERGED`, `WAYS` and `SAMEAS` at the end of `src/03x-two-goods.js` say everything.
+
+| Machine | does also what this one did |
+|---|---|
+| Furnace | Charcoal Kiln, Alloy Crucible |
+| Mill | Stone Crusher, Pigment Mortar |
+| Woodwork Bench | Sawmill Bench (its id is still `sawmill_bench`), Cabinet Bench |
+| Oven | Roaster |
+| Press | Sugar Boiler |
+| Ferment Barrel | Bean Vat |
+| Apothecary Table | Essence Still |
+| Tailor's Table | Dye Table |
+
+- Nothing that the old ones made is lost. A recipe of an old machine has `c.way` and opens at the level at which the old one could be built (`wayShut(way)` in `09-game.js`). The machine window groups by it and shows closed groups as one row of pictures.
+- Gone: Great Sprinkler, Cloud Jar, Moisture Moss, Forest Antidote, Rich Fertilizer (now one Fertilizer, chance +25%), Ember Bomb (now one Bomb, circle of 3).
+- Jamu is made of 2 Pegaga and 1 Ginger. Soybeans in the barrel become tofu, soy sauce is a recipe of its own. The Season Dome wants an Emberfruit.
+- **Old saves:** `src/14z-two-merge.js` changes what stands on the farm, lies in chests and in the bag. A Cloud Jar comes back as Candy Cloud, by letter.
+
+**The drone** (`src/14z-two-station.js`, art `tools/art/drone.py`, check `tools/drone-check.js`):
+- The Drone Station is a thing that you place, outdoors or in the greenhouse. Farming level 10: 1 Golem Motor, 4 Steel Bar, 2 Circuit, 1 Aquamarine, 1 Candy Cloud. Old Cog writes a letter at level 10, with seeds of Candy Cloud from Ada.
+- On the object: `water` (600 plants at most, one drop of the can is three plants), `fert` (60 of one kind), `fuel` (days, a Storm Cell is 14, only days that it flew count), `flew`, `st` (the picture of the tank).
+- From ten past six it flies to the nearest dry plant, and so on. Only planted soil. It feeds what has no fertilizer yet. In the rain it stays in. While you are somewhere else it does one plant a minute, and what is left is done in the night. Out of water or power: it goes home, and a bubble over the station shows what it wants. Out of fertilizer: it goes on with water only, and the bubble shows the bag.
+- With a can in the hand a tap pours. Otherwise a window opens with three bars.
+- The row is now: can (1, 3, 6, 12, 25 squares), Simple Sprinkler (4), Good Sprinkler (8), drone (everything).
+
+**Tests changed because of this:** hand, spots, powers-play. `powers-play` still fails for Golden hat and Fisher hat: both hats have other powers in this game, and the test asks for the old ones. `source-check` fails for the same 20 things as before (crab pots, letters, finds of the festivals: the test does not know these ways yet).
+
+**For the owner to look at:** the numbers of the drone, its look, the sound (the bees of the hive), the recipe.
+
+
 ## 1 January 2027, night: no tool ever breaks, and the watering plan
 
 **Done: tools never break.** The owner's wish: "I don't want it to be able to be broken." Copper and iron axe, pickaxe and hoe used to break after 200 and 400 uses. The whole rule is out of `src/09-game.js`, `12-ui-core.js` (the health bar), `13-screens.js` (the Tools tab on the Craft page, where a broken one was made again), `13c-sheets.js`, the tool texts and the Malay. A tool is now only upgraded, with Mei Lin's lessons or her forge. An old save keeps its tools. Checked by `tools/pond-wear-check.js`. The first game (the testers') still has the old rule: do not touch it.
@@ -19,19 +53,9 @@ For whoever works on this next. **New here? Read `CONTINUE-HERE.md` first.** New
 
 **The engine is decided.** Owner: finish on ours first, "and then later on we try to move it and see how will it go". So: no move before the game is finished.
 
-**Not built, the owner is still thinking: drones.** What they said:
-- The sprinkler must not be the strongest way to water. Order: watering can, then sprinkler, then a better sprinkler, then **the drone as the last step**.
-- The drone has its own station on the farm and runs on a battery. The player fills it with water, perhaps with the watering can. When it is empty it flies home to its station.
-- Fertilizer by drone too, if it is not too complicated (there are several kinds, so how does it know which plant gets which?). If it is, water only.
-- They asked for the list of today's watering tools first. **Wait for their answer before building anything.**
+(The two plans that stood here, the drone and the merges, are built: see above.)
 
-**Not built, waiting for the owner's yes: fewer tools and machines.** Owner: "assemble all tools and do some merging or eliminate. Its weird to have so many tools for one purposes". The proposal as a picture: `docs/preview/tools-merge-plan.png`.
-- The 7 hand tools stay. Small Smokehouse, Churn, Crock and Mill stay beside the big farm buildings.
-- 32 machines become 22. Furnace takes Charcoal Kiln and Alloy Crucible. Mill takes Stone Crusher and Pigment Mortar. Sawmill Bench and Cabinet Bench become one Woodwork Bench. Oven takes Roaster. Press takes Sugar Boiler. Ferment Barrel takes Bean Vat. Apothecary Table takes Essence Still. Tailor's Table takes Dye Table. Everything they make stays, and new recipes open on the merged machine with the skill level.
-- Away: Great Sprinkler, Cloud Jar, Moisture Moss, Forest Antidote. One Fertilizer instead of Basic and Rich, one Bomb instead of two.
-- An old save must turn a merged machine into the new one and give back what was in it.
-
-**How watering works today:**
+**How watering worked before the drone:**
 - Can: Old 1 square (holds 40), Copper 3 (55), Iron 6 (75, rain fills it), Gold 12 (95, also fruit trees), Starmetal 25 (120, moonlight after dark).
 - Sprinkler, every morning: Simple 4 (Farming 2), Good 8 (Farming 6), Great 24 (Farming 9).
 - Whole field: Rain Totem (rain tomorrow, Foraging 10), Cloud Jar (three times, Farming 7).

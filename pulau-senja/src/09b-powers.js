@@ -111,7 +111,7 @@ function useFurniture(o) {
 }
 function tidyInto(o) { let n = 0; S.inv.forEach((s, i) => { if (s && o.inv.some(q => q && q.id === s.id)) { const left = addTo(o.inv, s.id, s.n, s.q || 0); n += s.n - left; if (left) s.n = left; else S.inv[i] = null; } }); hudDirty = 1; if (n) { sfx('place_soft'); toast(`${n} things put where they belong.`, o.id); } return n; }
 // ---- inventions you place
-const DEVACT = { tool_table: 'Work', storm_mast: 'Check', tempo_coil: 'Charge', cloud_jar: 'Open', season_dome: 'Warm', twin_gate: 'Step through', crab_porter: 'Pay', monkey_foreman: 'Pay', golem_farmhand: 'Wind up' };
+const DEVACT = { tool_table: 'Work', storm_mast: 'Check', tempo_coil: 'Charge', season_dome: 'Warm', twin_gate: 'Step through', crab_porter: 'Pay', monkey_foreman: 'Pay', golem_farmhand: 'Wind up', drone_station: 'Open' };
 const gatesAt = () => { const L = []; for (const m in S.maps) for (const k in S.maps[m].objs) if (S.maps[m].objs[k].id === 'twin_gate') L.push([m, ...unK(k)]); return L; };
 const feedDevice = (o, id, days, what) => { if (countInv(id) < 1) { toast(`${ITEMS[o.id].n} has ${o.fuel || 0} days left. It wants ${what}.`, o.id); return; } takeFrom(S.inv, id, 1); o.fuel = Math.min(60, (o.fuel || 0) + days); sfx('load'); hudDirty = 1; toast(`${ITEMS[o.id].n}: ${o.fuel} days.`, o.id); };
 function useDevice(o, x, y) {
@@ -119,7 +119,7 @@ function useDevice(o, x, y) {
     case 'tool_table': openToolTable(o); return;
     case 'storm_mast': if (o.job) { give('storm_cell', o.job.n); delete o.job; sfx('ready'); } else toast('Quiet. It is waiting for bad weather.', o.id); return;
     case 'tempo_coil': { const busy = near4(objs(), x, y, 4).map(([, q]) => q).filter(q => q.job && q.id !== 'planter' && abs() < q.job.end); if (!busy.length) { toast('No machine is working within four tiles.', o.id); return; } if (countInv('storm_cell') < 1) { toast('It needs a Storm Cell.', 'storm_cell'); return; } takeFrom(S.inv, 'storm_cell', 1); for (const q of busy) q.job.end = abs(); shake = 6; sfx('thunder'); fx.burst(x * T + 8, y * T, ['#9ff', '#fff'], 40, 3); hudDirty = 1; return; }
-    case 'cloud_jar': if (!o.full) { toast('Empty. Leave it out in the rain.', o.id); return; } o.full--; for (const s of Object.values(soil())) s.w = 1; sfx('water'); fx.burst(x * T + 8, y * T - 8, ['#cfe8ff', '#8ac0ff', '#fff'], 50, 3.4); toast(`The whole field is watered. ${o.full} left in the jar.`, o.id); return;
+    case 'drone_station': openDrone(o, x, y); return;
     case 'season_dome': feedDevice(o, 'storm_cell', 10, 'a Storm Cell'); return;
     case 'golem_farmhand': feedDevice(o, 'storm_cell', 14, 'a Storm Cell'); return;
     case 'crab_porter': { const t = S.inv.find(s => s && ITEMS[s.id].cat === 'trash'); feedDevice(o, t ? t.id : 'nothing', 3, 'a piece of rubbish'); return; }
@@ -140,7 +140,6 @@ function dawnWork(was) { // runs once each morning, after the crops have grown
   for (const id of Object.keys(S.maps)) { const M = S.maps[id], O = M.objs, inside = underRoof(id), all = Object.keys(O).filter(k => O[k].t === 'p');
     for (const k of all) { const o = O[k], [x, y] = unK(k);
       if (o.id === 'storm_mast' && wet && !struck && !inside && !o.job) { struck = 1; o.job = { out: 'storm_cell', n: 1, end: 0 }; }
-      if (o.id === 'cloud_jar' && !inside && (was === 'rain' || was === 'storm')) o.full = 3;
       if (o.id === 'season_dome' && o.fuel > 0) o.fuel--;
       if (o.id === 'golem_farmhand' && o.fuel > 0) { o.fuel--; const box = nearChest(O, x, y); if (box) for (let a = -4; a <= 4; a++) for (let b = -4; b <= 4; b++) { const s = M.soil[K(x + a, y + b)]; if (!isRipe(s)) continue; const c = CROPS[s.c]; if (addTo(box.inv, c.id, 1, cropQuality(s.f)) > 0) continue; S.stats.harvest = (S.stats.harvest || 0) + 1; note(c.id); if (c.re) s.g = c.days - c.re; else { delete s.c; delete s.j; s.g = 0; if (countInv(c.seed, box.inv) && inSeason(c, id)) { takeFrom(box.inv, c.seed, 1); s.c = c.id; } } } } }
     for (const k of all) { const o = O[k], [x, y] = unK(k); if (o.id !== 'crab_porter' || !(o.fuel > 0)) continue; o.fuel--; const box = nearChest(O, x, y); if (box) for (const [, q] of near4(O, x, y, 6)) if (q.job && ITEMS[q.id].kind === 'machine' && ITEMS[q.job.out] && abs() >= q.job.end && addTo(box.inv, q.job.out, q.job.n, q.job.q || 0) === 0) { note(q.job.out); delete q.job; startAuto(q); } }

@@ -10,7 +10,7 @@ const deepNow = () => Math.max(1, S.deep.caves || 1), weaponsNow = () => Object.
 Object.assign(SHOPS, {
   cafe: ['ravi', 'Ravi\'s Kitchen', () => [['Today', goods(raviToday())], ['Recipes', teach2(RAVITEACH)]]],
   bakery: ['rosnah', 'Bonnie\'s Cakes', () => [['Today', goods(rollDay('bakery', 5, Object.keys(DISHES).filter(i => dishOK(i) && BAKES.test(i))))], ['Recipes', teach2(BONNIETEACH)]]],
-  clinic: ['anjali', 'Clinic', () => [['Medicine', goods(['jungle_antidote', 'jamu_tonic', 'royal_jamu', 'ginger_tea'])]]],
+  clinic: ['anjali', 'Clinic', () => [['Medicine', goods(['jamu_tonic', 'royal_jamu', 'ginger_tea'])]]],
   dewi: ['dewi', 'Talia\'s Weaving House', () => [['Hats', goods(Object.values(ITEMS).filter(i => i.cat === 'hat' && i.src.startsWith('Talia')).map(i => i.id), 1).sort((a, b) => a.g - b.g)], ['Boots', goods(['trail_boots', 'reef_shoes', 'miners_boots'].filter((b, i) => deepNow() >= i * 12), 1)], ['Cloth', goods(['cotton', 'thread_spool', 'wool_bundle'])]]],
   ore: ['mei', 'Mei Lin\'s shelves', () => [['Ore', goods(['coal', 'copper_ore', 'iron_ore', 'tin_ore'].filter((x, i) => i !== 2 || deepNow() >= 15)).map(q => ({ ...q, g: Math.round(q.g * 1.6) }))], ['Weapons', goods(weaponsNow(), 1)], ['For the caves', goods(['bamboo_torch', 'palm_bomb'])]]],
   flowers: ['melur', 'Jasmine\'s flowers', () => [['Seeds', goods(seedsOf('f'))], ['Cut this morning', goods(rollDay('melur', 3, Object.values(CROPS).filter(c => c.kind === 'L' && c.src === 'f').map(c => c.id)), 3)]]],
@@ -49,7 +49,7 @@ TWODAWN.push(() => { const c = S.two.cake; if (!c || c.done || c.d >= S.days) re
 const SEATHING = /shell|driftwood|starfish|coral|cowrie|resin|rattan|vine/, wildCount = () => S.inv.reduce((a, s) => a + (s && FORAGE[s.id] && !SEATHING.test(s.id) ? s.n : 0), 0);
 function openSwap(keep) {
   const n = wildCount(), swap = id => { if (wildCount() < 4) return; if (!hasRoom({ id })) { toast('Your bag is full.'); return; } for (let k = 0; k < 4; k++) { const s = S.inv.filter(s => s && FORAGE[s.id] && !SEATHING.test(s.id)).sort((a, b) => ITEMS[a.id].p - ITEMS[b.id].p)[0]; if (--s.n < 1) S.inv[S.inv.indexOf(s)] = null; } give(id, 1); befriend('anjali', 8); sfx('harvest'); hudDirty = 1; openSwap(1); };
-  panel({ title: 'Swap wild plants', cls: 'shop', keep, body: [h('p', null, ANJALISWAP), h('p', { class: 'mut' }, `You have ${n} wild plant${n === 1 ? '' : 's'} with you. She takes the simplest ones first.`), h('div', { class: 'stock' }, ['jungle_antidote', 'jamu_tonic', 'royal_jamu'].filter(inTwo).filter(i => i !== 'royal_jamu' || hearts('anjali') >= 4).map(id => h('article', null, ico(id, 40), h('div', null, h('b', null, ITEMS[id].n), h('p', null, ITEMS[id].d)), h('div', { class: 'buy' }, footSay('4 plants'), btn('Swap', () => swap(id), 'main', n < 4)))))], foot: btn('Back', () => openShop('clinic', 0, 1)) });
+  panel({ title: 'Swap wild plants', cls: 'shop', keep, body: [h('p', null, ANJALISWAP), h('p', { class: 'mut' }, `You have ${n} wild plant${n === 1 ? '' : 's'} with you. She takes the simplest ones first.`), h('div', { class: 'stock' }, ['jamu_tonic', 'royal_jamu'].filter(i => i !== 'royal_jamu' || hearts('anjali') >= 4).map(id => h('article', null, ico(id, 40), h('div', null, h('b', null, ITEMS[id].n), h('p', null, ITEMS[id].d)), h('div', { class: 'buy' }, footSay('4 plants'), btn('Swap', () => swap(id), 'main', n < 4)))))], foot: btn('Back', () => openShop('clinic', 0, 1)) });
 }
 // ---- Jasmine: one flower, and she tells you what somebody loves
 function askJasmine() {
@@ -86,7 +86,7 @@ const GLASSNEED = [['glass_pane', 12], ['iron_bar', 6], ['wood', 60]], GLASSFEE 
 { const plain = castRod; castRod = (tool, pull) => { const r = plain(tool, pull); if (fishing && fishing.st === 'wait' && ef('quickbite')) fishing.t *= .5; return r; }; }
 { const plain = knockOut; knockOut = msg => { if (S.two && MAP && MAP.dun === 'caves' && ef('homeward')) S.two.fell = MAP.floor; return plain(msg); }; }
 // ---- a thing that was cut from this game never reaches the bag: the nearest thing of its kind comes in its place
-const standIn = id => { if (inTwo(id) || !ITEMS[id]) return id; const it = ITEMS[id], L = Object.values(ITEMS).filter(i => i.cat === it.cat && !i.noSell); return L.length ? L.reduce((a, b) => Math.abs(b.p - it.p) < Math.abs(a.p - it.p) ? b : a).id : 'stone'; };
+const standIn = id => { if (inTwo(id) || !ITEMS[id]) return id; if (SAMEAS[id]) return SAMEAS[id]; const it = ITEMS[id], L = Object.values(ITEMS).filter(i => i.cat === it.cat && !i.noSell); return L.length ? L.reduce((a, b) => Math.abs(b.p - it.p) < Math.abs(a.p - it.p) ? b : a).id : 'stone'; };
 { const plain = give; give = (id, n, q, quiet, keep) => plain(standIn(id), n, q, quiet, keep); }
 { const plain = dropItem; dropItem = (x, y, id, n, q) => plain(x, y, standIn(id), n, q); }
 { const plain = chestLoot; chestLoot = tier => { const L = plain(tier); for (const q of L) q[0] = standIn(q[0]); return L; }; }
