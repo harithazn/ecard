@@ -247,7 +247,7 @@ A boat.	Sebuah bot.
 Reach 8 hearts with one person	Capai 8 hati dengan seorang
 Dig up a treasure	Gali satu harta
 Open a closed road	Buka satu jalan yang tertutup
-Go to a festival	Pergi ke satu perayaan
+Go to a festival	Pergi ke satu pesta
 Find {0} different things	Cari {0} barang berlainan
 Beat {0} monsters	Kalahkan {0} raksasa
 Reach floor {0} of the caves	Sampai ke tingkat {0} gua
@@ -257,7 +257,7 @@ Hear {0} stories to the end	Dengar {0} cerita sampai habis
 Finish {0} notes from the board	Siapkan {0} nota dari papan kenyataan
 Sell {0} different things	Jual {0} barang berlainan
 Live {0} days in the village	Tinggal {0} hari di kampung
-Go to {0} different festivals	Pergi ke {0} perayaan berlainan
+Go to {0} different festivals	Pergi ke {0} pesta berlainan
 Patience	Sabar
 Shoo	Syuh
 Bread	Roti

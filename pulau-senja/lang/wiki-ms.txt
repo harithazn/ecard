@@ -469,7 +469,7 @@ Rainy days, and {0}	Hari hujan, dan {0}
 Every place, from ten to seven in the evening until the morning	Setiap tempat, dari pukul sepuluh ke tujuh malam sampai pagi
 Gamelan	Gamelan
 When a boss is in the room	Bila ada ketua raksasa di dalam bilik
-Festival days	Hari perayaan
+Festival days	Hari pesta
 In a shop	Di dalam kedai
 {0}, from year {1}	{0}, dari tahun {1}
 {0}, before year {1}	{0}, sebelum tahun {1}
@@ -636,7 +636,7 @@ Doors {0} to {1}	Pintu {0} hingga {1}
 {0} {1}, a Thursday.	{0} {1}, hari Khamis.
 The calendar	Kalendar
 Four seasons, {0} days each, {1} days in a year.	Empat musim, {0} hari setiap satu, {1} hari setahun.
-Festival	Perayaan
+Festival	Pesta
 Every week	Setiap minggu
 Monday: the rebuilt shops pay the mayor.	Isnin: kedai yang dibina semula bayar ketua kampung.
 Friday and Sunday: {0} is in the village.	Jumaat dan Ahad: {0} ada di kampung.
@@ -645,7 +645,7 @@ One day takes {0} minutes.	Sehari ambil {0} minit.
 In Options you can make it {0} or {1}.	Dalam Tetapan awak boleh jadikannya {0} atau {1}.
 One season is about six and a half hours of play, and one year about {0}.	Satu musim lebih kurang enam jam setengah main, dan setahun lebih kurang {0}.
 {0} days on which nobody works.	{0} hari yang tak ada siapa bekerja.
-It is always sunny on a festival day.	Hari perayaan sentiasa cerah.
+It is always sunny on a festival day.	Hari pesta sentiasa cerah.
 Go to the notice board in {0} from {1} in the morning.	Pergi ke papan notis di {0} dari pukul {1} pagi.
 Bring your finest flower.	Bawa bunga awak yang paling cantik.
 The village judges by beauty, and by quality.	Orang kampung menilai kecantikan dan mutunya.
@@ -736,7 +736,7 @@ They never lie on grass, on your beds or on a building.	Ia tak pernah ada di ata
 Lightning looks for a storm mast first, then a tree, then open ground.	Kilat cari tiang ribut dulu, lepas itu pokok, lepas itu tanah lapang.
 It never hurts you, your crops or your buildings.	Ia tak pernah mencederakan awak, tanaman atau bangunan awak.
 To turn the light off, open Menu, then Options, and switch off Shaking and flashes.	Untuk matikan cahayanya, buka Menu, kemudian Tetapan, dan matikan Gegaran dan kilat.
-A festival day is never wet.	Hari perayaan tak pernah hujan.
+A festival day is never wet.	Hari pesta tak pernah hujan.
 Changing it	Mengubahnya
 A {0} makes tomorrow wet.	{0} buat esok hujan.
 {0} does the same, once a week.	{0} pun sama, sekali seminggu.
@@ -756,7 +756,7 @@ Soft days, some rain, and the best time to begin.	Hari yang lembut, sedikit huja
 Days	Hari
 Storms	Ribut
 Wind	Angin
-Festivals	Perayaan
+Festivals	Pesta
 Day by day	Hari demi hari
 What is on	Apa yang ada
 Birthdays: {0}	Hari jadi: {0}
@@ -774,7 +774,7 @@ It rains every second day.	Hujan setiap dua hari.
 The crops drink by themselves, and the mushrooms are happy.	Tanaman minum sendiri, dan cendawan gembira.
 Gold grass, big pumpkins and the last warm evenings.	Rumput emas, labu besar dan petang hangat yang terakhir.
 The year	Tahun
-Seasons, festivals, birthdays and weather	Musim, perayaan, hari jadi dan cuaca
+Seasons, festivals, birthdays and weather	Musim, pesta, hari jadi dan cuaca
 {0} (legend)	{0} (lagenda)
 {0}, {1} hearts	{0}, {1} hati
 {0} crops and {1} fruit trees, from water spinach to the first seed of the island.	{0} tanaman dan {1} pokok buah, dari kangkung sampai benih pertama pulau ini.
@@ -1147,7 +1147,7 @@ Who sells what, when they open, and the one day they do not.	Siapa jual apa, bil
 Every shop is open on Monday, Wednesday and Saturday.	Semua kedai buka pada hari Isnin, Rabu dan Sabtu.
 A shop that is still a ruin still sells a few things: talk to the owner after {0} am, or look at the ruin.	Kedai yang masih roboh tetap jual beberapa barang: cakap dengan tuannya selepas pukul {0} pagi, atau tengok robohannya.
 The owner is always at the counter while the shop is open.	Tuan kedai sentiasa di kaunter semasa kedai buka.
-During a festival, from {0} am to {1} pm, the shops of {2} are shut, because everybody is in the square.	Semasa perayaan, dari pukul {0} pagi sampai {1} malam, kedai-kedai {2} tutup, sebab semua orang ada di dataran.
+During a festival, from {0} am to {1} pm, the shops of {2} are shut, because everybody is in the square.	Semasa pesta, dari pukul {0} pagi sampai {1} malam, kedai-kedai {2} tutup, sebab semua orang ada di dataran.
 Hours	Waktu
 Prices	Harga
 Seeds cost the same all year.	Harga benih sama sepanjang tahun.
@@ -1670,7 +1670,7 @@ From	Dari
 {0}, near the naga statue	{0}, dekat patung naga
 {0}, at Notice board	{0}, di papan notis
 At {0}	Pukul {0}
-Rain, festivals and dates can change this.	Hujan, perayaan dan janji temu boleh mengubahnya.
+Rain, festivals and dates can change this.	Hujan, pesta dan janji temu boleh mengubahnya.
 Any garland, too.	Apa-apa kalungan bunga pun.
 Does not like	Tak suka
 Hates	Benci
@@ -2025,7 +2025,7 @@ The first part comes on your {0}th morning.	Bahagian pertama datang pada pagi ke
 After that a new part opens about every seven or eight days of real time, so the whole story lasts about a year.	Lepas itu satu bahagian baru dibuka lebih kurang setiap tujuh atau lapan hari sebenar, jadi seluruh cerita ambil lebih kurang setahun.
 A new part waits until you have finished the one before.	Bahagian baru menunggu sampai awak siapkan yang sebelumnya.
 You can never miss one.	Awak tak akan terlepas satu pun.
-It never starts on a festival day.	Ia tak pernah bermula pada hari perayaan.
+It never starts on a festival day.	Ia tak pernah bermula pada hari pesta.
 If you do not want to wait, there is a switch for it on the {0}.	Kalau awak tak nak tunggu, ada suis untuknya di {0}.
 Small tales	Kisah kecil
 {0} things that happen when they feel like it.	{0} perkara yang berlaku bila ia mahu.
@@ -2033,7 +2033,7 @@ You do not look for these.	Awak tak perlu mencarinya.
 They come to you: a knock, a letter, a mark over somebody's head, or something that you did the day before.	Ia datang kepada awak: ketukan pintu, surat, tanda di atas kepala seseorang, atau sesuatu yang awak buat sehari sebelumnya.
 There are always quiet days in between, two at the least and eight at the most.	Sentiasa ada hari yang tenang di antaranya, paling sikit dua dan paling banyak lapan.
 Never more than four at once, and never two with a last day.	Tak pernah lebih empat serentak, dan tak pernah dua yang ada hari akhir.
-None of them starts on a festival day or the day before one.	Tak ada yang bermula pada hari perayaan atau sehari sebelumnya.
+None of them starts on a festival day or the day before one.	Tak ada yang bermula pada hari pesta atau sehari sebelumnya.
 Some only come after a choice that you made in another tale.	Ada yang hanya datang selepas pilihan yang awak buat dalam kisah lain.
 Tale	Kisah
 Opening the roads	Membuka jalan
@@ -3244,3 +3244,4 @@ It runs through a whole bed. After dark there is moonlight in it: the first twel
 1 thing counts as any grand cut gem.	1 barang dikira sebagai mana-mana permata asah besar.
 {0} The forest path	{0} Denai hutan
 {0} The boardwalk to the mangrove	{0} Laluan papan ke paya bakau
+A house for Granny Joy and Finn	Rumah untuk Nenek Joy dan Finn

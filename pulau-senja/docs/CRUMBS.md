@@ -9,6 +9,18 @@ For whoever works on this next. **New here? Read `CONTINUE-HERE.md` first.** New
 5. **Say it when something is left out.** The owner asked for raylib, the preview used it, the game does not. That was only said later.
 
 
+## 2 January 2027, night: the help book is the one of this game
+
+- **The wiki is rewritten for Banana Creek 2:** 1,036 pages, 60 maps and rooms, every item, person, tale, festival and big story, in English and Malay. The chapters are `tools/wiki/*.js`. They read the built game, so numbers and prices cannot get old. What a person has to write by hand (how to reach a goal, what happens at a festival) is in `30-stages.js`, `40-places.js`, `70-year.js` and `80-how.js`. A new story goal without a line in `GOALHOW` stops the build.
+- `node tools/wiki-build.js` (2 minutes), `--words` only looks up the Malay, `--page` only packs. `MISS=file` writes every text without Malay into a file. Words that only the wiki uses are in `lang/wiki-ms.txt`.
+- `node tools/look/wiki-page.js out.png 390 844 page page` takes pictures of pages, `MS=1` in Malay. `node tools/wiki-check.js` and `node tools/wiki-malay-check.js` open all of them.
+- Endings of stories are hidden behind a button, so that nobody reads them by accident.
+- **Mistakes in the game that the wiki found, all repaired:** a goal gave a potion that was cut; a tip told of the old tools; a quail laid a hen's egg and a peafowl gave wool, because their own goods were cut, so both are out of the shop (8 animals now, old saves keep theirs); furniture colours asked for materials that are gone; four names still came from the first game (Woven Stool, Kitchen Chair, Moon Kite, Long Bar); "Farmhouse" furniture had no Malay.
+- **Drawing on phones:** the light engine wrote over the same piece of memory 100 to 170 times a frame. Phone chips stop and wait then. Every draw now gets its own stretch (`flush` in `10j-light.js`). The picture is the same. Not measured on a real phone.
+- `node tools/look/heavy.js [map] [time] [weather] [season]` shows where the time of a frame goes. The game's own work is 6 to 7 ms of the 16 that a frame has. On a computer without a graphics chip the rest looks terrible; that says nothing about a phone.
+- `strain-check`, `paddy-check`, `box-check` and `lang-check words` asked for things of the first game. They pass now.
+- A festival is "pesta" in Malay, everywhere.
+
 ## 2 January 2027, later: the whole game in Malay
 
 - Everything new in Banana Creek 2 now has Malay: about 3,800 lines. The files are `lang/ms/two.txt` (lines in the code), `two-items.txt` (names), `two-gaps.txt` (sentences with a gap), `two-more.txt` (spring and the stories), `two-table.txt` (the New Year table and its 187 dishes).

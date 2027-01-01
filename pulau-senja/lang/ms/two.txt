@@ -5,7 +5,7 @@ It rings when you tap it. Echo Caves below floor 30.	Ia berbunyi bila diketuk. G
 You can see who is waving at you, and who is not.	Awak boleh nampak siapa yang melambai, dan siapa yang tidak.
 The way the village was meant to be.	Seperti yang sepatutnya.
 Granny Joy's Farm	Ladang Nenek Joy
-Festivals visited	Perayaan yang dilawati
+Festivals visited	Pesta yang dilawati
 Jasmine threads garlands out of five flowers. Hold one in your hand when you come back, and it will say the rest.	Jasmine mengarang kalungan daripada lima kuntum bunga. Pegang satu bila awak balik, dan ia akan cakap yang selebihnya.
 The house with the step	Rumah dengan anak tangga
 The wind took the house and left the front step. Elder Henry still sits on it. "The view is better," he says.	Angin bawa rumahnya dan tinggalkan anak tangga depan. Tok Henry masih duduk di situ. "Pemandangan lebih cantik," katanya.
@@ -113,7 +113,7 @@ Echo Caves from floor 30	Gua Gema dari tingkat 30
 Echo Caves from floor 75, and any Fallen Star	Gua Gema dari tingkat 75, dan mana-mana Bintang Jatuh
 Old trees in Greenveil Forest with dark bark, Great Stumps, Fallen Giants and Petrified Ironwood.	Pokok tua berkulit gelap di Hutan Greenveil, Tunggul Besar, Gergasi Tumbang dan Kayu Besi Membatu.
 Black rocks in every cave, now and then inside a plain rock, or burn 10 Wood in a Furnace.	Batu hitam di setiap gua, kadang-kadang dalam batu biasa, atau bakar 10 Kayu dalam Relau.
-Every festival has a booth, and now and then one of them has a seed like this. Old maps and the place where lost things go have some too.	Setiap perayaan ada gerai, dan sekali-sekala salah satunya ada benih macam ini. Peta lama dan tempat barang hilang pun ada.
+Every festival has a booth, and now and then one of them has a seed like this. Old maps and the place where lost things go have some too.	Setiap pesta ada gerai, dan sekali-sekala salah satunya ada benih macam ini. Peta lama dan tempat barang hilang pun ada.
 It counts towards the collection in your journal.	Dikira dalam koleksi di jurnal awak.
 Greenveil Forest, in every season.	Hutan Greenveil, setiap musim.
 Black, square and stubborn. It came up from somewhere hot.	Hitam, petak dan degil. Ia datang dari tempat yang panas.
@@ -484,7 +484,7 @@ Something for Everybody	Ada untuk Semua Orang
 What Do You Not Sell	Apa yang Awak Tak Jual
 Live # days in the village	Tinggal # hari di kampung
 Three Years, and Counting	Tiga Tahun, dan Masih Kira
-Go to # different festivals	Pergi ke # perayaan berlainan
+Go to # different festivals	Pergi ke # pesta berlainan
 You Came	Awak Datang
 You Danced a Bit	Awak Menari Sikit
 First to Come, Last to Leave	Datang Dulu, Balik Terakhir
@@ -799,7 +799,7 @@ You can do it today, if you want.	Awak boleh buat hari ini, kalau nak.
 I would like that	Saya nak
 Go over the bridge and say hello to people. Then come to the square at six. They have put out all the tables, and they never do that.	Pergi seberang jambatan dan tegur orang. Lepas tu datang ke dataran pukul enam. Mereka keluarkan semua meja, dan mereka tak pernah buat macam tu.
 See you at six	Jumpa pukul enam
-Seeds: festival booths, the place where lost things go, and old maps	Benih: gerai perayaan, tempat barang hilang, dan peta lama
+Seeds: festival booths, the place where lost things go, and old maps	Benih: gerai pesta, tempat barang hilang, dan peta lama
 Swims a thousand miles to come home. Bala takes off his hat when the first ones arrive.	Berenang seribu batu untuk pulang. Bala buka topi bila yang pertama sampai.
 As wide as your arms. It takes two people to lift the pot and one to be brave.	Selebar depa awak. Perlu dua orang angkat periuk dan seorang untuk jadi berani.
 Water Wood	Kayu Air
@@ -937,7 +937,7 @@ Ice Cream Day	Hari Ais Krim
 One flavour is right for each person. Find it, and they will never forget who brought it.	Satu perisa sesuai untuk setiap orang. Jumpakannya, dan mereka takkan lupa siapa yang bawa.
 Fishing Day	Hari Memancing
 The biggest, the smallest and the ugliest. All three are worth the same.	Paling besar, paling kecil dan paling hodoh. Ketiga-tiganya sama nilai.
-The whole village takes a blanket into the forest and lies down. That is the festival.	Seluruh kampung bawa selimut ke hutan dan baring. Itulah perayaannya.
+The whole village takes a blanket into the forest and lies down. That is the festival.	Seluruh kampung bawa selimut ke hutan dan baring. Itulah pestanya.
 Sweets first, with Finn. After that, things that are white and quick.	Gula-gula dulu, dengan Finn. Lepas tu, benda putih yang laju.
 Snow People	Orang Salji
 Build somebody. Anybody. They stay until the last day of winter.	Bina seseorang. Sesiapa saja. Mereka kekal sampai hari terakhir musim sejuk.

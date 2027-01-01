@@ -26,15 +26,14 @@ The checks need Node with Playwright and Chromium. Drawing pictures needs Python
 3. `RULES.md`, `STORY.md`, `PLACES.md`, `CAPTAIN-BALA.md`, `seasons/`: the locked design. Do not change it without the owner.
 
 ## What to do next, in this order
-1. **The old checks are done** (1 January). Left: `tales-check` and `lang-check`. To run them fast: `LAB_PLAIN=1` in front, and no more than four at once.
-2. **The wiki does not build.** `tools/wiki-build.js` stops with `MYST is not defined`, because it still asks for things that were cut. The wiki in the zip is the one of the first game.
-3. **Old words:** done on 1 January, see the crumb. Left: dead code of the first game in `14-shops.js`, `14y-hunt.js` and others that nobody can reach.
-4. **Malay.** About 7,990 lines and 5,581 names of the new game have none. Files: `lang/ms/{game,stories,items,chat}.txt`. `node tools/lang-check.js` counts them.
-5. **Faces, winter, autumn leaves, tree colours and all farm buildings are done** (1 January), see the crumbs.
-6. **Look at it:** storm, caves, mangrove, with the new light. Grass that bends when you walk through. The corn leaves are too bright.
-7. ~~Fishing~~ Done, rules and pictures (see CRUMBS).
-8. **Money.** Winter income, a pumpkin for 1,327 at Rosie's, the prices of the new shops.
-9. All checks once more, then the apps, then tell the owner it is ready and give the list below.
+1. **The game, the help book (wiki) and the Malay are complete** (2 January). All checks pass except the two below. New text needs a Malay line, see the crumb "the whole game in Malay".
+2. **Known, small:** `ways-check` trips over the card of the night, `source-check` does not know the crab pot and five dishes, `powers-play-test.js` has two old hats.
+3. **Never played from start to end by hand:** the donkey's night, Gus's two scenes, a whole second year.
+4. **Dead code of the first game** in `14-shops.js`, `14y-hunt.js` and others that nobody can reach. It can go, it does no harm.
+5. **Look at it:** grass that bends when you walk through, corn leaves are bright, a pond that is being dug.
+6. Later, when the owner says so: the move to raylib, a voice, more places.
+
+To make a download: `node build.js`, then `ANDROID_JAR=... node apps/build-apps.js`, then `node tools/wiki-build.js`, then `node build.js` once more, because the wiki lies in the zip. Commit `dist` only then.
 
 ## Never checked
 A real phone, a real PC, an iPhone, a weak phone. How anything sounds. Whether it is fun. Most of year 2. Festivals on phone size. Say so when you report.

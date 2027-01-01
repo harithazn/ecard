@@ -5,7 +5,7 @@ const fs = require('fs'), path = require('path'), { open } = require('./lab'), R
 let bad = 0; const ok = (what, good, more) => { if (!good) bad++; console.log((good ? 'ok   ' : 'FAIL ') + what + (good || more === undefined ? '' : ': ' + (typeof more === 'string' ? more : JSON.stringify(more)).slice(0, 700))); };
 const lists = () => fs.readdirSync(ROOT + '/lang/ms').filter(f => f.endsWith('.txt')).flatMap(f => fs.readFileSync(`${ROOT}/lang/ms/${f}`, 'utf8').split('\n').map((l, i) => [l, `${f}:${i + 1}`])).filter(l => l[0].trim());
 // words that sit in the code but are never shown
-const INSIDE = new Set(['bird', 'worm', 'quad', 'wool', 'contest', 'scramble', 'lantern', 'market']);
+const INSIDE = new Set(['splash', 'ice', 'ween', 'donkey', 'bird', 'worm', 'quad', 'wool', 'contest', 'scramble', 'lantern', 'market']);
 
 async function words() {
   const L = lists(), holes = s => [...new Set(s.match(/\{\d+\}/g) || [])].sort().join();
@@ -18,13 +18,13 @@ async function words() {
     const re = /'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)"|`((?:[^`\\]|\\[\s\S])*)`/g, t = fs.readFileSync(`${ROOT}/src/${f}`, 'utf8'); let m;
     while (m = re.exec(t)) for (let p of (m[1] ?? m[2] ?? m[3]).replace(/\\n/g, '\n').replace(/\\(['`])/g, '$1').split(/[\n|~]/)) { p = p.trim().replace(/^(?:[>+*?&%$#!@-]|\d+|[a-z]\w{0,7}) (?=[A-Z"'(.])/, ''); if (/^[A-Z"'(]/.test(p) && /[A-Za-z]{2}.* .*[a-z]{2}/.test(p) && !/\$\{|=>|[{};=<>_]|\w\.\w+\(|px|var\(/.test(p)) code.push([p, f]); } }
   await g.E(`(LEX || readLex(document.getElementById('lang-ms').textContent), 1)`);
-  const lost = await g.E(`(${JSON.stringify(code)}).filter(x => !trBit(x[0])[1])`), real = lost.filter(([p]) => !/of Senja|Gunung Api|^\((pointer|prefers)/.test(p)); // old names that 03h-names.js replaces, and questions to the browser
+  const lost = await g.E(`(${JSON.stringify(code)}).filter(x => !trBit(x[0])[1])`), real = lost.filter(([p]) => !/of Senja|Gunung Api|^\((pointer|prefers)|^X but stronger|^"Ooh"|^(?:[^.,]+,(?! )){2}/.test(p)); // old names that 03h-names.js replaces, questions to the browser, lists of names in the data, and the middle of a line that is said as a whole
   ok(`${code.length} lines in the code have Malay`, real.length <= 0, real); if (process.env.OUT) fs.writeFileSync(process.env.OUT, real.map(x => x.join('\t')).join('\n'));
   const names = await g.E(`(() => { const N = new Set(), a = (...x) => x.forEach(v => typeof v === 'string' && v && N.add(v)), deep = (o, d = 0) => { if (d > 7 || !o || typeof o === 'string') return; for (const k in o) { const v = o[k]; if (typeof v === 'string') { if (/^(n|name|d|t|title|text|say|clue|job|use|pay|tell|old|sells|role|blurb|note|desc|src|h|w|l|gift|yes|done|l1|ask|thanks|s)$/.test(k)) v.split(/[|\\n]/).forEach(q => a(q.trim())); } else if (typeof v === 'object') deep(v, d + 1); } };
     for (const R of RANGES) for (const n of [...Object.values(WARES).map(w => w.n), ...PAPERS.map(p => p[1]), ...FLOORS.map(p => p[1])]) a(R[0] + ' ' + n);
     for (const id in MAPNAMES) a(MAPNAMES[id], placeName(id)); for (const A of Object.values(ANIMALS)) a(A.n, A.n.toLowerCase()); for (const n of Object.values(NPCS)) a(n.role); for (const B of Object.values(BUILDS)) a(B.n, B.n.toLowerCase());
     for (const i of Object.values(ITEMS)) a(i.n, i.d, i.src, i.n.toLowerCase()); [BUILDS, ANIMALS, REGIONS, SITES, CROPS, NPCS, FESTS, DUN, SKILLS].forEach(o => deep(o)); return [[...N].length, [...N].filter(s => !trBit(s)[1])]; })()`);
-  const left = names[1].filter(n => !INSIDE.has(n)); ok(`${names[0]} names and notes have Malay`, !left.length, left);
+  const left = names[1].filter(n => !INSIDE.has(n)); ok(`${names[0]} names and notes have Malay`, !left.length, [left.length, ...left]);
   await g.close();
 }
 

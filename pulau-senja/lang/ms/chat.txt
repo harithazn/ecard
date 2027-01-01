@@ -465,6 +465,9 @@ small loot	hasil kecil
 Kampung {0}	{0} Kampung
 Lagoon {0}	{0} Lagun
 Jungle {0}	{0} Rimba
+Forest {0}	{0} Hutan
+Hearth {0}	{0} Perapian
+Farmhouse {0}	{0} Rumah Ladang
 Mango {0}	{0} Mangga
 Lilac {0}	{0} Lilak
 Coconut {0}	{0} Kelapa
