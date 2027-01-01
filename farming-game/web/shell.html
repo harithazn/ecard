@@ -20,6 +20,10 @@ p{margin:0 0 14px;color:#d6c9f2}
 button{font:700 20px/1 "Trebuchet MS",system-ui,sans-serif;color:#fff;background:#4a2f7e;border:2px solid #ffc247;min-height:48px;padding:0 26px;cursor:pointer}
 button:hover{background:#5e3f9c}
 button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-height:480px){#cover{padding:12px}#card{padding:14px 20px;max-width:560px}h1{font-size:32px;margin-bottom:6px}p{margin-bottom:8px;font-size:16px}#note{margin-top:6px}}
+#turn{display:none;position:absolute;inset:0;place-content:center;text-align:center;padding:32px;background:#150b27}
+#turn b{font:700 34px/1.1 Title,Georgia,serif;display:block;margin-bottom:10px}
+@media(max-width:600px) and (orientation:portrait){#turn{display:grid}}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -28,12 +32,14 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 <main id="cover">
   <div id="card">
     <h1>Come When You Can</h1>
-    <p id="say">A farm, a village and an old robot who remembers how things were done. Your farm is saved in this browser each time you sleep.</p>
+    <p id="say">A farm, a village and an old robot who remembers how things were done.</p>
+    <p id="save">Your farm is saved in this browser each time you sleep.</p>
     <div id="bar" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100"><div id="fill"></div></div>
     <button id="go" hidden>Play</button>
     <p id="note">Loading</p>
   </div>
 </main>
+<div id="turn" role="status"><p><b>Turn your phone sideways</b>The valley needs a wide screen. On a computer, make this window wider.</p></div>
 <script src="$GODOT_URL"></script>
 <script>
 {
@@ -43,6 +49,14 @@ const note = t => { $('note').textContent = t; };
 const fail = t => { $('bar').hidden = true; $('go').hidden = true; note(t); };
 const mb = n => (n / 1048576).toFixed(0);
 const engine = new Engine(config);
+
+// Some browsers and private windows refuse storage. Say so before anyone grows attached to a farm.
+const noSaves = () => { $('save').textContent = 'This browser is not letting the page keep saves, so this farm will last until you close it.'; };
+try {
+  const test = indexedDB.open('can-save');
+  test.onerror = noSaves;
+  test.onsuccess = () => { test.result.close(); indexedDB.deleteDatabase('can-save'); };
+} catch { noSaves(); }
 
 const missing = Engine.getMissingFeatures({ threads: false });
 if (missing.length) {

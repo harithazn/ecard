@@ -130,6 +130,16 @@ func festival_today() -> Dictionary:
 	return Story.FESTIVALS.get("%d,%d" % [season(), day_of_season()], {})
 
 
+## Planting Day is all over the village, so it leaves the square clear.
+func tables_out() -> bool:
+	return festival_today().get("game", "hunt") != "hunt"
+
+
+## The old robot stands by his table at the Harvest Fair.
+func robot_at_fair() -> bool:
+	return festival_today().get("game", "") == "fair" and S.min >= 780 and S.min < 1320 and S.flags.has("robot_awake") and not S.flags.has("farewell")
+
+
 func is_dark() -> bool:
 	return S.min >= 1140 or S.min < 340
 
@@ -486,6 +496,8 @@ func obj_at(t: Vector2i) -> Dictionary:
 ## Solid for walking: fixed things, trees and rocks, and placed objects.
 func blocked(t: Vector2i) -> bool:
 	if ValleyMap.solid(t, S.projects):
+		return true
+	if tables_out() and (t in ValleyMap.FESTIVE or t - Vector2i(1, 0) in ValleyMap.FESTIVE):
 		return true
 	var n := node_at(t)
 	if n.get("t", "") in ["tree", "rock", "scrap", "ivy"]:
@@ -1205,6 +1217,9 @@ func talk(who: String) -> Array:
 			if S.quests[id] == "active" and not S.briefed.has(id):
 				S.briefed[id] = true
 				out.append_array(Story.QUESTS[id].get("start", []))
+		if out.is_empty() and robot_at_fair():
+			out.append_array(Story.ROBOT.fair[S.stat.get("fair_chats", 0) % Story.ROBOT.fair.size()])
+			bump("fair_chats")
 		if out.is_empty():
 			if S.weather == "rain" and rng.randf() < 0.5:
 				out.append(Story.ROBOT.rain[0])
@@ -1287,6 +1302,8 @@ func spot_of(who: String) -> Vector2i:
 			return ValleyMap.HILL_SPOT
 		if S.quests.get("walk", "") == "active" and S.min >= 1080:
 			return ValleyMap.HILL_SPOT
+		if robot_at_fair():
+			return ValleyMap.SPOTS.square_robot
 		return ValleyMap.SPOTS.shed
 	var fest := festival_today()
 	var ids: Array = S.npcs.keys()
@@ -1518,6 +1535,8 @@ func guide_spot(from: Vector2i) -> Vector2i:
 		to = "jetty" if S.river < 20.0 else "boathouse"
 	elif id == "archive":
 		to = "library" if S.had.has("archive_drive") else "works"
+	elif id == "one_more_fair" and festival_today().get("game", "") == "fair":
+		to = "square"
 	elif id == "bread":
 		return spot_of("baker")
 	if ValleyMap.BUILDINGS.has(to):
@@ -1527,6 +1546,7 @@ func guide_spot(from: Vector2i) -> Vector2i:
 		"field": return Vector2i(17, 26)
 		"jetty": return ValleyMap.SPOTS.jetty
 		"hill": return ValleyMap.HILL_SPOT
+		"square": return ValleyMap.FIXTURES.board
 		"lump":
 			var best := Vector2i(-1, -1)
 			for k: String in S.nodes:
@@ -1559,6 +1579,9 @@ func end_day(collapsed := false) -> Dictionary:
 		report.total += v
 	S.shipped = []
 	coins(report.total)
+	# He goes to the Harvest Fair whether or not you do, so that chapter can never be missed.
+	if S.festival == "fair" and S.flags.has("robot_awake"):
+		flag("fair_seen")
 	var late: bool = S.min > 1440
 	S.day += 1
 	S.min = float(DB.DAY_START)
@@ -1694,7 +1717,7 @@ func _wild_growth() -> void:
 			if S.nodes[k].t == "forage" or season() == 3 and S.nodes[k].t in ["weed", "grass"]:
 				S.nodes.erase(k)
 	# What the river leaves behind is counted apart, so litter never crowds out the flowers.
-	var litter := S.nodes.values().filter(func(n: Dictionary) -> bool: return n.t == "forage" and n.id in DB.RIVER_JUNK).size()
+	var litter: int = S.nodes.values().filter(func(n: Dictionary) -> bool: return n.t == "forage" and n.id in DB.RIVER_JUNK).size()
 	if _count_nodes("forage") - litter < 16:
 		for i in 5:
 			_sprinkle("forage", 1, EVERYWHERE, 1, DB.FORAGE[season()][rng.randi() % DB.FORAGE[season()].size()])

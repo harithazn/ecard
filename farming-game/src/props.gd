@@ -7,7 +7,7 @@ static func ids() -> Array:
 	var out := ["cottage", "old_shed_closed", "old_shed_open", "market_auto", "market_people", "works_door", "coop", "monument", "monument_site", "jetty", "board", "fountain", "well", "bin", "table", "bench", "street_lamp",
 		"rock_0", "rock_1", "scrap", "lump", "weed_0", "weed_1", "tall_grass", "tall_grass_dry", "ivy", "chest", "sprinkler", "composter", "jam_pot", "beehive", "cold_frame", "lamp", "path", "fence",
 		"soil", "soil_wet", "crop_dead", "hen", "goat", "trough", "tractor", "crate", "heap_0", "heap_1", "heap_2", "lever", "bulb_on", "bulb_off", "hatch_shut", "hatch_open", "stairs", "special_5", "special_10", "special_15",
-		"wall_0", "wall_1", "wall_2", "edge_0", "edge_1", "edge_2", "reeds", "lily", "boulder_0", "boulder_1", "bush", "stall", "lantern", "robin", "butterfly", "parcel_hidden", "float", "puff", "tuft_0", "tuft_1", "tuft_2", "tuft_3", "spark", "tidy_bot", "shop_bot", "pile", "petal_patch", "marker"]
+		"wall_0", "wall_1", "wall_2", "edge_0", "edge_1", "edge_2", "reeds", "lily", "boulder_0", "boulder_1", "bush", "stall", "lantern", "feast_table", "fair_table", "bunting", "bunting_pole", "robin", "butterfly", "parcel_hidden", "float", "puff", "tuft_0", "tuft_1", "tuft_2", "tuft_3", "spark", "tidy_bot", "shop_bot", "pile", "petal_patch", "marker"]
 	for b: String in ["bakery", "workshop", "forge", "kitchen", "library", "garden", "boathouse"]:
 		out.append_array([b + "_ruin", b + "_ok"])
 	for s in 4:
@@ -165,6 +165,10 @@ static func build(id: String, k: MeshKit) -> void:
 			k.ball(Vector3(0.44, 0.34, 0.40), "leaf_dark", MeshKit.at(Vector3(0, 0.26, 0)), 7, 0.16)
 			_leafy(k, Vector3(0, 0.28, 0), Vector3(0.40, 0.32, 0.38), 46, ["leaf", "leaf_dark"], 0.17)
 		"stall": _stall(k)
+		"feast_table": _long_table(k, false)
+		"fair_table": _long_table(k, true)
+		"bunting": _bunting(k)
+		"bunting_pole": k.rod(Vector3.ZERO, Vector3(0, 2.7, 0), 0.035, "wood_dark")
 		"lantern":
 			k.rod(Vector3.ZERO, Vector3(0, 1.9, 0), 0.030, "wood_dark")
 			k.rod(Vector3(0, 1.85, 0), Vector3(0.34, 1.85, 0), 0.022, "wood_dark")
@@ -1031,6 +1035,46 @@ static func _works_wall(k: MeshKit, band: int) -> void:
 static func _works_edge(k: MeshKit, band: int) -> void:
 	k.box(Vector3(1.01, 1.9, 1.01), ["brick", "iron", "granite"][band], MeshKit.at(Vector3(0, 0.95, 0)), 0.02, 0.8)
 	k.box(Vector3(1.03, 0.12, 1.03), ["steel", "steel", "snow"][band], MeshKit.at(Vector3(0, 1.94, 0)), 0.02, 0.7)
+
+
+## Two tiles long. The fair table carries what people grew, the other one carries supper.
+static func _long_table(k: MeshKit, fair: bool) -> void:
+	for x: float in [-0.82, 0.82]:
+		k.beam(Vector3(x, 0, -0.30), Vector3(x, 0.74, 0.18), 0.07, 0.07, "wood_dark")
+		k.beam(Vector3(x, 0, 0.30), Vector3(x, 0.74, -0.18), 0.07, 0.07, "wood_dark")
+	k.box(Vector3(1.96, 0.07, 0.78), "wood", MeshKit.at(Vector3(0, 0.77, 0)), 0.02)
+	k.box(Vector3(1.10, 0.02, 0.84), "cloth_cream" if fair else "cloth_red", MeshKit.at(Vector3(0, 0.815, 0)), 0.006)
+	for z: float in [-0.42, 0.42]:
+		k.box(Vector3(1.10, 0.22, 0.02), "cloth_cream" if fair else "cloth_red", MeshKit.at(Vector3(0, 0.70, z)), 0.006)
+	if fair:
+		k.fruit(0.25, "pumpkin", Vector3(-0.66, 1.02, 0.02), 9)
+		for i in 3:
+			k.fruit(0.10, ["tomato", "tomato_purple", "apple"][i], Vector3(-0.22 + i * 0.20, 0.92, 0.14 - 0.10 * (i % 2)), 5)
+		k.fruit(0.17, "moon_on", Vector3(0.62, 0.97, -0.06), 6, false)
+		# The rosette. There is only ever the one.
+		k.cyl(0.09, 0.03, "cloth_gold", MeshKit.at(Vector3(0.18, 0.66, 0.445), Vector3(90, 0, 0)), 12, 0.006)
+		for x: float in [-0.04, 0.04]:
+			k.box(Vector3(0.05, 0.16, 0.012), "cloth_red", MeshKit.at(Vector3(0.18 + x, 0.55, 0.437), Vector3(0, 0, x * 260)), 0.004)
+	else:
+		for i in 4:
+			var x := -0.72 + i * 0.48
+			k.cyl(0.13, 0.025, "cloth_cream", MeshKit.at(Vector3(x, 0.84, 0.19 if i % 2 else -0.19)), 14, 0.006)
+			k.cyl(0.05, 0.11, "cloth_teal", MeshKit.at(Vector3(x + 0.19, 0.88, -0.06 if i % 2 else 0.08)), 10, 0.006)
+		k.ball(Vector3(0.17, 0.10, 0.11), "apple", MeshKit.at(Vector3(0.02, 0.90, 0.02)), 8, 0.05)
+
+
+## Five tiles of flags, hung from a pole at the left end to the next pole along.
+static func _bunting(k: MeshKit) -> void:
+	k.rod(Vector3.ZERO, Vector3(0, 2.7, 0), 0.035, "wood_dark")
+	var sag := func(t: float) -> Vector3: return Vector3(t * 5.0, 2.62 - 0.55 * 4.0 * t * (1.0 - t), 0)
+	for i in 10:
+		k.rod(sag.call(i / 10.0), sag.call((i + 1) / 10.0), 0.012, "cloth_cream")
+	for i in 13:
+		var p: Vector3 = sag.call((i + 0.5) / 13.0)
+		var c: String = ["cloth_red", "cloth_gold", "cloth_teal", "cloth_plum", "cloth_cream"][i % 5]
+		k.box(Vector3(0.24, 0.10, 0.012), c, MeshKit.at(p + Vector3(0, -0.07, 0)), 0.003)
+		k.box(Vector3(0.15, 0.10, 0.012), c, MeshKit.at(p + Vector3(0, -0.16, 0)), 0.003)
+		k.box(Vector3(0.06, 0.09, 0.012), c, MeshKit.at(p + Vector3(0, -0.25, 0)), 0.003)
 
 
 static func _stall(k: MeshKit) -> void:

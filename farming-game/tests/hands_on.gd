@@ -469,7 +469,7 @@ func _river() -> void:
 				var r: Array = M.ui.root.get_children().filter(func(c: Node) -> bool: return c.has_signal("finished") and c.get("band") != null)
 				if r.size() > 0:
 					var reel: Control = r[0]
-					if reel.fish > reel.at + reel.band * 0.5 + reel.speed * -0.25:
+					if reel.fish > reel.at + reel.band * 0.5 + reel.speed * 0.30:
 						Input.action_press("use")
 					else:
 						Input.action_release("use")
@@ -493,6 +493,10 @@ func _feasts() -> void:
 		G.add_item("pumpkin", 1, 3)
 		M.world.refresh_all()
 		await frames(5)
+		ok("the square is dressed", M.world.dressing != null)
+		if s == 2:
+			ok("the fair is on the day the robot says", "Autumn 10" in Story.QUESTS.one_more_fair.goals[0].label and G.day_of_season() == 10)
+			ok("he is standing by his table", Vector2i(M.world.people.robot.goal) == ValleyMap.SPOTS.square_robot and M.world.paths.is_point_solid(ValleyMap.FESTIVE[0]))
 		await walk(next_to(ValleyMap.FIXTURES.board))
 		for who: String in M.world.people:
 			M.world.people[who].node.position.x += 20

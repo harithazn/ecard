@@ -129,7 +129,7 @@ func _build_hud() -> void:
 	prompt_box.add_child(prompt)
 	toasts.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
 	toasts.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	toasts.position = Vector2(16, -18)
+	toasts.position = Vector2(16, -92)
 	toasts.add_theme_constant_override("separation", 5)
 	toasts.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hud.add_child(toasts)
@@ -922,7 +922,8 @@ func _tab_journal(body: Node) -> void:
 		l.add_child(top)
 		top.add_child(UiKit.label(q.t, 26, UiKit.GOLD, UiKit.title_font()))
 		if Game.followed() == id:
-			top.add_child(UiKit.label("The arrow is pointing here", 17, UiKit.GREEN))
+			if Game.guide_spot(Vector2i.ZERO).x >= 0:
+				top.add_child(UiKit.label("The arrow is pointing here", 17, UiKit.GREEN))
 		else:
 			var fb := UiKit.button("Follow", func() -> void:
 				Game.S.follow = id
@@ -1571,7 +1572,7 @@ class Reel extends Control:
 	var over := false
 
 	func _ready() -> void:
-		set_anchors_preset(Control.PRESET_FULL_RECT)
+		set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 	func _process(d: float) -> void:

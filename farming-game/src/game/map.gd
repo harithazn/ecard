@@ -46,7 +46,7 @@ const RIVER_TOP := 48.5
 ## Named places for villagers to stand.
 const SPOTS := {
 	"square_a": Vector2i(55, 23), "square_b": Vector2i(59, 23), "square_c": Vector2i(55, 26), "square_d": Vector2i(59, 26),
-	"square_e": Vector2i(57, 27), "square_f": Vector2i(52, 26), "square_g": Vector2i(62, 25), "square_h": Vector2i(57, 22),
+	"square_e": Vector2i(57, 27), "square_f": Vector2i(52, 26), "square_g": Vector2i(62, 25), "square_h": Vector2i(57, 22), "square_robot": Vector2i(53, 22),
 	"bakery": Vector2i(48, 19), "workshop": Vector2i(55, 19), "forge": Vector2i(62, 19), "market": Vector2i(71, 19),
 	"kitchen": Vector2i(48, 33), "library": Vector2i(55, 33), "garden": Vector2i(62, 33), "boathouse": Vector2i(40, 47),
 	"jetty": Vector2i(44, 50), "woods": Vector2i(24, 14), "riverside": Vector2i(52, 47), "hill": Vector2i(42, 9),
@@ -55,6 +55,10 @@ const SPOTS := {
 const PLAYER_START := Vector2i(35, 23)
 const BED_SPOT := Vector2i(17, 20)
 const IVY := [Vector2i(8, 20), Vector2i(9, 20), Vector2i(10, 20), Vector2i(11, 20)]
+
+## Where the tables and stalls go when the square is dressed for a festival. Each takes this tile and the next one east.
+const FESTIVE := [Vector2i(51, 23), Vector2i(63, 22), Vector2i(63, 27), Vector2i(52, 27)]
+const LANTERNS := [Vector2i(54, 22), Vector2i(60, 21), Vector2i(51, 25), Vector2i(64, 24), Vector2i(56, 28), Vector2i(60, 28), Vector2i(59, 25), Vector2i(55, 25)]
 
 ## Path strips as rects.
 const PATHS := [
@@ -80,6 +84,11 @@ static func on_path(t: Vector2i) -> bool:
 
 
 ## Permanently solid tiles: buildings, fixtures, water and the edge of the world.
+## The farm fence: down the east side and along the south, with a gap where the path to the river leaves.
+static func fenced(t: Vector2i) -> bool:
+	return t.x == 33 and t.y >= 25 and t.y < 42 or t.y == 42 and t.x >= 5 and t.x < 33 and (t.x < 15 or t.x > 18)
+
+
 static func solid(t: Vector2i, projects := {}) -> bool:
 	if t.x < 3 or t.y < 3 or t.x >= W - 3 or t.y >= 54:
 		return true
@@ -91,7 +100,7 @@ static func solid(t: Vector2i, projects := {}) -> bool:
 			continue
 		if (b.rect as Rect2i).has_point(t):
 			return true
-	if MONUMENT.has_point(t):
+	if MONUMENT.has_point(t) or fenced(t):
 		return true
 	return t in FIXTURES.values()
 

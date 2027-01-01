@@ -221,8 +221,15 @@ const QUESTS := {
 		"done": ["You do have soil on your face, by the way. I was waiting to see who would tell you first."],
 		"coins": 300,
 	},
+	"one_more_fair": {
+		"t": "One More Fair", "after": ["neighbours", "five_colours", "last_drawer"], "turn_in": "robot",
+		"text": "He used to carry the tables for the Harvest Fair. He would like to see another.",
+		"start": ["There was a fair here every autumn. I carried the tables.", "I have not seen one since the last baker locked up. I should like to see one more, if it is all the same to you. The tenth of autumn. There is no hurry. Grow something worth showing."],
+		"goals": [{"type": "flag", "arg": "fair_seen", "n": 1, "label": "Let the Harvest Fair come round, on Autumn 10"}],
+		"done": ["They let me carry a table. Only the one. The carpenter took the other end and pretended not to.", "It was a good fair. I should have liked to tell the last baker about it."],
+	},
 	"walk": {
-		"t": "Walk With Me", "after": ["neighbours", "five_colours", "last_drawer"], "turn_in": "",
+		"t": "Walk With Me", "after": ["one_more_fair"], "turn_in": "",
 		"text": "He asked to see the village from the hill, in the evening, when the lights come on.",
 		"start": ["Are you busy this evening? I would like to go up the hill. Come at six, or after, when the lamps are lit."],
 		"goals": [{"type": "flag", "arg": "farewell", "n": 1, "label": "Meet the old robot on the hill after 6 pm"}],
@@ -243,6 +250,11 @@ const QUESTS := {
 
 const ROBOT := {
 	"n": "The Old Robot", "love": ["cassette", "typewriter", "record", "sour_apple"],
+	"fair": [
+		["This was my table. They kept it. Somebody has mended the leg.", "@Did you carry it here?", "I supervised."],
+		["Look at the size of that pumpkin. In my day we would have asked it questions."],
+		["Put something of yours on the table. It does not have to win. It only has to be there."],
+	],
 	"idle": [
 		"I taught a class of thirty here once. Twenty-nine learned to plant beans. One learned to imitate me, and did it at parties.",
 		"When you do not know a thing, say so out loud. It is astonishing how often somebody nearby does.",
@@ -362,6 +374,7 @@ const PEOPLE := {
 
 const BOT_LINES := ["Item. Price. Proceed.", "That query is outside my function. Item. Price. Proceed.", "Have a day."]
 
+## Keyed by season (spring is 0) and the day as the calendar shows it (the first day is 1).
 const FESTIVALS := {
 	"0,10": {"n": "Planting Day", "where": "the square", "text": "Seed packets are hidden around the village. Find as many as you can before the smith rings the bell.", "game": "hunt"},
 	"1,10": {"n": "The Night Market", "where": "the square", "text": "Lanterns, one long table, and a stall that only opens once a year.", "game": "market"},

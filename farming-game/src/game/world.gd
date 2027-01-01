@@ -49,6 +49,8 @@ var night := 0.0
 var _slow := 0.0
 var _robot_hidden := false
 var hunt := {}
+var dressing: Node3D
+var dressed_for := ""
 
 
 func _ready() -> void:
@@ -440,7 +442,38 @@ func _building_model(id: String) -> String:
 	return id + ("_ok" if Game.S.rebuilt.has(id) else "_ruin")
 
 
+## Tables, stalls, flags and lanterns, out from first thing in the morning on a festival day.
+func sync_festival() -> void:
+	var game: String = Game.festival_today().get("game", "")
+	if game == dressed_for:
+		return
+	dressed_for = game
+	if dressing:
+		dressing.queue_free()
+		dressing = null
+	_block_paths()
+	_collect_lights()
+	if game == "":
+		return
+	dressing = Node3D.new()
+	add_child(dressing)
+	for z: float in [21.15, 28.05]:
+		for i in 3:
+			put("bunting", 50.9 + i * 5.0, z, 0.0, 1.0, dressing)
+		put("bunting_pole", 65.9, z, 0.0, 1.0, dressing)
+	if game == "hunt":
+		return
+	for i in ValleyMap.FESTIVE.size():
+		var t: Vector2i = ValleyMap.FESTIVE[i]
+		var what: String = {"fair": "fair_table", "lantern": "feast_table"}.get(game, "stall" if i != 3 else "feast_table")
+		put(what, t.x + 1.0, t.y + 0.5, 0.0, 1.0, dressing)
+	if game != "fair":
+		for t: Vector2i in ValleyMap.LANTERNS:
+			put("lantern", t.x + 0.5, t.y + 0.5, 0.0, 1.0, dressing)
+
+
 func sync_village() -> void:
+	sync_festival()
 	for id: String in ValleyMap.BUILDINGS:
 		var m := _building_model(id)
 		if buildings.get(id, {}).get("id", "") == m:
@@ -505,6 +538,9 @@ func _collect_lights() -> void:
 		if f.begins_with("lamp"):
 			var t: Vector2i = ValleyMap.FIXTURES[f]
 			light_spots.append(Vector3(t.x + 0.5, 1.9, t.y + 0.9))
+	if dressed_for in ["market", "lantern"]:
+		for t: Vector2i in ValleyMap.LANTERNS:
+			light_spots.append(Vector3(t.x + 0.84, 1.5, t.y + 0.5))
 	for id: String in ValleyMap.BUILDINGS:
 		if id == "cottage" or id == "market" or Game.S.rebuilt.has(id) or id == "old_shed" and Game.S.flags.has("robot_awake"):
 			var d: Vector2i = ValleyMap.BUILDINGS[id].door
