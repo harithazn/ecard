@@ -3,7 +3,7 @@
 const { open } = require('./lab'); const phone = process.argv.includes('phone');
 (async () => {
   const g = await open({ seed: 9, w: phone ? 844 : 1280, h: phone ? 390 : 720, touch: phone, scenes: 1 }), { E, p } = g, wait = ms => new Promise(r => setTimeout(r, ms)); let bad = 0; const ok = (n, v, x = '') => { if (!v) bad++; console.log((v ? 'ok   ' : 'FAIL ') + n + (x === '' ? '' : ' ' + JSON.stringify(x))); };
-  await g.fresh(); await E('OPT.scenes=1;closeUI();0'); await wait(300);
+  await g.fresh(); await E('S.two.wind=1;OPT.scenes=1;closeUI();0'); await wait(300);
   // 1. clips
   const c = await E(`(()=>{const out=[],hash=c=>{const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let h=c.width*31+c.ax*7+c.ay,n=0;for(let i=3;i<d.length;i+=4){if(d[i]){n++;h=(h*33^(i+d[i-1]*3+d[i-2]*5+d[i-3]*7))|0}}return[h,n]};let shots=0;for(const k in CLIPS){for(let d=0;d<4;d++){const S1=new Set();let least=1e9;for(let i=0;i<CLIPS[k].n;i++){const f=figure('test',NPCS.budi.look,d,clipPose(k,d,i),null,''),[h,n]=hash(f);S1.add(h);least=Math.min(least,n);shots++}if(S1.size<2)out.push(k+' d'+d+' does not move');if(least<150)out.push(k+' d'+d+' nearly empty '+least)}}return{shots,out}})()`);
   ok('every clip moves in all four directions', !c.out.length, c);

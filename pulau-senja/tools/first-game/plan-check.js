@@ -1,6 +1,6 @@
 // Grandfather's plan: the old places, who remembers them, Miles's list, the day each one stands, Auntie Rosie's shelves and the four work houses.
 // node tools/plan-check.js [farm|build|work|scenes|windows] [phone]   without a part it runs all of them side by side
-const {open}=require('./lab'),cp=require('child_process'),PARTS=['farm','build','work','scenes','windows'],part=process.argv[2],phone=process.argv.includes('phone');
+const {open}=require('../lab'),cp=require('child_process'),PARTS=['farm','build','work','scenes','windows'],part=process.argv[2],phone=process.argv.includes('phone');
 if(!part){let bad=0,left=0;const go=a=>new Promise(r=>{const c=cp.spawn(process.execPath,[__filename,...a]);let o='';c.stdout.on('data',d=>o+=d);c.stderr.on('data',d=>o+=d);c.on('close',k=>{process.stdout.write(o);if(k)bad++;r()})});(async()=>{const J=[['farm'],['build'],['work'],['scenes'],['windows'],['windows','phone'],['build','phone']];await Promise.all([0,1,2].map(async()=>{while(J.length)await go(J.shift())}));console.log(bad?'FAIL':'PASS');process.exit(bad?1:0)})()}
 else(async()=>{let bad=0;const T=part+(phone?' phone ':' '),ok=(n,v,x='')=>{console.log(v?'ok  ':'FAIL',T+n,x===''?'':JSON.stringify(x).slice(0,400));if(!v)bad++};
 const g=await open({seed:4,ruins:part!=='work',scenes:part==='build',...(phone?{w:844,h:390,touch:1}:{w:1280,h:720})}),{p,E}=g,w=ms=>p.waitForTimeout(ms);await g.fresh();await E("closeUI(1);queue.length=0;closeUI(1);S.time=700;$('#toasts').replaceChildren();0");

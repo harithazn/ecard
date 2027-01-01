@@ -79,7 +79,7 @@ Freshwater Eel|r|M|n|5|110|4a4a3a|a96|eel|Comes out on wet autumn nights to go s
 Mahseer|r|M|d|6|160|d8a040|862|slim|The strongest fish in fresh water. It always turns once more at the net.
 Highland Trout|r|H|d|4|90|8a9a7a|e88|slim|Likes water that hurts your hands.
 Betta|r|S|a|3|60|d43|36c|fancy|Two of them in one bucket is not a good idea.
-Koi|r|BSM|d|4|120|f60|fff|round|Somebody's grandfather let it go, and it has done well.
+Koi|r|BSM|d|4|120|f60|fff|round|Somebody let it go, years ago, and it has done well.
 Sardine|o|BS|a|1|16|9ab|cde|slim|Never comes alone.
 Mackerel|o|BM|d|2|32|48a|bcd|slim|Striped like a tiger that has only heard of tigers.
 Flying Fish|o|S|d|4|70|59c|def|slim|It would rather be a bird, and for four seconds it is.

@@ -3,7 +3,7 @@
 const HABITS = {}; for (const l of `harun:talk2|dance !note|hips
 siti:inspect coin|offer sprout|hips
 wan:pour kettle cup !steam|sweep broom !dust|wave
-aiman:hold doll|dance !note|spy spyglass
+aiman:spy spyglass|dance !note|tap
 mei:knock hammer !chip|inspect hammer|wipe
 kai:look|stretch|drink cup
 barnaby:bow|rub medal cloth|talk2

@@ -28,7 +28,7 @@ const SHOPFOOT = {
   cafe: () => noTent('cafe', [footSay(S.two.ate === S.days ? 'You have eaten here today.' : 'Eaten here, a meal works twice as long.'), btn('Eat here', () => openCounter(), 'main', S.two.ate === S.days)]),
   bakery: () => noTent('bakery', [btn('A cake for somebody', () => openCake(), 'main')]),
   clinic: () => [btn('Swap wild plants', () => openSwap(), 'main')],
-  flowers: () => [footSay('One flower, one secret.'), btn('Ask Jasmine', () => askJasmine(), 'main', S.two.petal === S.days)],
+  flowers: () => [footSay('One flower, one secret.'), btn('Ask Jasmine', () => askJasmine(), 'main', S.two.petal === S.days), btn('Garland for 5 flowers', () => threadGarland(), '', flowersIn() < 5)],
   bench: () => [footSay(COGBENCH)],
   teo: () => [btn('Under the cloth', () => openCloth(), 'main')],
 };
@@ -57,6 +57,13 @@ function askJasmine() {
   const L = []; for (const id in NPCS) if (S.npc[id] && S.npc[id].met && id !== 'melur') for (const i of NPCS[id].love) if (inTwo(i) && ((S.npc[id].kn || {})[i] !== 2)) L.push([id, i]); if (!L.length) { scene({ who: 'melur', title: 'Jasmine', text: 'She thinks about it. "No," she says. "You know everything that I know. Now you are a florist."' }); return; }
   const near = L.filter(q => bdayIn(q[0]) < 15), [id, i] = pick(near.length ? near : L), fl = ITEMS[s.id].n.toLowerCase(); takeFrom(S.inv, s.id, 1); S.two.petal = S.days; const q = S.npc[id]; q.kn = q.kn || {}; q.kn[i] = 2; befriend('melur', 20); sfx('gift'); hudDirty = 1; closeUI(1);
   scene({ who: 'melur', title: 'Jasmine', text: `${pick(JASMINEKNOWS).replace(/#/g, fl)}\n${NPCS[id].n} loves ${ITEMS[i].n}.` });
+}
+// five flowers, any five, and she threads a garland. It is how you ask somebody to walk out with you, at eight hearts
+item('Flower Garland', 'artisan', 260, ['garland', 'f06a8a', 'ffd75a'], 'Five flowers on one thread. Jasmine ties it twice, for luck. Whoever you give it to will know what it means.', { src: 'Jasmine threads one for five flowers', noSell: 1 });
+const flowersIn = () => S.inv.reduce((a, s) => a + (s && ITEMS[s.id].cat === 'flower' ? s.n : 0), 0);
+function threadGarland() {
+  if (flowersIn() < 5) return; let left = 5; for (const s of S.inv.filter(s => s && ITEMS[s.id].cat === 'flower').sort((a, b) => ITEMS[a.id].p - ITEMS[b.id].p)) { const n = Math.min(left, s.n), id = s.id; if (!n) break; left -= n; takeFrom(S.inv, id, n); }
+  closeUI(1); give('flower_garland', 1); sfx('gift'); hudDirty = 1; scene({ who: 'melur', title: 'Jasmine', text: pick(JASMINETHREAD) });
 }
 // ---- Teo: the cloth, and the goose who looks first
 function clothToday() { let c = S.two.cloth; if (!c || c.d !== S.days) { const L = Object.values(ITEMS).filter(i => ['artifact', 'gem', 'artisan', 'material', 'drop', 'charm', 'treasure', 'trash', 'forage'].includes(i.cat) && !i.modded && !i.noSell && i.p >= 5 && i.p < 6000 && !['finns_drawing', 'muddy_tin_box', 'heavy_old_key', 'letters_for_bala', 'buffalo_bell', 'shell_pendant', 'old_coin'].includes(i.id)), good = chance(.46), G = L.filter(i => good ? i.p > 420 : i.p <= 300), it = pick(G.length ? G : L), right = chance(.8); c = S.two.cloth = { d: S.days, id: it.id, honk: (it.p > 420) === right ? 1 : 0 }; } return c; }

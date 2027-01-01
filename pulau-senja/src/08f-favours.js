@@ -2,7 +2,7 @@
 // Most days most people have nothing for you. What they do have is settled at dawn by that person and that day, so closing the game changes nothing
 const GIFTJUNK = ['plant_fiber', 'plant_fiber', 'plant_fiber', 'stone', 'wood', 'clay', 'soggy_newspaper', 'cloth_scrap', 'driftwood', 'cracked_bottle', 'old_sandal'].filter(i => ITEMS[i]), GIFTLINES = [
   ['I found this in my pocket. Now it is in yours.', 'It is not much. It is honestly not anything.', 'You like odds and ends, yes? This is an end.', 'The wind brought it to me. I am passing it on.', 'Do not say I never gave you anything.', 'I was going to throw it away, and then I thought of you. In a nice way.'],
-  ['Here, I have more than I can use.', 'Take this with you. You work too hard to go home with nothing.', 'I saw this and thought that the mayor could use it.', 'My cousin sent me two. Two is one too many.'],
+  ['Here, I have more than I can use.', 'Take this with you. You work too hard to go home with nothing.', 'I saw this, and my hands thought of you before I did.', 'My cousin sent me two. Two is one too many.'],
   ['I have been keeping this for somebody who would look after it.', 'Do not make a fuss. Just take it.', 'You were kind to me, and I do not forget things like that.', 'This was a good week. Let us make yours good too.'],
   ['I have had this for a very long time. I think that I was only minding it for you.', 'Close your eyes. Hold out both hands. Now, do not drop it.', 'My grandmother said: give it away on a day that feels right. Today feels right.']];
 const topDishes = () => Object.keys(DISHES).filter(i => ITEMS[i]).sort((a, b) => ITEMS[b].p - ITEMS[a].p).slice(0, 14);

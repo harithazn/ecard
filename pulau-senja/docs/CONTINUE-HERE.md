@@ -26,12 +26,9 @@ The checks need Node with Playwright and Chromium. Drawing pictures needs Python
 3. `RULES.md`, `STORY.md`, `PLACES.md`, `CAPTAIN-BALA.md`, `seasons/`: the locked design. Do not change it without the owner.
 
 ## What to do next, in this order
-1. **Finish the old checks.** The list is in the newest crumb. Look at two of them first, they may be real bugs:
-   - `banana-check`: tapping a banana plant from far away does not walk there and pick.
-   - `keepers-check`: is every owner at the counter in opening hours?
-   Move the checks that only fit the first game to `tools/first-game/`.
+1. **Finish the old checks.** Still to run, and to repair where they only know the old game: move, lang, wiki, app, menu-speed, monkey, place, paddy, orchard, regrow, sheets, slots, soil, spots, strain, tales, tap, travel, turn, use, ways, hand, make, box.
 2. **The wiki does not build.** `tools/wiki-build.js` stops with `MYST is not defined`, because it still asks for things that were cut. The wiki in the zip is the one of the first game.
-3. **Old words that must go:** mayor in the old sense, kampung, lighthouse, Merbau, Driftwood, durian, laksa, grandfather ("Grandfather's plan" in Miles's shop), island, warung, `crown_of_the_island`, "From your sheeps.". Also the texts of the achievements.
+3. **Old words:** done on 1 January, see the crumb. Left: dead code of the first game in `14-shops.js`, `14y-hunt.js` and others that nobody can reach.
 4. **Malay.** About 7,990 lines and 5,581 names of the new game have none. Files: `lang/ms/{game,stories,items,chat}.txt`. `node tools/lang-check.js` counts them.
 5. **Faces in the talk window** are still in the old style. Draw them from the new people.
 6. **Look at it:** all four seasons, storm, caves, mangrove, with the new light. Grass that bends when you walk through. The summer trees and the corn leaves are too bright.
@@ -57,7 +54,7 @@ A real phone, a real PC, an iPhone, a weak phone. How anything sounds. Whether i
 ## Things for the owner to decide when the draft is ready
 - The new thunder and the music of the Rain Song.
 - Names: Mayor Barnaby, Otto, Nell, Nico, Odd and Even, the kitten Ticket, the rig crew.
-- The nine who can be married: Mei Lin, Miles, Ravi, Nora, Kai, Lani, Talia, Hana, Wick.
+- Who can be married. Today only women can be asked: Mei Lin, Nora, Talia, Hana, Lani. Miles, Ravi, Kai and Wick have the lines for it too, and one rule in the code keeps them out.
 - Room furniture went to the Rosie style although the single cards were marked "keep". The old drawings are still in the code.
 - Windows in the player's house, prices, the final lists of crops and dishes, the new whole map.
 - The engine: the game has its own (JavaScript and WebGL). raylib was only used for a preview.

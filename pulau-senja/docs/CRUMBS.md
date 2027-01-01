@@ -8,6 +8,18 @@ For whoever works on this next. **New here? Read `CONTINUE-HERE.md` first.** New
 4. **A picture alone says nothing.** Always look at it beside a person, three in a row, and in the running game. The sunflower stem was fine alone and a ladder in a row.
 5. **Say it when something is left out.** The owner asked for raylib, the preview used it, the game does not. That was only said later.
 
+## 1 January 2027: Codex's work looked through, love works again, old words gone
+- **Codex's seven commits are all kept.** Nothing was broken, and the 20 new dish pictures fit. One pose was taken out: Finn held a dark lump (`10e-habits.js`, `aiman`).
+- **Nobody could ask anybody out.** The garlands had been cut from the item list, and the garland is what starts it. Now Jasmine threads a **Flower Garland** for any five flowers (button under her shop, `threadGarland()` in `14z-two-shops.js`). At 8 hearts a small line says so. Tried by clicking, PC and phone: shop, thread, hold it, give it, she says yes. New place for an evening out: the tide pole in the mangrove.
+- **Marriage in fact:** the game only lets you court women, so it is five: Mei Lin, Nora, Talia, Hana, Lani.
+- **The plan of the farm is Granny Joy's now**, not "your grandfather's". Five places on the front, four on the back. Kai, Rosie, Gus and Finn stand in its little scenes in place of people who do not exist here (three of those scenes would have asked for a person that is gone).
+- **Achievements are new** (`14z-two-marks.js`, 102 of them). Every number can be reached here, and the last ones are about the stories: Bala, Gus, Nell and Otto, the donkey, the vote, a wedding.
+- **Journal:** the old mystery is out. In its place stands how many people would vote for you today (`voteCard()` in `14z-two-vote.js`, shown after the wind).
+- Old words swept: island, grandfather, lighthouse, volcano, Mount Ember, New Sundown, "mayor" for the player, people of the first game. Colour ranges "Kampung" and "Volcano" are called Farmhouse and Hearth.
+- **How to find such words again:** `LAB_MISS=file LAB_ALL=1` in front of any check writes down every text that the game showed. Then search the file.
+- Checks that only fit the first game went to `tools/first-game/`: npc-art, plan, roads, rebuild.
+- PASS today: names, hearts, buttons 0 to 2, crawl (rich and ruins, all parts), doors, dev, shelf, pond-wear, storm, motion. `source-check` says 760 of 769 can be had. The rest are story things that it does not know how to get (each one was looked up in the code).
+
 ## 31 December 2026, three idle actions each for the eight missing villagers (item 1, in progress)
 - Added habits for siti, wan, aiman, Mei Lin, Kai, Barnaby, Otto and Nell. Looked at all 24 poses drawn in the built game beside the people sheet. The pose checks ran without drawing errors. The sleep and scene tests in motion-check are still being worked on.
 

@@ -4,8 +4,9 @@ const FANCY = {}; `mei bold mountain mining|jaya shy jungle foraging|ravi warm v
 const DATES = {
   beach: ['Sundown Beach', 'beach.boat', 'The tide is out and the sand is still warm. You walk along the edge where the water comes to look at your feet and goes away again.'],
   village: ['Banana Creek', 'village.board', 'The lamps are lit around the square and somebody is frying bananas. You share one paper cone, and there is an unspoken fight over the last piece.'],
-  mountain: ['Highridge', 'mountain.caves', 'From up here you can see the whole island, with its lights coming on one at a time. You try to guess whose is whose.'],
-  jungle: ['Greenveil Jungle', 'jungle.hut', 'The fireflies come down to the river after dark, thousands of them, all blinking slightly out of time. Neither of you wants to be the first to talk.'],
+  mountain: ['Highridge', 'mountain.caves', 'From up here you can see the whole village, with its lights coming on one at a time. You try to guess whose is whose.'],
+  jungle: ['Greenveil Forest', 'jungle.hut', 'The fireflies come down to the river after dark, thousands of them, all blinking slightly out of time. Neither of you wants to be the first to talk.'],
+  mangrove: ['the mangrove', 'mangrove.tidepole', 'The water is going out. You sit on a root with your shoes in your hands, and the mud clicks and sighs as if it were telling a long story. Small lights come on between the trees. Nobody knows what they are. You agree not to find out.'],
   bandar: ['Merbau Port', 'bandar.trishaw', 'The city is loud and golden. You get lost twice, on purpose the second time, and end up on a rooftop with somebody\'s very friendly cat.'],
   stilt: ['Driftwood Village', 'stilt.floatshop', 'You borrow a canoe and let it drift between the houses. Every window has a different song in it.'],
   highland: ['Dewfall Hills', 'highland.teahouse', 'The mist comes over the tea hills like milk into a cup. The two of you share one blanket and one very small pot of tea.'],

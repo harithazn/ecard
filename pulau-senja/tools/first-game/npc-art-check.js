@@ -1,5 +1,5 @@
 // The drawn people in the real game: pictures open, frames exist, moods, sitting, working, gifts, reduced motion, and code-drawn people as the fallback. Run: node tools/npc-art-check.js [p] [picture folder]
-const { open } = require('./lab'), fs = require('fs'), ph = process.argv[2] === 'p', dir = process.argv[3]; let bad = 0, n = 0; const ok = (t, v, more = '') => { n++; if (!v) { bad++; console.log('FAIL', t, more); } else console.log('ok  ', t); };
+const { open } = require('../lab'), fs = require('fs'), ph = process.argv[2] === 'p', dir = process.argv[3]; let bad = 0, n = 0; const ok = (t, v, more = '') => { n++; if (!v) { bad++; console.log('FAIL', t, more); } else console.log('ok  ', t); };
 (async () => {
   const L = await open({ seed: 4, ...(ph ? { w: 844, h: 390, touch: 1 } : {}) }), { p, E } = L, pic = async k => { if (dir) { fs.mkdirSync(dir, { recursive: true }); await p.screenshot({ path: `${dir}/${ph ? 'p_' : ''}${k}.png` }); } }; await L.fresh();
   const ids = await E('Object.keys(ARTP)'); ok(`all ${ids.length} people have opened`, ids.length > 0 && await E('Object.keys(ARTP).every(i => artOf(i) && NPCS[i])'));

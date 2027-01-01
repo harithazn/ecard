@@ -16,7 +16,7 @@ const GROUPS = {
 for (const g in GROUPS) WILDNAMES[g] = GROUPS[g][0];
 rows(`
 Tin Ore|ore|cfd3da|889|12|Soft, pale and useful in good company. Upper Echo Caves.
-Silver Ore|ore|eef|99a|34|It rings when you tap it. Echo Caves below floor 30, and the temple.
+Silver Ore|ore|eef|99a|34|It rings when you tap it. Echo Caves below floor 30.
 `).forEach(([n, sh, a, b, p, d]) => item(n, 'material', +p, [sh, a, b], d, { src: d }));
 // ---------- the workbenches themselves ----------
 rows(`
@@ -139,7 +139,7 @@ parts_bench|Sky Engine|material|engine|a070f0|bff|golem_motor*1,skymetal_bar*1,c
 parts_bench|Clockwork Buffalo|artisan|cog_toy|b87a4a|f8d060|gear*3,plank*2,beetle_lacquer*1|1|6|1.3||Walks nine steps, then thinks about it.
 parts_bench|Storm Lantern|artisan|lamp|e8b040|fff0a0|bronze_bar*1,glass_pane*2,coconut_oil*1|1|4|1.3||Burns through any weather you can name.
 parts_bench|Kampung Radio|artisan|box|a85a3a|f8e0a0|circuit*1,plank*3,copper_wire*2|1|8|1.28||One station, all of it good.
-parts_bench|Brass Telescope|artisan|spyglass|d8a040|9df|bronze_bar*3,glass_pane*2,gear*2|1|12|1.28||Skye's waiting list is eleven names long.
+parts_bench|Brass Telescope|artisan|spyglass|d8a040|9df|bronze_bar*3,glass_pane*2,gear*2|1|12|1.28||You can see who is waving at you, and who is not.
 packing_table|Breakfast Basket|artisan|hamper|d8a060|f8d050|country_loaf*1,@jam*1,butter*1,@honey*1|1|2|1.28|300|Leave it on a doorstep. Knock. Run.
 packing_table|Picnic Hamper|artisan|hamper|c88a4a|6ab04a|@crisps*2,@cordial*1,cheese_bread*1,rattan_weave*1|1|3|1.28|320|A blanket is not included, but it is implied.
 packing_table|Fishers Crate|artisan|box|b08a5a|5ab0d8|@smoked*2,@pickle*1,vintage_fish_sauce*1,plank*2|1|3|1.27||The boat crews fight over these.

@@ -503,7 +503,7 @@ Iron Ore|ore|bbc|887|16|Echo Caves, floor 20 and below.
 Gold Ore|ore|fc3|887|32|Echo Caves, floor 45 and below.
 Cobalt Ore|ore|46d|778|58|Echo Caves floor 75, Sunken Temple.
 Orichalcum Ore|ore|e58|766|95|Sunken Temple floor 30, Mount Ember.
-Starmetal Ore|ore|aef|557|180|Mount Ember floor 50 and below.
+Starmetal Ore|ore|aef|557|180|Echo Caves, the last floors.
 Copper Bar|bar|d84|fb7|60|Smelted from copper ore.
 Iron Bar|bar|ccd|fff|120|Smelted from iron ore.
 Gold Bar|bar|fc4|ffa|250|Smelted from gold ore.
@@ -558,7 +558,7 @@ White Pearl|pearl|fff|dde|0|260
 Black Pearl|pearl|334|88a|20|540
 Golden Pearl|pearl|fd7|ffc|40|900
 Naga Eye|gem3|2b5|fe4|98|7500
-`).forEach(([n, shape, c1, c2, pw, p]) => { const it = item(n, 'gem', +p, [shape, c1, c2], 'A gemstone worth donating, gifting or selling.', { src: +pw === 0 ? 'Mining rocks, digging and oysters' : +pw < 40 ? 'Echo Caves rocks and gem nodes' : +pw < 62 ? 'Deep caves and the Sunken Temple' : 'Mount Ember and rare chests' }); GEMS[it.id] = { id: it.id, pw: +pw }; });
+`).forEach(([n, shape, c1, c2, pw, p]) => { const it = item(n, 'gem', +p, [shape, c1, c2], 'A gemstone worth donating, gifting or selling.', { src: +pw === 0 ? 'Mining rocks, digging and oysters' : +pw < 40 ? 'Echo Caves rocks and gem nodes' : +pw < 62 ? 'Echo Caves, the deeper floors' : 'Echo Caves, the last floors, and rare chests' }); GEMS[it.id] = { id: it.id, pw: +pw }; });
 // Name|shape|c1|c2|zone|price|desc    zone: farm village beach jungle mountain mangrove coral ember mist caves temple volcano
 rows(`
 Cracked Kendi|vase|b64|964|farm|60|A spouted water jar. The spout still pours.
@@ -674,7 +674,7 @@ Cow Milk|milk|fff|e9b|130|32|Cow
 Wool Bundle|cotton|eed|cba|300|0|Sheep
 Silk Cocoon|egg|ffe|dcb|280|0|Silkworm
 Rabbit Charm Foot|sock|fed|cba|420|0|Rabbit
-`).forEach(([n, shape, c1, c2, p, e, a]) => item(n, 'animal', +p, [shape, c1, c2], `From your ${a.toLowerCase()}s.`, { e: +e, src: `Raise a ${a}` }));
+`).forEach(([n, shape, c1, c2, p, e, a]) => item(n, 'animal', +p, [shape, c1, c2], `From your ${a === 'Sheep' ? 'sheep' : a.toLowerCase() + 's'}.`, { e: +e, src: `Raise a ${a}` }));
 [['Fish Roe', 'f88a28', 'ffc070', 55, 20, 'Soft orange eggs. They pop between your teeth.', 'worth less than 60'], ['Black Roe', '34384e', '8a92b8', 235, 34, 'Dark, shiny and shy. Salt turns it into something grand.', 'worth 60 or more']].forEach(([n, a, b, p, e, d, w]) => item(n, 'animal', p, ['roe', a, b], d, { e, src: `A Fish Pond on your farm, with fish ${w}` }));
 rows(`
 Honey|jar|fb3|e92|110|30|Beehive Box

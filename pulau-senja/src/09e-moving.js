@@ -6,7 +6,7 @@ const fixSprite = () => ({
 });
 let fixCv = id => fixSprite()[id]();
 for (const [id, n, wide, x, d] of [
-  ['fx_lamp', 'Lamp Post', 1, { light: 1 }, 'Lights up the ground around it after dark.'], ['fx_cart', 'Harvest Cart', 2, {}, 'Granny Joy paints the wheels once a year.'], ['fx_hay', 'Hay Bale', 2, {}, 'Smells of the last dry season.'],
+  ['fx_lamp', 'Lamp Post', 1, { light: 1 }, 'Lights up the ground around it after dark.'], ['fx_cart', 'Harvest Cart', 2, {}, 'Granny Joy paints the wheels once a year.'], ['fx_hay', 'Hay Bale', 2, {}, 'Smells of last summer.'],
   ['fx_mail', 'Letter Box', 1, { home: 1 }, 'Letters wait inside, wherever on the farm it stands.'], ['fx_crate', 'Shipping Crate', 2, { home: 1 }, 'What goes in is sold overnight. It works anywhere on the farm.'],
   ['fx_bed', 'My Bed', 2, { kit: 'bed', deep: 3 }, 'Set it down at home to sleep in it.'], ['fx_kitchen', 'My Kitchen', 4, { kit: 'kitchen', deep: 1 }, 'Set it down at home to cook on it.'], ['fx_calendar', 'Tide Calendar', 1, { kit: 'calendar', wall: 1 }, 'Hang it on the back wall at home.'], ['fx_album', 'Decorating Book', 1, { kit: 'album', wall: 1 }, 'Hang it on the back wall at home. It holds your furniture and wallpaper.'],
 ]) item(n, 'fixture', 1, ['rock', '888', 'aaa'], d, { id, place: 1, fix: 1, noSell: 1, wide, src: 'Lift it with an axe or a pickaxe', ...x });

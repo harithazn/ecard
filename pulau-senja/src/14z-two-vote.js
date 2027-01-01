@@ -23,6 +23,10 @@ function openVote(keep) {
   panel({ title: 'The vote', cls: 'shop vote', keep, body: [h('div', { class: 'vtop' }, h('b', { class: 'vbig' }, `${V.yes} of ${V.of}`), h('p', null, V.yes >= V.need ? 'would say yes today. That is enough.' : `would say yes today. You need ${V.need}.`), h('div', { class: 'vline', 'aria-hidden': 'true' }, V.L.map((_, i) => h('i', { class: (i < V.yes ? 'on' : '') + (i === V.need - 1 ? ' mark' : '') })))),
     h('p', { class: 'mut' }, left ? `The village votes on the last day of winter, ${inDays(S.days + left)}. A friend counts for a lot. So does a roof, and the coins that you spend on the village.` : 'The village votes today, at five, in the square.'), no.length ? h('h3', null, 'Not yet') : null, h('div', { class: 'stock' }, no.map(row)), yes.length ? h('h3', null, 'Yes') : null, h('div', { class: 'stock' }, yes.map(row))], foot: btn('Back to the board', () => openBoard()) });
 }
+function voteCard() { // in the journal: where you stand with the village, without walking to the board
+  if (!S.two || S.town.old) return null; if (S.two.won) return h('section', null, h('h3', null, 'The vote'), h('p', null, `The village said yes in year ${S.two.won}.`)); const V = voteCount(), left = DAYS * 4 - (S.season * DAYS + S.day);
+  return h('section', null, h('h3', null, 'The vote'), h('p', null, `${V.yes} of ${V.of} people would say yes today. You need ${V.need}.`), bar(V.yes, V.need, 'tide'), h('p', { class: 'mut' }, left ? `The village votes on the last day of winter, ${inDays(S.days + left)}. The notice board knows who, and why.` : 'The village votes today, at five, in the square.'));
+}
 // ================= the last day of winter =================
 for (const k of ['ballot', 'spadepost', 'mayordesk']) TWOSOLO[k] = 'p/' + k;
 const BALLOTAT = [61, 32], SPADEAT = [65, 25];

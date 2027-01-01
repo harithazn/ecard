@@ -1,5 +1,5 @@
 // The new mayor's village: broken houses, materials, wages, lessons, the tool table, and old saves that must stay whole. Run: node tools/rebuild-check.js
-const { open } = require('./lab');
+const { open } = require('../lab');
 (async () => { const g = await open({ seed: 9, ruins: 1 }), { E, p } = g, bad = [], ok = (n, v, x = '') => { console.log(v ? 'ok  ' : 'FAIL', n, x); if (!v) bad.push(n); }; await g.fresh(); const calm = `closeUI(1);queue.length=0;closeUI(1);`;
   ok('a new farm finds eleven broken places', await E(`Object.keys(SITES).filter(k=>ruined(k)&&!SITES[k].far).length`) === 11); ok('and twenty five in the far villages', await E(`FARN===25&&Object.keys(SITES).filter(k=>ruined(k)&&SITES[k].far&&siteView(k)).length`) === 25); ok('every gift and every host is real', await E(`Object.values(SITES).every(s=>s.gift.length&&s.gift.every(g=>ITEMS[g[0]])&&NPCS[s.who])`)); ok('the store and the carpenter still stand', await E(`!ruined('store')&&!ruined('carpenter')&&!SITES.store&&!SITES.carpenter`));
   ok('every material is a real item', !(await E(`Object.values(SITES).flatMap(s=>s.need.map(m=>m[0])).filter(i=>!ITEMS[i])`)).length); ok('every picture draws', await E(`Object.keys(SITES).every(k=>ruinSprite(siteView(k),'ruin').width>60&&ruinSprite(siteView(k),'work').width>60)`));
