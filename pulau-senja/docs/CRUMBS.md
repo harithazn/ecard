@@ -8,6 +8,20 @@ For whoever works on this next. **New here? Read `CONTINUE-HERE.md` first.** New
 4. **A picture alone says nothing.** Always look at it beside a person, three in a row, and in the running game. The sunflower stem was fine alone and a ladder in a row.
 5. **Say it when something is left out.** The owner asked for raylib, the preview used it, the game does not. That was only said later.
 
+## 1 January 2027, later that night: fishing works differently now, and the fish may get new pictures
+**Fishing** (`src/03y-two-fish.js` = the lists, `src/14z-two-fishing.js` = the rules, `src/14o-fish-ring.js` = the ring):
+- The shadows in the water are the real fish (`shoal`). Their shape and length tell you what it is. Some leap. They keep to the bank or to the deep, leave when their hour is over, and flee when the float falls on their head. The old `pondFish` are gone wherever there is real water.
+- **On the hook:** tap the rod again in the bar (or key B), or use the buttons in the bag. `S.two.hook`: undefined = first bait in the bag, '' = plain hook, or an item id. Bugs, small fish, grain and fruit all work now, so bugs have a use. The right food brings a fish from 92 dots away, the wrong one sends it away. The bait is gone at the bite, not at the throw.
+- **Every kind fights in its own way** (`fightMove`): dart, run, spin, sulk, puff, ink, heavy, jolt, echo. Words for the player: `FIGHTS`.
+- Every catch is measured. The longest of each kind is in `S.two.long` and stands on the catch card and on the item page, with its home, its food and its fight.
+- Captain Bala names one fish a day in his shop (`fishDay`, `balaSlate`). It bites five times as often that day.
+- Fixed: a Crab Pot at the beach only ever gave rubbish. Each water has its own list now (`TRAPIN`).
+- New check: `node tools/fishing-check.js` (bait, all fights won by a slow hand, lengths, pots, Bala). A clumsy hand with the first rod loses the mahseer, barracuda, oarfish, mirror carp and the big old ones. That is meant so: better rod, better skill.
+
+**Fish pictures, NOT in the game yet.** The owner asked for a preview of a fish redraw. 12 are drawn and shown: `docs/preview/fish-redraw.png`, drawn by `tools/art/fish.py` (kit), `fish1.py` (fish with fins), `fish2.py` (ray, octopus, crab; run this one, it draws all). Wait for the answer. If yes: draw the other 38, pack them, use them in `icon()`, the catch card, the museum and the leap. Salmon still has a picture that is not its own until then.
+
+**Checks:** `play-check` passes again (Finn comes on the first evening, so there is no night then; the check knows now). `use-check` knows that the burnt loaf goes to the birds. `ways-check` fails four lines about the night card and one walk on a slow machine; the build from before the fishing fails them in the same way.
+
 ## 1 January 2027, night shift: the whole farm is in the new drawing style
 - **Four buildings that were still the old black-outlined drawings are redrawn:** Processing Shed (tin roof, open workshop, rain barrel), Pickle House (jars as big as a child), Dairy (round cool room with a cheese on top, a cow looks out of the door), Smokery (brick, a fish porch, logs).
 - **The old places on a new farm:** coop (three nests, one egg, one white feather), barn (gate with a white X, four posts), six stone legs of the rice store, the shed with its hearth and a floor black with oil. Each one matches its line in `PLAN[k].old`.

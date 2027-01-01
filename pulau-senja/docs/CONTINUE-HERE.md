@@ -32,7 +32,7 @@ The checks need Node with Playwright and Chromium. Drawing pictures needs Python
 4. **Malay.** About 7,990 lines and 5,581 names of the new game have none. Files: `lang/ms/{game,stories,items,chat}.txt`. `node tools/lang-check.js` counts them.
 5. **Faces, winter, autumn leaves, tree colours and all farm buildings are done** (1 January), see the crumbs.
 6. **Look at it:** storm, caves, mangrove, with the new light. Grass that bends when you walk through. The corn leaves are too bright.
-7. **Fishing needs real work.** The owner said so.
+7. **Fishing: the rules are done** (see CRUMBS). Open: the fish pictures. 12 are redrawn as a preview (`docs/preview/fish-redraw.png`). The owner has to say yes first.
 8. **Money.** Winter income, a pumpkin for 1,327 at Rosie's, the prices of the new shops.
 9. All checks once more, then the apps, then tell the owner it is ready and give the list below.
 
