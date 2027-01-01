@@ -69,7 +69,7 @@ function guardPlayer(d, foe) { // returns true when the hit never lands
 }
 // ---- where you can walk
 const nearLand = (x, y) => { for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) { const t = MAP.at(x + a, y + b); if (t && !SOLIDG.has(t)) return true; } return false; };
-function passes(x, y) { const k = K(x, y), t = MAP.at(x, y), o = objs()[k]; if (o && o.t === 'p' && o.id === 'garden_gate') return true; if (o && solidObj(o) || MAP.solidSet.has(k)) return false; return t === G.LAVA && MAP.dun && ef('lavawalk') > 0 || t === G.WATER && ef('wade') > 0 && ['beach', 'coral', 'mangrove'].includes(MAP.id) && nearLand(x, y); }
+function passes(x, y) { const k = K(x, y), t = MAP.at(x, y), o = objs()[k]; if (o && o.t === 'p' && o.id === 'garden_gate') return true; if (o && o.t === 'forage' && [-4.5, 4.5].some(a => [-5, 0].some(b => Math.floor((P.x + a) / T) === x && Math.floor((P.y + b) / T) === y))) return true; /* a wild plant that came up under your feet lets you out */ if (o && solidObj(o) || MAP.solidSet.has(k)) return false; return t === G.LAVA && MAP.dun && ef('lavawalk') > 0 || t === G.WATER && ef('wade') > 0 && ['beach', 'coral', 'mangrove'].includes(MAP.id) && nearLand(x, y); }
 const afloat = () => [G.WATER, G.LAVA].includes(MAP.at(...tileP()));
 function kickAhead() { if (!ef('kick') || P.swing > 0) return; const [px, py] = tileP(), [dx, dy] = DV[P.dir], x = px + dx, y = py + dy, o = objs()[K(x, y)]; if (o && ['weed', 'twig', 'pot'].includes(o.t)) hitObj(x, y, 'weapon', 9); else if (o && o.t === 'rock' && !o.ore) { sfx('mine', undefined, undefined, { v: .6 }); hitObj(x, y, 'pick', 1.2); P.kickCd = .3; } }
 // ---- every frame

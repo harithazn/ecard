@@ -9,6 +9,16 @@ For whoever works on this next. **New here? Read `CONTINUE-HERE.md` first.** New
 5. **Say it when something is left out.** The owner asked for raylib, the preview used it, the game does not. That was only said later.
 
 
+## 1 January 2027, night: new download, the full list of tools, and three repairs
+- **New download** in `dist/` (zip, exe, apk): the merged machines, the drone and the short menus are in it.
+- **All tools and machines as one picture:** `docs/preview/tools-and-machines.png`. 7 hand tools, 5 pocket tools, 22 machines, 8 helpers, the watering steps and the drone. The menus before and after: `docs/preview/menus-before-now.png`.
+- **Repaired:** the New Farm window fell apart on phones for one version, because a new button used the class name `look`, which that window already had. The button is `.looker` now. Before you invent a class name, search `shell/style.css` and `src/` for it.
+- **Repaired:** a wild plant could come up on the very square where you stand, and then you could not walk. `passes()` in `09b-powers.js` lets you out.
+- **Repaired:** the skin a new farm starts with is now one of the nine in the list. Before, one press on the arrow and it was gone for good.
+- Sorting a tidy bag says "Already tidy."
+- **Checks that pass on the packed build:** names, buttons, app, play on PC and phone, use 0, press 0 and 2, crawl rich (all parts). On the build just before the three repairs: slots, sheets, shelf, keepers, place, make, hand, use 1 and 2, press 1, 3 and 4, crawl ruins, tap, order, rooms, drone, controls, pond-wear, move, menu-speed, monkey, mayor, tales. `ways` fails up to three lines about the night card on a slow machine, as before. `source` fails for things out of the crab pots, as before.
+- **Next:** storm, caves and mangrove in the new light; money balance; the Malay that is still missing; the wiki.
+
 ## 1 January 2027, evening: the windows lost most of their words
 The owner: "I feel like menus and non chat related is too texty". People still talk as before; windows do not.
 - **Pictures instead of words:** `src/12b-signs.js` holds 36 small painted signs (heart, bolt, clock, seasons, lock, gift, the menu pages). `sign('clock')` gives the picture, `fact('clock', '6 days', 'Ripe in')` a picture with a number (the third word is for screen readers), `facts([...])` a row of them.

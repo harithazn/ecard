@@ -4362,3 +4362,4 @@ Winter	Musim Sejuk
 The vote	Undian
 Eat here	Makan di sini
 Forge it	Tempa
+Already tidy.	Sudah kemas.
