@@ -8,6 +8,16 @@ For whoever works on this next. **New here? Read `CONTINUE-HERE.md` first.** New
 4. **A picture alone says nothing.** Always look at it beside a person, three in a row, and in the running game. The sunflower stem was fine alone and a ladder in a row.
 5. **Say it when something is left out.** The owner asked for raylib, the preview used it, the game does not. That was only said later.
 
+## 1 January 2027, night shift: the whole farm is in the new drawing style
+- **Four buildings that were still the old black-outlined drawings are redrawn:** Processing Shed (tin roof, open workshop, rain barrel), Pickle House (jars as big as a child), Dairy (round cool room with a cheese on top, a cow looks out of the door), Smokery (brick, a fish porch, logs).
+- **The old places on a new farm:** coop (three nests, one egg, one white feather), barn (gate with a white X, four posts), six stone legs of the rice store, the shed with its hearth and a floor black with oil. Each one matches its line in `PLAN[k].old`.
+- **Every building while it goes up:** pegs and string with a board, then bare bones, then half done inside bamboo. Made bigger: the whole house stands inside bamboo (`!3`). The player's house too.
+- **The ground under them** is fine earth now (`fineEarth` in `src/14z-two-sites.js`), brown in spring to autumn, frozen with snow on it in winter.
+- Everything follows the season: `wintry(c, roof)` gives gold moss in autumn and snow in winter. Green things that are not leaves must not use the `leaf` colours or they turn white in winter (that happened to the pickle jar).
+- **Where:** pictures `tools/art/farm3.py` (in `make.sh`), game `src/14z-two-sites.js`. The gold statue is cut in this game, so it has no new pictures.
+- Checked by picture in all four seasons and at night. Checks that pass: names, place, move, ways, spots, buttons, press, crawl (rich and ruins, all parts).
+- Not redrawn: the fish pond while it is dug, and the dry pond.
+
 ## 1 January 2027, late: a real winter, leaves that fall, and trees in many colours
 The owner asked: not only white grass, but snow on the land, small hills of snow, footprints, a frozen creek ("it is important"), leaves that fall in autumn, bare trees in winter. And: no sharp dark outline on trees, rich colours, but the same look.
 - **Ground** (`src/06n-two-snow.js`): drifts of snow on grass, earth and the stone square, frozen earth between, tracks of boots, cats and birds. In autumn fallen leaves lie on the grass and the roads.

@@ -30,7 +30,7 @@ The checks need Node with Playwright and Chromium. Drawing pictures needs Python
 2. **The wiki does not build.** `tools/wiki-build.js` stops with `MYST is not defined`, because it still asks for things that were cut. The wiki in the zip is the one of the first game.
 3. **Old words:** done on 1 January, see the crumb. Left: dead code of the first game in `14-shops.js`, `14y-hunt.js` and others that nobody can reach.
 4. **Malay.** About 7,990 lines and 5,581 names of the new game have none. Files: `lang/ms/{game,stories,items,chat}.txt`. `node tools/lang-check.js` counts them.
-5. **Faces, winter, autumn leaves and tree colours are done** (1 January), see the crumbs.
+5. **Faces, winter, autumn leaves, tree colours and all farm buildings are done** (1 January), see the crumbs.
 6. **Look at it:** storm, caves, mangrove, with the new light. Grass that bends when you walk through. The corn leaves are too bright.
 7. **Fishing needs real work.** The owner said so.
 8. **Money.** Winter income, a pumpkin for 1,327 at Rosie's, the prices of the new shops.
@@ -57,6 +57,7 @@ A real phone, a real PC, an iPhone, a weak phone. How anything sounds. Whether i
 - Who can be married. Today only women can be asked: Mei Lin, Nora, Talia, Hana, Lani. Miles, Ravi, Kai and Wick have the lines for it too, and one rule in the code keeps them out.
 - Room furniture went to the Rosie style although the single cards were marked "keep". The old drawings are still in the code.
 - The winter: snow on the land, the frozen creek with holes, sliding, footprints, heaps, bare trees. The trees without dark outlines. The sounds of steps in snow and of cracking ice.
+- The redrawn farm buildings (Processing Shed, Pickle House, Dairy, Smokery), the old places on a new farm and the building stages.
 - Windows in the player's house, prices, the final lists of crops and dishes, the new whole map.
 - The engine: the game has its own (JavaScript and WebGL). raylib was only used for a preview.
 
