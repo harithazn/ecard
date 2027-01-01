@@ -59,7 +59,3 @@ def mud_crab(p):
     for i in range(-3, 4): p.put(32 + i * 4 - .5, 20.5 + abs(i) * .9, shade(l, .5), 5)
     for s in (-1, 1): p.line([(32 + s * 4, 22), (32 + s * 5, 18)], g, 6); eye(p, 32 + s * 5, 17, 2, 'fff0b0')
     p.line([(28, 33), (30, 34.5), (34, 34.5), (36, 33)], shade(d, -2)); [p.put(32 + a, 31, shade(d, -1), 7) for a in (-6, 6)]
-if __name__ == '__main__':
-    import fish1, fish as F; os.makedirs('f2', exist_ok=True); allf = {**fish1.ALL, **F.ALL, **ALL}; want = sys.argv[1:] or list(allf)
-    for n in want: p = Pic(); allf[n](p); p.done().save(f'f2/{n}.png')
-    print(len(want))

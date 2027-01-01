@@ -6,7 +6,8 @@ const input = { mx: 0, my: 0, a: 0, aNew: 0 };
 const ALIAS = { book_save: 'soil_and_patience', tide_moon: 'moonstone', greenhouse: 'glass_pane', mapscroll: 'scrap_map' };
 const url_ = {}; const canvasURL = (key, c) => url_[key] || (url_[key] = c.toDataURL());
 function iconURL(id) { if (!ITEMS[id]) id = ALIAS[id] || (/^book_/.test(id) ? (Object.values(BOOKS).find(b => ITEMS[b.id].skill === id.slice(5)) || { id: 'soil_and_patience' }).id : 'white_pearl'); return canvasURL('i' + id, icon(id)); }
-const ico = (id, s = 32) => h('img', { class: 'px', src: iconURL(id), alt: '', width: s, height: s, draggable: false });
+function fishImg(id, s) { const c = bigFish(id).hi, z = s >= 150 ? 3 : Math.min(2, Math.floor(s * 1.34 / Math.max(c.width, c.height * 1.2) * 2) / 2); return h('img', { class: 'px fishy', src: canvasURL('I' + id, c), alt: '', width: c.width * z, height: c.height * z, draggable: false }); }
+const ico = (id, s = 32) => s >= 60 && bigFish(id) ? fishImg(id, s) : h('img', { class: 'px', src: iconURL(id), alt: '', width: s, height: s, draggable: false });
 const face = (id, s = 128) => h('img', { class: 'px face', src: canvasURL((artOf(id) ? 'P' : 'p') + id, portrait(id, NPCS[id].look)), alt: '', width: s, height: s });
 // the face you talk to: it blinks, breathes, moves its mouth while the words are new, and looks the way it feels
 function liveFace(id, text = '', mood = '') {

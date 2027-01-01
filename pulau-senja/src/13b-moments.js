@@ -5,7 +5,7 @@ function showCatch(id, n, q, first, more = []) {
   const it = ITEMS[id], all = Object.keys(FISH), had = all.filter(f => S.found[f]).length, times = S.stats['got_' + id] || n, leg = FISH[id].legend;
   later(() => { sfx(first || leg ? 'secret' : 'catch'); calmPanel({ title: leg ? 'A legend, landed!' : first ? 'A new fish!' : 'You caught it!', cls: 'small catch' + (leg ? ' leg' : ''), body: [
     h('div', { class: 'prize' }, ico(id, 168)), h('h3', null, it.n + (n > 1 ? ` x${n}` : '')), q ? h('p', { class: 'grade' }, `${QN[q]} quality`) : null, h('p', null, it.d),
-    h('p', { class: 'mut' }, first ? `Your first one. ${had} of ${all.length} fish found.` : `Caught ${times} times. ${had} of ${all.length} fish found.`), ...more.map(t => h('p', { class: 'grade' }, t)),
+    h('p', { class: 'mut' }, first ? `Your first one. ${had} of ${all.length} fish found.` : `Caught ${times === 1 ? 'once' : times + ' times'}. ${had} of ${all.length} fish found.`), ...more.map(t => h('p', { class: 'grade' }, t)),
   ], foot: btn('Wonderful', () => closeUI(), 'main') }); });
 }
 // ---- no room: the player says what stays behind. Nothing is ever lost by closing the window

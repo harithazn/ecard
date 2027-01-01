@@ -17,7 +17,7 @@ def hsh(x, y, s=0): n = math.sin(x * 127.1 + y * 311.7 + s * 74.7) * 43758.5453;
 def noise(x, y, s=0):
     X, Y = math.floor(x), math.floor(y); u, v = x - X, y - Y; u, v = u * u * (3 - 2 * u), v * v * (3 - 2 * v); return (hsh(X, Y, s) * (1 - u) + hsh(X + 1, Y, s) * u) * (1 - v) + (hsh(X, Y + 1, s) * (1 - u) + hsh(X + 1, Y + 1, s) * u) * v
 class Pic:
-    def __init__(s): s.c = np.zeros((H, W, 3)); s.a = np.zeros((H, W), bool); s.z = np.zeros((H, W), int)
+    def __init__(s): s.eyes = []; s.c = np.zeros((H, W, 3)); s.a = np.zeros((H, W), bool); s.z = np.zeros((H, W), int)
     def put(s, x, y, c, z=1):
         x, y = int(x), int(y)
         if 0 <= x < W and 0 <= y < H: s.c[y, x] = c; s.a[y, x] = True; s.z[y, x] = z
@@ -44,6 +44,23 @@ def fin(p, base, tip, col, rays=7, z=0, cut=.16, back=None, k0=0, edge=None, s_d
         s, t, r = np.mean(L, 0); c = col(s, t) if callable(col) else col; k = k0 + (.9 if r < .17 else -.75) + (t - .5) * 1.1 - s_dark * s
         if edge is not None and t > .84: c = edge; k = .2
         p.put(x, y, shade(c, round(k * 2) / 2), z)
+def little(p, most=32):
+    ys, xs = np.nonzero(p.a); x0, x1, y0, y1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1; w, h = x1 - x0, y1 - y0; want = min(most - 2, 19 + (max(w, h) - 26) * 11 / 34); s = max(w, h) / max(want, 18); o = Pic(); C = lambda c: unl(c); lc = lin(np.clip(p.c, 0, 1)); n = 6
+    for Y in range(int(h / s) + 1):
+        for X in range(int(w / s) + 1):
+            acc = np.zeros(3); m = 0
+            for i in range(n):
+                for j in range(n):
+                    a, b = int(x0 + (X + (i + .5) / n) * s), int(y0 + (Y + (j + .5) / n) * s)
+                    if a < W and b < H and p.a[b, a]: acc += lc[b, a]; m += 1
+            if m >= n * n * .42: c = lab(unl(acc / m)); c[1:] *= 1.1; o.put(X + 1, Y + 1, rgb(c), 5)
+    for x, y, r, ring, pup in p.eyes:
+        X, Y = int((x + .5 - x0) / s) + 1, int((y + .5 - y0) / s) + 1; c = hx(ring)
+        for a in range(-1, 2):
+            for b in range(-1, 2):
+                if r > 1 or abs(a) + abs(b) < 2: o.put(X + a, Y + b, shade(c, 1 if b < 0 else -.8), 8)
+        o.put(X, Y, hx(pup), 9); r > 1 and (o.put(X + 1, Y, hx(pup), 9), o.put(X, Y + 1, mix(hx(pup), c, .35), 9), r > 2 and o.put(X + 1, Y + 1, hx(pup), 9), o.put(X - (r > 2), Y - 1, np.ones(3), 9))
+    return o
 LX, LY, LZ = -.36, -.74, .57
 class Body:
     def __init__(s, x0, cy, L, top, bot, bend=0, tailup=0): s.x0, s.cy, s.L = x0, cy, L; s.T = PI([q[0] for q in top], [q[1] for q in top]); s.B = PI([q[0] for q in bot], [q[1] for q in bot]); s.bend = bend; s.tu = tailup
@@ -68,7 +85,7 @@ class Body:
     def gill(s, p, c, u=.27, r=.62, k=-2.4):
         for i in range(-10, 11): v = i / 10 * r; x, y = s.at(u + .045 * (1 - (v / r) ** 2), v); p.put(x, y, shade(c, k), 6); p.put(x + 1, y, shade(c, k + 3.2), 6) if i % 2 == 0 and v < .3 else 0
 def eye(p, x, y, r=2, ring='f4e8b0', lid=None, pup='140c20'): # r 2: five dots across
-    x, y = int(x), int(y); R = {1: 1.5, 2: 2.3, 3: 3.25}[r]; c = hx(ring)
+    x, y = int(x), int(y); p.eyes.append((x, y, r, ring, pup)); R = {1: 1.5, 2: 2.3, 3: 3.25}[r]; c = hx(ring)
     for b in range(-4, 5):
         for a in range(-4, 5):
             d = math.hypot(a, b)

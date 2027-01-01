@@ -32,7 +32,7 @@ The checks need Node with Playwright and Chromium. Drawing pictures needs Python
 4. **Malay.** About 7,990 lines and 5,581 names of the new game have none. Files: `lang/ms/{game,stories,items,chat}.txt`. `node tools/lang-check.js` counts them.
 5. **Faces, winter, autumn leaves, tree colours and all farm buildings are done** (1 January), see the crumbs.
 6. **Look at it:** storm, caves, mangrove, with the new light. Grass that bends when you walk through. The corn leaves are too bright.
-7. **Fishing: the rules are done** (see CRUMBS). Open: the fish pictures. 12 are redrawn as a preview (`docs/preview/fish-redraw.png`). The owner has to say yes first.
+7. ~~Fishing~~ Done, rules and pictures (see CRUMBS).
 8. **Money.** Winter income, a pumpkin for 1,327 at Rosie's, the prices of the new shops.
 9. All checks once more, then the apps, then tell the owner it is ready and give the list below.
 
@@ -59,7 +59,7 @@ A real phone, a real PC, an iPhone, a weak phone. How anything sounds. Whether i
 - The winter: snow on the land, the frozen creek with holes, sliding, footprints, heaps, bare trees. The trees without dark outlines. The sounds of steps in snow and of cracking ice.
 - The redrawn farm buildings (Processing Shed, Pickle House, Dairy, Smokery), the old places on a new farm and the building stages.
 - Windows in the player's house, prices, the final lists of crops and dishes, the new whole map.
-- The engine: the game has its own (JavaScript and WebGL). raylib was only used for a preview.
+- **The engine, open question.** The game has its own (JavaScript and WebGL). The owner thought that raylib or Godot was agreed. They were advised to finish first, test on the weakest phone, and move to raylib if it is slow. Wait for their word; do not start a move without it.
 
 ## Making the files for players
 ```

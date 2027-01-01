@@ -84,8 +84,9 @@ print({k:round(v,2) for k,v in seen.items()})
 for p in sorted(glob.glob('o3/x_*.json')):   # the insides of every other room: room4.py and room5.py. The codes of the four colours that change stay exact
     k=p[5:-5];j=json.load(open(p));put('x/'+k,load(p[:-5]+'.png'),j['ax'],j['ay'])
     if os.path.exists(p[:-5]+'_w.png'): put('x/'+k+'*',load(p[:-5]+'_w.png'),j['ax'],j['ay'])
+for p in sorted(glob.glob('f2/*.png')): k=p[3:-4];a=load(p);put('i/'+k,a,a.shape[1]/2,a.shape[0]/2)   # the fish: big, and _s for the bag (fishes.py)
 # ---- sheets, 256 colours each: things that look alike share a sheet
-GR=[('builds',lambda k:k[0]=='b' and '!' not in k),('broken',lambda k:k[0]=='b' and '!' in k),('rooms',lambda k:k[0]=='r'),('rooms2',lambda k:k[0]=='x' and k[2:4]!='w_'),('walls',lambda k:k[:4]=='x/w_'),('things',lambda k:k[0] in 'pag'),('crops',lambda k:k[0] in 'cd'),('winter',lambda k:k[0]=='w')]
+GR=[('fish',lambda k:k[0]=='i'),('builds',lambda k:k[0]=='b' and '!' not in k),('broken',lambda k:k[0]=='b' and '!' in k),('rooms',lambda k:k[0]=='r'),('rooms2',lambda k:k[0]=='x' and k[2:4]!='w_'),('walls',lambda k:k[:4]=='x/w_'),('things',lambda k:k[0] in 'pag'),('crops',lambda k:k[0] in 'cd'),('winter',lambda k:k[0]=='w')]
 M={};A=[]
 for name,ok in GR:
     ks=[k for k in L if ok(k)]

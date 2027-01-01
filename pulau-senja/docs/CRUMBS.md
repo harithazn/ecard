@@ -8,7 +8,7 @@ For whoever works on this next. **New here? Read `CONTINUE-HERE.md` first.** New
 4. **A picture alone says nothing.** Always look at it beside a person, three in a row, and in the running game. The sunflower stem was fine alone and a ladder in a row.
 5. **Say it when something is left out.** The owner asked for raylib, the preview used it, the game does not. That was only said later.
 
-## 1 January 2027, later that night: fishing works differently now, and the fish may get new pictures
+## 1 January 2027, later that night: fishing works differently now, and all 51 fish have new pictures
 **Fishing** (`src/03y-two-fish.js` = the lists, `src/14z-two-fishing.js` = the rules, `src/14o-fish-ring.js` = the ring):
 - The shadows in the water are the real fish (`shoal`). Their shape and length tell you what it is. Some leap. They keep to the bank or to the deep, leave when their hour is over, and flee when the float falls on their head. The old `pondFish` are gone wherever there is real water.
 - **On the hook:** tap the rod again in the bar (or key B), or use the buttons in the bag. `S.two.hook`: undefined = first bait in the bag, '' = plain hook, or an item id. Bugs, small fish, grain and fruit all work now, so bugs have a use. The right food brings a fish from 92 dots away, the wrong one sends it away. The bait is gone at the bite, not at the throw.
@@ -18,7 +18,16 @@ For whoever works on this next. **New here? Read `CONTINUE-HERE.md` first.** New
 - Fixed: a Crab Pot at the beach only ever gave rubbish. Each water has its own list now (`TRAPIN`).
 - New check: `node tools/fishing-check.js` (bait, all fights won by a slow hand, lengths, pots, Bala). A clumsy hand with the first rod loses the mahseer, barracuda, oarfish, mirror carp and the big old ones. That is meant so: better rod, better skill.
 
-**Fish pictures, NOT in the game yet.** The owner asked for a preview of a fish redraw. 12 are drawn and shown: `docs/preview/fish-redraw.png`, drawn by `tools/art/fish.py` (kit), `fish1.py` (fish with fins), `fish2.py` (ray, octopus, crab; run this one, it draws all). Wait for the answer. If yes: draw the other 38, pack them, use them in `icon()`, the catch card, the museum and the leap. Salmon still has a picture that is not its own until then.
+**Fish pictures: all 51 are drawn again and in the game.** The owner saw 12 (`docs/preview/fish-redraw.png`) and said "I like it". Sheet of all: `docs/preview/all-fish.png`.
+- Drawn by `tools/art/fishes.py` (runs all; `python fishes.py koi` for one). Kit: `fish.py`. Fish with fins: `fish1.py`, `fish3.py`. Rays, arms, claws, shells: `fish2.py`, `fish4.py`. Then `pack.py`, then `node build.js`.
+- Two pictures each: `i/NAME` (big, up to 64 dots: catch card, item page, leap) and `i/NAME_s` (at most 32 dots, for the bag and the world; its outline and eyes are drawn again, not just shrunk). In the game: `bigFish(id)`, `fishIcon(id)` in `src/10y-two-look.js`.
+- A small fish has a smaller picture than a big one, but less than in life, or a betta would be one dot.
+- The King Crab has lost his crown. The Echo King keeps his.
+- The catch card has the picture on the left and the words on the right on a low screen. Before that a phone cut the words off.
+
+**Engine, said by the owner today:** "Hm i thought we agreed raylib, godot kinda thing", and "We aim for best in all expect even samsung corby could play it lol". What is true: the owner asked to try raylib, the village previews they liked ran in raylib, Godot was only tested. Banana Creek 2 kept its own JavaScript engine with the light of the raylib preview copied over, and the owner was told afterwards, never asked. My advice to them: finish the game on this engine, then try it on the weakest phone in the family, and move to raylib if it is slow there. **They have not answered yet. It is their choice.** Nobody has measured this game on a real phone.
+
+**Packed:** the download on this branch is from 1 January 2027, with the winter, the farm buildings, the fishing and the fish. The wiki in the zip is still the old one.
 
 **Checks:** `play-check` passes again (Finn comes on the first evening, so there is no night then; the check knows now). `use-check` knows that the burnt loaf goes to the birds. `ways-check` fails four lines about the night card and one walk on a slow machine; the build from before the fishing fails them in the same way.
 
