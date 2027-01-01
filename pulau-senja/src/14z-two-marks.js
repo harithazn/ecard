@@ -27,6 +27,7 @@
   lad('Years', 'Live # days in the village', () => S.days, [7, 28, 112, 224, 336], ['One Week', 'One Season', 'One Year', 'Two Years', 'Three Years, and Counting']);
   lad('Tides', 'Open # Tide Calendar gifts', () => S.tide.n, [7, 30, 100, 200, 365], ['Week of Tides', 'Month of Tides', 'Hundred Tides', 'Two Hundred Tides', 'A Real Year of Tides']);
   lad('Fest', 'Go to # different festivals', () => own(T2().fest), [1, 5, FESTS.length], ['You Came', 'You Danced a Bit', 'First to Come, Last to Leave']);
+  for (const [a, b] of [['Reach 8 hearts with 1 people', 'Reach 8 hearts with one person'], ['Dig up 1 treasures', 'Dig up a treasure'], ['Open 1 closed roads', 'Open a closed road'], ['Go to 1 different festivals', 'Go to a festival']]) { const q = ACH.find(x => x.d === a); if (q) q.d = b; }
   n('two_bala', 'Two Captains', 'Row out to the boat house with Captain Bala', () => T2().bala >= 3 ? 1 : 0, 1);
   n('two_gus', 'What the Mud Kept', 'Bring Gus what he was looking for', () => T2().gus >= 3 ? 1 : 0, 1);
   n('two_bakers', 'Two Cups on the Table', 'Bring Nell and Otto back to the same kitchen', () => T2().bakers ? 1 : 0, 1);

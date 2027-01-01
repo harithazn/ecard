@@ -9,6 +9,21 @@ For whoever works on this next. **New here? Read `CONTINUE-HERE.md` first.** New
 5. **Say it when something is left out.** The owner asked for raylib, the preview used it, the game does not. That was only said later.
 
 
+## 2 January 2027, later: the whole game in Malay
+
+- Everything new in Banana Creek 2 now has Malay: about 3,800 lines. The files are `lang/ms/two.txt` (lines in the code), `two-items.txt` (names), `two-gaps.txt` (sentences with a gap), `two-more.txt` (spring and the stories), `two-table.txt` (the New Year table and its 187 dishes).
+- One line each: English, a tab, Malay. A gap is `{0}`. **Do not write a `~` in front**, `build.js` does that.
+- How people speak: "awak", "tak", "dah"; the old men say "aku", Rosie "mak cik", Granny Joy "nenek". The cat Trouble is Masalah, Minister is Menteri.
+- How to find what is missing, after you add text:
+  - `node tools/look/no-malay.js list.txt`: walks through all the data. Ids and name lists show up too; those are not text.
+  - `MS=1 node tools/look/words.js 0 4` (then 1, 2, 3): opens every window in Malay, prints `EN` for English that is left and `WIDE` for words that do not fit.
+  - `LAB_MISS=file node tools/crawl-check.js rich 0 4`: writes down every text without Malay while it presses all the buttons.
+  - `node tools/lang-check.js words`, `pc`, `phone`.
+- A short sentence with a gap ("Bought {0}.") is only used when the gap holds no full sentence. If a gap has to hold sentences, put a line break in the code instead; lines are translated one by one.
+- New: `node tools/crawl-check.js fest:snow` goes to a festival and presses everything there. `fest:ween:1200` is the same at eight in the evening. All ten pass.
+- Jasmine lost her smell when she was twelve. One ice cream line said nineteen. Fixed.
+- `lang-check.js words` still prints 2 FAIL: lists of names in `03x-two-goods.js`, and furniture of the first game that is not in this one. Both are not text that anybody sees.
+
 ## 2 January 2027: the money, looked at
 - **New tool `node tools/money.js [steady|casual|focused]`:** plays two years on paper with the prices out of the built game. What people do in a day is assumed, prices are real.
 - What it says for a steady player, coins a day: spring 350, summer 450, autumn 590, winter 770; second year 1,100 to 2,200. Twelve of fourteen roofs stand by the last day of year one, the hall around day 144. Winter is not a hole: the mine, the ice, and what was put into jars carry it. Nothing had to change there.

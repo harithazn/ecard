@@ -498,7 +498,7 @@ Stone|rock|998|bba|3|Broken from any rock.
 Plant Fiber|vine|7b4|9d6|2|Cut from weeds and tall grass.
 Clay|goo|c97|dba|6|Turned up while digging.
 Coal|rock|334|556|16|Black, dusty, essential.
-Copper Ore|ore|c73|998|8|Echo Caves, floors 1 and below.
+Copper Ore|ore|c73|998|8|Echo Caves, floor 1 and below.
 Iron Ore|ore|bbc|887|16|Echo Caves, floor 20 and below.
 Gold Ore|ore|fc3|887|32|Echo Caves, floor 45 and below.
 Cobalt Ore|ore|46d|778|58|Echo Caves floor 75, Sunken Temple.

@@ -244,3 +244,46 @@ A Bite	Ada Makan Umpan
 A Pair	Sepasang
 A dream	Mimpi
 A boat.	Sebuah bot.
+Reach 8 hearts with one person	Capai 8 hati dengan seorang
+Dig up a treasure	Gali satu harta
+Open a closed road	Buka satu jalan yang tertutup
+Go to a festival	Pergi ke satu perayaan
+Find {0} different things	Cari {0} barang berlainan
+Beat {0} monsters	Kalahkan {0} raksasa
+Reach floor {0} of the caves	Sampai ke tingkat {0} gua
+Give {0} finds to the museum	Beri {0} penemuan kepada muzium
+Reach 8 hearts with {0} people	Capai 8 hati dengan {0} orang
+Hear {0} stories to the end	Dengar {0} cerita sampai habis
+Finish {0} notes from the board	Siapkan {0} nota dari papan kenyataan
+Sell {0} different things	Jual {0} barang berlainan
+Live {0} days in the village	Tinggal {0} hari di kampung
+Go to {0} different festivals	Pergi ke {0} perayaan berlainan
+Patience	Sabar
+Shoo	Syuh
+Bread	Roti
+Odd	Pelik
+Swap	Tukar
+Everywhere	Merata
+{0} more places still in the dark. Walk there to see.	{0} tempat lagi masih gelap. Berjalanlah ke sana untuk tengok.
+{0} more place still in the dark. Walk there to see.	{0} tempat lagi masih gelap. Berjalanlah ke sana untuk tengok.
+W A S D, or pull	W A S D, atau tarik
+W A S D, or click	W A S D, atau klik
+High at {0}	Pasang pada {0}
+In an Oven. Takes {0} hours.	Dalam Ketuhar. Ambil masa {0} jam.
+Better on the second day.	Lebih sedap pada hari kedua.
+Every flower lasts one day.	Setiap bunga tahan sehari.
+The bluest blue on the farm.	Biru paling biru di ladang.
+A little weather, caught and corked.	Cuaca sikit, ditangkap dan ditutup gabus.
+And in the middle of it:	Dan di tengah-tengahnya:
+Go	Pergi
+Caves	Gua
+Echo Caves, floor {0} and below	Gua Gema, tingkat {0} ke bawah
+Echo Caves, floor {0} and below.	Gua Gema, tingkat {0} ke bawah.
+{0} days, then every {1} days	{0} hari, kemudian setiap {1} hari
+{0} days, then every {1} days.	{0} hari, kemudian setiap {1} hari.
+{0} days, then every day.	{0} hari, kemudian setiap hari.
+There is no clean way to eat it. That is how people become friends.	Tiada cara bersih untuk memakannya. Begitulah orang jadi kawan.
+There is no clean way to eat it.	Tiada cara bersih untuk memakannya.
+Uncle	Pak Cik
+What.	Apa.
+to	hingga

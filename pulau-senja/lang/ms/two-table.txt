@@ -1,0 +1,313 @@
+Sticky sweet fish on rice	Ikan manis melekit atas nasi
+Sticky sweet fish buns	Ban ikan manis melekit
+Sweet fish and chips	Ikan manis dan kentang goreng
+Sticky sweet fish	Ikan manis melekit
+Fish sandwich	Sandwic ikan
+Fish and chips	Ikan dan kentang goreng
+Fish fried rice	Nasi goreng ikan
+Fish rice bowl	Mangkuk nasi ikan
+Fish cakes	Kek ikan
+Fish in tomato sauce	Ikan dalam sos tomato
+Baked fish with vegetables	Ikan bakar dengan sayur
+French toast with jam	Roti telur dengan jem
+Butter and jam toast	Roti bakar mentega dan jem
+Bread and rice pudding	Puding roti dan nasi
+Jam toast	Roti bakar jem
+Rice pancakes with jam	Lempeng nasi dengan jem
+Sweet rice pudding	Puding nasi manis
+Potato pancakes with jam	Lempeng kentang dengan jem
+Jam pancakes	Lempeng jem
+Tomato jam tarts	Tart jem tomato
+Flower biscuits with jam	Biskut bunga dengan jem
+Jam tarts	Tart jem
+Stuffed potato bread	Roti inti kentang
+Crispy rice balls	Bebola nasi rangup
+Egg sandwich	Sandwic telur
+Tomato toast	Roti bakar tomato
+Garden sandwich	Sandwic kebun
+Potato rice cakes	Kek nasi kentang
+Fried rice	Nasi goreng
+Tomato rice	Nasi tomato
+Garden rice bowl	Mangkuk nasi kebun
+Potato omelette	Telur dadar kentang
+Buttery mashed potatoes	Kentang lenyek mentega
+Roast potatoes and vegetables	Kentang dan sayur panggang
+Garden omelette	Telur dadar kebun
+Glazed carrots	Lobak merah berkilat
+Tomato pie	Pai tomato
+Green pancakes	Lempeng hijau
+Tomato and cheese pasta	Pasta tomato dan keju
+Creamy mushroom noodles	Mi cendawan berkrim
+Cheesy noodles	Mi keju
+Peanut lime noodles	Mi kacang dan limau
+Crunchy peanut noodles	Mi kacang rangup
+Fried prawn noodles	Mi goreng udang
+Prawn noodles	Mi udang
+Tomato noodles	Mi tomato
+Mushroom noodles	Mi cendawan
+Tofu noodles	Mi tauhu
+Green noodles	Mi hijau
+Hot basil noodles	Mi selasih pedas
+Baked cheesy prawns	Udang bakar keju
+Prawn omelette	Telur dadar udang
+Prawn and tofu dumplings	Ladu udang dan tauhu
+Prawn and mushroom dumplings	Ladu udang dan cendawan
+Lime prawns	Udang limau
+Peanut prawns	Udang kacang
+Prawn dumplings	Ladu udang
+Cheese omelette	Telur dadar keju
+Stuffed tomatoes with cheese	Tomato sumbat keju
+Stuffed mushrooms	Cendawan sumbat
+Spinach and cheese dumplings	Ladu bayam dan keju
+Cheese dumplings	Ladu keju
+Tofu with peanut sauce	Tauhu dengan kuah kacang
+Tofu omelette	Telur dadar tauhu
+Tofu in tomato sauce	Tauhu dalam sos tomato
+Crispy tofu dumplings	Ladu tauhu rangup
+Mushroom omelette	Telur dadar cendawan
+Spinach omelette	Telur dadar bayam
+Folded egg pancake	Lempeng telur lipat
+Mushroom dumplings	Ladu cendawan
+Peanut dumplings	Ladu kacang
+Spinach dumplings	Ladu bayam
+Spicy tomato dumplings	Ladu tomato pedas
+Pizza	Piza
+Mushroom pizza	Piza cendawan
+Olive pizza	Piza zaitun
+Onion pizza	Piza bawang
+Potato pizza	Piza kentang
+Honey cheese pastry	Pastri keju madu
+Pumpkin and cheese pie	Pai labu dan keju
+Cheese quiche	Quiche keju
+Olive bread	Roti zaitun
+Apple and berry pie	Pai epal dan beri
+Apple pie	Pai epal
+Berry pie	Pai beri
+Honey bread	Roti madu
+Golden quiche	Quiche keemasan
+Mushroom pie	Pai cendawan
+Onion tart	Tart bawang
+Potato pie	Pai kentang
+Oven bread	Roti ketuhar
+Baked apples with berries	Epal bakar dengan beri
+Baked apples with cheese	Epal bakar dengan keju
+Roast pumpkin and apple	Labu dan epal panggang
+Honey baked apples	Epal bakar madu
+Apple souffle	Souffle epal
+Roast apples and vegetables	Epal dan sayur panggang
+Berry souffle	Souffle beri
+Baked cheese with berries	Keju bakar dengan beri
+Roast pumpkin with berries	Labu panggang dengan beri
+Berry crumble	Kerambel beri
+Roast vegetables with berry sauce	Sayur panggang dengan sos beri
+Stuffed pumpkin	Labu sumbat
+Pumpkin souffle	Souffle labu
+Roast pumpkin	Labu panggang
+Cheesy potato bake	Kentang bakar keju
+Potato and egg bake	Kentang dan telur bakar
+Roast potatoes	Kentang panggang
+Cheese souffle	Souffle keju
+Baked tomatoes with cheese	Tomato bakar dengan keju
+Cheesy onion bake	Bawang bakar keju
+Baked cheese	Keju bakar
+Eggs baked in tomato	Telur bakar dalam tomato
+Oven omelette	Telur dadar ketuhar
+Oven roasted vegetables	Sayur panggang ketuhar
+Fish wrap with lime	Roti gulung ikan dan limau
+Grilled fish wrap	Roti gulung ikan bakar
+Prawn wrap	Roti gulung udang
+Grilled cheese wrap	Roti gulung keju bakar
+Corn wrap	Roti gulung jagung
+Mushroom wrap	Roti gulung cendawan
+Sweet pineapple wrap	Roti gulung nanas manis
+Sweet potato wrap	Roti gulung keledek
+Smoky vegetable wrap	Roti gulung sayur salai
+Sea grill plate	Pinggan laut bakar
+Grilled fish with lime	Ikan bakar dengan limau
+Fish and pineapple skewers	Cucuk ikan dan nanas
+Honey glazed fish	Ikan berkilat madu
+Grilled fish with corn	Ikan bakar dengan jagung
+Smoky fish skewers	Cucuk ikan salai
+Lime prawn skewers	Cucuk udang limau
+Prawn and pineapple skewers	Cucuk udang dan nanas
+Honey prawns	Udang madu
+Smoky prawn skewers	Cucuk udang salai
+Cheesy corn	Jagung keju
+Corn with lime	Jagung dengan limau
+Honey corn	Jagung madu
+Grilled corn plate	Sepinggan jagung bakar
+Cheese and pineapple skewers	Cucuk keju dan nanas
+Grilled cheese with honey	Keju bakar dengan madu
+Sweet potato with melted cheese	Keledek dengan keju cair
+Cheesy mushrooms	Cendawan keju
+Grilled cheese skewers	Cucuk keju bakar
+Honey sweet potato	Keledek madu
+Smoky sweet potatoes	Keledek salai
+Honey pineapple	Nanas madu
+Sweet and smoky skewers	Cucuk manis dan salai
+Mushroom skewers	Cucuk cendawan
+Grilled peppers and onions	Lada dan bawang bakar
+Milk cake	Kek susu
+Chocolate cherry cake	Kek coklat ceri
+Chocolate banana cake	Kek coklat pisang
+Strawberry cream cake	Kek krim strawberi
+Mango cream cake	Kek krim mangga
+Cream cake	Kek krim
+Lemon cake	Kek lemon
+Coconut cake	Kek kelapa
+Nut cake	Kek kacang
+Banana bread	Roti pisang
+Honey cake	Kek madu
+Strawberry roll	Gulung strawberi
+Cherry cake	Kek ceri
+Fruit cake	Kek buah
+Chocolate bananas	Pisang coklat
+Chocolate strawberries	Strawberi coklat
+Chocolate nut bar	Bar coklat kacang
+Coconut chocolates	Coklat kelapa
+Chocolate pudding	Puding coklat
+Dark chocolate fruit	Buah bersalut coklat pekat
+Banana split	Banana split
+Strawberries and cream	Strawberi dan krim
+Mango pudding	Puding mangga
+Lemon cream	Krim lemon
+Cherry cream cup	Cawan krim ceri
+Coconut honey cream	Krim kelapa madu
+Banana milkshake	Milkshake pisang
+Strawberry milkshake	Milkshake strawberi
+Mango milkshake	Milkshake mangga
+Coconut pudding	Puding kelapa
+Warm honey milk	Susu madu hangat
+Honey nut bar	Bar kacang madu
+Coconut nut bites	Gigitan kelapa kacang
+Fruit and nut plate	Sepinggan buah dan kacang
+Honey lemon jelly	Jeli lemon madu
+Lemon fruit ice	Ais buah lemon
+Honey fruit salad	Salad buah madu
+Rainbow fruit salad	Salad buah pelangi
+Forty minutes in the oven, and I sang to it. Do not laugh. It rises better.	Empat puluh minit dalam ketuhar, dan saya nyanyikan lagu untuknya. Jangan ketawa. Naiknya lebih elok.
+Minister pulled the plough. I only held on.	Menteri yang tarik bajak. Saya cuma berpaut.
+I grew two. This is the other one.	Nenek tanam dua. Ini yang satu lagi.
+It is still warm! I carried it in my hat. The hen does not know.	Masih hangat! Saya bawa dalam topi. Ayam tak tahu.
+It swam in with the tide and looked at me. I took that as a yes.	Ia masuk dengan air pasang dan pandang aku. Aku anggap itu ya.
+From my own window box. Not from the shop. The shop ones are for selling.	Dari pasu tingkap mak cik sendiri. Bukan dari kedai. Yang di kedai untuk dijual.
+A carrot. No charge. I do not feel well.	Lobak merah. Percuma. Saya rasa tak sihat.
+These grew where the big tree fell. It would like you to have them.	Ini tumbuh di tempat pokok besar tumbang. Pokok itu nak awak ambil.
+You can eat them. People never believe me, so I ate one on the way.	Boleh dimakan. Orang tak pernah percaya, jadi saya makan satu masa jalan ke sini.
+My mother's jar. The label is from before I was born. I checked the seal.	Balang mak saya. Labelnya dari sebelum saya lahir. Saya dah periksa penutupnya.
+I dyed it yellow. It was already yellow. Now it is more yellow.	Saya celup kuning. Memang dah kuning. Sekarang lebih kuning.
+Two of them. If you put in both, stand back.	Dua biji. Kalau masukkan dua-dua, undur sikit.
+Pulled by hand this morning. One of them is four metres long. I will not say which.	Ditarik dengan tangan pagi tadi. Ada satu yang panjangnya empat meter. Saya tak nak cakap yang mana.
+They click. If you hold the pot to your ear it sounds like rain on a tin roof.	Ia berdetik. Kalau dekatkan periuk ke telinga, bunyinya macam hujan atas atap zink.
+The good ones. The other ones are also good, but only once.	Yang elok. Yang lain pun elok, tapi sekali saja.
+Minister's sister helped. She is not called Minister. She is called Susan.	Kakak Menteri yang tolong. Namanya bukan Menteri. Namanya Susan.
+They are a bit soft. So am I. Cook them.	Dah lembik sikit. Mak cik pun sama. Masak saja.
+Rub it, then smell your hand. Tell me what it is like. I should like to know.	Gosok, lepas tu hidu tangan awak. Beritahu saya macam mana baunya. Saya nak tahu.
+I brought TWO. I had two. Do not look at my pocket.	Saya bawa DUA. Tadi ada dua. Jangan tengok poket saya.
+Shelled by myself, in the dark, on a moving cart. That is why there is some cart in it.	Saya kupas sendiri, dalam gelap, atas kereta yang bergerak. Sebab tu ada sikit kereta di dalamnya.
+Nobody on this island has had scurvy for eleven years. You are welcome.	Dah sebelas tahun tiada siapa di pulau ini kena skurvi. Sama-sama.
+There were eleven snails on it. I have found them all a new address.	Tadi ada sebelas ekor siput. Semuanya dah saya carikan alamat baru.
+It tastes of nothing, dear, and it takes everything in. I have always liked that about it.	Ia tiada rasa, sayang, dan ia serap semuanya. Dari dulu nenek suka pasal itu.
+Same field as last time. It has had a year to think about it.	Ladang yang sama macam dulu. Setahun ia ada masa untuk fikir.
+It has been rising since four o'clock. It has pushed the lid off twice. It WANTS to be something.	Dari pukul empat ia naik. Dua kali ia tolak tudung. Ia NAK jadi sesuatu.
+The cats have looked at it. Only looked. I stood next to it all night.	Kucing dah tengok. Tengok saja. Sepanjang malam aku jaga di sebelahnya.
+There is one that looks like Elder Henry. Please do not cut that one.	Ada sebiji yang muka macam Tok Henry. Tolong jangan potong yang itu.
+I picked them in the DARK. All right, it was seven o'clock. But it was quite dark.	Saya petik dalam GELAP. Yalah, pukul tujuh. Tapi memang agak gelap.
+Outside it is only dust. You take it off, and take it off. Then you cry. Then it is sweet.	Di luar cuma habuk. Awak buang selapis, dan selapis lagi. Lepas tu awak menangis. Lepas tu manis.
+It was holding a door open. It has done good work.	Selama ini ia tahan pintu. Bagus kerjanya.
+A worm has had some of the big one. She says that it is very good.	Seekor ulat dah rasa yang besar tu. Katanya sedap sangat.
+I counted them. There were four hundred. Then I counted them again and there were three hundred and sixty. That is a mystery.	Saya dah kira. Ada empat ratus. Lepas tu saya kira lagi dan tinggal tiga ratus enam puluh. Itu satu misteri.
+I grew three this year. I am getting ambitious.	Tahun ini nenek tanam tiga. Nenek makin bercita-cita tinggi.
+They have been eating these for six thousand years, and nobody has ever liked the first one.	Dah enam ribu tahun orang makan ini, dan tak pernah ada yang suka biji pertama.
+This one is a BIG egg. She made a face.	Yang ini telur BESAR. Ayam tu buat muka.
+A bee guy owed me a favour. I taught the bee guy to surf. The bees did not come.	Abang lebah hutang budi dengan saya. Saya ajar dia meluncur. Lebahnya tak ikut.
+You throw it. It lands on your hand, if you are good. If you are not, it lands on Gus.	Awak lambung. Kalau pandai, ia jatuh atas tangan. Kalau tak, ia jatuh atas Gus.
+Straight on the fire. No pan, no plate, no discussion.	Terus atas api. Tiada kuali, tiada pinggan, tiada bincang.
+Low tide, ten past six. It was waiting in a puddle, like somebody who has missed a bus.	Air surut, enam sepuluh. Ia menunggu dalam lopak, macam orang tertinggal bas.
+Caught them with my feet. Long story. Bad story, actually. Sore story.	Tangkap dengan kaki. Panjang ceritanya. Cerita teruk, sebenarnya. Cerita sakit.
+They came up in a ring. I asked first.	Ia tumbuh dalam bulatan. Aku minta izin dulu.
+I chose it for the colour. I have no idea what it tastes like.	Saya pilih sebab warnanya. Saya tak tahu langsung rasanya.
+For the heart. Also for the soup. But mainly for the heart.	Untuk jantung. Untuk sup juga. Tapi lebih untuk jantung.
+It bit me. In seventy years it is the only fruit that I respect.	Ia gigit aku. Dalam tujuh puluh tahun, itulah satu-satunya buah yang aku hormat.
+Put it near the fire, not in it. I have lost good cheese that way.	Letak dekat api, bukan dalam api. Dah banyak keju elok saya hilang macam tu.
+One lime. I had two. I needed the other one for something, and it is private.	Sebiji limau. Tadi dua. Yang satu lagi mak cik perlukan untuk sesuatu, dan itu hal peribadi.
+They said I may have this much. They were quite clear about it.	Kata mereka saya boleh ambil sebanyak ini. Jelas sangat cara mereka cakap.
+You bury it in the ashes and forget about it. Then somebody remembers. It is always me.	Tanam dalam abu dan lupakan. Lepas tu ada yang teringat. Selalunya nenek.
+It is so light that I had to put a plate on it.	Ringan sangat sampai saya kena tindih dengan pinggan.
+Off the top, first thing, while Minister was looking the other way.	Ambil yang di atas, awal pagi, masa Menteri pandang ke lain.
+These four are the best ones. I kept the very best one. I am only human.	Empat biji ini yang terbaik. Yang paling terbaik saya simpan. Saya manusia biasa.
+One of the cats sleeps on them. They are quite warm.	Ada kucing tidur atasnya. Hangat juga.
+For the brain! I have been awake since Tuesday! Is it still Tuesday?	Untuk otak! Dari Selasa aku tak tidur! Hari ini masih Selasa ke?
+Fell next to me while I was asleep. THIS close. We are friends now, me and this coconut.	Jatuh sebelah saya masa saya tidur. SEDEKAT ini. Sekarang kami dah kawan, saya dan kelapa ni.
+If your eyes do not close when you bite it, come and see me on Monday.	Kalau mata awak tak terpejam bila gigit, datang jumpa saya hari Isnin.
+Listen to it when you pour it. Nothing else in the world is that slow.	Dengar masa awak tuang. Tiada benda lain di dunia selambat itu.
+I opened them all with a hammer. Old Cog's hammer. He is still looking for it.	Semuanya saya pecahkan dengan tukul. Tukul Tok Cog. Dia masih mencari.
+Best mango on the island, forty coins. No. No! It is a present. Take it quickly.	Mangga terbaik di pulau, empat puluh syiling. Tak. Tak! Ini hadiah. Ambil cepat.
+They come in twos. I like a thing that has decided not to be alone.	Ia datang berdua. Saya suka benda yang dah putuskan tak nak bersendirian.
+For somebody's bones. Mine have made their minds up.	Untuk tulang siapa-siapa. Tulang nenek dah buat keputusan sendiri.
+Simple food	Makanan ringkas
+Noodles and dumplings	Mi dan ladu
+The big oven	Ketuhar besar
+Fire and smoke	Api dan asap
+All the sweets	Semua yang manis
+a very big pen	pen yang besar sangat
+a new handle for an old pan	pemegang baru untuk kuali lama
+one very small hammer	sebatang tukul yang kecil sangat
+a jar with the sea in it	balang berisi laut
+a shell with writing on it	cangkerang yang ada tulisan
+cheese that he made himself	keju buatannya sendiri
+a twist of paper with salt in it	secebis kertas berisi garam
+a cocoon that is empty	kepompong yang kosong
+a music box with one note missing	kotak muzik yang hilang satu nada
+bread in the shape of a flower	roti berbentuk bunga
+a map of the moths in the street lamp	peta kupu-kupu malam di lampu jalan
+a wooden stool	bangku kayu
+Boo.	Cak.
+Two.	Dua.
+Four.	Empat.
+Six.	Enam.
+Eight.	Lapan.
+Ooooh!	Uuuuh!
+Beware!	Awas!
+Trouble	Masalah
+Madam	Puan
+30 wood. 20 plant fiber, for rope. My boat, on the beach.	30 kayu. 20 serat, untuk tali. Bot aku, di pantai.
+Seventy-one	Tujuh puluh satu
+Round	Bulat
+Square	Petak
+Tall	Tinggi
+Bucket	Baldi
+Crown	Mahkota
+Pebble	Batu kecil
+Chilli	Cili
+Branches	Ranting
+Mittens	Sarung tangan
+Arms	Tangan
+Nose	Hidung
+Head	Kepala
+Sweets	Gula-gula
+Greens	Sayur hijau
+Something	Sesuatu
+Lemon	Lemon
+Vanilla	Vanila
+Chocolate	Coklat
+Coffee	Kopi
+Pine	Pain
+Blue	Biru
+Bread, pastry and cakes that keep.	Roti, pastri dan kek yang tahan lama.
+The only wood that does not rot in the sea.	Satu-satunya kayu yang tak reput dalam laut.
+Wood into planks, beams and paper.	Kayu jadi papan, rasuk dan kertas.
+Beans into tofu and tempeh.	Kacang jadi tauhu dan tempe.
+Crops next to open water never need watering.	Tanaman di tepi air tak perlu disiram.
+Bought {0}.	Dah beli {0}.
+{0}: {1} cm.	{0}: {1} cm.
+snow	salji
+She puts the {0} behind her ear. "People come in here and talk to the flowers. They forget that I am standing behind them."	Dia selit {0} di telinga. "Orang masuk sini dan bercakap dengan bunga. Mereka lupa yang saya berdiri di belakang."
+She turns the {0} round twice. "This is not for you," she says. "I will tell you who it reminds me of." And she does.	Dia pusing {0} dua kali. "Ini bukan untuk awak," katanya. "Saya beritahu siapa yang ia ingatkan saya." Dan dia beritahu.
+"A {0} is an answer," she says. "Somebody only has to ask." She tells you what she has seen people look at.	"{0} itu satu jawapan," katanya. "Cuma perlu ada yang bertanya." Dia beritahu apa yang dia nampak orang asyik pandang.
+nearly nothing	hampir percuma
+half of a half	separuh daripada separuh
+a fair price	harga berpatutan
+{0} says: "Whatever you are thinking of, I thought of it first."	{0} kata: "Apa pun yang awak fikir, saya dah fikir dulu."
+{0} says: "I came because everybody comes." It does not sound like an invitation.	{0} kata: "Saya datang sebab semua orang datang." Bunyinya tak macam pelawaan.
+Beans	Kacang
