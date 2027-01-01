@@ -2,7 +2,7 @@
 const { open } = require('./lab');
 (async () => {
   const phone = process.argv[2] === 'phone', g = await open(phone ? { seed: 7, w: 844, h: 390, touch: 1 } : { seed: 4, w: 1280, h: 720 }), { E, p } = g; await g.fresh(); let bad = 0; const ok = (n, c, x = '') => { if (!c) bad++; console.log(c ? 'ok  ' : 'FAIL', n, x); };
-  await E(`S.books=S.books||[];enterMap('farm',30,40,0);window.zcount=()=>{const O=S.maps.farm.objs,n=t=>Object.values(O).filter(o=>o.t===t).length;return [n('tree')+n('sap'),n('weed')]};window.znights=n=>{for(let i=0;i<n;i++){newDay(1);closeUI(1);queue.length=0;closeUI(1)}};window.zbare=()=>{const O=S.maps.farm.objs;for(const k in O)if(['tree','sap','stump','weed','twig','rock','dead','scrap','bush','big','bigp'].includes(O[k].t))delete O[k];S.maps.farm.soil={};S.bare={}};0`);
+  await E(`S.two.wind=1;S.books=S.books||[];enterMap('farm',30,40,0);window.zcount=()=>{const O=S.maps.farm.objs,n=t=>Object.values(O).filter(o=>o.t===t).length;return [n('tree')+n('sap'),n('weed')]};window.znights=n=>{for(let i=0;i<n;i++){newDay(1);closeUI(1);queue.length=0;closeUI(1)}};window.zbare=()=>{const O=S.maps.farm.objs;for(const k in O)if(['tree','sap','stump','weed','twig','rock','dead','scrap','bush','big','bigp'].includes(O[k].t))delete O[k];S.maps.farm.soil={};S.bare={}};0`);
   // a farm at work: a field, a scarecrow, a path, a building; everything else bare
   await E(`zbare();for(let x=20;x<30;x++)for(let y=30;y<36;y++)if(TILLABLE.has(MAP.at(x,y)))soil()[K(x,y)]={c:'pandan',g:0,w:1};objs()[K(50,40)]={t:'p',id:'scarecrow'};S.blds.push({k:'coop',x:60,y:40,lv:1,an:[]});0`);
   const at = []; for (const n of [4, 10, 14, 30]) { await E(`znights(${n})`); at.push(await E('zcount()')); }

@@ -8,6 +8,14 @@ For whoever works on this next. **New here? Read `CONTINUE-HERE.md` first.** New
 4. **A picture alone says nothing.** Always look at it beside a person, three in a row, and in the running game. The sunflower stem was fine alone and a ladder in a row.
 5. **Say it when something is left out.** The owner asked for raylib, the preview used it, the game does not. That was only said later.
 
+## 1 January 2027, evening: every old check repaired, and two new ones
+- All checks in `tools/` were run. They know the new maps now and **pass**: soil, move, tap, travel (parts 1 to 6 of 6), hand, ways, monkey, controls, orchard, regrow, spots, place, paddy, slots, turn, use, make, box, sheets, menu-speed, app, buttons, hearts, crawl.
+- **New:** `press-check.js 0..3 4` walks up to every thing on every map and in every room and uses it (210 things, nothing breaks). `icon-check.js` finds pictures that a message asks for and that do not exist.
+- **Real faults found and mended:** grass and young trees could grow on the new paths of the farm (`farmRoad` still knew the old road). The message at the very bottom of the caves asked for an item that is gone. Same for the spade of the mayor.
+- `strain-check` without a graphics card: forest and mangrove take 16 to 17 thousandths of a second for a picture, the wanted number is 16. With a real card it was not measured here.
+- `tales-check` fails: it builds its own small game and does not know the files of this one. Only the stories from the first game use it.
+- Left to repair: `lang` (waits for the Malay), `wiki`.
+
 ## 1 January 2027: Codex's work looked through, love works again, old words gone
 - **Codex's seven commits are all kept.** Nothing was broken, and the 20 new dish pictures fit. One pose was taken out: Finn held a dark lump (`10e-habits.js`, `aiman`).
 - **Nobody could ask anybody out.** The garlands had been cut from the item list, and the garland is what starts it. Now Jasmine threads a **Flower Garland** for any five flowers (button under her shop, `threadGarland()` in `14z-two-shops.js`). At 8 hearts a small line says so. Tried by clicking, PC and phone: shop, thread, hold it, give it, she says yes. New place for an evening out: the tide pole in the mangrove.

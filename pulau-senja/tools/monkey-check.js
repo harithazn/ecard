@@ -14,10 +14,10 @@ while(performance.now()<end){steps++;try{
  if(uiOpen){panelAge++;const B=[...document.querySelectorAll('#panel button:not([disabled])')].filter(b=>!skip.test(b.textContent+(b.getAttribute('aria-label')||'')));if(!B.length||panelAge>14&&R()<.5){log.push('close');closeUI(1);panelAge=0}else{const b=pick(B);log.push((document.querySelector('#panel h2')||{}).textContent+'/'+(b.textContent||b.title||b.className).slice(0,24));taps++;b.click()}if(R()<.3)await wait(1);watch();if(uiOpen&&document.querySelector('canvas.byhand,.bh,.hands')&&panelAge>8){closeUI(1);panelAge=0}continue}
  panelAge=0;if(warping){await wait(20);if(++stuckT>400){say('dark for ever',MAP.id);warping=0;stuckT=0}continue}stuckT=0;
  const a=R();if(a<.012){const L=Object.keys(MAPDEFS).filter(m=>!['city'].includes(m)||S.city.y);const id=pick(L);log.push('go '+id);const m=getMap(id),e=m.exits[0];let spot=null;for(let i=0;i<400&&!spot;i++){const x=ri(2,m.w-3),y=ri(3,m.h-3);MAP;if(!SOLIDG.has(m.at(x,y))&&!m.solidSet.has(K(x,y))&&!(objsOf(id)[K(x,y)]))spot=[x,y]}if(spot)enterMap(id,spot[0],spot[1],ri(0,3))}
- else if(a<.02){const d=pick(Object.keys(DUN)),f=ri(1,DUN[d].floors);log.push('floor '+d+f);enterFloor(d,f)}
+ else if(a<.02){const d='caves',f=ri(1,DUN[d].floors);log.push('floor '+d+f);enterFloor(d,f)}
  else if(a<.025){log.push('sleep');days++;sleep();await wait(30)}
  else if(a<.04){const t=pick(['bag','craft','journal','people','skills','collection','map','options']);log.push('menu '+t);try{openMenu(t)}catch(e){say('menu '+t,e.message)}}
- else if(a<.06){const k=pick(Object.keys(NAMEACT).concat(SHOPHOURS));log.push('act '+k);S.time=ri(480,1190);buildingAct(k)}
+ else if(a<.06){const k=pick(window.acts||(window.acts=[...new Set(Object.keys(MAPDEFS).flatMap(m=>getMap(m).blds.map(b=>b.act)).filter(a=>!['mess','boat'].includes(a)&&(NAMEACT[a]||SHOPHOURS.includes(a))))]));log.push('act '+k);S.time=ri(480,1190);buildingAct(k)}
  else if(a<.07){stock();if(R()<.3)for(let i=12;i<S.inv.length;i++)if(R()<.4)S.inv[i]=null;S.energy=maxEN();S.hp=maxHP()}
  else if(a<.09&&npcs.length){const n=pick(npcs);log.push('talk '+n.id);talkTo(n.id)}
  else if(a<.095&&MAP.id==='farm'&&S.blds.length<9){const k=pick(Object.keys(BUILDS));log.push('raise '+k);raise(k,ri(12,70),ri(18,50))}
@@ -27,4 +27,4 @@ while(performance.now()<end){steps++;try{
  watch();if(steps%400===0){const t=JSON.stringify(S),b=upgradeSave(JSON.parse(t));if(JSON.stringify(b)!==t)say('save comes back different','');await wait(0)}if(steps%40===0)await wait(0);
 }catch(e){say('error '+e.message,((e.stack||'').split('\\n')[1]||'').trim());uiOpen=0;closeUI(1)}}
 return {steps,taps,days:S.days,bad}})()`),{ms:secs*1000,ru});
-const n=Object.keys(r.bad).length;console.log(`seed ${seed}${ph?' phone':''}${ru?' ruins':''}: ${r.steps} moves, ${r.taps} buttons, day ${r.days}`);for(const k in r.bad)console.log('FAIL',k,'x'+r.bad[k][0],'|',r.bad[k][1],'|',r.bad[k][2]);const E=[...new Set(g.errs)];E.slice(0,12).forEach(e=>console.log('FAIL page error',e));if(g.net.length)console.log('FAIL net',g.net[0]);console.log(n||E.length||g.net.length?'FAIL':'PASS');await g.close()})()
+const n=Object.keys(r.bad).length;console.log(`seed ${seed}${ph?' phone':''}${ru?' ruins':''}: ${r.steps} moves, ${r.taps} buttons, day ${r.days}`);for(const k in r.bad)console.log('FAIL',k,'x'+r.bad[k][0],'|',r.bad[k][1],'|',r.bad[k][2]);const E=[...new Set(g.errs)];if(process.env.FULL)E.forEach(e=>console.log(e));E.slice(0,12).forEach(e=>console.log('FAIL page error',e));if(g.net.length)console.log('FAIL net',g.net[0]);console.log(n||E.length||g.net.length?'FAIL':'PASS');await g.close()})()

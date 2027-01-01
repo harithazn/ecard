@@ -10,7 +10,7 @@ function farmReach(m) {
   for (const k in F.soil) mark(...unK(k)); for (const k in F.objs) if (!NATURE.has(F.objs[k].t)) mark(...unK(k)); const box = (x, y, w, d) => { for (let i = 0; i < w; i++) for (let j = 0; j < d + 2; j++) mark(x + i, y - d + 1 + j); };
   for (const b of S.blds) box(b.x, b.y, BUILDS[b.k].w, BUILDS[b.k].d); for (const b of m.blds) box(b.x, b.y, b.w, b.d); return D;
 }
-const farmRoad = (m, x, y) => m.at(x, y) === G.DIRT && (Math.abs(x - 35) < 2 || y > 23 && y < 27 && x > 35), farmYard = (x, y) => x > 7 && x < 34 && y > 11 && y < 19 || dist(x, y, 12, 13) < 6;
+const farmRoad = (m, x, y) => m.at(x, y) === G.DIRT, farmYard = (x, y) => x > 7 && x < 34 && y > 11 && y < 19 || dist(x, y, 12, 13) < 6;
 function regrowFarm() {
   const m = getMap('farm'), O = objsOf('farm'), D = farmReach(m), n = t => Object.values(O).filter(o => o.t === t).length, wet = S.weather === 'rain' || S.weather === 'storm' ? 1.5 : 1, open = (x, y) => TILLABLE.has(m.at(x, y)) && !farmRoad(m, x, y), out = { grass: 0, tree: 0 };
   for (const k in S.bare || {}) if (S.days - S.bare[k] >= LEFTALONE.tree) delete S.bare[k];

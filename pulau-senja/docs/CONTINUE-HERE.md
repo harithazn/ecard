@@ -26,7 +26,7 @@ The checks need Node with Playwright and Chromium. Drawing pictures needs Python
 3. `RULES.md`, `STORY.md`, `PLACES.md`, `CAPTAIN-BALA.md`, `seasons/`: the locked design. Do not change it without the owner.
 
 ## What to do next, in this order
-1. **Finish the old checks.** Still to run, and to repair where they only know the old game: move, lang, wiki, app, menu-speed, monkey, place, paddy, orchard, regrow, sheets, slots, soil, spots, strain, tales, tap, travel, turn, use, ways, hand, make, box.
+1. **The old checks are done** (1 January). Left: `tales-check` and `lang-check`. To run them fast: `LAB_PLAIN=1` in front, and no more than four at once.
 2. **The wiki does not build.** `tools/wiki-build.js` stops with `MYST is not defined`, because it still asks for things that were cut. The wiki in the zip is the one of the first game.
 3. **Old words:** done on 1 January, see the crumb. Left: dead code of the first game in `14-shops.js`, `14y-hunt.js` and others that nobody can reach.
 4. **Malay.** About 7,990 lines and 5,581 names of the new game have none. Files: `lang/ms/{game,stories,items,chat}.txt`. `node tools/lang-check.js` counts them.
