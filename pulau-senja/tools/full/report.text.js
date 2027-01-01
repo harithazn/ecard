@@ -64,6 +64,7 @@ exports.MORE = [
 exports.NOT = [
   'How it feels on a real phone. Everything ran in a browser that pretends to be a phone.',
   'How it sounds. I cannot listen.',
-  'If it is fun. That is for you and the family.',
+  'Whether it is fun. That is for you and the family.',
+  'One farm from the first day to the vote in one go. I went straight to the days that matter, with things already in the bag.',
   'A phone that is very slow or nearly full.',
 ];

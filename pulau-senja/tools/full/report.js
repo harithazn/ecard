@@ -13,7 +13,7 @@ fs.writeFileSync(path.join(out, 'things.json'), '[\n' + T.map(t => JSON.stringif
 const table = (head, rows, cls = '') => `<table class="stack ${cls}"><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => i ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table>`;
 const f = n => n.toLocaleString('en-US');
 const html = fs.readFileSync(path.join(__dirname, 'report.html'), 'utf8')
-  .replace('{{FIG}}', `<p><b>${f(sum(2))}</b> things tried, each one in three rounds</p><p><b>${bugs.length}</b> bugs found, all ${bugs.length} fixed</p><p><b>${ways}</b> ways to break it, tried for real</p>`)
+  .replace('{{FIG}}', `<p><b>${f(sum(2))}</b> things tried in each of three rounds</p><p><b>${bugs.length}</b> bugs found, all ${bugs.length} fixed</p><p><b>${ways}</b> ways to break it, tried for real</p>`)
   .replace('{{FESTS}}', table(['Festival', 'What you do', 'How it ends'], FESTS)).replace('{{LONG}}', table(['Story', 'What you do', 'How it ends'], LONG)).replace('{{FAV}}', table(['Who', 'Side story', 'How it ends'], FAVOURS)).replace('{{MORE}}', table(['Test', 'How it ends'], MORE, 'two'))
   .replace('{{BUGS}}', `<ol>${bugs.map(b => `<li>${esc(b)}</li>`).join('')}</ol>`).replace('{{NOT}}', `<ul>${NOT.map(b => `<li>${esc(b)}</li>`).join('')}</ul>`)
   .replace('{{GROUPS}}', `<table class="num"><thead><tr><th>Group</th><th>Round 1</th><th>Round 2</th><th>Round 3</th></tr></thead><tbody>${Object.keys(G).sort((a, b) => G[b].n[2] - G[a].n[2]).map(g => `<tr><th scope="row">${esc(g)}</th>${[0, 1, 2].map(i => `<td${G[g].ok[i] < G[g].n[i] ? ' class="bad"' : ''}>${f(G[g].ok[i])} of ${f(G[g].n[i])}</td>`).join('')}</tr>`).join('')}</tbody></table>`)

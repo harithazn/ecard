@@ -147,7 +147,7 @@ kaya_spread|Coconut egg jam, sweet and green. For toast.
 fine_kaya|Coconut egg jam, stirred for hours by somebody patient.
 fresh_cheese|Soft, white and mild.
 goat_cheese|Tangy and crumbly, like the goat.
-buffalo_curd|Thick set buffalo milk. Good with palm sugar.
+buffalo_curd|Thick set buffalo milk. Good with honey.
 cotton_cloth|Light cloth that breathes in the heat.
 wool_cloth|Warm hill cloth for cold mornings.
 silk_cloth|Smooth and cool, and it moves before you do.

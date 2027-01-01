@@ -10,7 +10,7 @@ function item(n, cat, price, art, desc, extra) {
 // kinds: V veg, F fruit, L flower, G grain, S spice, X special. sources: s store, c Coral Isle, e Ember Isle, x rare finds
 const RANKS = { Common: '6a8a4a', Uncommon: '3a8a8a', Famous: 'c08a1e', Infamous: '8a3a6a', Endangered: 'c8503a', Fantasy: '6a5ad0', Mythic: 'd8432f' };
 const REQ = { // stubborn crops and what they insist on
-  thirst: ['Withers if it goes one day without water.'], rich: ['Only grows in soil with rich or star fertilizer.'], friend: ['Only grows beside another planted crop.'], lone: ['Only grows with nothing planted within two tiles.'], storm: ['Only grows on days of rain, or when watered with star fertilizer.'],
+  thirst: ['Withers if it goes one day without water.'], rich: ['Only grows in soil with fertilizer.'], friend: ['Only grows beside another planted crop.'], lone: ['Only grows with nothing planted within two tiles.'], storm: ['Only grows on days of rain.'],
 };
 rows(`
 Kangkung|V|leaf|3a5|7c6|BSMH|3|0|15|28|leafy|s|Water spinach that will grow almost anywhere you drop it.

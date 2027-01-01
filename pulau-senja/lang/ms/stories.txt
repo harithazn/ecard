@@ -393,7 +393,7 @@ Pickle House	Rumah Jeruk
 Twelve big jars in a cool, dark room. The longer a pickle waits here, the better it gets.	Dua belas balang besar dalam bilik yang sejuk dan gelap. Makin lama jeruk menunggu di sini, makin sedap.
 Every morning it takes the milk from your barns and turns it into cheese, all by itself.	Setiap pagi ia ambil susu dari kandang awak dan jadikannya keju, dengan sendirinya.
 Windmill	Kincir Angin
-Fill the hopper with rice, wheat, cassava, coconuts or peanuts. On a windy night it grinds everything, and gives extra.	Isi corongnya dengan padi, gandum, ubi kayu, kelapa atau kacang tanah. Pada malam berangin ia kisar semuanya, dan beri lebih.
+Fill the hopper with rice, wheat, coconuts or peanuts. On a windy night it grinds everything, and gives extra.	Isi corongnya dengan padi, gandum, kelapa atau kacang tanah. Pada malam berangin ia kisar semuanya, dan beri lebih.
 Smokery	Rumah Salai
 Hangs a whole catch over one fire. Better wood makes better fish.	Gantung semua tangkapan di atas satu api. Kayu lebih baik jadikan ikan lebih baik.
 Lady Sterling	Lady Sterling

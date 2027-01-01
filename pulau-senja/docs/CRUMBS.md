@@ -9,6 +9,16 @@ For whoever works on this next. **New here? Read `CONTINUE-HERE.md` first.** New
 5. **Say it when something is left out.** The owner asked for raylib, the preview used it, the game does not. That was only said later.
 
 
+## 1 January 2027, night (UTC): the big test is finished, new download
+
+- Three rounds of everything: 1 on a PC in English, 2 on a PC in Malay, 3 on a phone screen held sideways with fingers. Every part passes in every round. 40 bugs found, all 40 fixed here (`tools/full/BUGS.md`).
+- `bash tools/full/all.sh ROUND [jobs] [only]` repeats a whole round (about 25 minutes, log in `/tmp/banana-full/ROUND.log`, last line "end"). `node tools/full/report.js FOLDER` makes the page for the owner out of the results. How each festival and story ends is written in `tools/full/report.text.js`.
+- New since part four: rubies from floor 88 and diamonds from floor 94 lie in the rocks (`dungeonRock` in `06-world.js`); in Malay a number stays in front of the name (`trBit` in `01c-lang.js`); the treat on the table is Chili Crab or Pumpkin Porridge (`TREAT` in `07g-hearts.js`); five texts no longer name things that are cut.
+- Two failures in round 3 were the test and not the game: birds ate two plants in front of the drone, and the pet sat where the furniture should go.
+- **Four of the bugs are in the first game too** (checked by running it): three quick presses on Sleep are three nights; 8 percent of the coins are lost when you fall asleep at home; "Benih 2 Bendi" in Malay; unknown things in a save stop the picture. Nothing was changed there. The owner is asked.
+- New zip, exe, apk and wiki in `dist/`. `docs/preview/tools-and-machines.png` is from before the Vine Grapple went; the right picture is `farm-2-build-and-use.png`.
+- Not checked: a real phone or PC, how it sounds, whether it is fun, one farm from the first day to the vote in one go (the tests go straight to the days that matter). Seen and left as they are: the names Kaya Spread, Kaya Toast, Nasi Ulam, Jamu, Kerambit.
+
 ## 1 January 2027, evening (UTC): the big test, part four: 134 ways to break it, every door, every counter
 
 - `tools/full/break.js ROUND PART` tries out what could go wrong, each one for real. Parts: `bag` (20), `time` (25), `body` (15), `save` (22), `world` (17), `hands` (15, real keys, mouse, fingers in round 3), `close0` and `close1` (20, the page is really closed at the worst moment and opened with the button on the title). `ONLY=regex` runs single ones. 134 ways, all hold now.

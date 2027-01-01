@@ -35,3 +35,6 @@
 35. Pressing Sleep several times quickly made several nights go by. Now one press is one night. FIXED
 36. Rubies and diamonds never lay in a rock in the caves (only bosses, chests and one trader had them). Now rubies begin at floor 88 and diamonds at floor 94. FIXED
 37. Malay: "2 Okra Seeds" was "Benih 2 Bendi" (seeds of two okra) and "2 Potato Crisps" was "Kerepek 2 Ubi Kentang". The number now stays in front: "2 Benih Bendi". FIXED
+38. The card of the Windmill in the building list still said that it grinds cassava, which cannot be grown here. FIXED
+39. A wife could leave "Satay" or "Nasi Lemak" on the table. Neither is in this game, so another thing was in the bag. Now it is Chili Crab or Pumpkin Porridge. FIXED
+40. Five texts named things that are not in this game: Star Fertilizer, Rich Fertilizer, Bamboo Board, palm sugar. FIXED

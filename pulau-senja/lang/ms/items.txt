@@ -940,7 +940,7 @@ Tangy and crumbly, like the goat.	Masam sikit dan mudah hancur, macam kambingnya
 Cheese Churn with goat milk	Pembuat Keju dengan susu kambing
 Buffalo Curd	Dadih Kerbau
 Thick set buffalo milk.	Susu kerbau pekat yang membeku.
-Good with palm sugar.	Sedap dengan gula melaka.
+Good with honey.	Sedap dengan madu.
 Cheese Churn with buffalo milk	Pembuat Keju dengan susu kerbau
 Cotton Cloth	Kain Kapas
 Light cloth that breathes in the heat.	Kain ringan yang sejuk waktu panas.
@@ -1712,7 +1712,7 @@ Stone Lantern	Lampu Batu
 Night bugs gather around its light.	Serangga malam berkumpul di sekeliling cahayanya.
 Fence	Pagar
 Keeps animals where you want them.	Mengurung haiwan di tempat yang awak mahu.
-Use bamboo board, stone or hardwood on it to change its look.	Guna papan buluh, batu atau kayu keras padanya untuk tukar rupanya.
+Use a plank, stone or hardwood on it to change its look.	Guna papan kayu, batu atau kayu keras padanya untuk tukar rupanya.
 Garden Gate	Pintu Pagar
 You can walk through it.	Awak boleh lalu.
 Buffalo cannot.	Kerbau tak boleh.

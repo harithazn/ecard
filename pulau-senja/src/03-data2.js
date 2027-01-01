@@ -298,7 +298,7 @@ Monsoon Sprinkler|sprk|bff|fff|starmetal_bar*1,orichalcum_bar*1,sapphire*1|farmi
 Scarecrow|scare|c95|d43|wood*30,plant_fiber*20|start|deco|Keeps birds off crops within 8 tiles.
 Bamboo Torch|torch_item|b85|fb3|wood*3,damar_resin*1|start|deco|The only light that will stand in a cave.
 Stone Lantern|lantern|aaa|fe8|stone*40,coal*2|mining:3|deco|Night bugs gather around its light.
-Fence|fence|bc6|8a4|wood*2|start|deco|Keeps animals where you want them. Use bamboo board, stone or hardwood on it to change its look.
+Fence|fence|bc6|8a4|wood*2|start|deco|Keeps animals where you want them. Use a plank, stone or hardwood on it to change its look.
 Garden Gate|gate|853|532|hardwood*1,copper_bar*1|foraging:5|deco|You can walk through it. Buffalo cannot.
 Garden Path|path|b85|964|wood*1|start|path|Walk a little faster. Use stone, clay or a cowrie on it to change its look.
 Crystal Path|path|bdf|8ad|river_quartz*1|mining:6|path|Hums underfoot. You walk a quarter faster, and it glows at night.

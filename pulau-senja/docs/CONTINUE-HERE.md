@@ -1,5 +1,5 @@
 # Continue here
-A note for whoever works on Banana Creek 2 next, a person or an AI. Written 31 December 2026. It needs nothing but this branch.
+A note for whoever works on Banana Creek 2 next, a person or an AI. Written 31 December 2026, changed 1 January 2027. It needs nothing but this branch.
 
 ## In one minute
 - **The game:** a tropical pixel farming game for a family. One HTML file, no internet, PC browser and phone (phones always sideways). It is played in Malay and English.
@@ -28,7 +28,7 @@ The checks need Node with Playwright and Chromium. Drawing pictures needs Python
 ## What to do next, in this order
 1. **The game, the help book (wiki) and the Malay are complete** (2 January). All checks pass except the two below. New text needs a Malay line, see the crumb "the whole game in Malay".
 2. **Known, small:** `ways-check` trips over the card of the night, `source-check` does not know the crab pot and five dishes, `powers-play-test.js` has two old hats.
-3. **Never played from start to end by a person:** everything. Machines played two years and the donkey's night without errors. Gus's two scenes were only looked at in parts.
+3. **The big test is done** (1 January 2027): every item, tool, recipe, dish, shop, monster, piece of furniture, all ten festivals over five years, all stories and 134 ways to break it, in three rounds. `bash tools/full/all.sh ROUND` repeats it (25 minutes a round), `tools/full/BUGS.md` lists what it found, `node tools/full/report.js FOLDER` makes the page for the owner. A person has still not played the game from start to end.
 4. **Dead code of the first game** in `14-shops.js`, `14y-hunt.js` and others that nobody can reach. It can go, it does no harm.
 5. **Look at it:** grass that bends when you walk through, a pond that is being dug.
 6. Later, when the owner says so: the move to raylib, a voice, more places.
@@ -36,7 +36,7 @@ The checks need Node with Playwright and Chromium. Drawing pictures needs Python
 To make a download: `node build.js`, then `ANDROID_JAR=... node apps/build-apps.js`, then `node tools/wiki-build.js`, then `node build.js` once more, because the wiki lies in the zip. Commit `dist` only then.
 
 ## Never checked
-A real phone, a real PC, an iPhone, a weak phone. How anything sounds. Whether it is fun. Most of year 2. Festivals on phone size. Say so when you report.
+A real phone, a real PC, an iPhone, a weak phone. How anything sounds. Whether it is fun. Say so when you report.
 
 ## How the owner wants it
 - Do not ask for permission in the middle of the draft. Do what is right, write down what needs a look, and show that list at the end.

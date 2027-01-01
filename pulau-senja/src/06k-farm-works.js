@@ -2,7 +2,7 @@
 Object.assign(BUILDS, {
   pickle: { n: 'Pickle House', w: 5, d: 3, cost: 12000, mats: 'plank*40,brick*20,glass_pane*6', cap: 0, up: 1, d_: 'Twelve big jars in a cool, dark room. The longer a pickle waits here, the better it gets.' },
   dairy: { n: 'Dairy', w: 5, d: 3, cost: 18000, mats: 'plank*50,stone*150,glass_pane*8', cap: 0, up: 1, d_: 'Every morning it takes the milk from your barns and turns it into cheese, all by itself.' },
-  mill: { n: 'Windmill', w: 4, d: 3, cost: 22000, mats: 'hardwood_beam*10,cotton_cloth*6,stone*250', cap: 0, up: 1, d_: 'Fill the hopper with rice, wheat, cassava, coconuts or peanuts. On a windy night it grinds everything, and gives extra.' },
+  mill: { n: 'Windmill', w: 4, d: 3, cost: 22000, mats: 'hardwood_beam*10,cotton_cloth*6,stone*250', cap: 0, up: 1, d_: 'Fill the hopper with rice, wheat, coconuts or peanuts. On a windy night it grinds everything, and gives extra.' },
   smoke: { n: 'Smokery', w: 5, d: 3, cost: 15000, mats: 'brick*40,hardwood*25', cap: 0, up: 1, d_: 'Hangs a whole catch over one fire. Better wood makes better fish.' },
 });
 const buildMats = k => BUILDS[k].mats ? BUILDS[k].mats.split(',').map(parseB) : [['wood', BUILDS[k].wood], ['stone', BUILDS[k].stone]].filter(m => m[1]);

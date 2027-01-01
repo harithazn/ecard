@@ -15,7 +15,7 @@ p{margin:0 0 12px;max-width:66ch}a{color:inherit}html{scroll-padding-top:16px}
 img{display:block;width:100%;height:clamp(200px,42vh,420px);object-fit:cover;object-position:50% 45%;image-rendering:pixelated}
 .band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
 .top{background:var(--sun);color:var(--sunink)}.top p{font-size:18px;margin-top:12px}
-.fig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 32px;margin-top:24px}.fig p{font-size:16px;margin:0}.fig b{display:block;font:600 clamp(34px,6vw,52px)/1 "Pixelify Sans","Nunito Sans",sans-serif}
+.fig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 32px;margin-top:24px}.fig p{font-size:16px;margin:0}.fig b{display:block;font-size:clamp(34px,6vw,52px);line-height:1;letter-spacing:-.02em}
 nav{display:flex;gap:8px 20px;flex-wrap:wrap;padding:8px max(5vw,16px);border-bottom:2px solid var(--line)}nav a{min-height:44px;display:flex;align-items:center;font-weight:700}
 .zone{background:var(--zone)}
 table{border-collapse:collapse;width:100%;margin-top:16px}th,td{text-align:start;vertical-align:top;padding:12px 20px 12px 0;border-top:1px solid var(--line)}thead th{border:0;padding-block:0 8px;color:var(--soft);font-size:14px}tbody th{width:22%}.stack:not(.two) td:nth-child(2){width:30%;color:var(--soft)}
@@ -35,7 +35,7 @@ input,select,button{font:inherit;font-size:16px;min-height:46px;color:var(--ink)
 <section class="band" id="festivals"><div class="in"><h2>How the ten festivals end</h2><p>Each one was played in five different years. Every festival has a booth, and the first time it gives 5 more energy for good.</p>{{FESTS}}</div></section>
 <section class="band zone" id="stories"><div class="in"><h2>How the long stories and mysteries end</h2>{{LONG}}</div></section>
 <section class="band" id="people"><div class="in"><h2>How the side stories end</h2><p>Everybody also has a scene at 4 hearts and one at 8 hearts. All of them came.</p>{{FAV}}</div></section>
-<section class="band zone" id="rest"><div class="in"><h2>Everything else</h2>{{MORE}}<h2 style="margin-top:40px">What passed in each round</h2>{{GROUPS}}</div></section>
+<section class="band zone" id="rest"><div class="in"><h2>Everything else</h2>{{MORE}}<h2 style="margin-top:40px">What passed in each round</h2>{{GROUPS}}<p class="note">Two numbers differ: the doors were tried in other seasons each round, and the goods on Teo's cart change.</p></div></section>
 <section class="band" id="bugs"><div class="in"><h2>The bugs, all fixed</h2>{{BUGS}}</div></section>
 <section class="band zone" id="search"><div class="in"><h2>Search every single thing</h2><form id="f"><label>What are you looking for?<input id="q" type="search" placeholder="sugar, slime, sofa" autocomplete="off"></label><label>Group<select id="g"><option value="">All groups</option>{{OPTS}}</select></label></form><p id="n" role="status">Loading the list</p><dl id="list"></dl><button id="more" type="button" hidden>Show 60 more</button></div></section>
 <section class="band" id="not"><div class="in"><h2>What I could not test</h2>{{NOT}}</div></section>

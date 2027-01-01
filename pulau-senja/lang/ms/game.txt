@@ -24,10 +24,10 @@ Echo Caves	Gua Gema
 the Sunken Temple	Kuil Tenggelam
 Mount Ember	Gunung Bara
 Withers if it goes one day without water.	Layu kalau sehari tak disiram.
-Only grows in soil with rich or star fertilizer.	Hanya tumbuh di tanah yang diberi baja subur atau baja bintang.
+Only grows in soil with fertilizer.	Hanya tumbuh di tanah yang dibaja.
 Only grows beside another planted crop.	Hanya tumbuh di sebelah tanaman lain.
 Only grows with nothing planted within two tiles.	Hanya tumbuh kalau tiada tanaman lain dalam jarak dua petak.
-Only grows on days of rain, or when watered with star fertilizer.	Hanya tumbuh pada hari hujan, atau kalau disiram dengan baja bintang.
+Only grows on days of rain.	Hanya tumbuh pada hari hujan.
 Mythic	Lagenda
 Fantasy	Ajaib
 Uncommon	Kurang biasa
@@ -2191,10 +2191,10 @@ Empty slot	Ruang kosong
 !Night shifts in New Sundown	Kerja malam di Senja Baru
 !The Long Drill	Gerudi Panjang
 Dies if it misses a single day of water.	Mati kalau sehari pun tak disiram.
-Only grows in rich or star fertilizer.	Cuma tumbuh dalam baja subur atau baja bintang.
+Only grows with fertilizer.	Cuma tumbuh dengan baja.
 Only grows beside another crop.	Cuma tumbuh di sebelah tanaman lain.
 Only grows with two clear tiles all around.	Cuma tumbuh kalau dua petak di sekelilingnya kosong.
-Only grows after a rainy day, or in star fertilizer.	Cuma tumbuh selepas hari hujan, atau dengan baja bintang.
+Only grows after a rainy day.	Cuma tumbuh selepas hari hujan.
 Pick an item to see what it is for.	Pilih satu barang untuk tengok kegunaannya.
 , {0} quality	, mutu {0}
 Eat: +{0} energy, +{1} health{2}	Makan: +{0} tenaga, +{1} kesihatan{2}

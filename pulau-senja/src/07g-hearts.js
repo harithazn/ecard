@@ -40,4 +40,4 @@ const MARRIED = {
   warm: ['There is something warm on the stove. Take it slowly today.', 'I hung your work clothes in the sun. They smell like morning now.', 'You do not have to finish everything today. The field will still be there. So will I.', 'I asked the hens how they were. They complained about you. Very fondly.'],
   dreamy: ['I woke up early to watch the light come across the floor. It reaches your side first.', 'I think the house likes us. It creaks more softly.', 'Let us never fix the hole in the fence. A small bird uses it.', 'Do you ever think how many boats had to miss each other for us to meet?'],
 };
-const TREAT = { shy: 'ginger_tea', bold: 'satay', wry: 'kaya_toast', warm: 'nasi_lemak', dreamy: 'mango_sticky_rice' };
+const TREAT = { shy: 'ginger_tea', bold: 'chili_crab', wry: 'kaya_toast', warm: 'pumpkin_porridge', dreamy: 'mango_sticky_rice' };

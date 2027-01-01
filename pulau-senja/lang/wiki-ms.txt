@@ -1214,7 +1214,7 @@ You still have to pet the animals.	Awak tetap perlu usap haiwan.
 A happy one gives better milk, and better milk makes better cheese.	Haiwan yang gembira beri susu lebih baik, dan susu lebih baik jadi keju lebih baik.
 When it stands: The first cheese.	Bila ia siap: Keju yang pertama.
 The hopper holds {0}.	Corongnya muat {0}.
-It grinds rice, wheat and cassava, and presses coconuts and peanuts.	Ia mengisar padi, gandum dan ubi kayu, dan memerah kelapa dan kacang tanah.
+It grinds rice and wheat, and presses coconuts and peanuts.	Ia mengisar padi dan gandum, dan memerah kelapa dan kacang tanah.
 The wind decides how much is done in one night: {0} when the air is still, {1} in the rain, and everything when it is windy or stormy.	Angin tentukan berapa banyak siap dalam satu malam: {0} bila tak ada angin, {1} bila hujan, dan semuanya bila berangin atau ribut.
 On a windy night you get one more for every two.	Pada malam berangin awak dapat satu lebih untuk setiap dua.
 Look at tomorrow's weather, and fill it on the right day.	Tengok cuaca esok, dan isikan pada hari yang betul.
@@ -3245,3 +3245,4 @@ It runs through a whole bed. After dark there is moonlight in it: the first twel
 {0} The forest path	{0} Denai hutan
 {0} The boardwalk to the mangrove	{0} Laluan papan ke paya bakau
 A house for Granny Joy and Finn	Rumah untuk Nenek Joy dan Finn
+Under heaps of snow, and on the far bank north of the farm, in Winter.	Di bawah timbunan salji, dan di tebing seberang utara ladang, pada Musim Sejuk.
