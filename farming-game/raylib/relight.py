@@ -1,8 +1,9 @@
-"""The same ten farm items, lit in raylib instead of Godot.
+"""The same models, lit in raylib instead of Godot, one set of ten at a time.
 
     pip install raylib
     python raylib/relight.py                  open a window (1 day, 2 dusk, 3 night, drag to orbit)
     python raylib/relight.py --shot out.png   save one frame and exit
+    python raylib/relight.py --sheet folk     choose a set: tools, folk, crops or places
 
 Loads renders/glb/*.glb, which scenes/render_items.tscn writes with --glb.
 """
@@ -95,14 +96,14 @@ void main() {
 
 
 class Scene:
-    def __init__(self, width, height):
+    def __init__(self, width, height, sheet):
         self.size = (width, height)
         self.paint = rl.load_shader_from_memory(VERT, PAINT)
         self.guide = rl.load_shader_from_memory(VERT, GUIDE)
         self.ink = rl.load_shader_from_memory(rl.ffi.NULL, INK)
         self.items = []
         self.lamp = (0.0, 0.0, 0.0)
-        for i, item in enumerate(json.loads((ROOT / "data/items.json").read_text())):
+        for i, item in enumerate(sheet["items"]):
             path = ROOT / "renders/glb" / f"{item['id']}.glb"
             if not path.exists():
                 raise SystemExit(f"Missing {path}. Export the models first, see README.md.")
@@ -112,7 +113,10 @@ class Scene:
             model = rl.load_model(str(path))
             if model.meshCount == 0:
                 raise SystemExit(f"raylib could not read {path}")
-            self.items.append((model, at))
+            # Buildings are bigger than hand tools: shrink anything wider than its place in the row.
+            box = rl.get_model_bounding_box(model)
+            span = max(box.max.x - box.min.x, box.max.z - box.min.z)
+            self.items.append((model, at, min(1.0, 2.9 / span)))
             if item["id"] == "signal_lamp":
                 self.lamp = (at.x + 0.75, 1.15, at.z + 0.45)
         self.color_rt = rl.load_render_texture(width, height)
@@ -140,8 +144,9 @@ class Scene:
 
     def _draw(self, shader, glass=True):
         glow = rl.get_shader_location(self.paint, "glow")
-        for model, at in self.items:
-            place = rl.matrix_multiply(model.transform, rl.matrix_translate(at.x, at.y, at.z))
+        for model, at, size in self.items:
+            shrink = rl.matrix_multiply(model.transform, rl.matrix_scale(size, size, size))
+            place = rl.matrix_multiply(shrink, rl.matrix_translate(at.x, at.y, at.z))
             for see_through in (False, True) if glass else (False,):
                 for m in range(model.meshCount):
                     mat = model.materials[model.meshMaterial[m]]
@@ -173,7 +178,7 @@ class Scene:
         self._set("rimCol", rim)
         self._set("ambient", ambient)
         self._set("eye", [cam.position.x, cam.position.y, cam.position.z])
-        self._set("lamp", [*self.lamp, {"day": 0.0, "dusk": 1.3, "night": 2.4}[mood]])
+        self._set("lamp", [*self.lamp, {"day": 0.0, "dusk": 1.3, "night": 2.4}[mood] if any(self.lamp) else 0.0])
         rl.set_shader_value_matrix(self.paint, rl.get_shader_location(self.paint, "lightVP"), light_vp)
         slot = rl.ffi.new("int[]", [10])
         rl.rl_enable_shader(self.paint.id)
@@ -219,6 +224,8 @@ def main():
     ap.add_argument("--mood", choices=MOODS, default="dusk")
     ap.add_argument("--width", type=int, default=1600)
     ap.add_argument("--height", type=int, default=900)
+    sheets = {s["id"]: s for s in json.loads((ROOT / "data/catalog.json").read_text(encoding="utf-8"))}
+    ap.add_argument("--sheet", choices=sheets, default="tools")
     a = ap.parse_args()
 
     rl.set_trace_log_level(rl.LOG_WARNING)
@@ -227,7 +234,7 @@ def main():
     rl.set_target_fps(60)
     # Tight depth range: the default far plane of 4000 leaves too little precision for the shadow map.
     rl.rl_set_clip_planes(1.0, 60.0)
-    scene = Scene(a.width * 2, a.height * 2)
+    scene = Scene(a.width * 2, a.height * 2, sheets[a.sheet])
     for rt in (scene.color_rt, scene.guide_rt):
         rl.set_texture_filter(rt.texture, rl.TEXTURE_FILTER_BILINEAR)
     yaw, pitch, mood = YAW, 32.0, a.mood

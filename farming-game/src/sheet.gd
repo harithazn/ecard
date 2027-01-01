@@ -1,6 +1,6 @@
 extends Node
-## Lays out the item sheet from data/items.json and renders/sprites, then saves renders/item_sheet.png.
-## Pass -- --preview for a fast half-size draft.
+## Lays out every sheet in data/catalog.json from renders/sprites and saves renders/sheets/*.png.
+## Options after --: --sheet=folk for one sheet, --preview for a fast half-size draft.
 
 const SIZE := Vector2i(3840, 2800)
 const MARGIN := 110.0
@@ -9,14 +9,6 @@ const CREAM := Color("fdeecb")
 const GOLD := Color("ffc247")
 const LILAC := Color("c3b4e6")
 
-## Left to right, top to bottom. Each group is one farm job, and owns one colour.
-const GROUPS := [
-	{"id": "sow", "title": "Sow", "row": 0, "tone": "1f8a5c", "deep": "12504e"},
-	{"id": "water", "title": "Water", "row": 0, "tone": "1e76b4", "deep": "1b3f86"},
-	{"id": "soil", "title": "Work the soil", "row": 1, "tone": "b8472c", "deep": "6e2038"},
-	{"id": "haul", "title": "Haul and light", "row": 1, "tone": "8a3a9c", "deep": "4a2278"},
-]
-
 var page: Control
 var f_title: Font = load("res://fonts/Almendra-Bold.ttf")
 var f_body: Font = load("res://fonts/AlegreyaSans-Medium.ttf")
@@ -24,8 +16,18 @@ var f_bold: Font = load("res://fonts/AlegreyaSans-Bold.ttf")
 
 
 func _ready() -> void:
+	var args := Array(OS.get_cmdline_user_args())
+	var preview := "--preview" in args
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://renders/sheets"))
+	for sheet: Dictionary in Catalog.sheets():
+		if args.any(func(a: String) -> bool: return a.begins_with("--sheet=") and a != "--sheet=" + sheet.id):
+			continue
+		await _render(sheet, preview)
+	get_tree().quit()
+
+
+func _render(sheet: Dictionary, preview: bool) -> void:
 	var vp := SubViewport.new()
-	var preview := "--preview" in OS.get_cmdline_user_args()
 	vp.size = SIZE / 2 if preview else SIZE
 	vp.size_2d_override = SIZE
 	vp.size_2d_override_stretch = true
@@ -38,21 +40,21 @@ func _ready() -> void:
 	bg.size = SIZE
 	bg.material = _shader("paper", {"size": Vector2(SIZE)})
 	page.add_child(bg)
-	_header()
-	var items := ItemData.load_all()
+	_text(sheet.title, Vector2(MARGIN, 70), 2140, f_title, 168 if sheet.title.length() < 26 else 142, CREAM)
+	_text(sheet.tagline, Vector2(2290, 92), 1440, f_body, 54, LILAC)
 	var col := [0, 0]
-	for g: Dictionary in GROUPS:
-		var members := items.filter(func(i: Dictionary) -> bool: return i.group == g.id)
-		_group(g, members, col[g.row])
+	for g: Dictionary in sheet.groups:
+		var members: Array = sheet.items.filter(func(i: Dictionary) -> bool: return i.group == g.id)
+		_group(sheet, g, members, col[g.row])
 		col[g.row] += members.size()
 	# Everything is static, so draw the big page exactly once.
 	await get_tree().process_frame
 	vp.render_target_update_mode = SubViewport.UPDATE_ONCE
 	await RenderingServer.frame_post_draw
-	var path := "user://sheet_preview.png" if preview else "res://renders/item_sheet.png"
+	var path: String = ("user://preview_%s.png" if preview else "res://renders/sheets/%s.png") % sheet.id
 	var err := vp.get_texture().get_image().save_png(path)
 	print("sheet saved to ", ProjectSettings.globalize_path(path), " ", error_string(err))
-	get_tree().quit()
+	vp.queue_free()
 
 
 func _shader(id: String, params: Dictionary) -> ShaderMaterial:
@@ -79,12 +81,7 @@ func _text(t: String, pos: Vector2, w: float, font: Font, px: int, c: Color, ali
 	return l
 
 
-func _header() -> void:
-	_text("Farm Tools and Machines", Vector2(MARGIN, 70), 2100, f_title, 168, CREAM)
-	_text("Built from what the automated city left behind. Each one helps, and none of them works without you.", Vector2(2290, 112), 1440, f_body, 54, LILAC)
-
-
-func _group(g: Dictionary, members: Array, col: int) -> void:
+func _group(sheet: Dictionary, g: Dictionary, members: Array, col: int) -> void:
 	var x := MARGIN + col * COL
 	var row: int = g.row
 	var y := 330.0 + row * 1250.0
@@ -99,10 +96,10 @@ func _group(g: Dictionary, members: Array, col: int) -> void:
 	rule.color = tone.lightened(0.2)
 	page.add_child(rule)
 	for i in members.size():
-		_card(g, members[i], Vector2(x + i * COL, y + 70), col + i + row * 5)
+		_card(sheet, g, members[i], Vector2(x + i * COL, y + 70), col + i + row * 5)
 
 
-func _card(g: Dictionary, item: Dictionary, p: Vector2, index: int) -> void:
+func _card(sheet: Dictionary, g: Dictionary, item: Dictionary, p: Vector2, index: int) -> void:
 	var splash := ColorRect.new()
 	splash.position = p + Vector2(-50, -20)
 	splash.size = Vector2(COL + 100, 760)
@@ -125,12 +122,12 @@ func _card(g: Dictionary, item: Dictionary, p: Vector2, index: int) -> void:
 	var tw := COL - 54
 	var y := p.y + 728
 	_text(item.name, Vector2(tx, y), tw + 30, f_title, 70, CREAM)
-	_text("%s, %s" % [item.tiles, "from the brief" if item.source == "brief" else "new idea"], Vector2(tx, y + 80), tw, f_body, 38, LILAC)
+	_text("%s, %s" % [item.size, "from the brief" if item.source == "brief" else "new idea"], Vector2(tx, y + 80), tw, f_body, 38, LILAC)
 	y += 138
 	for block: Array in [
 		[item.does, f_body, 43, CREAM],
-		["Made from: " + _lower_first(item.made_from), f_body, 38, LILAC],
-		["You: " + _lower_first(item.you_do), f_bold, 43, GOLD],
+		["%s: %s" % [sheet.note_label, _lower_first(item.note)], f_body, 38, LILAC],
+		["%s: %s" % [sheet.act_label, _lower_first(item.act)], f_bold, 43, GOLD],
 	]:
 		var font: Font = block[1]
 		var px: int = block[2]

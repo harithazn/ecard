@@ -1,5 +1,5 @@
 extends Node3D
-## Live viewer. Left/right changes item, 1 2 3 changes the light, drag or A/D turns the item.
+## Live viewer. Left/right changes item, up/down changes set, 1 2 3 changes the light, drag or A/D turns the item.
 
 var items: Array
 var index := 0
@@ -14,10 +14,9 @@ var body := Label.new()
 
 
 func _ready() -> void:
-	items = ItemData.load_all()
+	items = Catalog.items()
 	add_child(cam)
 	_build_ui()
-	_set_mood("dusk")
 	_show_item(0)
 
 
@@ -41,6 +40,7 @@ func _build_ui() -> void:
 	box.add_child(row)
 	_button(row, "Previous", func() -> void: _show_item(index - 1))
 	_button(row, "Next", func() -> void: _show_item(index + 1))
+	_button(row, "Next set", _jump_set.bind(1))
 	for m: String in ["day", "dusk", "night"]:
 		_button(row, m.capitalize(), _set_mood.bind(m))
 
@@ -57,22 +57,37 @@ func _set_mood(m: String) -> void:
 	mood = m
 	if lights:
 		lights.queue_free()
-	lights = Stage.lights(m)
+	# Figures get the dusk colours from nearer the front, so faces are not in shadow.
+	var figure: bool = m == "dusk" and items[index].mood == "portrait"
+	lights = Stage.lights("portrait" if figure else m)
 	add_child(lights)
+
+
+func _jump_set(step: int) -> void:
+	var ids := []
+	for i: Dictionary in items:
+		if not i.sheet in ids:
+			ids.append(i.sheet)
+	var want: String = ids[wrapi(ids.find(items[index].sheet) + step, 0, ids.size())]
+	for i in items.size():
+		if items[i].sheet == want:
+			_show_item(i)
+			return
 
 
 func _show_item(i: int) -> void:
 	index = wrapi(i, 0, items.size())
+	_set_mood(mood)
 	if model:
 		model.queue_free()
 	var item: Dictionary = items[index]
-	model = FarmItems.build(item.id)
+	model = Catalog.build(item)
 	add_child(model)
 	Stage.frame(cam, model, 32.0, 30.0, 1.5)
 	cam.current = true
 	cam.v_offset = -cam.transform.origin.length() * 0.018
 	title.text = item.name
-	body.text = "%s\nYou: %s" % [item.does, item.you_do]
+	body.text = "%s\n%s: %s" % [item.does, item.act_label, item.act]
 
 
 func _process(delta: float) -> void:
@@ -97,6 +112,8 @@ func _unhandled_input(e: InputEvent) -> void:
 		match e.keycode:
 			KEY_LEFT: _show_item(index - 1)
 			KEY_RIGHT: _show_item(index + 1)
+			KEY_UP: _jump_set(-1)
+			KEY_DOWN: _jump_set(1)
 			KEY_1: _set_mood("day")
 			KEY_2: _set_mood("dusk")
 			KEY_3: _set_mood("night")

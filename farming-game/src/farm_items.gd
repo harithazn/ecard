@@ -4,10 +4,7 @@ extends RefCounted
 
 
 
-static func build(id: String) -> Node3D:
-	var n := Node3D.new()
-	n.name = id
-	var k := MeshKit.new(n, hash(id) % 9973)
+static func build(id: String, k: MeshKit) -> void:
 	match id:
 		"seedling_table": _seedling_table(k)
 		"drone_can": _drone_can(k)
@@ -19,8 +16,7 @@ static func build(id: String) -> Node3D:
 		"trolley_barrow": _barrow(k)
 		"fridge_frame": _fridge_frame(k)
 		"signal_lamp": _signal_lamp(k)
-		_: push_error("Unknown item: %s" % id)
-	return n
+		_: push_error("Unknown tool: %s" % id)
 
 
 static func _arc(r0: float, r1: float, a0: float, a1: float, steps: int) -> PackedVector2Array:

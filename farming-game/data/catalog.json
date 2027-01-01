@@ -1,0 +1,77 @@
+[
+ {"id": "tools", "title": "Farm Tools and Machines", "tagline": "Built from what the automated city left behind. Each one helps, and none of them works without you.", "note_label": "Made from", "act_label": "You",
+  "groups": [
+   {"id": "sow", "title": "Sow", "row": 0, "tone": "1f8a5c", "deep": "12504e"},
+   {"id": "water", "title": "Water", "row": 0, "tone": "1e76b4", "deep": "1b3f86"},
+   {"id": "soil", "title": "Work the soil", "row": 1, "tone": "b8472c", "deep": "6e2038"},
+   {"id": "haul", "title": "Haul and light", "row": 1, "tone": "8a3a9c", "deep": "4a2278"}
+  ],
+  "items": [
+   {"id": "seedling_table", "group": "sow", "mood": "dusk", "name": "Seedling Table", "source": "brief", "does": "Turns shop fruit into seed, and seed into seedlings.", "note": "Supermarket fruit, a serving tray, old jars", "act": "Halve the fruit, scoop, dry, sow.", "size": "2 x 1 tiles"},
+   {"id": "fridge_frame", "group": "sow", "mood": "dusk", "name": "Fridge Cold Frame", "source": "new", "does": "Keeps the frost off so crops can start early.", "note": "Supermarket fridge door, fence boards", "act": "Prop the door by day, shut it at night.", "size": "2 x 1 tiles"},
+   {"id": "drone_can", "group": "water", "mood": "dusk", "name": "Drone Watering Can", "source": "brief", "does": "Waters three tiles in a row with each pour.", "note": "Broken delivery drone, brass pipe", "act": "Fill it, carry it, tip it.", "size": "Hand tool"},
+   {"id": "wind_up_sprinkler", "group": "water", "mood": "dusk", "name": "Wind-up Sprinkler", "source": "brief", "does": "Waters the tiles around it until the timer rings.", "note": "Brass tap parts, a kitchen timer", "act": "Place it, run the hose, wind the timer.", "size": "1 x 1 tile"},
+   {"id": "fan_windmill", "group": "water", "mood": "dusk", "name": "Server Fan Windmill", "source": "brief", "does": "Lifts well water into a tub on windy days.", "note": "Server fan, circuit board, timber", "act": "Open the valve, and shut it before it floods.", "size": "2 x 2 tiles"},
+   {"id": "barrel_composter", "group": "soil", "mood": "dusk", "name": "Barrel Composter", "source": "new", "does": "Turns weeds and scraps into rich soil.", "note": "A dug-up barrel, pipe, timber", "act": "Feed it, then crank it once a day.", "size": "2 x 2 tiles"},
+   {"id": "little_tractor", "group": "soil", "mood": "dusk", "name": "Little Tractor", "source": "brief", "does": "Ploughs a long row in one pass.", "note": "A barn find, rebuilt part by part", "act": "Steer every metre. It stops when you get off.", "size": "3 x 2 tiles"},
+   {"id": "gumball_seeder", "group": "soil", "mood": "dusk", "name": "Gumball Seeder", "source": "new", "does": "Drops seed at even gaps and covers it over.", "note": "Gumball machine, bicycle wheel", "act": "Fill the globe and walk the row.", "size": "Push tool"},
+   {"id": "trolley_barrow", "group": "haul", "mood": "dusk", "name": "Trolley Barrow", "source": "new", "does": "Carries a whole harvest in one trip.", "note": "Supermarket trolley, one good wheel", "act": "Pick, load, push. Mind the bumps.", "size": "Push tool"},
+   {"id": "signal_lamp", "group": "haul", "mood": "night", "name": "Signal Lamp", "source": "new", "does": "Lights nearby tiles for evening work.", "note": "Traffic light, battery, fence post", "act": "Throw the switch at dusk.", "size": "1 x 1 tile"}
+  ]},
+ {"id": "folk", "title": "Robots and Villagers", "tagline": "Nobody here is a villain. The new robots do their jobs, the old one teaches, and people slowly take over.", "note_label": "Look", "act_label": "Story",
+  "groups": [
+   {"id": "teacher", "title": "The teacher", "row": 0, "tone": "b57a1e", "deep": "74401f"},
+   {"id": "autopilot", "title": "Still on autopilot", "row": 0, "tone": "1e76b4", "deep": "1b3f86"},
+   {"id": "village", "title": "The first villagers", "row": 1, "tone": "1f8a5c", "deep": "12504e"}
+  ],
+  "items": [
+   {"id": "robot_asleep", "group": "teacher", "mood": "portrait", "name": "Old Robot, Asleep", "size": "Mentor", "source": "brief", "does": "How you find him, switched off in the shed.", "note": "Ivy, dust, a notebook on his lap", "act": "Wake him and the game begins."},
+   {"id": "robot_awake", "group": "teacher", "mood": "portrait", "name": "Old Robot, Awake", "size": "Mentor", "source": "brief", "does": "The first model ever trained, and the last that teaches.", "note": "Speaker moustache, seedling in a drawer", "act": "Each lesson opens the next step."},
+   {"id": "shopkeeper_bot", "group": "autopilot", "mood": "portrait", "name": "Shopkeeper Robot", "size": "Modern robot", "source": "brief", "does": "Scans, bags, and answers nothing.", "note": "White shell, flat cyan face", "act": "Retires once a villager takes the till."},
+   {"id": "tidy_bot", "group": "autopilot", "mood": "portrait", "name": "Tidy-up Robot", "size": "Modern robot", "source": "brief", "does": "Patrols old buildings and bins whatever it finds.", "note": "Low dome, twin brushes, amber beacon", "act": "Distract or redirect it. Never fight it."},
+   {"id": "delivery_drone", "group": "autopilot", "mood": "portrait", "name": "Delivery Drone", "size": "Modern robot", "source": "new", "does": "Still drops parcels at empty houses.", "note": "Same shell as your watering can", "act": "Broken ones are your best salvage."},
+   {"id": "newcomer", "group": "village", "mood": "portrait", "name": "The Newcomer", "size": "You", "source": "brief", "does": "Fed up with the system, and curious how people once lived.", "note": "City jacket, rucksack, an old photo", "act": "Finds the farm in the photo."},
+   {"id": "baker", "group": "village", "mood": "portrait", "name": "The Baker", "size": "Villager", "source": "brief", "does": "Bakes by hand, by smell, by feel.", "note": "Flour, headscarf, a tray of loaves", "act": "Arrives when the bakery is rebuilt."},
+   {"id": "carpenter", "group": "village", "mood": "portrait", "name": "The Carpenter", "size": "Villager", "source": "brief", "does": "Mends roofs, fences and boats.", "note": "Tool belt, plank, pencil behind one ear", "act": "Helps build the monument frame."},
+   {"id": "smith", "group": "village", "mood": "portrait", "name": "The Smith", "size": "Villager", "source": "brief", "does": "Turns scrap into hinges, hoops and blades.", "note": "Leather apron, goggles, big hammer", "act": "Upgrades the tools you make."},
+   {"id": "gardener", "group": "village", "mood": "portrait", "name": "The Gardener", "size": "Villager", "source": "brief", "does": "Knows flowers, bees and gossip.", "note": "Straw hat, basket of cut flowers", "act": "Plants the flowers round the monument."}
+  ]},
+ {"id": "crops", "title": "Crops and Lost Varieties", "tagline": "The shop sells one bland kind of everything. You bring the rest back, one season at a time.", "note_label": "Comes from", "act_label": "Reward",
+  "groups": [
+   {"id": "shop", "title": "From the shop", "row": 0, "tone": "1e76b4", "deep": "1b3f86"},
+   {"id": "found", "title": "Found again", "row": 0, "tone": "8a3a9c", "deep": "4a2278"},
+   {"id": "bred", "title": "Bred on the farm", "row": 1, "tone": "b8472c", "deep": "6e2038"},
+   {"id": "rare", "title": "Rare", "row": 1, "tone": "b57a1e", "deep": "74401f"}
+  ],
+  "items": [
+   {"id": "shop_tomato", "group": "shop", "mood": "dusk", "name": "Shop Tomato", "size": "Starter seed", "source": "brief", "does": "Six identical tomatoes, no smell, little taste.", "note": "The supermarket shelf", "act": "Your very first seeds."},
+   {"id": "shop_carrot", "group": "shop", "mood": "dusk", "name": "Shop Carrot", "size": "Starter seed", "source": "new", "does": "Perfectly straight and sealed in plastic.", "note": "The supermarket shelf", "act": "A safe early crop."},
+   {"id": "purple_tomato", "group": "found", "mood": "dusk", "name": "Purple Tomato", "size": "Summer", "source": "brief", "does": "Dark, sweet and never the same size twice.", "note": "Saving seed from odd plants", "act": "Tempts a cook to move in."},
+   {"id": "knobbly_carrot", "group": "found", "mood": "dusk", "name": "Knobbly Carrot", "size": "Autumn", "source": "brief", "does": "Twisted, forked and full of flavour.", "note": "A seed packet in the old vault", "act": "The old robot laughs out loud."},
+   {"id": "sour_apple", "group": "found", "mood": "dusk", "name": "Tiny Sour Apple", "size": "Tree, autumn", "source": "brief", "does": "Small, sharp, and very good in a pie.", "note": "A cutting from a wild hedge", "act": "A new recipe for the bakery."},
+   {"id": "ember_corn", "group": "bred", "mood": "dusk", "name": "Ember Corn", "size": "Summer", "source": "new", "does": "No two cobs share a pattern.", "note": "Crossing yellow corn and red corn", "act": "Feed, flour and festival popcorn."},
+   {"id": "striped_pumpkin", "group": "bred", "mood": "dusk", "name": "Striped Pumpkin", "size": "Autumn", "source": "new", "does": "Grows as large as you have patience for.", "note": "Crossing an orange and a green", "act": "Heaviest one wins the harvest fair."},
+   {"id": "blue_potato", "group": "bred", "mood": "dusk", "name": "Blue Potato", "size": "Spring", "source": "new", "does": "Blue all the way through, even mashed.", "note": "Replanting the bluest each year", "act": "Stores all winter."},
+   {"id": "giant_sunflower", "group": "rare", "mood": "dusk", "name": "Giant Sunflower", "size": "Summer", "source": "new", "does": "Turns its head to follow the sun.", "note": "A single seed in a drone's cargo", "act": "Brings the bees back."},
+   {"id": "moon_melon", "group": "rare", "mood": "night", "name": "Moon Melon", "size": "Summer night", "source": "new", "does": "Ripens after dark and glows when ready.", "note": "The last drawer of the seed vault", "act": "Lights the night market."}
+  ]},
+ {"id": "places", "title": "Places to Rebuild and Explore", "tagline": "A village comes back to life above ground. Below it, the quiet machine age still has things to give.", "note_label": "Where", "act_label": "You",
+  "groups": [
+   {"id": "village", "title": "Village", "row": 0, "tone": "b8472c", "deep": "6e2038"},
+   {"id": "memory", "title": "Memory", "row": 0, "tone": "b57a1e", "deep": "74401f"},
+   {"id": "explore", "title": "Explore", "row": 1, "tone": "8a3a9c", "deep": "4a2278"},
+   {"id": "find", "title": "Find", "row": 1, "tone": "1e76b4", "deep": "1b3f86"}
+  ],
+  "items": [
+   {"id": "old_shed", "group": "village", "mood": "dusk", "name": "The Old Shed", "size": "Start of game", "source": "brief", "does": "Where the old robot has been waiting.", "note": "Edge of your land", "act": "Clear the ivy and open the door."},
+   {"id": "bakery", "group": "village", "mood": "dusk", "name": "The Bakery", "size": "First rebuild", "source": "brief", "does": "Bread smell that reaches the whole valley.", "note": "Village square", "act": "Fix the oven, and a baker arrives."},
+   {"id": "supermarket", "group": "village", "mood": "dusk", "name": "Autopilot Market", "size": "Shop", "source": "brief", "does": "Always open, always stocked, always silent.", "note": "Old main road", "act": "Buy fruit for seed. Later, run it yourselves."},
+   {"id": "monument", "group": "memory", "mood": "dusk", "name": "Robot Monument", "size": "Late game", "source": "brief", "does": "Built by everyone, with the skills he taught.", "note": "The hill above the village", "act": "Gather the stone, metal and flowers."},
+   {"id": "museum_case", "group": "memory", "mood": "dusk", "name": "Museum Case", "size": "Ending", "source": "brief", "does": "The shopkeeper robot, now a piece of history.", "note": "Village museum", "act": "Donate what the village no longer needs."},
+   {"id": "seed_vault", "group": "explore", "mood": "dusk", "name": "Seed Vault", "size": "Puzzle area", "source": "brief", "does": "A cold room full of varieties nobody has sown.", "note": "Under the north hill", "act": "Find the wheel, turn it, search the drawers."},
+   {"id": "server_aisle", "group": "explore", "mood": "night", "name": "Flooded Data Centre", "size": "Puzzle area", "source": "brief", "does": "Racks still blinking in knee-deep water.", "note": "Below the city edge", "act": "Lay planks, drain a level, go one deeper."},
+   {"id": "power_junction", "group": "explore", "mood": "night", "name": "Power Junction", "size": "Puzzle", "source": "brief", "does": "Sends power to one door at a time.", "note": "Every old building", "act": "Move the cables and choose the route."},
+   {"id": "buried_barrel", "group": "find", "mood": "dusk", "name": "Buried Barrel", "size": "Salvage", "source": "brief", "does": "Parts, wires, now and then a small treasure.", "note": "Anywhere the ground looks lumpy", "act": "Dig, prise the lid, sort the haul."},
+   {"id": "fishing_jetty", "group": "find", "mood": "dusk", "name": "Fishing Jetty", "size": "River", "source": "brief", "does": "Junk at first. Fish return as the water clears.", "note": "The bend in the river", "act": "Cast, clean up, plant the banks."}
+  ]}
+]

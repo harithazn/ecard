@@ -96,7 +96,7 @@ void light() {
 		nl = abs(nl) * 0.8 + 0.15;
 		att = mix(att, 1.0, 0.62);
 	}
-	float lit = smoothstep(0.03, 0.09, nl + w * 0.45);
+	float lit = smoothstep(0.14, 0.20, nl + w * 0.45);
 	float hot = smoothstep(0.66, 0.71, nl + w * 0.6);
 	float rim = smoothstep(0.62, 0.68, 1.0 - nv + w * 0.25) * lit;
 	float band = lit * 0.66 + hot * 0.40 + rim * 0.9;

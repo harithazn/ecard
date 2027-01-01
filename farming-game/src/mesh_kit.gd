@@ -54,14 +54,56 @@ const PALETTE := {
 	"water": [LIQUID, "62d8ff", "2468c8", "ffffff", "ffffff"],
 	"amber_on": [LIQUID, "ffb52e", "ff7a1e", "fff6c0", "ffffff"],
 	"white_hot": [LIQUID, "fff0b8", "ffc04a", "ffffff", "ffffff"],
+	"cyan_on": [LIQUID, "5ff2ff", "2aa8e8", "ffffff", "ffffff"],
+	"window_on": [LIQUID, "ffc35a", "f08a30", "fff3c0", "ffffff"],
+	"moon_on": [LIQUID, "a8f0ea", "5aa8e0", "ffffff", "ffffff"],
+	"shell": [PAINT, "e6edf8", "8f92cc", "ffffff", "b9bfe0"],
+	"enamel": [PAINT, "86cdb6", "2f6a86", "efffe6", "b06a48"],
+	"card": [PAINT, "c98d55", "7a3f48", "ffd9a0", "a86e48"],
+	"cloth_blue": [ORGANIC, "3f5fb0", "221f60", "9ab8ff", "221f60"],
+	"cloth_grey": [ORGANIC, "6a6f96", "2f2a58", "b9c2ee", "2f2a58"],
+	"cloth_red": [ORGANIC, "cf3a3c", "661440", "ff9a80", "661440"],
+	"cloth_green": [ORGANIC, "4f8f5a", "1b4658", "b6e690", "1b4658"],
+	"cloth_cream": [ORGANIC, "eedcb8", "9a6a8c", "fffbe8", "9a6a8c"],
+	"cloth_plum": [ORGANIC, "7c3f86", "33185c", "d790d8", "33185c"],
+	"cloth_gold": [ORGANIC, "e0a034", "86402e", "ffe59a", "86402e"],
+	"leather": [ORGANIC, "7a4630", "371733", "d08a5a", "371733"],
+	"skin_light": [ORGANIC, "efb48a", "a8506a", "ffe0c0", "a8506a"],
+	"skin_tan": [ORGANIC, "c98558", "7a3450", "ffc798", "7a3450"],
+	"skin_brown": [ORGANIC, "94583c", "4c1f40", "d8966a", "4c1f40"],
+	"skin_deep": [ORGANIC, "65392f", "2c1236", "b06c52", "2c1236"],
+	"hair_dark": [ORGANIC, "3a2540", "150a22", "7c5a8a", "150a22"],
+	"hair_grey": [ORGANIC, "b9b4cc", "5a4f80", "f6f4ff", "5a4f80"],
+	"hair_rust": [ORGANIC, "a8482a", "4e1638", "f09a5a", "4e1638"],
+	"crust": [ORGANIC, "d58a3c", "7c3230", "ffdc90", "7c3230"],
+	"tomato_purple": [ORGANIC, "7a2c86", "30124e", "e08ae0", "30124e"],
+	"carrot": [ORGANIC, "f07a24", "a02c3c", "ffce80", "a02c3c"],
+	"potato": [ORGANIC, "5563b8", "282364", "a8b8ff", "282364"],
+	"apple": [ORGANIC, "b8d83c", "3f7f48", "fbffa0", "3f7f48"],
+	"petal": [LEAF, "ffb820", "d2521e", "fff08a", "d2521e"],
+	"petal_pink": [LEAF, "f06a9a", "8a2468", "ffd0e0", "8a2468"],
+	"husk": [LEAF, "b8c860", "4a7a4c", "f6ffb0", "4a7a4c"],
+	"pond": [SOIL, "2486ba", "1c3f86", "9aeaff", "1c3f86"],
+	"tile": [SOIL, "4a4f7c", "26224e", "8f9ad0", "26224e"],
+	"brick": [SOIL, "a8503e", "5a1f3c", "f09a6a", "5a1f3c"],
+	"plaster": [SOIL, "e2bf94", "a8708a", "fff0cc", "a8708a"],
+	"bronze": [METAL, "b07a3c", "4e2440", "ffe09a", "3f8f7c"],
+	"granite": [SOIL, "8a83a8", "443a6c", "dcd4f4", "443a6c"],
+	"moss": [LEAF, "6a9a3c", "1f5a4c", "d2ec7c", "1f5a4c"],
+	"lens_off": [ORGANIC, "54405a", "241634", "a88aa8", "241634"],
 	"lens_red": [ORGANIC, "7a1c34", "3a0c2c", "ff8a7a", "3a0c2c"],
 	"lens_green": [ORGANIC, "1c5a4c", "0c2a38", "7ae8b0", "0c2a38"],
 }
+
+## Emission strength for LIQUID colours that are not full-strength lamps.
+const GLOW := {"water": 0.55, "cyan_on": 0.9, "window_on": 0.75, "moon_on": 0.22}
 
 static var _mats := {}
 static var _line: ShaderMaterial
 
 var root: Node3D
+## When set, every part uses this colour. Used for statues.
+var cast_in := ""
 var rng := RandomNumberGenerator.new()
 var _pos: PackedVector3Array
 var _nrm: PackedVector3Array
@@ -91,7 +133,7 @@ static func material(id: String) -> ShaderMaterial:
 		m.set_shader_parameter("edge", Color(def[3] as String))
 		m.set_shader_parameter("wear", Color(def[4] as String))
 		if def[0] == LIQUID:
-			m.set_shader_parameter("glow", 0.55 if id == "water" else 1.5)
+			m.set_shader_parameter("glow", GLOW.get(id, 1.5))
 	_mats[id] = m
 	return m
 
@@ -121,6 +163,7 @@ func group(pos := Vector3.ZERO, rot_deg := Vector3.ZERO, label := "Group") -> Me
 	n.transform = at(pos, rot_deg)
 	root.add_child(n)
 	var k := MeshKit.new(n, rng.randi())
+	k.cast_in = cast_in
 	return k
 
 
@@ -143,6 +186,8 @@ func _quad(a: Vector3, b: Vector3, c: Vector3, d: Vector3, n: Vector3, e: float)
 
 
 func _commit(id: String, xf: Transform3D, stretch: Vector3, line := 1.0, wonk := 0.0) -> MeshInstance3D:
+	if cast_in != "":
+		id = cast_in
 	var rand := rng.randf()
 	var phase := Vector3(rng.randf(), rng.randf(), rng.randf()) * TAU
 	var is_glass: bool = PALETTE[id][0] == GLASS
@@ -463,7 +508,7 @@ func drop(pos: Vector3, r: float, dir := Vector3.DOWN) -> void:
 
 
 ## Irregular patch of ground the item stands on.
-func plinth(r: Vector2, tufts := 8) -> void:
+func plinth(r: Vector2, tufts := 8, turf := "turf") -> void:
 	var n := 26
 	var poly := PackedVector2Array()
 	var wob := rng.randf() * TAU
@@ -481,7 +526,9 @@ func plinth(r: Vector2, tufts := 8) -> void:
 			var b := TAU * (j + rng.randf_range(-0.2, 0.2)) / 52
 			var reach := rng.randf_range(0.98, 1.12) if j % 2 == 0 else rng.randf_range(0.84, 0.92)
 			mat.append(mid + Vector2(cos(b) * r.x, sin(b) * r.y) * size * reach * (1.0 + 0.08 * sin(b * 3.0 + wob + i)))
-		prism(mat, 0.03, 0.006, "turf", at(Vector3(0, 0.0 + i * 0.002, 0), Vector3(-90, 0, 0)), PackedByteArray(), Vector3.ONE, 0.6)
+		prism(mat, 0.03, 0.006, turf, at(Vector3(0, 0.0 + i * 0.002, 0), Vector3(-90, 0, 0)), PackedByteArray(), Vector3.ONE, 0.6)
+		if turf != "turf":
+			continue
 		for j in 3:
 			var q := mid + Vector2(rng.randf_range(-1, 1) * r.x, rng.randf_range(-1, 1) * r.y) * size * 0.6
 			tuft(Vector3(q.x, 0.01, -q.y), rng.randf_range(0.05, 0.09), 4)
@@ -496,3 +543,41 @@ func plinth(r: Vector2, tufts := 8) -> void:
 		var a := rng.randf() * TAU
 		var q := rng.randf_range(0.35, 0.8)
 		rock(rng.randf_range(0.018, 0.04), Vector3(cos(a) * r.x * q, 0.005, sin(a) * r.y * q), "soil_rich")
+
+
+## Man-made floor for indoor pieces: a slab of square tiles.
+func slab(w: float, d: float, id := "tile", step := 0.5) -> void:
+	box(Vector3(w, 0.16, d), "iron", at(Vector3(0, -0.11, 0)), 0.03, 1.5)
+	var nx := int(round(w / step))
+	var nz := int(round(d / step))
+	for x in nx:
+		for z in nz:
+			box(Vector3(w / nx - 0.02, 0.05, d / nz - 0.02), id, at(Vector3((x + 0.5) * w / nx - w * 0.5, -0.02 + rng.randf_range(-0.006, 0.006), (z + 0.5) * d / nz - d * 0.5)), 0.014, 0.5)
+
+
+func light(pos: Vector3, colour: String, energy: float, reach: float) -> OmniLight3D:
+	var l := OmniLight3D.new()
+	l.position = pos
+	l.light_color = Color(colour)
+	l.light_energy = energy
+	l.omni_range = reach
+	l.omni_attenuation = 1.1
+	root.add_child(l)
+	return l
+
+
+func fruit(r: float, id: String, pos: Vector3, lumps := 5, calyx := true) -> void:
+	ball(Vector3(r, r * 0.88, r), id, at(pos, Vector3(rng.randf_range(-10, 10), rng.randf() * 360, rng.randf_range(-10, 10))), lumps, 0.10)
+	if calyx:
+		for i in 5:
+			var a := TAU * i / 5 + rng.randf()
+			blade(pos + Vector3(0, r * 0.76, 0), Vector3(cos(a), 0.35, sin(a)), r * 0.62, r * 0.14, r * 0.2, "leaf_dark", 0.45, 0.5)
+
+
+func flower(pos: Vector3, h: float, id: String, petals := 7, size := 0.05) -> void:
+	rod(pos, pos + Vector3(0, h, 0), 0.008, "leaf_dark", 0.8, 0.5)
+	blade(pos + Vector3(0, h * 0.35, 0), Vector3(1, 1, 0.3), h * 0.4, h * 0.07, h * 0.1, "leaf", 0.45, 0.5)
+	for i in petals:
+		var a := TAU * i / petals
+		blade(pos + Vector3(0, h, 0), Vector3(cos(a), 0.45, sin(a)), size * 1.5, size * 0.42, size * 0.3, id, 0.6, 0.5)
+	ball(Vector3.ONE * size * 0.42, "yellow", at(pos + Vector3(0, h + size * 0.15, 0)), 0, 0, 0.5)

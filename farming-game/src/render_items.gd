@@ -1,10 +1,10 @@
 extends Node
 ## Renders every item to a transparent PNG, and optionally exports GLB models.
-## godot --path . res://scenes/render_items.tscn -- --size=1200 --out=res://renders/sprites [--only=id,id] [--glb]
+## godot --path . res://scenes/render_items.tscn -- --size=1200 --out=res://renders/sprites [--sheet=folk] [--only=id,id] [--glb]
 
 
 func _ready() -> void:
-	var opt := {"size": "1200", "out": "res://renders/sprites", "only": "", "mood": ""}
+	var opt := {"size": "1200", "out": "res://renders/sprites", "only": "", "mood": "", "sheet": ""}
 	var glb := false
 	for a in OS.get_cmdline_user_args():
 		if a == "--glb":
@@ -13,11 +13,13 @@ func _ready() -> void:
 			opt[a.get_slice("=", 0).trim_prefix("--")] = a.get_slice("=", 1)
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(opt.out))
 	var only := (opt.only as String).split(",", false)
-	for item: Dictionary in ItemData.load_all():
+	for item: Dictionary in Catalog.items():
+		if opt.sheet != "" and item.sheet != opt.sheet:
+			continue
 		if only.size() > 0 and not item.id in only:
 			continue
 		if glb:
-			GlbExport.save(FarmItems.build(item.id), "res://renders/glb/%s.glb" % item.id)
+			GlbExport.save(Catalog.build(item), "res://renders/glb/%s.glb" % item.id)
 			continue
 		var vp := SubViewport.new()
 		vp.size = Vector2i.ONE * int(opt.size)
@@ -27,7 +29,7 @@ func _ready() -> void:
 		vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 		add_child(vp)
 		vp.add_child(Stage.lights(opt.mood if opt.mood != "" else item.mood))
-		var model := FarmItems.build(item.id)
+		var model := Catalog.build(item)
 		vp.add_child(model)
 		var cam := Camera3D.new()
 		vp.add_child(cam)

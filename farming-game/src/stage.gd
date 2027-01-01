@@ -4,7 +4,8 @@ extends RefCounted
 
 ## azimuth/elevation in degrees: [key, rim, fill], each [azimuth, elevation, colour, energy]
 const MOODS := {
-	"dusk": {"ambient": "4a3486", "ambient_energy": 0.62, "key": [-38, 44, "ffd9a0", 1.55], "rim": [152, 26, "35e0d8", 1.35], "fill": [88, 12, "ff4d8d", 0.42]},
+	"dusk": {"ambient": "4a3486", "ambient_energy": 0.54, "key": [-38, 44, "ffd9a0", 1.55], "rim": [152, 26, "35e0d8", 1.35], "fill": [88, 12, "ff4d8d", 0.42]},
+	"portrait": {"ambient": "4a3486", "ambient_energy": 0.62, "key": [-8, 33, "ffdcaa", 1.50], "rim": [165, 28, "35e0d8", 1.35], "fill": [100, 12, "ff4d8d", 0.42]},
 	"day": {"ambient": "6c64b8", "ambient_energy": 0.90, "key": [-40, 56, "fff1cf", 1.75], "rim": [150, 34, "8fe6ff", 0.80], "fill": [88, 14, "ffb86b", 0.30]},
 	"night": {"ambient": "2b2a78", "ambient_energy": 0.62, "key": [-40, 50, "8fa0ff", 0.78], "rim": [152, 26, "35e0d8", 1.00], "fill": [88, 12, "c04dff", 0.28]},
 }

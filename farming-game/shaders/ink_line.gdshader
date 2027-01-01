@@ -14,7 +14,8 @@ void vertex() {
 	float wob = sin(VERTEX.x * 7.0 + VERTEX.y * 5.0) * sin(VERTEX.z * 6.0 + VERTEX.y * 9.0);
 	float w = width * (1.0 + 0.45 * wob) * COLOR.r;
 	clip.xy += vec2(dir.x / aspect, dir.y) * w * 2.0 * clip.w;
-	POSITION = clip;
+	// The shell must not cast: seen from the light it would swell and shade the model it wraps.
+	POSITION = IN_SHADOW_PASS ? vec4(0.0, 0.0, -2.0, 1.0) : clip;
 }
 
 void fragment() {
