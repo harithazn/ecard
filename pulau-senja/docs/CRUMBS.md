@@ -14,6 +14,8 @@ For whoever works on this next. **New here? Read `CONTINUE-HERE.md` first.** New
 - The owner: it can go. Taken out of the craft list (`03x-two-goods.js`) and off the table with the cloth at the Big Market (`14z-two-fests.js`). Four pocket tools are left: Grafting Knife, Potting Trowel, Hornbill Whistle, Yesterday Glass. `docs/preview/tools-and-machines.png` still shows five.
 - **Not in the download yet.** `dist` and the help book are from before this.
 - Known: a cutting that sits on a plant that fruits only once (watermelon) stops when that plant is picked. On a tomato it works, in any season.
+- **Everything on the farm as three pictures**, sent to the owner: `docs/preview/farm-1-grows-and-lives.png`, `farm-2-build-and-use.png`, `farm-3-in-your-house.png`. Made by `node tools/look/farm-list.js V1|V2|V3 folder`, straight out of the game, so make them again after every cut.
+- Offered to the owner, no answer yet: thin out the house furniture (163 pieces to buy, several pairs that look and do the same).
 - Asked the owner, no answer yet: should two plants be able to make a new fruit of their own? Do not build it before they say so.
 
 ## 2 January 2027, late night: the last look before the draft goes out
