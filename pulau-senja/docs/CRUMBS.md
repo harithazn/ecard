@@ -9,6 +9,13 @@ For whoever works on this next. **New here? Read `CONTINUE-HERE.md` first.** New
 5. **Say it when something is left out.** The owner asked for raylib, the preview used it, the game does not. That was only said later.
 
 
+## 1 January 2027, evening (UTC): the Vine Grapple is out
+
+- The owner: it can go. Taken out of the craft list (`03x-two-goods.js`) and off the table with the cloth at the Big Market (`14z-two-fests.js`). Four pocket tools are left: Grafting Knife, Potting Trowel, Hornbill Whistle, Yesterday Glass. `docs/preview/tools-and-machines.png` still shows five.
+- **Not in the download yet.** `dist` and the help book are from before this.
+- Known: a cutting that sits on a plant that fruits only once (watermelon) stops when that plant is picked. On a tomato it works, in any season.
+- Asked the owner, no answer yet: should two plants be able to make a new fruit of their own? Do not build it before they say so.
+
 ## 2 January 2027, late night: the last look before the draft goes out
 
 - **A bad one, repaired: in a field with several rows only the front row was drawn.** The others grew and could be picked, but nobody saw them. It came with the new crop pictures (`rowSprite` in `10y-two-look.js`). Every check passed, because every check asked for the front row or for the data. `plant-check` now asks for every row. Lesson: look at a field that is three deep, not at one plant.
