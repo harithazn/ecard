@@ -237,7 +237,7 @@ const machineSpeed = () => 1 - Math.min(.45, (S.perks.craft || 0) * .06 + (S.bld
 function startAuto(o) { if (o.id === 'beehive_box') o.job = { out: 'honey', n: 1, end: abs() + 3 * 1440 * machineSpeed() }; if (o.id === 'mushroom_log') o.job = { out: pick(['straw_mushroom', 'oyster_mushroom', 'wood_ear', 'termite_mushroom', 'red_cap']), n: ri(1, 3), end: abs() + 2 * 1440 * machineSpeed() }; }
 function useMachine(o, x, y) {
   if (o.job) { if (abs() < o.job.end) { const m = o.job.end - abs(); toast(`${ITEMS[o.id].n}: ${m > 1440 ? Math.ceil(m / 1440) + ' days' : m > 60 ? Math.ceil(m / 60) + ' hours' : Math.ceil(m) + ' minutes'} left.`, o.id); return; }
-    let { out, n, q } = o.job; if (out === '?trap') { const f = Object.values(FISH).filter(f => f.trap && inWater(f, MAP.fish || 'o')); out = f.length && !chance(.15) ? pick(f).id : pick(TRASH); n = prof('trap2') ? 2 : 1; gainXP('fishing', 12); } if (out === '?charm') { const r = Math.random(); const tier = r < .4 ? 1 : r < .7 ? 2 : r < .88 ? 3 : r < .97 ? 4 : 5; out = pick(Object.values(CHARMS).filter(c => c.tier === tier)).id; }
+    let { out, n, q } = o.job; if (out === '?trap') { const f = (TRAPIN[MAP.id === 'farm' ? 'r' : MAP.fish || 'o'] || TRAPIN.o).filter(i => FISH[i].loc !== 'w' || S.season === 3); out = f.length && !chance(.12) ? pick(f) : pick(TRASH); n = prof('trap2') ? 2 : 1; gainXP('fishing', 12); } if (out === '?charm') { const r = Math.random(); const tier = r < .4 ? 1 : r < .7 ? 2 : r < .88 ? 3 : r < .97 ? 4 : 5; out = pick(Object.values(CHARMS).filter(c => c.tier === tier)).id; }
     if (out === 'honey') for (let a = -4; a <= 4; a++) for (let b = -4; b <= 4; b++) { const s = soil()[K(x + a, y + b)]; if (isRipe(s) && CROPS[s.c].kind === 'L') out = 'jungle_honey'; } give(out, n, q || 0); if (ef('hive') && /honey$/.test(out)) give(out, n); gainXP('farming', 5); delete o.job; startAuto(o); sfx('harvest'); return; }
   const h = held(); if (!h) { openMachine(o); return; } const r = process(o.id, h.id), c = chainWith(o.id, h.id); if (r && !c.length) loadMachine(o, S.sel, r); else if (!r && c.length === 1 && canChain(c[0])) loadChain(o, c[0]); else openMachine(o);
 }
@@ -326,12 +326,12 @@ const castWet = (x, y) => { const t = MAP.at(x, y); return t === G.WATER || t ==
 function castSpot(tool, pull) { // [x, y, how many squares of water out from the bank]. A tap drops it close by, a full pull sends it as far as the rod can
   const [dx, dy] = DV[P.dir], [px, py] = tileP(), want = 1 + Math.round(pull * (castMax(tool) - 1)); let spot = null, far = 0; for (let i = 1; i <= castMax(tool) && (i <= want || !spot && i <= 5); i++) if (castWet(px + dx * i, py + dy * i)) spot = [px + dx * i, py + dy * i, ++far]; return spot;
 }
-function castRod(tool, pull = 0) {
+let castRod = (tool, pull = 0) => {
   const spot = castSpot(tool, pull);
   if (!spot) { toast('Face some water to cast.', tool.id); return; } if (!useEnergy(toolCost('rod', tool.tier, 'fishing'))) return;
   const bait = S.inv.find(s => s && ITEMS[s.id].kind === 'bait'), tackle = S.inv.find(s => s && ITEMS[s.id].kind === 'tackle'); let bt = 1; if (bait) { bt = { worm_bait: 2, shrimp_bait: 3, glow_bait: 2.5 }[bait.id] || 1; fishing_bait = bait.id; if (!ef('baitsave') || chance(.5)) bait.n--; if (!bait.n) S.inv[S.inv.indexOf(bait)] = null; } else fishing_bait = null;
   const bub = bubble && dist(spot[0] * T + 8, spot[1] * T + 8, bubble.x, bubble.y) < 28; swing(tool, .4); sfx('cast'); fishing = { st: 'wait', born: clock, x: spot[0] * T + 8, y: spot[1] * T + 8, t: rnd(2.5, 9) / bt / (1 + Math.max(0, tool.tier - 6) * .5) * (prof('bite') ? .7 : 1) * (bub ? .4 : 1) * (1 - Math.min(.4, skb('fishing') * .015)), tool, tackle: tackle && tackle.id, bub, far: spot[2] }; hudDirty = 1;
-}
+};
 let fishing_bait = null;
 function pickFish(bub) {
   const loc = MAP.id === 'farm' ? 'r' : MAP.fish, night = S.time >= 1110, sc = SCODE[S.season], sk = skb('fishing'), pool = Object.values(FISH).filter(f => inWater(f, loc) && f.seas.includes(sc) && (f.time === 'a' || (f.time === 'n') === night) && f.diff <= 4 + sk * .9 + (f.legend ? 4 : 1));

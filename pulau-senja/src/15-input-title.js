@@ -3,7 +3,7 @@ try { const o = JSON.parse(lsGet('creek2_opts') || '{}'), v = Object.assign({}, 
 // ---------- keys, mouse and touch ----------
 const down = new Set(), MOVE = { arrowleft: [-1, 0], a: [-1, 0], arrowright: [1, 0], d: [1, 0], arrowup: [0, -1], w: [0, -1], arrowdown: [0, 1], s: [0, 1] }; let stickV = null;
 const axes = () => { let x = 0, y = 0; if (stickV) [x, y] = stickV; for (const k of down) if (MOVE[k]) { x += MOVE[k][0]; y += MOVE[k][1]; } input.mx = clamp(x, -1, 1); input.my = clamp(y, -1, 1); }, act = on => { if (on && !input.a) input.aNew = 1; input.a = on ? 1 : 0; };
-const pickSlotN = i => { S.sel = (i + 12) % 12; hotFlip = S.sel > 5 ? 1 : 0; P.charge = -1; nameTip(); sfx('ui'); };
+const pickSlotN = i => { if ((i + 12) % 12 === S.sel && rodTwice(S.inv[S.sel])) return; S.sel = (i + 12) % 12; hotFlip = S.sel > 5 ? 1 : 0; P.charge = -1; nameTip(); sfx('ui'); };
 addEventListener('keydown', e => {
   audioOn(); const k = e.key.toLowerCase(); trapTab(e); if (e.ctrlKey || e.metaKey || e.altKey) return; const typing = /^(input|textarea|select)$/i.test(e.target.tagName) && e.target.type !== 'checkbox' && e.target.type !== 'range';
   if (k === 'escape') { e.preventDefault(); if (uiOpen) { if ($('#panel .x')) { sfx('ui'); closeUI(); } } else if (deco) stopDeco(); else if (lift) stopLift(); else if (playing && !warping) openMenu('bag'); return; } if (typing) return;
