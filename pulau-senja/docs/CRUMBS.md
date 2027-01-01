@@ -9,6 +9,13 @@ For whoever works on this next. **New here? Read `CONTINUE-HERE.md` first.** New
 5. **Say it when something is left out.** The owner asked for raylib, the preview used it, the game does not. That was only said later.
 
 
+## 2 January 2027: the money, looked at
+- **New tool `node tools/money.js [steady|casual|focused]`:** plays two years on paper with the prices out of the built game. What people do in a day is assumed, prices are real.
+- What it says for a steady player, coins a day: spring 350, summer 450, autumn 590, winter 770; second year 1,100 to 2,200. Twelve of fourteen roofs stand by the last day of year one, the hall around day 144. Winter is not a hole: the mine, the ice, and what was put into jars carry it. Nothing had to change there.
+- **Changed: food.** Ravi and Bonnie asked 2.2 times what a dish sells for, 400 to 1,500 coins, more than a beginner earns in a day. Now 1.6 times to take away (`mealPrice`; nobody can resell it at a profit, the best seller in the game gets 1.5), and what it is worth at Ravi's counter, once a day (`platePrice`). `cheapFirst` keeps one cheap dish on the menu every day.
+- The pumpkin for 1,327 at Rosie's is the rescue for the ghost's costume out of season. It is meant to hurt. It stays.
+- Light looked at in storm, mangrove, caves, and at 7, 8, 9 and 11 in the evening: fine. Summer gets dark late on purpose. The clock shows a moon from nine in the evening.
+
 ## 1 January 2027, night: new download, the full list of tools, and three repairs
 - **New download** in `dist/` (zip, exe, apk): the merged machines, the drone and the short menus are in it.
 - **All tools and machines as one picture:** `docs/preview/tools-and-machines.png`. 7 hand tools, 5 pocket tools, 22 machines, 8 helpers, the watering steps and the drone. The menus before and after: `docs/preview/menus-before-now.png`.
