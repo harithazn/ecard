@@ -61,7 +61,7 @@ melur
 w Jasmine blinks the water off her eyelashes. "The flowers needed it," she says. "I did not. But they are pleased with you."
 d Jasmine looks at the water on her sleeve, and then at you, as if you were both a kind of greenfly.
 i lavender ; honey , strawberry
-y Jasmine smells it for a long time before she tastes it. "It smells of nothing to me," she says. "I have not smelled anything since I was nineteen. But I know exactly what this is." She smiles. "Now you know too. Do not tell the flowers."
+y Jasmine smells it for a long time before she tastes it. "It smells of nothing to me," she says. "I have not smelled anything since I was twelve. But I know exactly what this is." She smiles. "Now you know too. Do not tell the flowers."
 n "It is a very nice colour," says Jasmine, which is what she says about weeds.
 z "...the blue ones on the left... he liked the blue ones..."
 rimba

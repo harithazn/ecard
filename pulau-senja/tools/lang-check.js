@@ -16,7 +16,7 @@ async function words() {
   const g = await open({ seed: 4, scenes: 0 }); await g.fresh();
   const code = []; for (const f of fs.readdirSync(ROOT + '/src').filter(f => f.endsWith('.js') && !/^(11[abc]|01c|05|10|04|14x)/.test(f)).sort()) {
     const re = /'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)"|`((?:[^`\\]|\\[\s\S])*)`/g, t = fs.readFileSync(`${ROOT}/src/${f}`, 'utf8'); let m;
-    while (m = re.exec(t)) for (let p of (m[1] ?? m[2] ?? m[3]).replace(/\\n/g, '\n').replace(/\\(['`])/g, '$1').split(/[\n|~]/)) { p = p.trim().replace(/^(?:[>+*?&%$#!@-]|\d+) (?=[A-Z"'(.])/, ''); if (/^[A-Z"'(]/.test(p) && /[A-Za-z]{2}.* .*[a-z]{2}/.test(p) && !/\$\{|=>|[{};=<>_]|\w\.\w+\(|px|var\(/.test(p)) code.push([p, f]); } }
+    while (m = re.exec(t)) for (let p of (m[1] ?? m[2] ?? m[3]).replace(/\\n/g, '\n').replace(/\\(['`])/g, '$1').split(/[\n|~]/)) { p = p.trim().replace(/^(?:[>+*?&%$#!@-]|\d+|[a-z]\w{0,7}) (?=[A-Z"'(.])/, ''); if (/^[A-Z"'(]/.test(p) && /[A-Za-z]{2}.* .*[a-z]{2}/.test(p) && !/\$\{|=>|[{};=<>_]|\w\.\w+\(|px|var\(/.test(p)) code.push([p, f]); } }
   await g.E(`(LEX || readLex(document.getElementById('lang-ms').textContent), 1)`);
   const lost = await g.E(`(${JSON.stringify(code)}).filter(x => !trBit(x[0])[1])`), real = lost.filter(([p]) => !/of Senja|Gunung Api|^\((pointer|prefers)/.test(p)); // old names that 03h-names.js replaces, and questions to the browser
   ok(`${code.length} lines in the code have Malay`, real.length <= 0, real); if (process.env.OUT) fs.writeFileSync(process.env.OUT, real.map(x => x.join('\t')).join('\n'));
