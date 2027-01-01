@@ -9,6 +9,15 @@ For whoever works on this next. **New here? Read `CONTINUE-HERE.md` first.** New
 5. **Say it when something is left out.** The owner asked for raylib, the preview used it, the game does not. That was only said later.
 
 
+## 1 January 2027, late (UTC): the big test from A to Z has begun
+
+- The owner asked for **everything** tested one by one, three rounds, with how each thing ends, festivals over five years, furniture too, and 101 ways in which the game could break, each one tried.
+- The tests live in `tools/full/`: `kit.js` is what they share, then one file for each part of the game. `node tools/full/NAME.js ROUND [part]`, after `node build.js`. Round 1 is a PC in English, round 2 a PC in Malay, round 3 a phone by touch, each with its own dice. Every thing gets one line with its ending, in `/tmp/banana-full/ROUND/NAME.json`. `SHOW=40` shows more of what went wrong, `dbg.js` runs a piece of code for looking closer.
+- They press the real button (`act`), walk, fight and reel in. They do not call the function behind it. Two traps when you write one: a window that opens by itself stops the clock (`QA.calm = 1`), and fish only swim while the picture is drawn (`shoalTick`, `reelTick` by hand).
+- Done so far, round 1 only: tools, machines, dishes, crafts, shops, clothes and weapons, plants and ground, animals and farm buildings, fish and bugs, monsters, bosses and the hundred floors.
+- **Bugs found and fixed:** the Crab Pot took no bait, so it never caught anything (`03z-two-cut.js`). The Grafting Knife could never take a cutting, because the button picked the fruit first (`14z-two-tools.js`). Two fruit trees could be planted side by side although the game says one free tile all round (`09-game.js`). The windmill made Peanut Oil, which is not in this game, and asked for cassava, which cannot be grown (`08i-plan.js`, `14u-plan.js`).
+- **Not in the download yet.**
+
 ## 1 January 2027, evening (UTC): the Vine Grapple is out
 
 - The owner: it can go. Taken out of the craft list (`03x-two-goods.js`) and off the table with the cloth at the Big Market (`14z-two-fests.js`). Four pocket tools are left: Grafting Knife, Potting Trowel, Hornbill Whistle, Yesterday Glass. `docs/preview/tools-and-machines.png` still shows five.

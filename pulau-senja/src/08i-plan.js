@@ -76,7 +76,7 @@ function dawnBarns() {
 // ---------- the work houses: each one makes one kind of thing, and each has its own way of being clever ----------
 const JARS = 12, JARDAYS = 2, HOPPER = 40, RACK = 20, SHELFMAX = 60, starUp = (q, n) => Math.min(3, (q || 0) + n);
 const pickleOf = id => ITEMS[id] && /^pickled_/.test(ITEMS[id].jam || '') ? ITEMS[id].jam : null, jarAge = j => S.days - j.d, jarStars = j => jarAge(j) < JARDAYS ? -1 : starUp(j.q, Math.floor((jarAge(j) - JARDAYS) / 2));
-const MILLS = { rice: [1, 'milled_rice', 1], red_rice: [1, 'rice_flour', 1], wheat: [1, 'wheat_flour', 1], cassava: [1, 'tapioca_flour', 1], coconut: [1, 'coconut_milk', 1], peanut: [1, 'peanut_oil', 1] };
+const MILLS = { rice: [1, 'milled_rice', 1], wheat: [1, 'wheat_flour', 1], coconut: [1, 'coconut_milk', 1], peanut: [1, 'cooking_oil', 1] };
 const windSaid = w => ({ storm: ['A storm is blowing', HOPPER, 1], wind: ['It is a windy day', HOPPER, 1], rain: ['A wet breeze', 16, 0], sun: ['The air is still', 10, 0] }[w] || ['The air is still', 10, 0]), hopN = b => Object.values(b.hop || {}).reduce((a, n) => a + n, 0);
 const put_in = (o, id, n) => { o[id] = (o[id] || 0) + n; }, outAdd = (b, id, q, n) => { b.out = b.out || {}; put_in(b.out, id + '/' + (q || 0), n); }, outN = b => Object.values(b.out || {}).reduce((a, n) => a + n, 0);
 const milkGot = a => { const A = ANIMALS[a.k], big = a.love > 600, id = A.alt && chance(.5) ? A.alt : A.give; a.prod = 0; return [id, big && chance(.35) ? 2 : 1, a.love > 800 ? 3 : a.love > 500 ? 2 : a.love > 250 ? 1 : 0]; };

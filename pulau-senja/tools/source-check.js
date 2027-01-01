@@ -31,10 +31,11 @@ STORY.forEach(q=>((q[4]||{}).i||[]).forEach(([i])=>add(i,'the story')));for(cons
 {S.season=2;S.day=16;S.days=72;S.festDone=0;openBoard();closeUI(1);if(SHOPS.night)for(let d=0;d<300;d++){S.shopSeed=d*31;for(const [,L] of SHOPS.night[2]())for(const q of L)if(q.id)add(q.id,'the night market')}S.festDone=S.days}
 for(const [,t] of Object.entries(TALES))for(const w of [...t.pay])if(/^i:/.test(w)){const m=/^i:(\\w+)/.exec(w);add(m[1],'a tale')}
 // the pond, the hive, the well, the mast
-{const b={k:'pond',x:30,y:30,lv:3,an:[],n:10};S.blds.push(b);S.season=0;for(const f of [Object.keys(FISH).find(i=>pondable(i)&&ITEMS[i].p<150),Object.keys(FISH).find(i=>pondable(i)&&ITEMS[i].p>=150)]){b.f=f;b.n=10;b.roe=null;for(let i=0;i<40;i++)dawnPonds();if(b.roe)add(b.roe[0],'a fish pond')}}
+{const b={k:'pond',x:30,y:30,lv:3,an:[],n:10};S.blds.push(b);S.season=0;for(const f of [Object.keys(FISH).find(i=>pondable(i)&&ITEMS[i].p<60),Object.keys(FISH).find(i=>pondable(i)&&ITEMS[i].p>=60)]){b.f=f;b.n=10;b.roe=null;for(let i=0;i<40;i++)dawnPonds();if(b.roe)add(b.roe[0],'a fish pond')}}
 {const x=20,y=30,O=objsOf('farm');MAP=getMap('farm');P.x=x*T;P.y=y*T;for(const fl of [0,1]){O[K(x,y)]={t:'p',id:'beehive_box',job:{out:'honey',n:1,end:0}};soil()[K(x+2,y)]=fl?{g:99,c:'hibiscus',w:1}:{g:0};room();useMachine(O[K(x,y)],x,y);take('a beehive')}delete O[K(x,y)];
  const M=objsOf('farm');M[K(x,y)]={t:'p',id:'storm_mast'};dawnWork('storm');if(M[K(x,y)].job){useDevice(M[K(x,y)],x,y);take('a storm mast')}delete M[K(x,y)];
- for(const [m,i] of [['fish_trap','worm_bait'],['mystic_loom','slime_jelly'],['recycler','tin_can']])for(let n=0;n<700;n++){M[K(x,y)]={t:'p',id:m,job:{...process(m,i),end:0}};room();useMachine(M[K(x,y)],x,y);take(m)}delete M[K(x,y)]}
+ for(const [m,i] of [['fish_trap','worm_bait'],['mystic_loom','slime_jelly'],['recycler','tin_can']].filter(q=>inTwo(q[0])))for(let n=0;n<700;n++){M[K(x,y)]={t:'p',id:m,job:{...process(m,i),end:0}};room();useMachine(M[K(x,y)],x,y);take(m)}delete M[K(x,y)]}
+for(const m of ['beach','mangrove'])for(let se=0;se<4;se++)for(let n=0;n<200;n++){enterMap(m,30,20,0);S.season=se;const O=objs();O[K(30,21)]={t:'p',id:'fish_trap',job:{...process('fish_trap','worm_bait'),end:0}};room();useMachine(O[K(30,21)],30,21);delete O[K(30,21)];take('a crab pot, '+m)}
 for(const i of (typeof OILGOODS!=='undefined'?Object.keys(OILGOODS):[]))add(i,S.oil||1?'the oil well':'');
 for(const k in ANIMALS){const d={k,love:1000,age:9,prod:1};for(let i=0;i<60;i++){const q=milkGot({...d,prod:1});add(q[0],'animals')}}
 for(const i in ITEMS)if(ITEMS[i].fix)add(i,'lifting it');

@@ -86,6 +86,6 @@ const inTwo = id => Object.hasOwn(ITEMS, id);
 // fewer machines, each with more to do: the Press also makes oil, the Mill also makes flour and coconut milk, the Crock also makes kaya, the Barrel also makes soy sauce and three day rice
 { const plain = process; process = (m, id) => {
   const H = 60, D = 1200, o = (out, mins, n = 1, use = 1) => ({ out, mins, n, use }), T = { cordial_press: { coconut: o('coconut_oil', 3 * H), sunflower: o('cooking_oil', 3 * H, 2), peanut: o('cooking_oil', 3 * H) }, rice_mill: { rice: o('milled_rice', 2 * H), milled_rice: o('rice_flour', H), coconut: o('coconut_milk', H) }, sugar_boiler: { sugarcane: o('sugar', 4 * H, 2) }, bean_vat: { soybean: o('tofu', 8 * H), tofu: o('tempeh', D) }, ferment_barrel: { rice: o('three_day_rice', 3 * D) } }[m];
-  const r = T && T[id] || (m === 'preserves_crock' && isWild('@egg', id) ? o('kaya_spread', 3 * H) : plain(m, id)); return r && inTwo(r.out) ? r : null; }; }
+  const r = T && T[id] || (m === 'preserves_crock' && isWild('@egg', id) ? o('kaya_spread', 3 * H) : plain(m, id)); return r && (r.out[0] === '?' || inTwo(r.out)) ? r : null; }; }
 // a machine also does the work of the ones that went into it
 { const plain = process; process = (m, id) => { let r = plain(m, id); if (r) return r; for (const w in MERGED) if (MERGED[w] === m && (r = plain(w, id))) return { ...r, way: w }; return null; }; }

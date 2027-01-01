@@ -3914,7 +3914,7 @@ The hopper	Corong
 Makes	Jadi
 Pour in {0}	Tuang {0}
 Full	Penuh
-It grinds rice, wheat and cassava, and presses coconuts and peanuts. You have none with you.	Ia mengisar padi, gandum dan ubi kayu, dan memerah kelapa dan kacang tanah. Awak tak bawa satu pun.
+It grinds rice and wheat, and presses coconuts and peanuts. You have none with you.	Ia mengisar padi dan gandum, dan memerah kelapa dan kacang tanah. Awak tak bawa satu pun.
 Light it with {0} {1}	Nyalakan dengan {0} {1}
 Smokery, {0} of {1} fish	Rumah Salai, {0} daripada {1} ikan
 The fire is lit	Api dah menyala
