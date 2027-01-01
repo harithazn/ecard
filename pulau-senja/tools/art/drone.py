@@ -26,7 +26,7 @@ def rotor(b,x,y,z,still):   # still: two leaves. In the air the game draws a rou
     for s in (0,np.pi) if still else ():
         for k in range(16): t=k/15;r=1+t*6.5;w=.8+1.5*np.sin(np.pi*min(1,t*.85+.1));b.ball(x+np.cos(a0+s)*r,y+np.sin(a0+s)*r,z+1.5,w,w,.8,'leafy',int(1+(s==0)*1-(t<.25)*2))
     b.ball(x,y,z+2.5,1.3,1.3,1,'brassy',2)
-def drone(face,still=0,nap=0):   # a fat little thing with leaves for wings. Ada drew it
+def drone(still=0):   # a fat little thing with leaves for wings. Ada drew it
     def d(b):
         zb=12
         for y in (9,-7):
@@ -37,16 +37,27 @@ def drone(face,still=0,nap=0):   # a fat little thing with leaves for wings. Ada
         b.cyl(100,0,zb-8,zb-4,2,'coppery',lambda X,Y,Z:(X<100)*1);b.cyl(100,0,zb-9,zb-7,3.5,'brassy',1)                                                # the rose that the water comes out of
         for x in (93,105): b.put(x,x+2,-1,1,zb-7,zb-4,'coppery',0);b.put(x-1,x+3,-4,4,zb-9,zb-7,'coppery',1)
         b.put(99,101,0,2,zb+11,zb+14,'coppery',1);b.ball(100,1,zb+15,2,2,2,'coral',2)
-        def eye(x,y):
-            if nap: b.put(x-2,x+2,y-1,y+1,zb+4,zb+5,'ink2',0);b.put(x-3,x-2,y-1,y+1,zb+5,zb+6,'ink2',0);b.put(x+2,x+3,y-1,y+1,zb+5,zb+6,'ink2',0);return
-            b.put(x-2,x+2,y-1,y+1,zb+2,zb+8,'ink2',0,lambda X,Y,Z:~(((X==x-2)|(X==x+1))&((Z==zb+2)|(Z==zb+7))));b.put(x-2,x,y-2,y,zb+5,zb+7,'shine',2)
-        if face=='f': eye(96,-9);eye(105,-9);[b.put(x,x+2,-9,-6,zb+1,zb+2,'coral',1) for x in (91,108)];b.put(99,102,-11,-8,zb+2,zb+3,'ink2',0)
-        if face=='s': eye(104,-9);b.put(108,110,-6,-3,zb+3,zb+8,'ink2',0);b.put(99,101,-10,-7,zb+1,zb+3,'coral',1)
         for x in (83,117): rotor(b,x,-8,zb+7,still)
     return d
-for k in 'fsb': F['drone'+k]=drone(k)
-F['dronew']=drone('f',1);F['dronez']=drone('f',1,1)
-def one(k): b=B();F[k](b);shoot(b,k,'p3/');return k
+for k in 'fsb': F['drone'+k]=drone()
+for k in 'wz': F['drone'+k]=drone(1)   # waiting and sleeping
+EYE=['.###.','#####','#oo##','#oo##','#####','#####','.###.'];EYE2=['.##','###','###','###','###','###','.##'];SHUT=['#...#','.###.'];SMILE=['#..#','.##.'];PINK=['ccc','ccc'];INK={'#':(42,28,44),'o':(255,255,255),'c':(240,122,104)}
+def face(k):   # painted on by hand afterwards: eyes this small must be square dots, not what is left of a ball
+    from PIL import Image
+    x0,y0,x1,y1=Image.open(f'p3/{k}.png').convert('RGBA').getchannel('A').getbbox()
+    for e in ('.png','_pv.png'):
+        im=Image.open(f'p3/{k}{e}').convert('RGBA');cx=(x0+x1)//2;y=y1-22
+        def put(L,x,y): [im.putpixel((x+i,y+j),INK[q]+(255,)) for j,r in enumerate(L) for i,q in enumerate(r) if q!='.']
+        if k[5]=='s': put(EYE,cx+2,y);put(EYE2,cx+11,y);put(SMILE,cx+7,y+8);put(PINK,cx-2,y+7)
+        elif k[5]=='z': put(SHUT,cx-9,y+4);put(SHUT,cx+4,y+4);put(SMILE,cx-2,y+8);put(PINK,cx-12,y+7);put(PINK,cx+9,y+7)
+        else: put(EYE,cx-9,y);put(EYE,cx+4,y);put(SMILE,cx-2,y+8);put(PINK,cx-12,y+7);put(PINK,cx+9,y+7)
+        im.save(f'p3/{k}{e}')
+def one(k):
+    b=B();z=1.6 if k[1]=='s' else 1.5
+    with at(Id(z,z,None,(100.5,0,0),(100.5,0,0),z)): F[k](b)
+    shoot(b,k,'p3/')
+    if k[1]=='r' and k[5]!='b': face(k)
+    return k
 if __name__=='__main__':
     from multiprocessing import Pool
     ks=[k for k in (sys.argv[1:] or list(F)) if k in F]

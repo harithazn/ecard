@@ -35,6 +35,7 @@ The owner said: "Yes, do the merges then build the drone". Both are in the game 
 - The Drone Station is a thing that you place, outdoors or in the greenhouse. Farming level 10: 1 Golem Motor, 4 Steel Bar, 2 Circuit, 1 Aquamarine, 1 Candy Cloud. Old Cog writes a letter at level 10, with seeds of Candy Cloud from Ada.
 - On the object: `water` (600 plants at most, one drop of the can is three plants), `fert` (60 of one kind), `fuel` (days, a Storm Cell is 14, only days that it flew count), `flew`, `st` (the picture of the tank).
 - From ten past six it flies to the nearest dry plant, and so on. Only planted soil. It feeds what has no fertilizer yet. In the rain it stays in. While you are somewhere else it does one plant a minute, and what is left is done in the night. Out of water or power: it goes home, and a bubble over the station shows what it wants. Out of fertilizer: it goes on with water only, and the bubble shows the bag.
+- The owner looked at it twice: the fans have to look as if they spin, "just make a round one" (`droneFan`, a round blur with streaks; leaves only when it rests), and station and drone had to be bigger. The station takes two tiles now (`wide: 2`). Picture: `docs/preview/drone.png`.
 - With a can in the hand a tap pours. Otherwise a window opens with three bars.
 - The row is now: can (1, 3, 6, 12, 25 squares), Simple Sprinkler (4), Good Sprinkler (8), drone (everything).
 
