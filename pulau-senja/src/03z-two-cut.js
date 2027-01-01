@@ -72,6 +72,7 @@ const CUT = { items: {}, tables: 0 };
   // ---- and now the cut
   const proto = (T, keep) => { const P = {}; for (const k of Object.keys(T)) if (!keep(k)) { Object.defineProperty(P, k, { value: T[k], enumerable: false, writable: true, configurable: true }); delete T[k]; } Object.setPrototypeOf(T, P); return P; };
   for (const i of Object.values(ITEMS)) if (i.cat === 'tool' && i.art[3] <= 6) KEEP.add(i.id);
+  for (const k of ['palm_sugar', 'coconut_cordial']) KEEP.delete(k); // no machine here makes them: sugarcane gives sugar, and coconut gives oil
   CUT.items = proto(ITEMS, k => KEEP.has(k));
   for (const [T, old] of [[CROPS, oldC], [TREES, oldT], [FISH, oldF], [BUGS, oldB], [FORAGE, oldW], [DISHES, oldD]]) { const P = {}; for (const k in old) if (!Object.hasOwn(T, k)) Object.defineProperty(P, k, { value: old[k], enumerable: false, writable: true, configurable: true }); Object.setPrototypeOf(T, P); }
   for (const T of [GEMS, ARTIFACTS, CRAFTS, MACHINES, WEAPONS, HATS, CHARMS, BOOTS, DROPS, BOOKS]) proto(T, k => Object.hasOwn(ITEMS, k));

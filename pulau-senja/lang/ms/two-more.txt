@@ -191,3 +191,14 @@ Teo is standing in the road without a hat. "The goose has gone. She took the hat
 "Ada has done the maths," says Kai. "There is one wave here every year. One. She says that it comes in very early, two mornings from now, and that it is this high." He holds his hand at about his knee. He is shaking. "Will you come and watch?"	"Ada dah buat kiraan," kata Kai. "Di sini ada satu ombak setiap tahun. Satu. Katanya ia masuk awal sangat, dua pagi dari sekarang, dan tingginya sebegini." Dia tunjuk paras lutut. Dia menggigil. "Boleh awak datang tengok?"
 "You have hands," says Mayor Barnaby. "Hold this ladder. I am putting up a new poster. It has to go higher than the others." The poster says: VOTE BARNABY. HE IS ALREADY HERE.	"Awak ada tangan," kata Mayor Barnaby. "Pegang tangga ni. Saya nak pasang poster baru. Kena lebih tinggi daripada yang lain." Pada poster tertulis: UNDI BARNABY. DIA DAH ADA DI SINI.
 Snip	Kerat
+The waves are higher than the boat. There is a bunk in the boat house, and it is dry.	Ombak lebih tinggi daripada bot. Ada katil di rumah bot, dan ia kering.
+Spring. Every tree that is still standing has decided to flower.	Musim bunga. Setiap pokok yang masih berdiri dah buat keputusan untuk berbunga.
+Summer. The road is hot by nine, and even the crabs walk quickly.	Musim panas. Pukul sembilan jalan dah panas, ketam pun jalan cepat-cepat.
+Autumn. The leaves turn gold, and then the rain comes in from the sea and stays for a while.	Musim luruh. Daun bertukar emas, lepas tu hujan datang dari laut dan tinggal lama sikit.
+Winter. It snowed in the night. The whole village is white, and very quiet.	Musim sejuk. Salji turun malam tadi. Seluruh kampung putih, dan sunyi sangat.
+Under the rain tree	Di bawah pokok hujan
+There are paper lanterns in the old rain tree, and chairs from every kitchen in the village, no two alike.	Ada tanglung kertas di pokok hujan tua, dan kerusi dari setiap dapur di kampung, tiada dua yang sama.
+Under the old rain tree, with lanterns, borrowed chairs and most of the village: you and {0}.	Di bawah pokok hujan tua, dengan tanglung, kerusi pinjam dan hampir seluruh kampung: awak dan {0}.
+Hello, neighbour. I am Jasmine. The wind took all my flowers, and it left me the seeds.	Helo, jiran. Saya Jasmine. Angin ambil semua bunga saya, tapi benihnya dia tinggalkan.
+Here are two lavender seeds. Put them in the ground and water them every day. They open in eight days.	Ini dua benih lavender. Tanam dan siram hari-hari. Lapan hari lagi dia berbunga.
+Bring me one. For a flower I will tell you what somebody here loves most.	Bawa sekuntum kat saya. Untuk sekuntum bunga, saya cerita apa yang orang kat sini paling suka.

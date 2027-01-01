@@ -14,7 +14,7 @@ const creekLow = () => !S || S.season !== 1 ? 0 : [.22, .5, .78, 1.01][Math.min(
 const creekBed = new Map(); // map id -> tiles that you can walk on today because the water is gone
 function creek(m, pts, w) { // drawn from the source down to the sea
   m.path(pts, w, G.WATER, [G.CLIFF, G.PLANK]); const [a, b] = CREEKS[m.id], low = creekLow(), bed = new Set(); let len = 0; const L = pts.map((p, i) => len += i ? Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]) : 0); m.creek = new Map();
-  for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) { if (m.at(x, y) !== G.WATER) continue; let best = 99, at = 0; for (let i = 0; i + 1 < pts.length; i++) { const [ax, ay] = pts[i], [bx, by] = pts[i + 1], dx = bx - ax, dy = by - ay, t = clamp(((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1), 0, 1), d = Math.hypot(x - ax - dx * t, y - ay - dy * t); if (d < best) { best = d; at = (L[i] + (L[i + 1] - L[i]) * t) / len; } } if (best > w) continue; const o = lerp(b, a, at); m.creek.set(K(x, y), o); if (o < low - (hash2(x >> 1, y >> 1, 4) - .5) * .04) { if (hash2(x, y, 9) > .9) continue; m.set(x, y, G.MUD); bed.add(K(x, y)); } }
+  for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) { if (m.at(x, y) !== G.WATER) continue; let best = 99, at = 0; for (let i = 0; i + 1 < pts.length; i++) { const [ax, ay] = pts[i], [bx, by] = pts[i + 1], dx = bx - ax, dy = by - ay, t = clamp(((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1), 0, 1), d = Math.hypot(x - ax - dx * t, y - ay - dy * t); if (d < best) { best = d; at = (L[i] + (L[i + 1] - L[i]) * t) / len; } } if (best > w) continue; const o = lerp(b, a, at); m.creek.set(K(x, y), o); if (low && o < low - (hash2(x >> 1, y >> 1, 4) - .5) * .04) { if (hash2(x, y, 9) > .9) continue; m.set(x, y, G.MUD); bed.add(K(x, y)); } }
   if (low) m.year = 'low' + low; creekBed.set(m.id, bed); return m;
 }
 // ---- the mangrove has a tide: low water in the morning, high from noon on
@@ -87,7 +87,7 @@ Object.assign(MAPDEFS, {
   rig() {
     const m = new GMap('rig', 50, 40, G.WATER); m.steel = 1; m.rect(11, 12, 28, 14, G.PLANK).rect(7, 13, 5, 8, G.PLANK).rect(25, 25, 3, 8, G.PLANK).rect(20, 31, 13, 3, G.PLANK);
     m.bld({ k: 'rigtower', x: 14, y: 17, w: 6, d: 3, act: 'rigtower', name: 'The drill' }); m.bld({ k: 'rigmess', x: 27, y: 16, w: 7, d: 3, door: 4, act: 'mess', name: 'The cabins' }); m.bld({ k: 'rigcrane', x: 36, y: 23, w: 2, d: 1, look: 'It is asleep, and it is still holding on to its hook.' }); m.bld({ k: 'rigflare', x: 9, y: 14, w: 1, d: 1, look: 'You can see this flame from the pier at home, if you know where to look.' }); m.bld({ k: 'rigvalve', x: 8, y: 18, w: 2, d: 1, act: 'rigvalve', name: 'The big tap' });
-    m.exit(20, 34, 13, 1, 'sea', 69, 24); m.exit(0, 0, 1, 40, 'sea', 69, 24); m.lights = [[25, 13], [37, 13], [12, 24], [37, 24], [22, 31], [31, 31]]; m.fish = seaFish(); return m;
+    m.bld({ k: 'rowboat', x: 22, y: 34, w: 3, d: 1, act: 'rowboat', name: 'His father\'s rowing boat' }); m.lights = [[25, 13], [37, 13], [12, 24], [37, 24], [22, 31], [31, 31]]; m.fish = seaFish(); return m;
   },
   // ---- under the creek
   under() {

@@ -40,10 +40,11 @@ function chase() {
   closeUI(); warping = 1; sfx('door'); fadeTo(1, () => { setTimeout(() => { S.time = clamp(S.time, 1200, 1380); enterMap('jungle', 12, 30, 0); run = { x: 12.5 * T, y: 34 * T, dir: 0, i: 0, path: null, t: 0, ft: 0, fr: 0, say: 0, wait: 0 };
     nightPlay = { mode: 'chase', maps: ['jungle'], back: 'She did not go that way. You can hear her in the leaves.', act: () => run && dist(run.x, run.y, P.x, P.y) < 30 ? { label: 'Catch', p: 1, fn: caughtNell } : null, tick: chaseTick }; hudDirty = 1; warping = 0; fadeTo(0, () => { }); toast('After her!', 'ghost_wisp'); }, 500); });
 }
+// She is as fast as you are, and then she gets tired: a run of about ten seconds. She used to be slower from the first step, and it was over before it began
 function chaseTick(dt) {
   if (!run || nightPlay.over) return; const q = run, d = dist(q.x, q.y, P.x, P.y), f = dt * 60; q.t += dt; q.ft += dt; if (q.ft > .13) { q.ft = 0; q.fr ^= 1; }
   if (d < 15) { caughtNell(); return; } if (q.t > q.say) { q.say = q.t + 3.4; fx.text(q.x, q.y - 46, CHASEBITS[(q.t / 3.4 | 0) % CHASEBITS.length], '#f4ecff'); if (chance(.5)) sfx('mon_ghost', q.x, q.y); }
-  const v = d > 130 ? 0 : Math.max(.5, 1.18 - q.t * .017) * (d > 90 ? .6 : 1); q.mv = v > 0; if (!v) { q.dir = Math.abs(P.x - q.x) > Math.abs(P.y - q.y) ? P.x > q.x ? 2 : 1 : P.y > q.y ? 0 : 3; return; }
+  const v = d > 130 ? 0 : 1.42 * (1 + ef('spd') / 100 + (P.ride ? .55 : 0) + (S.cheat.speed ? .9 : 0)) * (TWEAK.moveSpeed || 1) * (S.energy < 0 ? .7 : 1) * clamp(1.06 - Math.max(0, q.t - 5) * .034, .5, 1.06) * (d > 90 ? .6 : 1); q.mv = v > 0; if (!v) { q.dir = Math.abs(P.x - q.x) > Math.abs(P.y - q.y) ? P.x > q.x ? 2 : 1 : P.y > q.y ? 0 : 3; return; }
   if (!q.path || !q.path.length) { const g = openNear(...CHASEWAY[q.i++ % CHASEWAY.length]); q.path = findPath(q.x / T | 0, (q.y - 2) / T | 0, g[0], g[1]) || []; if (q.path.length) q.path.shift(); return; }
   const [gx, gy] = q.path[0], dx = gx * T + 8 - q.x, dy = gy * T + 12 - q.y, l = Math.hypot(dx, dy); if (l < v * f + .5) { q.x = gx * T + 8; q.y = gy * T + 12; q.path.shift(); } else { q.x += dx / l * v * f; q.y += dy / l * v * f; if (l > 3) q.dir = Math.abs(dx) > Math.abs(dy) ? dx > 0 ? 2 : 1 : dy > 0 ? 0 : 3; }
   if (chance(.35)) fx.ps.push({ x: q.x + rnd(-6, 6), y: q.y - rnd(1, 8), vx: rnd(-.2, .2), vy: -.12, c: pick(['#ffffff', '#f0e8dc', '#e0d8e8']), t: 0, l: 26, g: .004, s: 2 });

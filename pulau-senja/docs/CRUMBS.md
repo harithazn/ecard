@@ -9,6 +9,17 @@ For whoever works on this next. **New here? Read `CONTINUE-HERE.md` first.** New
 5. **Say it when something is left out.** The owner asked for raylib, the preview used it, the game does not. That was only said later.
 
 
+## 1 January 2027, later (UTC): the big test, part three
+
+The owner asked for a test of everything, three rounds, with the ending of each thing. The tests are in `tools/full/`, one file per subject, the bugs are in `tools/full/BUGS.md` (26 so far, all fixed here).
+
+- `stories.js ROUND PART` plays the long stories with the real buttons. Parts: `gus nell house dinner vote homes` (round 1 and 2 done), `bala1 bala2 bala3 bala4` (he takes you / the winter fairy / a friend with a hat / the rig and the letters), `days` (the first evening in four ways, the wind, the donkey), `land` (Thunder Tree, creek, tide, water wood, rain tree), `book` (28 chapters). `dbg.js` with `PAGES=1 CODE="..."` runs a few lines with all helpers.
+- `info.js ROUND` looks at every item: can it be had, picture, page, use. Then it fills the list of 100% by hand and checks that it says 100.
+- Every test writes all texts that came up into `/tmp/banana-full/texts/`. Search them for words of the first game.
+- What was broken and is fixed: water wood did not exist anywhere (chapter 18 stopped the story); you could not leave the rig; the small boat at the beach was out of reach; Tobias could not be talked to; the old ending with the Great Lamp came after the credits; season films spoke about the Monsoon and showed rice in the snow; Jasmine invited you to a festival that is not here; 100% was impossible.
+- Cut from the item list because nothing makes them: Palm Sugar, Coconut Cordial, Letter Box. `harmony()` does not count your own bed and lamp post any more.
+- Still to do: menus and saves, 101 ways to break it (`break.js`), the special counters in the shops, rounds 2 and 3 of everything, the report for the owner, a new release. The download still has the old bugs until then.
+
 ## 1 January 2027, night (UTC): the big test, part two: furniture, festivals, people, love
 - `tools/full/`: `furniture.js w|f`, `festivals.js ROUND YEAR` (all ten, five years, every booth and game to its end), `people.js ROUND p1|p2|p3|r|l1..l5` (28 people: hello, favour, both heart scenes, presents, birthday; errands and board; all five women from garland to one year married). All pass in rounds 1, 2 and 3 (festivals so far only round 1).
 - Every bug found so far and what was done: `tools/full/BUGS.md` (11, all fixed).

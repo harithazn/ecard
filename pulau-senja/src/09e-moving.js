@@ -7,7 +7,7 @@ const fixSprite = () => ({
 let fixCv = id => fixSprite()[id]();
 for (const [id, n, wide, x, d] of [
   ['fx_lamp', 'Lamp Post', 1, { light: 1 }, 'Lights up the ground around it after dark.'], ['fx_cart', 'Harvest Cart', 2, {}, 'Granny Joy paints the wheels once a year.'], ['fx_hay', 'Hay Bale', 2, {}, 'Smells of last summer.'],
-  ['fx_mail', 'Letter Box', 1, { home: 1 }, 'Letters wait inside, wherever on the farm it stands.'], ['fx_crate', 'Shipping Crate', 2, { home: 1 }, 'What goes in is sold overnight. It works anywhere on the farm.'],
+  ['fx_crate', 'Shipping Crate', 2, { home: 1 }, 'What goes in is sold overnight. It works anywhere on the farm.'],
   ['fx_bed', 'My Bed', 2, { kit: 'bed', deep: 3 }, 'Set it down at home to sleep in it.'], ['fx_kitchen', 'My Kitchen', 4, { kit: 'kitchen', deep: 1 }, 'Set it down at home to cook on it.'], ['fx_calendar', 'Tide Calendar', 1, { kit: 'calendar', wall: 1 }, 'Hang it on the back wall at home.'], ['fx_album', 'Decorating Book', 1, { kit: 'album', wall: 1 }, 'Hang it on the back wall at home. It holds your furniture and wallpaper.'],
 ]) item(n, 'fixture', 1, ['rock', '888', 'aaa'], d, { id, place: 1, fix: 1, noSell: 1, wide, src: 'Lift it with an axe or a pickaxe', ...x });
 
@@ -104,7 +104,7 @@ function openMoves() {
   if (it.home && MAP.id !== 'farm') { toast('That belongs on your farm.', it.id); return; } return plain(x, y);
 }; }
 { const plain = interactInfo; interactInfo = function () {
-  if (!uiOpen && MAP && MAP.id === 'farm' && !lift) { const [tx, ty] = target(), [px, py] = tileP(); for (const [x, y] of [[tx, ty], [px, py], [px, py - 1]]) { const q = anchorAt(objs(), x, y), id = q && q[0].t === 'p' && q[0].id; if (id === 'fx_crate') return { label: 'Ship', p: 1, fn: () => openShipping() }; if (id === 'fx_mail') return { label: 'Mail', p: 1, fn: openMail }; } }
+  if (!uiOpen && MAP && MAP.id === 'farm' && !lift) { const [tx, ty] = target(), [px, py] = tileP(); for (const [x, y] of [[tx, ty], [px, py], [px, py - 1]]) { const q = anchorAt(objs(), x, y), id = q && q[0].t === 'p' && q[0].id; if (id === 'fx_crate') return { label: 'Ship', p: 1, fn: () => openShipping() }; } }
   return lift ? { label: 'Put it here', p: 1, fn: setLift } : plain();
 }; }
 const fixPic = (g, id, x, y) => { const it = ITEMS[id], c = fixCv(id); g.drawImage(c, it.kit ? x * T - 4 - camX : Math.round(x * T + it.wide * 8 - c.width / 2) - camX, it.wall ? (y + 1) * T - c.height + 1 - camY : (y + 1) * T - c.height - camY); };

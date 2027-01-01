@@ -1,2 +1,3 @@
-// scratch: runs the code in the variable CODE with everything from kit.js and prints what it returns. CODE="..." node tools/full/dbg.js 1
-require('./kit')('dbg', async (g, { run }) => { const r = await run(process.env.CODE); if (r !== undefined) console.log(typeof r === "string" ? r : JSON.stringify(r)); });
+// scratch: runs the code in the variable CODE with everything from kit.js and prints what it returns. CODE="..." node tools/full/dbg.js 1. With PAGES=1 also the helpers from the *.page.js files
+const fs = require('fs'), path = require('path');
+require('./kit')('dbg', async (g, { run }) => { if (process.env.PAGES) for (const f of ['flow.page.js', 'people.page.js', 'stories.page.js', 'stories2.page.js', 'stories3.page.js', 'stories4.page.js']) if (fs.existsSync(path.join(__dirname, f))) await run(fs.readFileSync(path.join(__dirname, f), 'utf8')); const r = await run(process.env.CODE); if (r !== undefined) console.log(typeof r === 'string' ? r : JSON.stringify(r)); });
