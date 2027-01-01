@@ -1,0 +1,3 @@
+// node draw.js out.png "<expression of the game that gives a canvas>" [times larger]: saves something the game draws by itself
+const { open } = require('../lab.js');
+(async () => { const L = await open({ w: 900, h: 420, seed: 3 }); await L.fresh(); const u = await L.E(`(()=>{const a=(${process.argv[3]}),n=${+process.argv[4] || 1},c=mk(a.width*n,a.height*n),g=c.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(a,0,0,c.width,c.height);return c.toDataURL()})()`); require('fs').writeFileSync(process.argv[2], Buffer.from(u.split(',')[1], 'base64')); if (L.errs.length) console.log('ERRS', L.errs.slice(0, 3)); await L.close(); })().catch(e => { console.log('ERR', String(e).slice(0, 400)); process.exit(1); });

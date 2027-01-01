@@ -8,6 +8,14 @@ For whoever works on this next. **New here? Read `CONTINUE-HERE.md` first.** New
 4. **A picture alone says nothing.** Always look at it beside a person, three in a row, and in the running game. The sunflower stem was fine alone and a ladder in a row.
 5. **Say it when something is left out.** The owner asked for raylib, the preview used it, the game does not. That was only said later.
 
+## 1 January 2027, night: the faces in the talk window fit the new people
+- `tools/art/faces.py` (git) makes them from the first drawings in `art/npc/ID/`: **Captain Bala** has his white cap, grey beard and dark blue coat, **Elder Henry** lost the hat and has white hair and a bow tie, **Mayor Barnaby**, **Otto** and **Nell** have a real face now (before, the computer made one up, and Otto had red eyes), **Teo** the purple turban, **Miles** orange overalls, **Ada** blue. First drawings are never changed: the new ones are `ID_new.png`, and `ID.json` says which one is used.
+- The other way round for five little figures (`src/10x-two-folk.js`): Kai has long golden hair, Old Moss long hair, Gus no hat, Ada one pony tail, Otto a round hat. **For the owner to look at.**
+- Only the 28 people of this game are packed (`art/npc/people.txt`); the 75 others stay in git.
+- Behind a face you now see the real place where that person stands (`src/14z-two-behind.js`), with the season and the hour. No more palm trees.
+- "Who put up a hand?": you stand in front of the cake shop, and the small picture is your own head close by.
+- New helper: `tools/look/draw.js out.png "<canvas expression>" [zoom]`.
+
 ## 1 January 2027, evening: every old check repaired, and two new ones
 - All checks in `tools/` were run. They know the new maps now and **pass**: soil, move, tap, travel (parts 1 to 6 of 6), hand, ways, monkey, controls, orchard, regrow, spots, place, paddy, slots, turn, use, make, box, sheets, menu-speed, app, buttons, hearts, crawl.
 - **New:** `press-check.js 0..3 4` walks up to every thing on every map and in every room and uses it (210 things, nothing breaks). `icon-check.js` finds pictures that a message asks for and that do not exist.

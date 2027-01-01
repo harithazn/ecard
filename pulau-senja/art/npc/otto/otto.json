@@ -1,0 +1,22 @@
+{
+ "portrait": {
+  "file": "otto_new.png",
+  "cell": [
+   80,
+   80
+  ],
+  "columns": [
+   "rest",
+   "talk",
+   "blink"
+  ],
+  "rows": [
+   "calm",
+   "happy",
+   "glad",
+   "sad",
+   "deadpan",
+   "bare"
+  ]
+ }
+}
