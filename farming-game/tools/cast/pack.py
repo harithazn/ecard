@@ -15,6 +15,7 @@ import portraits
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 SCALE = 0.8
+OUT = os.environ.get("CAST_OUT")  # somewhere else to put the figures, leaving the game alone
 PAD = 6
 TOOLS = ["sickle", "hoe", "can", "axe", "pick", "rod"]
 # where a hand ends up, measured from its shoulder, in the base frame
@@ -44,7 +45,7 @@ def draw(job):
 
 
 def main():
-    jobs = [("who", n) for n in figures.CAST] + [("tool", (t, i)) for t in TOOLS for i in range(4)] + [("face", n) for n in portraits.CAST]
+    jobs = [("who", n) for n in figures.CAST] + [("tool", (t, i)) for t in TOOLS for i in range(4)] + [("face", n) for n in portraits.CAST if not OUT]
     with Pool(4) as pool:
         made = pool.map(draw, jobs, 1)
     pieces, book, stands, faces = [], {}, {}, {}
@@ -77,9 +78,12 @@ def main():
     for (im, name, part, at, size), (px, py) in zip(pieces, spots):
         atlas.paste(im, (px, py))
         book[name]["parts"][part] = [px, py, im.width, im.height, at[0], at[1], size[0], size[1]]
-    atlas.save(f"{ROOT}/baked/cast.png", optimize=True)
-    json.dump({"size": [wide, tall], "foot": [200 + figures.LEFT, 490 + figures.TOP], "cast": book}, open(f"{ROOT}/baked/cast.json", "w"))
+    to = OUT or f"{ROOT}/baked"
+    atlas.save(f"{to}/cast.png", optimize=True)
+    json.dump({"size": [wide, tall], "foot": [200 + figures.LEFT, 490 + figures.TOP], "cast": book}, open(f"{to}/cast.json", "w"))
     print("atlas", atlas.size, "pieces", len(pieces))
+    if OUT:
+        return
 
     people = [n for n in portraits.CAST if n != "bot"]
     sheet = Image.new("RGB", (2500, 2000), "#3b2a63")

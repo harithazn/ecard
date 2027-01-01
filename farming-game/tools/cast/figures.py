@@ -154,6 +154,9 @@ def scalp(p, pts, col, hi=None, seed=4):
 
 
 def stub(p, skin):
+    if FLAT:
+        p.blot([(184, 186, 1), (226, 186, 1), (232, 226, 1), (180, 226, 1)], shade(skin, 0.6))
+        return
     p.blot([(184, 186, 1), (226, 186, 1), (232, 226, 1), (180, 226, 1)])
 
 

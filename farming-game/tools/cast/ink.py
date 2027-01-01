@@ -1,9 +1,11 @@
 """A small ink-and-gouache drawing kit: curves through points, brush lines that swell, flat shadow shapes."""
 import math
+import os
 import numpy as np
 import skia
 
 INK = "#150b1c"
+FLAT = os.environ.get("INK_FLAT") == "1"  # plain colour shapes with no ink, for trying the cast in other styles
 TENSION = 0.55  # below 1 flattens curves into planes, which is what makes a face look carved
 SHADOW_SIDE = np.array([-0.80, 0.60])  # light comes from the upper right, so lines swell at the lower left
 
@@ -19,6 +21,8 @@ def mix(a, b, t):
 
 
 def shade(c, t=0.55):
+    if FLAT:
+        t *= 0.45
     return mix(c, "#2a1048", t)
 
 
@@ -97,6 +101,8 @@ class Pad:
         self._run(ln, w * np.minimum(left, right), colour, a)
 
     def outline(self, ln, w, colour=INK):
+        if FLAT:
+            return
         nxt = np.roll(ln, -3, 0) - np.roll(ln, 3, 0)
         nrm = np.stack([nxt[:, 1], -nxt[:, 0]], 1)
         nrm /= np.linalg.norm(nrm, axis=1, keepdims=True) + 1e-6
@@ -135,6 +141,10 @@ class Pad:
         return path
 
     def blot(self, pts, colour=INK, a=1.0):
+        if FLAT and colour == INK:
+            xs, ys = [q[0] for q in pts], [q[1] for q in pts]
+            if (max(xs) - min(xs)) * (max(ys) - min(ys)) > 700:
+                return
         self.c.drawPath(to_path(curve(pts)), paint(colour, a))
 
     def feather(self, edge, direction, n, length, w=5.0, colour=INK, jitter=0.25):
@@ -157,6 +167,8 @@ class Pad:
 
     def teeth(self, edge, direction, n, length, colour=INK, seed=0):
         """The ragged edge of a black shadow: one shape with long thin points, like a brush dragged off the page."""
+        if FLAT:
+            return
         ln = curve(edge, False)
         d = np.array(direction, float)
         out = []
@@ -181,6 +193,8 @@ class Pad:
     def finish(self, contour=7.0, rim=None, rim_w=7.0, rim_dir=(1, -0.35), grain=0.05):
         """Adds the dry-brush grain, a coloured rim along the dark side and the heavy outer contour."""
         from PIL import Image, ImageFilter
+        if FLAT:
+            contour, rim, grain = 0, None, 0.0
         a = self.array()
         al = a[..., 3]
         col = a[..., :3]
