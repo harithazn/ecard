@@ -1,38 +1,59 @@
-# Cosy farm prototype: art sets
+# Come When You Can
 
-Forty models built in code with an ink-and-paint look, in four sets of ten. Needs Godot 4.8.
+A calm farming game. You leave the city for a farm in an old photograph, wake a teaching robot under the ivy, and bring a village back one building at a time. Made in Godot 4.8 with an ink-and-paint look. The title is a placeholder.
 
-- `renders/sheets/`: one sheet per set (tools, folk, crops, places)
-- `renders/sprites/`: every model as a transparent PNG
-- `data/catalog.json`: names, notes, groups and colours used on the sheets
+![The Harvest Fair](renders/game/fair.png)
 
-## Look at the models live
+Open the folder in Godot 4.8 and press Play.
 
-Open the folder in Godot and press Play.
+## Controls
 
-- Left and right: change item
-- Up and down: change set
-- 1, 2, 3: day, dusk, night
-- Drag, or A and D: turn the model
+| | Keyboard and mouse | Gamepad |
+|---|---|---|
+| Walk | WASD or arrows | Left stick |
+| Use what you hold | Click or Space | X |
+| Talk and open | E or right-click | A |
+| Give a gift | G | Y |
+| Choose a slot | 1 to 0, or mouse wheel | Shoulder buttons |
+| Bag, journal, map | Tab, J, M | |
 
-## Rebuild the images
+On a touch screen, drag the circle and use the three buttons. The farm saves when you sleep.
 
-    godot --path . res://scenes/render_items.tscn -- --size=1000
-    godot --path . res://scenes/sheet.tscn
+How it compares with Stardew Valley: [BENCHMARK.md](BENCHMARK.md).
 
-Add `--sheet=folk` to either one to do a single set.
+## Tests
 
-## The same models in raylib
+    godot --headless --path . --script tests/playthrough.gd -- --seed=1
+    godot --headless --fixed-fps 30 --path . --script tests/hands_on.gd -- --only=farm
+    godot --headless --path . --script tests/map_check.gd
 
-    godot --path . res://scenes/render_items.tscn -- --glb
-    pip install raylib
-    python raylib/relight.py --sheet places
+`playthrough` finishes the whole story by the rules. `hands_on` presses the real keys; its parts are opening, farm, village, works, river, feasts, menus and ending. `compare_light` draws the same scene in both renderers.
+
+## Build it
+
+    godot --headless --path . --export-release Web build/web/index.html
+    cp fonts/Almendra-Bold.ttf build/web/title.ttf && cp web/cover.jpg build/web/
+    godot --headless --path . --export-release Windows build/windows/ComeWhenYouCan.exe
+
+## Change the art or sound
+
+Models are built in code, then baked so the game loads quickly. After editing one:
+
+    godot --headless --path . res://scenes/bake.tscn -- --models --only=cottage
+    godot --path . res://scenes/bake.tscn -- --icons
+    godot --path . --script tools/pictures.gd
+    python tools/make_audio.py
 
 ## Where things are
 
-- `src/farm_items.gd`, `folk.gd`, `crops.gd`, `places.gd`: the models
-- `src/mesh_kit.gd`: bevelled shapes, outlines and the colour palette
-- `src/stage.gd`: lights for each time of day, and the game camera
-- `shaders/ink_paint.gdshader`: flat paint tones, hard shadow edges, rim light
+- `src/game/db.gd`, `story.gd`, `map.gd`: items, words and the valley
+- `src/game/game.gd`: every rule, with no drawing in it
+- `src/game/world.gd`, `works_view.gd`, `ui.gd`, `main.gd`: what you see and press
+- `src/props.gd`, `folk.gd`, `crops.gd`, `places.gd`, `farm_items.gd`: the models
+- `shaders/`: paint, outlines, ground and river
 
-Fonts are Almendra and Alegreya Sans, both under the SIL Open Font License (see `fonts/`).
+## The first art sheets
+
+The 40 models the game grew from are in `renders/sheets/` and `renders/sprites/`. Open `scenes/viewer.tscn` to turn them round under day, dusk and night light. `raylib/relight.py` shows the same models lit in raylib.
+
+Fonts are Almendra and Alegreya Sans, under the SIL Open Font License (see `fonts/`).

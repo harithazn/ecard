@@ -75,7 +75,7 @@ if (missing.length) {
     $('go').hidden = false;
     note('Keyboard, mouse, gamepad or touch.');
     $('go').focus();
-  }).catch(e => fail('Could not load the game. ' + (e && e.message ? e.message : 'Reload the page to try again.')));
+  }).catch(() => fail('The game files did not arrive. Reload to try again. If somebody sent you this link, ask them to invite you to the page by name, because public links leave part of the game out.'));
   $('go').addEventListener('click', () => {
     $('go').hidden = true;
     note('Opening the valley');
