@@ -1,0 +1,246 @@
+From your {0}.	Daripada {0} awak.
+{0} days. Then I leave.	{0} hari. Lepas tu aku pergi.
+SAMUDRA, it says there. BALA. And now, a little crooked: {0}.	SAMUDRA, tertulis di situ. BALA. Dan sekarang, senget sikit: {0}.
+{0} for you. {1} for Mayor Barnaby.	{0} untuk awak. {1} untuk Mayor Barnaby.
+{0} for Mayor Barnaby. {1} for you.	{0} untuk Mayor Barnaby. {1} untuk awak.
+Well. Well, well. {0} down your name. Nobody has ever written down another name before.	Wah. Wah, wah. {0} nama awak. Tak pernah ada orang tulis nama lain sebelum ini.
+{0} people wrote	{0} orang tulis
+One person wrote	Seorang tulis
+I have counted it a third time, because I could not sleep. {0} for you. You needed {1}.	Aku kira kali ketiga, sebab tak boleh tidur. {0} untuk awak. Awak perlukan {1}.
+Some of them stood in front of the box for a very long time: {0}. I would start there.	Ada yang lama sangat berdiri depan peti: {0}. Aku akan mula dari situ.
+Nobody was close to changing their mind. So start with coffee. Everything starts with coffee.	Tiada siapa hampir ubah fikiran. Jadi mulalah dengan kopi. Semua benda bermula dengan kopi.
+Fruit tree, bears in {0}. Saplings: Auntie Rosie's store	Pokok buah, berbuah pada {0}. Anak pokok: kedai Mak Cik Rosie
+Forage: {0} in Winter	Kutip: {0} pada Musim Sejuk
+Crafting, {0} level {1}	Kraf, {0} tahap {1}
+"How did you know?" says {0}. "This is my favourite place anywhere."	"Macam mana awak tahu?" kata {0}. "Inilah tempat paling saya suka di mana-mana."
+The open shops sent you their thanks this week: {0} coins, in a sock.	Kedai yang dah buka hantar ucapan terima kasih minggu ini: {0} syiling, dalam stoking.
+Use the miracle on this {0}? It will be finished at once.	Guna keajaiban pada {0} ini? Ia akan siap serta-merta.
+Use the miracle on {0}? Tomorrow morning it stands again.	Guna keajaiban pada {0}? Pagi esok ia berdiri semula.
+The thunder woke something up. In {0} there is a whole patch of {1} that was not there yesterday.	Guruh kejutkan sesuatu. Di {0} ada serumpun {1} yang semalam tiada.
+Throw away {0}?	Buang {0}?
+The donkey is outside with {0}.	Keldai ada di luar dengan {0}.
+Caught {0}. {1} of {2} fish found.	Dapat {0}. {1} daripada {2} ikan dah dijumpai.
+From a wild banana plant with a bunch on it, in Greenveil Forest. The next bunch takes {0} nights.	Daripada pokok pisang liar yang bertandan, di Hutan Greenveil. Tandan seterusnya ambil {0} malam.
+If anybody asks, I would walk over the mountain for {0}. Nobody ever asks.	Kalau ada orang tanya, saya sanggup redah gunung untuk {0}. Tak pernah ada orang tanya.
+{0} remembered. I will not cry in front of you. Look at that bird.	{0} ingat. Saya takkan menangis depan awak. Tengok burung tu.
+Under the banyan, with lanterns, borrowed chairs and most of the village: you and {0}.	Di bawah pokok tua, dengan tanglung, kerusi pinjam dan hampir seluruh kampung: awak dan {0}.
+{0} thing to clear	{0} benda untuk dibersihkan
+{0} things to clear	{0} benda untuk dibersihkan
+{0} more crop	{0} tanaman lagi
+{0} more crops	{0} tanaman lagi
+Today is {0}, {1}, from nine in the morning.	Hari ini {0}, {1}, dari pukul sembilan pagi.
+Tomorrow is {0}, {1}.	Esok {0}, {1}.
+{0}, the recipe	{0}, resipinya
+People are still talking about your {0}.	Orang masih bercakap pasal {0} awak.
+New Beginning: {0}	Permulaan Baru: {0}
+Mayor Barnaby has brought {0} Nobody knows how to cook that. It stays on the table.	Mayor Barnaby bawa {0} Tiada siapa tahu nak masak macam mana. Ia ditinggalkan di atas meja.
+a framed photograph of himself. He has signed it.	gambarnya sendiri dalam bingkai. Siap bertandatangan.
+forty balloons. They say BARNABY. They are not blown up.	empat puluh belon. Tertulis BARNABY. Belum ditiup.
+a very large pair of scissors, for ribbons. There is no ribbon.	gunting yang besar sangat, untuk reben. Reben tiada.
+the same framed photograph. In this one he is looking the other way.	gambar yang sama dalam bingkai. Kali ini dia pandang ke sebelah lain.
+a voucher for a voucher.	baucar untuk sebuah baucar.
+{0} asks what you put in it. You put in what was there.	{0} tanya awak letak apa di dalamnya. Awak letak apa yang ada.
+{0} liked it most of all	{0} paling suka
+You put the {0}, the {1}, the {2} and the {3} into one pot.	Awak masukkan {0}, {1}, {2} dan {3} ke dalam satu periuk.
+{0}. It is real food.	{0}. Memang makanan betul.
+"Who taught you that?" asks {0}. Nobody did. You are as surprised as everybody else.	"Siapa ajar awak?" tanya {0}. Tiada siapa. Awak pun terkejut macam orang lain.
+An ice cream for {0}	Ais krim untuk {0}
+You know this one. It is {0}.	Yang ini awak tahu. {0}.
+{0} ice creams melt in your hands, all at the same time. Something warm and wet licks your wrist. It is a cat. It is several cats.	{0} ais krim cair di tangan awak, serentak. Ada sesuatu yang hangat dan basah jilat pergelangan tangan awak. Kucing. Beberapa ekor kucing.
+Swap your {0} for this one, here and now. No waiting at the forge.	Tukar {0} awak dengan yang ini, sekarang juga. Tak perlu tunggu di bengkel besi.
+{0} centimetres. Captain Bala has written it down.	{0} sentimeter. Kapten Bala dah catat.
+{0} centimetres, {1}. Captain Bala has written it down.	{0} sentimeter, {1}. Kapten Bala dah catat.
+your biggest so far	paling besar setakat ini
+your smallest so far	paling kecil setakat ini
+and what a face	dan mukanya pula
+Yours: {0}. {1}.	Awak punya: {0}. {1}.
+Yours: {0}, {1} cm.	Awak punya: {0}, {1} cm.
+{0}: a Sea Pearl Shard and 500 coins	{0}: Serpihan Mutiara Laut dan 500 syiling
+"{0}," says Captain Bala, and hands it to you without looking at you, and then he does look at you. "Good hands," he says.	"{0}," kata Kapten Bala, dan hulurkan tanpa pandang awak, lepas tu dia pandang juga. "Tangan yang bagus," katanya.
+{0} breathes in, and out.	{0} tarik nafas, dan hembus.
+There is room on the blanket next to {0}. The leaves are warm underneath, and nobody anywhere is doing anything.	Ada ruang atas selimut di sebelah {0}. Daun di bawahnya hangat, dan tiada siapa di mana-mana buat apa-apa.
+{0}, asleep:	{0}, sedang tidur:
+You know something about {0} that they do not know you know	Awak tahu sesuatu pasal {0} yang dia tak tahu awak tahu
+Somebody is hoping for something at the next market: {0}.	Ada orang berharap sesuatu di pasar nanti: {0}.
+{0} for {1}	{0} untuk {1}
+There are {0} different things in your box. When you start, people will come over, one after the other. They only want what is in the box, and they say what they will pay.	Ada {0} barang berlainan dalam kotak awak. Bila awak mula, orang akan datang seorang demi seorang. Mereka hanya nak apa yang ada dalam kotak, dan mereka akan sebut harga.
+{0} offers {1} coins.	{0} tawar {1} syiling.
+Sell for {0}	Jual pada {0}
+You sold {0}, and you have {1} coins that you did not have this morning. Benny brings the box home tonight, with whatever is left in it.	Awak jual {0}, dan ada {1} syiling yang pagi tadi awak tak ada. Malam ini Benny hantar kotak balik, dengan apa yang tinggal di dalamnya.
+The Big Market is in three days. There {0} in your market box.	Pasar Besar tiga hari lagi. {0} dalam kotak pasar awak.
+The Big Market is in three days. There {0} in your market box. {1}	Pasar Besar tiga hari lagi. {0} dalam kotak pasar awak. {1}
+are {0} things	Ada {0} barang
+is nothing	Tiada apa-apa
+one thing	satu barang
+{0} wished for {1}	{0} teringin {1}
+{0}He gives you something that he has folded eight times.	{0}Dia beri awak sesuatu yang dah dilipat lapan kali.
+From {0}	Daripada {0}
+{0} likes you more	{0} makin suka awak
+{0}, by you. {1}	{0}, buatan awak. {1}
+{0}, built by {1}. {2}	{0}, dibuat oleh {1}. {2}
+For {0}	Untuk {0}
+{0} looks left, and right, and up. There is nobody.	{0} pandang kiri, kanan, dan atas. Tiada siapa.
+That was your last {0}.	Itu {0} awak yang terakhir.
+{0} centimetres.	{0} sentimeter.
+{0} centimetres. Your longest so far. The last one was {1}.	{0} sentimeter. Paling panjang setakat ini. Yang dulu {1}.
+Your longest so far. The last one was {0}.	Paling panjang setakat ini. Yang dulu {0}.
+There was something in its mouth. It eats {0}.	Ada sesuatu dalam mulutnya. Ia makan {0}.
+things that fly	benda yang terbang
+things that crawl	benda yang merayap
+smaller fish and shrimps	ikan kecil dan udang
+things that shine	benda yang bercahaya
+grain and fruit	bijirin dan buah
+in the creek	di anak sungai
+off the beach	di tepi pantai
+in the mangrove	di paya bakau
+in the winter sea	di laut musim sejuk
+It does not bite on a hook. A {0} catches it.	Ia tak makan mata kail. {0} boleh menangkapnya.
+It eats {0}.	Ia makan {0}.
+Your longest: {0} centimetres.	Paling panjang: {0} sentimeter.
+For fish that eat {0}.	Untuk ikan yang makan {0}.
+Miles builds it in {0} nights, on the west side of the creek, while Granny Joy sleeps.	Miles bina dalam {0} malam, di sebelah barat anak sungai, masa Nenek Joy tidur.
+Give it to him, and {0}	Beri kepadanya, dan {0}
+{0}'s Farm	Ladang {0}
+He paints it in green, and yellow, and a little on his nose: {0}.	Dia cat hijau, kuning, dan sikit di hidungnya: {0}.
+{0}Miles has the list	{0}Miles ada senarainya
+3 {0}, in a cloth, for tomorrow	3 {0}, berbalut kain, untuk esok
+{0} went in. {1} came out.	{0} masuk. {1} keluar.
+{0} plays in your house now.	Sekarang {0} berbunyi di rumah awak.
+{0}"What," he says. "The wind did it. Do not look at it like that. It is a hole, not a funeral."	{0}"Apa," katanya. "Angin yang buat. Jangan pandang macam tu. Ini lubang, bukan pengebumian."
+SAMUDRA. BALA. {0}.	SAMUDRA. BALA. {0}.
+{0} salmon. Captain Bala has seen it. He nods at the sea, as if it had told him.	{0} salmon. Kapten Bala dah nampak. Dia angguk pada laut, macam laut yang beritahu dia.
+{0} salmon. The rest are telling everybody about it.	{0} salmon. Yang lain tengah beritahu semua orang.
+{0} salmon. The net was nearly quicker than you.	{0} salmon. Jaring hampir lebih cepat daripada awak.
+They have eaten. {0}, and the net can come up.	Mereka dah makan. {0}, dan jaring boleh diangkat.
+{0} more days with food	{0} hari lagi dengan makanan
+One more day with food	Sehari lagi dengan makanan
+{0} more days	{0} hari lagi
+Buoy {0}. All four cages are in the water already.	Boya {0}. Keempat-empat sangkar dah dalam air.
+Buoy {0}: the cage goes down. {1}.	Boya {0}: sangkar turun. {1}.
+{0} left in the boat	Tinggal {0} dalam bot
+That was the last one	Itu yang terakhir
+Buoy {0}: light as a hat. Nobody was here. It is on the slate.	Boya {0}: ringan macam topi. Tiada siapa di sini. Dah dicatat pada papan batu.
+Buoy {0}	Boya {0}
+buoy {0}	boya {0}
+{0} king crab. One let go on the way up, and it waved.	{0} ketam raja. Seekor lepas di tengah jalan, dan ia melambai.
+{0} king crabs. One let go on the way up, and it waved.	{0} ketam raja. Seekor lepas di tengah jalan, dan ia melambai.
+{0} king crab. Keep your fingers to yourself.	{0} ketam raja. Jaga jari awak.
+{0} king crabs. Keep your fingers to yourself.	{0} ketam raja. Jaga jari awak.
+In the first night of this week they were at buoy {0}.	Pada malam pertama minggu ini mereka di boya {0}.
+Two crabs: they were right there. One: they were at the buoy next to it. The buoys go round like a clock: 1 is at the top, in the north. Cages in the water: {0}. In the boat: {1}.	Dua ekor: mereka memang di situ. Seekor: mereka di boya sebelahnya. Boya berpusing macam jam: 1 di atas sekali, di utara. Sangkar dalam air: {0}. Dalam bot: {1}.
+Pens: {0}.	Sangkar: {0}.
+It grows while you watch. Nearly. {0}.	Ia membesar depan mata awak. Hampir. {0}.
+{0} salmon	{0} salmon
+{0} king crab	{0} ketam raja
+{0} king crabs	{0} ketam raja
+{0}. Your half.	{0}. Separuh bahagian awak.
+(Eight hearts. You have {0}.)	(Lapan hati. Awak ada {0}.)
+"{0}" He looks at your head. "You need a hat. I told you. I come and get you."	"{0}" Dia pandang kepala awak. "Awak perlukan topi. Aku dah pesan. Nanti aku jemput awak."
+30 wood and 20 plant fiber to Captain Bala's boat. {0}	30 kayu dan 20 serat ke bot Kapten Bala. {0}
+He looks at the wood. He looks at the fiber, and his fingers are already making rope out of it. "Get in," he says. "It takes until the evening."	Dia pandang kayu. Dia pandang serat, dan jarinya dah mula pintal jadi tali. "Naik," katanya. "Sampai petang baru siap."
+{0} net to lift	{0} jaring untuk diangkat
+{0} nets to lift	{0} jaring untuk diangkat
+{0} pen to feed	{0} sangkar untuk diberi makan
+{0} pens to feed	{0} sangkar untuk diberi makan
+{0} cage to pull up	{0} sangkar untuk ditarik naik
+{0} cages to pull up	{0} sangkar untuk ditarik naik
+"SOMETHING THAT YOU LIKE TO EAT. AFTER SIX."{0}	"SESUATU YANG KAU SUKA MAKAN. LEPAS PUKUL ENAM."{0}
+{0} of {1} in the bowl. You have {2}.	{0} daripada {1} dalam mangkuk. Awak ada {2}.
+You have nothing with you that you like to eat.	Awak tak bawa apa-apa yang awak suka makan.
+She looks at what you have brought. {0}. She holds it with both hands.	Dia pandang apa yang awak bawa. {0}. Dia pegang dengan dua tangan.
+A cake for {0}	Kek untuk {0}
+{0} loves {1}.	{0} suka sangat {1}.
+{0} more find on show	{0} penemuan lagi dipamerkan
+{0} more finds on show	{0} penemuan lagi dipamerkan
+{0}/{1} plants	{0}/{1} tanaman
+It belongs to {0}	Ini milik {0}
+And in the middle of it: {0}	Dan di tengah-tengahnya: {0}
+One heart with {0}	Satu hati dengan {0}
++{0} feed	+{0} makanan haiwan
+Somebody was on the second hook too: {0}.	Pada mata kail kedua pun ada: {0}.
+New: {0}	Baru: {0}
+Next: {0}	Seterusnya: {0}
+In year {0}, {1} of {2} people said yes to you. There are no more votes.	Pada tahun {0}, {1} daripada {2} orang kata ya kepada awak. Dah tiada undian lagi.
+{0} of 50 points	{0} daripada 50 mata
+The village said yes in year {0}.	Kampung kata ya pada tahun {0}.
+One plate with a cloth over it: {0}.	Sebuah pinggan bertutup kain: {0}.
+{0} plates with a cloth over them: {1}.	{0} pinggan bertutup kain: {1}.
+YEAR {0}	TAHUN {0}
+{0} OF {1}	{0} DARIPADA {1}
+You came, {0}. Finn had a bet with me. He won, so now he gets the big spoon for a week.	Awak datang, {0}. Finn bertaruh dengan nenek. Dia menang, jadi seminggu ini dia dapat sudu besar.
+On the back, very small, in the snow: "{0}".	Di belakangnya, kecil sangat, dalam salji: "{0}".
+{0} has straightened the hat again.	{0} dah betulkan topinya lagi.
+Closed for {0} {1}.	Tutup sebab {0} {1}.
+on the village square	di dataran kampung
+on the beach	di pantai
+in the clearing in the forest	di kawasan lapang dalam hutan
+burnt sugar	gula hangus
+black sesame	bijan hitam
+green tea	teh hijau
+plain milk	susu kosong
+buttered toast	roti bakar mentega
+butter biscuit	biskut mentega
+the expensive one	yang mahal
+{0} eats it quickly, because it is hot, and says that it is very good. It is said quite kindly. It is not said twice.	{0} makan cepat-cepat, sebab panas, dan kata sedap sangat. Baik sungguh cara dia cakap. Dia tak cakap dua kali.
+{0} nods, and licks, and nods. It is a good ice cream. It is somebody's favourite. You have nearly got it.	{0} angguk, jilat, dan angguk. Ais krimnya sedap. Ada orang yang paling suka perisa ini. Awak dah hampir dapat.
+{0} says "Ooh", and then "Mm", and then, after a while, "It is NEARLY it."	{0} kata "Uuh", lepas tu "Mm", dan selepas seketika, "HAMPIR betul."
+{0} thanks you, and means it. You can see that there is a better one, though. You can see it round the eyes.	{0} ucap terima kasih, dan memang ikhlas. Tapi nampak ada perisa yang lebih sesuai. Nampak di matanya.
+{0} is looking at the water gun, and then at you, and is trying very hard not to smile. "You would not dare."	{0} pandang pistol air, lepas tu pandang awak, dan tahan senyum sungguh-sungguh. "Awak takkan berani."
+{0} takes a step back, and laughs. "No. No. I know that face."	{0} undur selangkah, dan ketawa. "Jangan. Jangan. Saya kenal muka tu."
+{0} has already rolled up both sleeves.	{0} dah siap singsing kedua-dua lengan baju.
+{0} is standing in the only shade there is. "Good afternoon," and nothing else.	{0} berdiri di satu-satunya tempat teduh. "Selamat petang," dan itu saja.
+{0} looks at the water gun. "Those are for the children, I think."	{0} pandang pistol air. "Rasanya itu untuk budak-budak."
+{0} has put on something nice today, and has sat down very carefully.	{0} pakai baju cantik hari ini, dan duduk dengan cermat sekali.
+a coat	sehelai kot
+{0} allows it.	{0} benarkan.
+{0} pretends not to notice.	{0} buat-buat tak perasan.
+{0} purrs, and looks angry about it.	{0} berdengkur manja, dan nampak marah pasalnya.
+{0} turns round once and sits on your foot.	{0} pusing sekali dan duduk atas kaki awak.
+{0} has been waiting all day. She will not admit it.	{0} dah tunggu sepanjang hari. Dia takkan mengaku.
+{0} gives you the back, not the belly.	{0} beri belakang, bukan perut.
+{0} closes one eye.	{0} pejam sebelah mata.
+{0} headbutts your knee.	{0} tanduk lutut awak.
+{0} walks away, stops, and comes back.	{0} berjalan pergi, berhenti, dan datang balik.
+{0} puts one paw on your hand, and leaves it there.	{0} letak sebelah kaki atas tangan awak, dan biarkan di situ.
+"I will."	"Saya sudi."
+A door	Sebuah pintu
+The toll is ten, the heart is free.	Tolnya sepuluh, hatinya percuma.
+up in Highridge	di Permatang Tinggi
+around here	di sekitar sini
+one night	satu malam
+one corner of your farm	satu sudut ladang awak
+a letter	sepucuk surat
+Snow. It fell all night, and it has not finished.	Salji. Semalaman ia turun, dan belum habis.
+and that is second place	dan itu tempat kedua
+pots, pans and whoever is there	periuk, kuali dan sesiapa yang ada
+{0} turns a soup pot upside down and hits it with both hands. It is exactly on the beat. Nobody is more surprised than the soup pot.	{0} terbalikkan periuk sup dan ketuk dengan dua tangan. Tepat ikut rentak. Yang paling terkejut ialah periuk itu.
+{0} has rice in a jar.	{0} ada beras dalam balang.
+{0} knocks two spoons together, very seriously.	{0} ketuk dua sudu, serius sangat.
+{0} has tied a string to a bucket and a broom. It hums right through your shoes.	{0} ikat tali pada baldi dan penyapu. Dengungnya terasa sampai ke kasut awak.
+{0} has put out six bowls. The rain has filled each of them differently.	{0} letak enam mangkuk. Hujan isi setiap satu tak sama.
+{0} drums on a biscuit tin. There are still biscuits in it.	{0} ketuk tin biskut. Masih ada biskut di dalamnya.
+{0} has four strings and knows three of them.	{0} ada empat tali dan kenal tiga daripadanya.
+{0} plays the fence. It turns out that the fence was in tune the whole time.	{0} main pagar. Rupanya selama ini pagar itu memang sedap bunyinya.
+{0} blows across the top of an empty bottle, and there is the tune. It must have been there already.	{0} tiup mulut botol kosong, dan keluarlah lagunya. Mesti dari dulu dah ada di situ.
+{0} only opens their mouth to say hello, and it comes out as singing.	{0} cuma buka mulut nak tegur, dan yang keluar nyanyian.
+{0} had said no, twice, and has now fetched the good violin.	{0} dah kata tak nak, dua kali, dan sekarang dah ambil biola yang elok.
+"...nearly nothing..." {0}	"...hampir percuma..." {0}
+"...half of a half..." {0}	"...separuh daripada separuh..." {0}
+"...a fair price..." {0}	"...harga berpatutan..." {0}
+"See you next year," says Finn. He does not ask it any more.	"Jumpa tahun depan," kata Finn. Dia dah tak bertanya lagi.
+A bit shorter than yesterday.	Rendah sikit daripada semalam.
+Not bad at all.	Boleh tahan.
+You can see it in the chin.	Nampak pada dagunya.
+You would never have guessed.	Awak takkan dapat teka.
+It is better looking than the real one. Do not tell anybody.	Lebih elok daripada yang sebenar. Jangan beritahu sesiapa.
+The nose is exactly right.	Hidungnya memang tepat.
+It looks a little surprised.	Nampak terkejut sikit.
+A crown	Sebuah mahkota
+(Nobody saw you. By tomorrow it will be the donkey who did it.)	(Tiada siapa nampak awak. Esok orang akan kata keldai yang buat.)
+(You were seen {0} times. Nobody will ever mention it.)	(Awak dilihat {0} kali. Tiada siapa akan sebut pasalnya.)
+(You were seen once. Nobody will ever mention it.)	(Awak dilihat sekali. Tiada siapa akan sebut pasalnya.)
+day and night	siang dan malam
+A Bite	Ada Makan Umpan
+A Pair	Sepasang
+A dream	Mimpi
+A boat.	Sebuah bot.

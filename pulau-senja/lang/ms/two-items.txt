@@ -1,0 +1,84 @@
+Boat House	Rumah Bot
+the boat house	rumah bot
+Rig	Pelantar
+the Rig	Pelantar
+the rig	pelantar
+Fig	Buah Ara
+Fig Sapling	Anak Pokok Ara
+Fig Jam	Jem Buah Ara
+Fig Cordial	Kordial Buah Ara
+Slow-cooked fig in a clay crock.	Buah ara dimasak perlahan dalam tempayan tanah liat.
+Pressed fig syrup. Add ice and sea breeze.	Sirap buah ara yang diperah. Tambah ais dan angin laut.
+Island Fig	Buah Ara
+Press with {0}	Pemerah dengan {0}
+Apothecary Table with {0}	Meja Ubat dengan {0}
+Furnace with {0}	Relau dengan {0}
+Oven with {0}	Ketuhar dengan {0}
+Mill with {0}	Kilang dengan {0}
+Ferment Barrel with {0}	Tong Peram dengan {0}
+Crab Pot	Bubu Ketam
+the creek	anak sungai
+the forest river	sungai hutan
+the creek and the forest river	anak sungai dan sungai hutan
+the winter sea	laut musim sejuk
+from the boat house	dari rumah bot
+the pools of Echo Caves	kolam di Gua Gema
+Grass Butterfly	Rama-rama Rumput
+Pegaga	Pegaga
+Golden Truffle	Trufel Emas
+Cave King Claw	Sepit Raja Gua
+From your sheep.	Daripada biri-biri awak.
+coffee beans	biji kopi
+tea leaves	daun teh
+cacao	koko
+sugarcane	tebu
+rice	beras
+red rice	beras merah
+soybeans	kacang soya
+mung beans	kacang hijau
+peanuts	kacang tanah
+wood	kayu
+Store	Kedai
+the store	kedai
+The carpenter, or a Woodwork Bench	Tukang kayu, atau Meja Kerja Kayu
+Woodwork Bench	Meja Kerja Kayu
+Press	Pemerah
+Mill	Kilang
+Torch	Obor
+Oven	Ketuhar
+Jamu	Jamu
+Melts 5 ore with 1 coal. It also burns wood to charcoal, casts glass, and joins two metals into a better one. Place it outdoors. It is too hot and smoky for a house.	Melebur 5 bijih dengan 1 arang batu. Ia juga bakar kayu jadi arang, buat kaca, dan gabungkan dua logam jadi yang lebih baik. Letak di luar. Terlalu panas dan berasap untuk rumah.
+Beans into tofu and tempeh. Beans, small fish and prawns into sauces. Place it in a basement, where it is cool and dark. The hatch in your house leads down to yours.	Kacang jadi tauhu dan tempe. Kacang, ikan kecil dan udang jadi sos. Letak di bilik bawah tanah, tempat yang sejuk dan gelap. Pintu lantai di rumah awak turun ke situ.
+Any shell	Apa-apa kulit siput
+Any flower	Apa-apa bunga
+Any dye	Apa-apa pewarna
+Any grain	Apa-apa bijirin
+Any vegetable	Apa-apa sayur
+Any jam	Apa-apa jem
+Any cheese or curd	Apa-apa keju atau dadih
+Any egg	Apa-apa telur
+Any fruit	Apa-apa buah
+Any beetle	Apa-apa kumbang
+Any small crawler	Apa-apa perayap kecil
+Any bug	Apa-apa serangga
+Blue Dye	Pewarna Biru
+Yellow Dye	Pewarna Kuning
+Flatbread	Roti Canai
+Ginger Biscuits	Biskut Halia
+Fruitcake	Kek Buah
+Lavender Soap	Sabun Lavender
+Evening Perfume	Minyak Wangi Petang
+Village Radio	Radio Kampung
+Wood into planks, beams and paper. Then planks into furniture, for a fraction of the shop price. Place it indoors or outdoors.	Kayu jadi papan, rasuk dan kertas. Lepas tu papan jadi perabot, jauh lebih murah daripada di kedai. Letak di dalam atau di luar.
+Bread, pastry and cakes that keep. It also roasts coffee, tea and cacao. Place it outdoors. It is too hot and smoky for a house.	Roti, pastri dan kek yang tahan lama. Ia juga sangai kopi, teh dan koko. Letak di luar. Terlalu panas dan berasap untuk rumah.
+Cloth, thread and dye into fine clothing. It also makes batik: cloth patterned with hot wax and dye. Place it indoors or outdoors.	Kain, benang dan pewarna jadi pakaian cantik. Ia juga buat batik: kain bercorak lilin panas dan pewarna. Letak di dalam atau di luar.
+Set two of them anywhere. Step into one and out of the other. Place it outdoors.	Letak dua di mana saja. Masuk satu, keluar di yang lain. Letak di luar.
+Its drone waters and feeds the whole field. Pour water into the tank, and every morning it waters all the plants that are dry, however far. Put in one kind of fertilizer, and it feeds them too. A Storm Cell lasts for fourteen days of flying. Place it outdoors or in the greenhouse.	Dronnya siram dan baja seluruh ladang. Isi air dalam tangki, dan setiap pagi ia siram semua tanaman yang kering, sejauh mana pun. Masukkan satu jenis baja, dan ia baja sekali. Satu Sel Ribut tahan empat belas hari terbang. Letak di luar atau dalam rumah kaca.
+Salmon	Salmon
+Snowdrop	Titis Salji
+Winterberry	Beri Musim Sejuk
+Nell	Nell
+Otto	Otto
+Hibiscus Cooler	Minuman Bunga Raya
+Bahulu	Bahulu
+Halloween	Halloween
