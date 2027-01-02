@@ -1270,7 +1270,7 @@ thing outside	fence_0	mid
 thing outside	fence_3	mid						
 thing outside	fence_9	mid						
 thing outside	gate2	mid						
-thing outside	post1	mid						
+thing outside	post1	new						
 thing outside	pots	mid						
 water plant	reed1	mid						
 animal	hen	new						
@@ -1301,7 +1301,7 @@ thing outside	droneb	mid
 thing outside	dronef	mid						
 thing outside	drones	mid						
 thing outside	fern1	new	x	x	x	x	x	
-thing outside	post0	mid						
+thing outside	post0	new						
 thing outside	wtrough	mid						
 animal	catsit	new						
 thing outside	bush	mid						
@@ -1709,6 +1709,7 @@ fence	4.8	new	x	x	x	x	x
 fence	4.9	new	x	x	x	x	x	
 fence	4.10	new	x	x	x	x	x	
 fence	4.11	new	x	x	x	x	x	
+thing outside	post2	new						
 wild creature	y096	old						
 wild creature	y094	old						
 wild creature	y100	old						
@@ -1939,15 +1940,15 @@ person	nell, Nell, body and walk	mid
 person	nell, Nell, face in talks	mid						
 ground	grass	mid						
 ground	grass, tall and mown	mid						
-ground	sand	mid						
-ground	dirt path (walkway)	mid						
-ground	stone square (pavement)	mid						
-ground	planks of the jetty	mid						
-ground	planks of the bridge	mid						
+ground	sand	new	x	x	x	x	x	06ma-two-works.js
+ground	dirt path (walkway)	new	x	x	x	x	x	06ma-two-works.js
+ground	stone square (pavement)	new	x	x	x	x	x	06ma-two-works.js
+ground	planks of the jetty	new	x	x	x	x	x	06ma-two-works.js
+ground	planks of the bridge	new	x	x	x	x	x	06ma-two-works.js
 ground	cliff, face	mid						
 ground	cliff, top edge	mid						
 ground	jungle floor	mid						
-ground	mud	mid						
+ground	mud	new	x	x	x	x	x	06ma-two-works.js
 ground	cave floor	mid						
 ground	cave wall	mid						
 ground	lava	mid						
@@ -1959,10 +1960,10 @@ ground	soil, every joint (16)	mid
 ground	rice field and its bank	mid						
 ground	creek, deep	mid						
 ground	creek, shallow	mid						
-ground	creek bed, dry	mid						
+ground	creek bed, dry	new	x	x	x	x	x	
 ground	pond	mid						
 ground	sea	mid						
-ground	sea foam and wet sand	mid						
+ground	sea foam and wet sand	new	x	x	x	x	x	06ma-two-works.js
 ground	tide pools	mid						
 ground	garden path, wood	mid						
 ground	garden path, stone	mid						
@@ -1970,24 +1971,24 @@ ground	garden path, shell	mid
 ground	garden path, terracotta	mid						
 ground	road	mid						
 ground	steps and stairs outside	mid						
-joints	grass to sand	mid						
-joints	grass to dirt path	mid						
-joints	grass to pavement	mid						
+joints	grass to sand	new	x	x	x	x	x	
+joints	grass to dirt path	new	x	x	x	x	x	
+joints	grass to pavement	new	x	x	x	x	x	
 joints	grass to cliff	mid						
 joints	grass to water	mid						
-joints	sand to water	mid						
-joints	sand to jetty	mid						
-joints	jetty, its posts in the water	mid						
-joints	jetty, its end and ladders	mid						
-joints	bridge, its rails	mid						
-joints	bridge to land on both sides	mid						
-joints	dirt path to bridge	mid						
-joints	pavement to dirt path	mid						
+joints	sand to water	new	x	x	x	x	x	
+joints	sand to jetty	new	x	x	x	x	x	
+joints	jetty, its posts in the water	new	x	x	x	x	x	
+joints	jetty, its end and ladders	new	x	x	x	x	x	
+joints	bridge, its rails	new	x	x	x	x	x	
+joints	bridge to land on both sides	new	x	x	x	x	x	
+joints	dirt path to bridge	new	x	x	x	x	x	
+joints	pavement to dirt path	new	x	x	x	x	x	
 joints	pavement to shop door	mid						
-joints	mud to water	mid						
+joints	mud to water	new	x	x	x	x	x	
 joints	jungle floor to grass	mid						
 joints	soil to grass	mid						
-joints	snow on every ground	mid						
+joints	snow on every ground	new	x	x	x	x	x	
 joints	edge of each map, way out	mid						
 light and weather	sun and shadow of things	mid						
 light and weather	cloud shadow	mid						

@@ -18,7 +18,7 @@ window.AudioContext=window.webkitAudioContext=function(){return AU.start(window.
 const SHOW = fs.readFileSync(path.join(__dirname, 'show.page.js'), 'utf8');
 // script: what happens, in the words of show.page.js. out: the mp4. still: only take the pictures asked for with clip.shot(), as still0.jpg, still1.jpg, ...
 exports.film = async (name, script, { out, secs = 60, seed = 5, still = '', w = 540, h = 960, log = 1 } = {}) => {
-  let s = fs.readFileSync(path.join(__dirname, '../../dist/index.html'), 'utf8'); const i = s.lastIndexOf('})();'); s = s.slice(0, i) + 'window.__=c=>eval(c);\n' + s.slice(i);
+  let s = fs.readFileSync(process.env.GAME_FILE || path.join(__dirname, '../../dist/index.html'), 'utf8'); const i = s.lastIndexOf('})();'); s = s.slice(0, i) + 'window.__=c=>eval(c);\n' + s.slice(i);
   const swap = (a, b) => { if (!s.includes(a)) throw Error('not found: ' + a); s = s.replace(a, () => b); };
   swap('<script id="audiolib">', `<script>{let a=${seed};Math.random=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}</script><script id="audiolib">`);
   swap('clamp(P.x + CAM.ahead - w / 2, 0, mw - w)', 'clamp((window.CT ? CT[0] : P.x + CAM.ahead * .6) - w / 2, 0, mw - w)'); swap('clamp(P.y - h * .6, 0, mh - h)', 'clamp((window.CT ? CT[1] : P.y - 10) - h * .5, 0, mh - h)'); // the camera can look at something else than you

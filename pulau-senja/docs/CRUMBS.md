@@ -9,6 +9,16 @@ For whoever works on this next. **New here? Read `CONTINUE-HERE.md` first.** New
 5. **Say it when something is left out.** The owner asked for raylib, the preview used it, the game does not. That was only said later.
 
 
+## 2 January 2027, early morning: the ground, one thing at a time
+Owner: "Even the bridge, jeti and all", "Even pavement, walkway too", "Remember, one by one".
+- **`src/06ma-two-works.js`** is new: what people and wind made of the ground, painted with two dots per old dot into one sheet (`c.wk`) that lies under grass and snow. In it: `paintDecks` (bridge, jetty, boardwalk: boards lie across the way you walk, every board its own wood, front beam, posts), `railsOf` (a bridge has rope rails, a jetty has not; both rails are things, so people pass before and behind), `paintPaving` (stones of many sizes), `paintWays` (trodden earth), `paintSand` (ripples, wet sand, shells), `puddlesOf` / `dryPuddles` (round puddles in a dry creek, no square ones), `shoreField` + `shoreFilm` (one wave line along the whole coast, 22 moments, each tile cached).
+- `tools/art/hand/works.py`: rail pieces `m/rail/0-4` and mooring posts `p/post0-2`.
+- Winter: snow lies along the edges of every deck; no yellow earth or green grass on snowy boards; snow no longer sways in the wind (`10j-light.js`, gpuMask). Autumn: the grass on the boards is gold.
+- A thing on a deck no longer mirrors in the water below the deck (`10j-light.js`, water): the water must begin right under its foot. Fish are only drawn where there is water.
+- `GAME_FILE=/path/index.html` lets the filming tools open another build: that is how before/after sheets are made.
+- Painting a map takes about 2 seconds here in pieces of at most 0.13 s (village 2.1, farm 1.9, beach 1.7).
+- Next on this list: garden paths, dug soil, cliffs, jungle floor, caves, then the machines on the farm.
+
 ## 2 January 2027, before sunrise: the yard, one thing at a time
 The owner said it again: **one by one**. So: draw ONE thing, look at it alone at 14 times its size beside a person and a fence, put right what is wrong, only then start the next.
 - Done, all five reviews: five fences (`tools/art/hand/fence.py`: pickets, stone, hardwood, logs, cane), the gate (`yard.py`; it opens when you come near: `gateOpen`), scarecrow, stone lantern, torch, and in `farm1.py` chest, campfire, both sprinklers, beehive, shipping box. Four ferns in `wild.py`, because the old ones had a white stick through them.

@@ -1,6 +1,6 @@
 // ---------- the land of Banana Creek 2: every blade of grass is its own little stroke, and the water is clear enough to see the soil ----------
 // The first painter (06c) decides what lies where. This one paints the same land again with two dots for every old one: grass, the stone square, ponds, creek and sea.
-// Dirt paths and dug soil keep the old look on purpose.
+// What people built (decks, paving, ways) is in 06ma-two-works.js. Dug soil keeps the old look for now.
 const pal32 = (...h) => Uint32Array.from(h, c => abgr(c)), rgbOf = c => [c & 255, c >> 8 & 255, c >> 16 & 255], packed = (r, g, b) => (255 << 24 | clamp(b, 0, 255) << 16 | clamp(g, 0, 255) << 8 | clamp(r, 0, 255)) >>> 0;
 const mixed = (c, r, g, b, k) => packed((c & 255) * (1 - k) + r * k, (c >> 8 & 255) * (1 - k) + g * k, (c >> 16 & 255) * (1 - k) + b * k);
 // three kinds of blade: in the light, in the shade, dry
@@ -37,6 +37,7 @@ function lilyPad(px, W, H, S, x, y, r, an) {
   for (let j = -r; j <= r; j++) for (let i = -r - 3; i <= r + 3; i++) { const d = Math.hypot(i / 1.3, j * 1.25), a = Math.atan2(j * 1.25, i / 1.3), da = Math.abs(((a - an + Math.PI) % TAU + TAU) % TAU - Math.PI); if (d > r * .98 + .2 || da < .3 && d > r * .12) continue; let t = 3.3 - (i + j * 1.6) / r * .8; if (Math.abs((((a - an) * 1.27) % 1 + 1) % 1 - .5) < .07 && d > 1.5) t += 1.1; if (d > r - 1.3) t += i + j > 0 ? -1.7 : .9; const k = (y + j) * W + x + i; if (S[k]) px[k] = PADG[clamp(Math.round(t), 0, 6)]; }
 }
 // all the water of a map, one old dot at a time
+const BANKMUD = pal32('2a1e1a', '3c2c22', '4c3a2a', '5c4832', '6c563c', '7a6446', '8a7452');
 function* paintWater(m, c, W, H, px, ty, spots) {
   const S = maskOf(ty, t => t === G.WATER || t === G.PLANK), wet = maskOf(ty, t => t === G.WATER); let any = 0; for (let i = 0; i < wet.length; i++) any += wet[i]; if (!any) return null; yield;
   const kind = ['beach', 'sea', 'rig'].includes(m.id) ? 'sea' : m.id === 'mangrove' ? 'swamp' : 'fresh', D = DEEP[kind], sea = kind === 'sea', R = mulberry(m.seed + 41), d = nearest(maskOf(S, s => !s), W, H).d; yield; const e = nearest(S, W, H).d; yield;
@@ -51,8 +52,8 @@ function* paintWater(m, c, W, H, px, ty, spots) {
     if (q < 3 && d[i] > 2 && Math.abs(Math.sin(x * .42 + vn2(x / 6, y / 5, 31) * 6) + Math.sin(y * .8 + vn2(x / 7, y / 4, 32) * 6)) < .16) wat[i] = mixed(wat[i], 244, 255, 236, .45); // the net of light on the bottom
     if (q >= 3 && vn2(x / 6, y / 1.1, 33) > .87) wat[i] = mixed(wat[i], 150, 226, 244, .55); if (q >= 2 && vn2(x / 7, y, 34) > .955) wat[i] = packed(226, 250, 252); if (q >= 4 && vn2(x / 8, y / 1.4, 35) < .14) wat[i] = mixed(wat[i], 0, 0, 0, .14); if (d[i] < 1.6) wat[i] = mixed(wat[i], 232, 252, 240, .5); } }
   if (!sea) { // the far bank is seen from the side: earth with a shade under it. The near bank is only wet earth
-    for (let x = 0; x < W; x++) for (let y = 1; y < H; y++) { const i = y * W + x; if (!wet[i] || S[i - W] || ty[i - W] === G.CLIFF || ty[i - W] === G.SAND) continue; const dp = 4 + (vn2(x / 5, 1 + y / 40, sd + 2) * 4 | 0); let n = 0; while (n < dp + 7 && y + n < H && wet[i + n * W]) n++; for (let k = 0; k < Math.min(dp, n - 2); k++) { const u = dp - k; px[i + k * W] = BANK2[clamp(Math.round(2.6 + (vn2(x / 3, (y + k) / 2, 41) - .5) * 2.6 - (u <= 1 ? 1.6 : 0) - (k < 2 ? .9 : 0)), 0, 6)]; } for (let k = dp; k < Math.min(n, dp + 6); k++) px[i + k * W] = mixed(px[i + k * W], 0, 0, 0, .38 - .05 * (k - dp)); if (n > dp + 1 && vn2(x / 3, 2 + y / 30, 43) > .4) px[i + dp * W] = packed(206, 240, 232); }
-    for (let i = 0; i < S.length; i++) if (!S[i] && e[i] <= 3 && ty[i] !== G.CLIFF && ty[i] !== G.STONE) px[i] = e[i] <= 1.6 ? BANK2[1] : mixed(px[i], 60, 64, 24, .4); yield;
+    for (let x = 0; x < W; x++) for (let y = 1; y < H; y++) { const i = y * W + x; if (!wet[i] || S[i - W] || ty[i - W] === G.CLIFF || ty[i - W] === G.SAND) continue; const dp = 4 + (vn2(x / 5, 1 + y / 40, sd + 2) * 4 | 0); let n = 0; while (n < dp + 7 && y + n < H && wet[i + n * W]) n++; for (let k = 0; k < Math.min(dp, n - 2); k++) { const u = dp - k; px[i + k * W] = (ty[i - W] === G.MUD ? BANKMUD : BANK2)[clamp(Math.round(2.6 + (vn2(x / 3, (y + k) / 2, 41) - .5) * 2.6 - (u <= 1 ? 1.6 : 0) - (k < 2 ? .9 : 0)), 0, 6)]; } for (let k = dp; k < Math.min(n, dp + 6); k++) px[i + k * W] = mixed(px[i + k * W], 0, 0, 0, .38 - .05 * (k - dp)); if (n > dp + 1 && vn2(x / 3, 2 + y / 30, 43) > .4) px[i + dp * W] = packed(206, 240, 232); }
+    for (let i = 0; i < S.length; i++) if (!S[i] && e[i] <= 3 && ty[i] !== G.CLIFF && ty[i] !== G.STONE) px[i] = e[i] <= 1.6 ? (ty[i] === G.MUD ? BANKMUD : BANK2)[1] : mixed(px[i], 60, 64, 24, .4); yield;
     const edge = []; for (let i = W * 6; i < S.length - W * 6; i++) if (!S[i] && e[i] <= 1.5 && (ty[i] === G.GRASS || ty[i] === G.JUNGLE || ty[i] === G.MUD || ty[i] === G.DIRT)) edge.push(i); const got = [];
     for (let n = edge.length / 70 | 0; n > 0; n--) { const i = edge[R() * edge.length | 0], X = i % W, Y = i / W | 0, near = 2 + (R() * 4 | 0); for (let k = 0; k < near; k++) { const x = X + (R() - .5) * 16, y = Y + (R() - .5) * 8, j = (y | 0) * W + (x | 0); if (e[j] < 3.4 && d[j] < 3) got.push([x, y, [2.4, 3, 4, 5.2, 6][R() * 5 | 0]]); } }
     got.sort((a, b) => a[1] - b[1]); for (const [x, y, r] of got) { for (let j = 0; j < 2; j++) for (let i = -(r | 0); i <= r; i++) { const k = ((y + r * .7 | 0) + j) * W + (x + i + 1 | 0); if (px[k] !== undefined) px[k] = mixed(px[k], 0, 0, 0, .34); } stoneAt(px, W, H, x, y, r, r * .78, STONES3[R() * 3 | 0]); } yield;
@@ -61,20 +62,13 @@ function* paintWater(m, c, W, H, px, ty, spots) {
   }
   return { d, e, S };
 }
-// the village square: quiet pale stones in soft joints, with a low kerb
-function* paintSquare(m, W, H, px, ty) {
-  const S = maskOf(ty, t => t === G.STONE); if (!S.includes(1)) return; const e = nearest(maskOf(S, s => !s), W, H).d, cw = 16, ch = 11, B = pal32('c0b49e', 'c6baa4', 'bbb09d', 'cabfa9', 'beb4a6'); yield; const J = packed(163, 150, 132), gap = new Uint8Array(W * H), who = new Uint32Array(W * H);
-  for (let y = 0; y < H; y++) { if (!(y & 15)) yield; for (let x = 0; x < W; x++) { const i = y * W + x; if (!S[i]) continue; const r = Math.floor((y + 5) / ch); let a = 1e9, b = 1e9, w = 0; for (let j = r - 1; j <= r + 1; j++) { const off = (j & 1) * 8, q = Math.floor((x - off + 8) / cw); for (let k = q - 1; k <= q + 1; k++) { const X = k * cw + off + (nz(k, j, 5) - .5) * 7, Y = j * ch + (nz(k, j, 9) - .5) * 5, D = Math.hypot((X - x) * .74, Y - y); if (D < a) { b = a; a = D; w = k * 97 + j * 1009 >>> 0; } else if (D < b) b = D; } } gap[i] = b - a < 1.15 ? 1 : 0; who[i] = w; } }
-  for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) { const i = y * W + x; if (!S[i]) continue; let c = B[[0, 0, 0, 1, 1, 1, 2, 2, 3, 4][who[i] % 10]]; const g_ = gap[i], up = gap[i - W], dn = gap[i + W], rt = gap[i + 1]; if (g_) c = vn2(x / 15, y / 12, 77) > .8 && nz(x, y, 3) < .75 ? packed(124, 158, 86) : J; else if (up) c = mixed(c, 255, 250, 236, .3); else if (dn || rt) c = mixed(c, 110, 90, 90, .16); else if (nz(x, y, 6) < .007) c = mixed(c, 60, 50, 50, .12);
-    if (e[i] <= 4.2) c = (x * 3 + y * 5) % 23 < 2 && e[i] > 1.1 ? J : e[i] <= 1.1 ? packed(138, 124, 110) : e[i] <= 2.3 ? packed(214, 203, 182) : packed(194, 182, 162); px[i] = c; }
-}
 // ---- the grass
 function* paintGrass(m, c, W, H, px, ty, shd, water) {
   const W2 = W * 2, H2 = H * 2, se = SEASONS[S ? S.season : 0], snow = se === 'Winter', PB = BLADES[se], grass = maskOf(ty, t => t === G.GRASS || t === G.JUNGLE), area = W2 * H2 / 1989632, R = mulberry(m.seed + 3); let gi = 0; const N_ = () => GAUSS[gi = gi + 1 & 8191];
   const out = new Uint32Array(W2 * H2), tt = new Uint8Array(W2 * H2); // what is seen, and how high up the blade each dot sits
   const inn = nearest(maskOf(grass, g => !g), W, H); yield; const far = nearest(grass, W, H).d; yield;
   // under the edge of the grass lies whatever is beside it
-  for (let y = 0; y < H; y++) { if (!(y & 31)) yield; for (let x = 0; x < W; x++) { const i = y * W + x; let q = px[i]; if (grass[i]) { const k = inn.d[i] < 5 ? inn.id[i] : -1; q = k < 0 ? PB[1][2] : ty[k] === G.WATER || ty[k] === G.PLANK ? BANK2[1] : ty[k] === G.CLIFF || ty[k] === G.VOID ? PB[1][0] : px[k]; } const o = y * 2 * W2 + x * 2; out[o] = out[o + 1] = out[o + W2] = out[o + W2 + 1] = q; } }
+  for (let y = 0; y < H; y++) { if (!(y & 31)) yield; for (let x = 0; x < W; x++) { const i = y * W + x; let q = px[i]; if (grass[i]) { const k = inn.d[i] < 5 ? inn.id[i] : -1; q = k < 0 ? PB[1][2] : ty[k] === G.WATER || ty[k] === G.PLANK ? BANK2[1] : ty[k] === G.CLIFF || ty[k] === G.VOID ? PB[1][0] : px[k]; } const o = y * 2 * W2 + x * 2; out[o] = out[o + 1] = out[o + W2] = out[o + W2 + 1] = q; } } { const wk = c.wk; if (wk) for (let i = 0; i < wk.length; i++) { if (!(i & 262143)) yield; if (wk[i]) out[i] = wk[i]; } }
   // light and dark patches with soft borders
   const dk = new Float32Array(W * H); { const t = new Float32Array(W * H), r = 7; for (let y = 0; y < H; y++) { let s = 0; for (let x = -r; x < W; x++) { s += (x + r < W ? shd[y * W + x + r] : 0) - (x - r - 1 >= 0 ? shd[y * W + x - r - 1] : 0); if (x >= 0) t[y * W + x] = s / (2 * r + 1); } } for (let x = 0; x < W; x++) { let s = 0; for (let y = -r; y < H; y++) { s += (y + r < H ? t[(y + r) * W + x] : 0) - (y - r - 1 >= 0 ? t[(y - r - 1) * W + x] : 0); if (y >= 0) dk[y * W + x] = clamp(s / (2 * r + 1) * 1.05 + (vn2(x / 23, y / 15, 2) - .5) * .34 + (ty[y * W + x] === G.JUNGLE ? .45 : 0), 0, 1); } } } yield;
   const wob = (x, y) => (vn2(x / 9, y / 7, 31) - .5) * 7 + (vn2(x / 3, y / 3, 32) - .5) * 3, edge = (x, y) => { const i = (y >> 1) * W + (x >> 1); return grass[i] ? inn.d[i] * 2 : 0; }, isG = (x, y) => { const e = edge(x, y); return e > 9 || e > 0 && e - 3 + wob(x, y) > 0; };
@@ -96,9 +90,9 @@ const coldNow = () => !!S && S.season === 3;
 const HIKEEP = 3, hiOrder = [];
 { const plain = groundSteps; groundSteps = function* (m) {
   const c = yield* plain(m); if (!HIGROUND(m) || c.hi) return c; const key = groundKey(m); if (key && gcache[key] === c) delete gcache[key];
-  const W = c.width, H = c.height, px = c.px, ty = c.ty, spots = []; yield* paintWater(m, c, W, H, px, ty, spots); yield* paintSquare(m, W, H, px, ty); const out = yield* paintGrass(m, c, W, H, px, ty, c.shd);
+  const W = c.width, H = c.height, px = c.px, ty = c.ty, spots = []; const pud = yield* dryPuddles(m, W, H, ty); yield* paintWater(m, c, W, H, px, ty, spots); c.wk = yield* paintWorks(m, W, H, px, ty, pud); c.shore = yield* shoreField(m, W, H, ty); const out = yield* paintGrass(m, c, W, H, px, ty, c.shd);
   const q = mk(W * 2, H * 2), g = q.getContext('2d'), im = g.createImageData(W * 2, H * 2); new Uint32Array(im.data.buffer).set(out); g.putImageData(im, 0, 0); yield;
   spots.sort((a, b) => a[2] - b[2]); for (const [k, x, y] of spots) { let s = two('g/' + k); if (s && S && S.season === 2) s = leafTo(s, 'late'); if (s) g.drawImage(s.hi, x * 2 - s.ax * 2, y * 2 - s.ay * 2); }
-  const s = c.getContext('2d'); s.imageSmoothingEnabled = false; s.drawImage(q, 0, 0, W, H); c.hi = q; c.px = c.ty = c.shd = null;
+  const s = c.getContext('2d'); s.imageSmoothingEnabled = false; s.drawImage(q, 0, 0, W, H); c.hi = q; c.px = c.ty = c.shd = c.wk = null;
   if (key) { gcache[key] = c; const k = hiOrder.indexOf(key); if (k >= 0) hiOrder.splice(k, 1); hiOrder.push(key); while (hiOrder.length > HIKEEP) { const o = hiOrder.shift(); if (gcache[o]) { delete gcache[o]; const n = gorder.indexOf(o); if (n >= 0) gorder.splice(n, 1); } } } else m.canvas = c;
   return c; }; }
