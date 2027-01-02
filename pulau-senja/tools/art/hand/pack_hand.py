@@ -86,9 +86,11 @@ for i, (name, f, c, ax, ay) in enumerate(SIX):
     for n, q in enumerate(cut(R[len(ONE) + i * 6:len(ONE) + i * 6 + 6], ax * z, ay * z)): P[f'a/{name}/{n}'] = q
 for k, f in table.ALL.items(): P['i/' + k] = np.array(f()), 13, 26
 # the harvest, the seeds and the young trees in the bag
-import harvest, packets, pantry, stuff, kit, arms, larder, gifts, dishes, feast, catch, small, relics, wear, made, machbag
-for mod in (harvest, packets, pantry, stuff, kit, arms, larder, gifts, dishes, feast, catch, small, relics, wear, made, machbag):
+import harvest, packets, pantry, stuff, kit, arms, larder, gifts, dishes, feast, catch, small, relics, wear, made, machbag, furnbag
+for mod in (harvest, packets, pantry, stuff, kit, arms, larder, gifts, dishes, feast, catch, small, relics, wear, made, machbag, furnbag):
     for k, f in mod.ALL.items(): P['i/' + k] = np.array(harvest.bag(f)()), 13, 26
+import bigfish
+for k, f in bigfish.ALL.items(): P[f'i/{k}_l'] = np.array(f()), 26, 26  # the catch card
 # what you find outside: f/NAME how it grows or lies there, i/NAME how it looks in the bag
 import finds
 for k in finds.SHORE_ + finds.WOODS_ + finds.HILLS_:
@@ -123,6 +125,7 @@ def sheet(name, K, W, part=0):  # not higher than 4000 dots, because old phones 
     n = d['a'].index(name)
     for k, (x, y) in at.items(): a, ax, ay = P[k]; d['m'][k] = [n, x, y, a.shape[1], a.shape[0], ax, ay]
     if rest: sheet(first, rest, W, part + 1)
+for k in [k for k in d['m'] if k.startswith('i/') and k.endswith('_s')]: del d['m'][k]  # the older small fish
 B = [k for k in P if k.startswith('b/')]; sheet('hand', [k for k in P if k not in set(B)], 1000); sheet('handb', [k for k in B if '_' not in k and '!' not in k], 1500); sheet('handw', [k for k in B if '_' in k and '!' not in k], 1500); sheet('hands', [k for k in B if '!' in k and '_' not in k], 1500); sheet('handz', [k for k in B if '!' in k and '_' in k], 1500)
 for k in [k for k in d['m'] if k.endswith('*') and k not in P and k[:-1] in P]: del d['m'][k]; d['lamp'].pop(k[:-1], None)  # a light of an older picture would hang in the air beside the new one
 for k in [k for k in d['m'] if k.startswith('b/') and '!' in k and k not in P]: del d['m'][k]; d['lamp'].pop(k.rstrip('*'), None)

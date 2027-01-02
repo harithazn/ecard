@@ -45,7 +45,7 @@ function drawRing(g) { // square by square, so that nothing is smooth
     if (c) { g.fillStyle = c; g.fillRect(cx + x, cy + y, 1, 1); }
   }
   const x = Math.round(P.x - camX + r.at[0]) - 16, y = Math.round(P.y - camY + r.at[1]) + RINGR + 2; g.fillStyle = '#3a1c14'; g.fillRect(x, y, 32, 6); g.fillStyle = '#7a5a48'; g.fillRect(x + 2, y + 2, 28, 2); g.fillStyle = r.fit ? '#7ae03a' : '#ffb03a'; g.fillRect(x + 2, y + 2, Math.round(clamp(r.p, 0, 1) * 28), 2);
-  if (r.chest && !r.got) g.drawImage(icon('sealed_chest', 1), x + Math.round(r.chest * 28) - 5, y - 3, 11, 11);
+  if (r.chest && !r.got) iconIn(g, 'sealed_chest', x + Math.round(r.chest * 28) - 6, y - 4, 13);
 }
 function reelTick(dt) {
   const r = reel; if (!r) return; if (!fishing || uiOpen) { reel = null; return; } r.t += dt; r.calm -= dt; r.zap -= dt; fightMove(r, dt); const wet = r.way === 'heavy';

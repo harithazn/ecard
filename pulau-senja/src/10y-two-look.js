@@ -125,6 +125,5 @@ const BEASTPIC = { chicken: 'hen', hen: 'hen', duck: 'duck', cow: 'cow', goat: '
 { const plain = animalSprite; animalSprite = (k, f) => { const c = beastTwo(k, f ? 2 : 0); return c || plain(k, f); }; }
 // the pictures arrive a moment after the program: whatever was drawn before that is thrown away
 // ---- the fish: a small picture for the bag and a big one for everything that shows them off (tools/art/fishes.py)
-function fishIcon(id) { const q = two('i/' + id + '_s'); if (!q) return null; const c = mk(32, 32); c.getContext('2d').drawImage(q.hi, Math.floor((32 - q.hi.width) / 2), Math.floor((32 - q.hi.height) / 2)); return c; }
-const bigFish = id => two('i/' + id);
-twoReady.push(() => { for (const k in iconCache) if (hasTwo('i/' + k.replace(/\/s$/, '') + '_s') || hasTwo('i/' + k)) { delete iconCache[k]; delete url_['i' + k]; } for (const k in sprCache) delete sprCache[k]; for (const k in gcache) delete gcache[k]; });
+const bigFish = id => two('i/' + id + '_l') || two('i/' + id); // the same drawing at twice the fineness (tools/art/hand/bigfish.py), for the catch card, the item page and the leap
+twoReady.push(() => { for (const k in iconCache) if (hasTwo('i/' + k.replace(/\/s$/, ''))) { delete iconCache[k]; delete url_['i' + k]; } for (const k in sprCache) delete sprCache[k]; for (const k in gcache) delete gcache[k]; });

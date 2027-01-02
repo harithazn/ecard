@@ -1,275 +1,275 @@
 group	name	drawn	1	2	3	4	5	note
-icon	bok_choy	old						
-icon	bok_choy_seeds	old						
-icon	long_bean	old						
-icon	long_bean_seeds	old						
-icon	okra	old						
-icon	okra_seeds	old						
-icon	red_chili	old						
-icon	red_chili_seeds	old						
-icon	eggplant	old						
-icon	eggplant_seeds	old						
-icon	cucumber	old						
-icon	cucumber_seeds	old						
-icon	pumpkin	old						
-icon	pumpkin_seeds	old						
-icon	sweet_potato	old						
-icon	sweet_potato_seeds	old						
-icon	purple_yam	old						
-icon	purple_yam_seeds	old						
-icon	sweet_corn	old						
-icon	sweet_corn_seeds	old						
-icon	tomato	old						
-icon	tomato_seeds	old						
-icon	carrot	old						
-icon	carrot_seeds	old						
-icon	cabbage	old						
-icon	cabbage_seeds	old						
-icon	garlic	old						
-icon	garlic_seeds	old						
-icon	soybean	old						
-icon	soybean_seeds	old						
-icon	peanut	old						
-icon	peanut_seeds	old						
-icon	rice	old						
-icon	rice_seeds	old						
-icon	pineapple	old						
-icon	pineapple_seeds	old						
-icon	watermelon	old						
-icon	watermelon_seeds	old						
-icon	strawberry	old						
-icon	strawberry_seeds	old						
-icon	passion_fruit	old						
-icon	passion_fruit_seeds	old						
-icon	banana	old						
-icon	banana_seeds	old						
-icon	roselle	old						
-icon	roselle_seeds	old						
-icon	grapes	old						
-icon	grapes_seeds	old						
-icon	sugarcane	old						
-icon	sugarcane_seeds	old						
-icon	coffee_bean	old						
-icon	coffee_bean_seeds	old						
-icon	tea_leaf	old						
-icon	tea_leaf_seeds	old						
-icon	vanilla_pod	old						
-icon	vanilla_pod_seeds	old						
-icon	ginger	old						
-icon	ginger_seeds	old						
-icon	mint	old						
-icon	mint_seeds	old						
-icon	hibiscus	old						
-icon	hibiscus_seeds	old						
-icon	sunflower	old						
-icon	sunflower_seeds	old						
-icon	butterfly_pea	old						
-icon	butterfly_pea_seeds	old						
-icon	cosmos	old						
-icon	cosmos_seeds	old						
-icon	cotton	old						
-icon	cotton_seeds	old						
-icon	moonfruit	old						
-icon	moonfruit_seeds	old						
-icon	emberfruit	old						
-icon	emberfruit_seeds	old						
-icon	stormberry	old						
-icon	stormberry_seeds	old						
-icon	ghost_pepper_lantern	old						
-icon	ghost_pepper_lantern_seeds	old						
-icon	first_seed_fruit	old						
-icon	first_seed_fruit_seeds	old						
-icon	potato	old						
-icon	potato_seeds	old						
-icon	wheat	old						
-icon	wheat_seeds	old						
-icon	blueberry	old						
-icon	blueberry_seeds	old						
-icon	lavender	old						
-icon	lavender_seeds	old						
-icon	tulip	old						
-icon	tulip_seeds	old						
-icon	artichoke	old						
-icon	artichoke_seeds	old						
-icon	snow_lotus	old						
-icon	snow_lotus_seeds	old						
-icon	singing_bellflower	old						
-icon	singing_bellflower_seeds	old						
-icon	glass_pear	old						
-icon	glass_pear_seeds	old						
-icon	candy_cloud	old						
-icon	candy_cloud_seeds	old						
-icon	clockwork_melon	old						
-icon	clockwork_melon_seeds	old						
-icon	starfall_pumpkin	old						
-icon	starfall_pumpkin_seeds	old						
-icon	coconut	old						
-icon	coconut_sapling	old						
-icon	mango	old						
-icon	mango_sapling	old						
-icon	lychee	old						
-icon	lychee_sapling	old						
-icon	starfruit	old						
-icon	starfruit_sapling	old						
-icon	lime	old						
-icon	lime_sapling	old						
-icon	mandarin	old						
-icon	mandarin_sapling	old						
-icon	cacao	old						
-icon	cacao_sapling	old						
-icon	island_fig	old						
-icon	island_fig_sapling	old						
-icon	pickled_bok_choy	old						
-icon	pickled_long_bean	old						
-icon	pickled_okra	old						
-icon	pickled_red_chili	old						
-icon	pickled_eggplant	old						
-icon	pickled_cucumber	old						
-icon	pickled_pumpkin	old						
-icon	pickled_sweet_potato	old						
-icon	pickled_purple_yam	old						
-icon	pickled_sweet_corn	old						
-icon	pickled_tomato	old						
-icon	pickled_carrot	old						
-icon	pickled_cabbage	old						
-icon	pickled_garlic	old						
-icon	pickled_soybean	old						
-icon	pickled_peanut	old						
-icon	pineapple_jam	old						
-icon	pineapple_cordial	old						
-icon	watermelon_jam	old						
-icon	watermelon_cordial	old						
-icon	strawberry_jam	old						
-icon	strawberry_cordial	old						
-icon	passion_fruit_jam	old						
-icon	passion_fruit_cordial	old						
-icon	banana_jam	old						
-icon	banana_cordial	old						
-icon	roselle_jam	old						
-icon	roselle_cordial	old						
-icon	grapes_jam	old						
-icon	grapes_cordial	old						
-icon	hibiscus_essence	old						
-icon	sunflower_essence	old						
-icon	butterfly_pea_essence	old						
-icon	cosmos_essence	old						
-icon	moonfruit_jam	old						
-icon	moonfruit_cordial	old						
-icon	emberfruit_jam	old						
-icon	emberfruit_cordial	old						
-icon	stormberry_jam	old						
-icon	stormberry_cordial	old						
-icon	pickled_ghost_pepper_lantern	old						
-icon	first_seed_fruit_jam	old						
-icon	first_seed_fruit_cordial	old						
-icon	pickled_potato	old						
-icon	potato_crisps	old						
-icon	blueberry_jam	old						
-icon	blueberry_cordial	old						
-icon	lavender_essence	old						
-icon	tulip_essence	old						
-icon	pickled_artichoke	old						
-icon	snow_lotus_essence	old						
-icon	singing_bellflower_essence	old						
-icon	glass_pear_jam	old						
-icon	glass_pear_cordial	old						
-icon	candy_cloud_jam	old						
-icon	candy_cloud_cordial	old						
-icon	clockwork_melon_jam	old						
-icon	clockwork_melon_cordial	old						
-icon	starfall_pumpkin_jam	old						
-icon	starfall_pumpkin_cordial	old						
-icon	coconut_jam	old						
-icon	mango_jam	old						
-icon	mango_cordial	old						
-icon	lychee_jam	old						
-icon	lychee_cordial	old						
-icon	starfruit_jam	old						
-icon	starfruit_cordial	old						
-icon	lime_jam	old						
-icon	lime_cordial	old						
-icon	mandarin_jam	old						
-icon	mandarin_cordial	old						
-icon	cacao_jam	old						
-icon	cacao_cordial	old						
-icon	island_fig_jam	old						
-icon	island_fig_cordial	old						
-icon	tilapia	mid						
-icon	climbing_perch	mid						
-icon	river_catfish	mid						
-icon	silver_barb	mid						
-icon	kissing_gourami	mid						
-icon	mahseer	mid						
-icon	glass_catfish	mid						
-icon	river_prawn	mid						
-icon	freshwater_eel	mid						
-icon	archerfish	mid						
-icon	koi	mid						
-icon	betta	mid						
-icon	highland_trout	mid						
-icon	sardine	mid						
-icon	mackerel	mid						
-icon	red_snapper	mid						
-icon	grouper	mid						
-icon	barracuda	mid						
-icon	yellowfin_tuna	mid						
-icon	squid	mid						
-icon	octopus	mid						
-icon	flying_fish	mid						
-icon	pomfret	mid						
-icon	stingray	mid						
-icon	moon_jelly	mid						
-icon	cuttlefish	mid						
-icon	mudskipper	mid						
-icon	barramundi	mid						
-icon	mud_crab	mid						
-icon	mangrove_jack	mid						
-icon	green_puffer	mid						
-icon	horseshoe_crab	mid						
-icon	fiddler_crab	mid						
-icon	oyster	mid						
-icon	blood_cockle	mid						
-icon	electric_ray	mid						
-icon	blind_cavefish	mid						
-icon	crystal_guppy	mid						
-icon	lanternfish	mid						
-icon	stone_loach	mid						
-icon	glowshrimp	mid						
-icon	geode_crab	mid						
-icon	drowned_king_crab	mid						
-icon	oarfish	mid						
-icon	coelacanth	mid						
-icon	anglerfish	mid						
-icon	old_man_tide	mid						
-icon	mirror_carp	mid						
-icon	mangrove_phantom	mid						
-icon	the_echo_king	mid						
-icon	common_grass_butterfly	old						
-icon	blue_morpho	old						
-icon	glasswing	old						
-icon	leaf_butterfly	old						
-icon	paper_kite	old						
-icon	atlas_moth	old						
-icon	luna_moth	old						
-icon	firefly	old						
-icon	rhinoceros_beetle	old						
-icon	rainbow_stag	old						
-icon	jewel_beetle	old						
-icon	ladybird	old						
-icon	red_dragonfly	old						
-icon	blue_dasher	old						
-icon	orchid_mantis	old						
-icon	stick_insect	old						
-icon	field_cricket	old						
-icon	singing_cicada	old						
-icon	weaver_ant	old						
-icon	honeybee	old						
-icon	hermit_crab	old						
-icon	ghost_crab	old						
-icon	banana_spider	old						
-icon	peacock_spider	old						
-icon	giant_snail	old						
-icon	mist_wisp_moth	old						
+icon	bok_choy	new		x	x			seen large on the sheet; in the real bag still to do
+icon	bok_choy_seeds	new		x	x			seen large on the sheet; in the real bag still to do
+icon	long_bean	new		x	x			seen large on the sheet; in the real bag still to do
+icon	long_bean_seeds	new		x	x			seen large on the sheet; in the real bag still to do
+icon	okra	new		x	x			seen large on the sheet; in the real bag still to do
+icon	okra_seeds	new		x	x			seen large on the sheet; in the real bag still to do
+icon	red_chili	new		x	x			seen large on the sheet; in the real bag still to do
+icon	red_chili_seeds	new		x	x			seen large on the sheet; in the real bag still to do
+icon	eggplant	new		x	x			seen large on the sheet; in the real bag still to do
+icon	eggplant_seeds	new		x	x			seen large on the sheet; in the real bag still to do
+icon	cucumber	new		x	x			seen large on the sheet; in the real bag still to do
+icon	cucumber_seeds	new		x	x			seen large on the sheet; in the real bag still to do
+icon	pumpkin	new		x	x			seen large on the sheet; in the real bag still to do
+icon	pumpkin_seeds	new		x	x			seen large on the sheet; in the real bag still to do
+icon	sweet_potato	new		x	x			seen large on the sheet; in the real bag still to do
+icon	sweet_potato_seeds	new		x	x			seen large on the sheet; in the real bag still to do
+icon	purple_yam	new		x	x			seen large on the sheet; in the real bag still to do
+icon	purple_yam_seeds	new		x	x			seen large on the sheet; in the real bag still to do
+icon	sweet_corn	new		x	x			seen large on the sheet; in the real bag still to do
+icon	sweet_corn_seeds	new		x	x			seen large on the sheet; in the real bag still to do
+icon	tomato	new		x	x			seen large on the sheet; in the real bag still to do
+icon	tomato_seeds	new		x	x			seen large on the sheet; in the real bag still to do
+icon	carrot	new		x	x			seen large on the sheet; in the real bag still to do
+icon	carrot_seeds	new		x	x			seen large on the sheet; in the real bag still to do
+icon	cabbage	new		x	x			seen large on the sheet; in the real bag still to do
+icon	cabbage_seeds	new		x	x			seen large on the sheet; in the real bag still to do
+icon	garlic	new		x	x			seen large on the sheet; in the real bag still to do
+icon	garlic_seeds	new		x	x			seen large on the sheet; in the real bag still to do
+icon	soybean	new		x	x			seen large on the sheet; in the real bag still to do
+icon	soybean_seeds	new		x	x			seen large on the sheet; in the real bag still to do
+icon	peanut	new		x	x			seen large on the sheet; in the real bag still to do
+icon	peanut_seeds	new		x	x			seen large on the sheet; in the real bag still to do
+icon	rice	new		x	x			seen large on the sheet; in the real bag still to do
+icon	rice_seeds	new		x	x			seen large on the sheet; in the real bag still to do
+icon	pineapple	new		x	x			seen large on the sheet; in the real bag still to do
+icon	pineapple_seeds	new		x	x			seen large on the sheet; in the real bag still to do
+icon	watermelon	new		x	x			seen large on the sheet; in the real bag still to do
+icon	watermelon_seeds	new		x	x			seen large on the sheet; in the real bag still to do
+icon	strawberry	new		x	x			seen large on the sheet; in the real bag still to do
+icon	strawberry_seeds	new		x	x			seen large on the sheet; in the real bag still to do
+icon	passion_fruit	new		x	x			seen large on the sheet; in the real bag still to do
+icon	passion_fruit_seeds	new		x	x			seen large on the sheet; in the real bag still to do
+icon	banana	new		x	x			seen large on the sheet; in the real bag still to do
+icon	banana_seeds	new		x	x			seen large on the sheet; in the real bag still to do
+icon	roselle	new		x	x			seen large on the sheet; in the real bag still to do
+icon	roselle_seeds	new		x	x			seen large on the sheet; in the real bag still to do
+icon	grapes	new		x	x			seen large on the sheet; in the real bag still to do
+icon	grapes_seeds	new		x	x			seen large on the sheet; in the real bag still to do
+icon	sugarcane	new		x	x			seen large on the sheet; in the real bag still to do
+icon	sugarcane_seeds	new		x	x			seen large on the sheet; in the real bag still to do
+icon	coffee_bean	new		x	x			seen large on the sheet; in the real bag still to do
+icon	coffee_bean_seeds	new		x	x			seen large on the sheet; in the real bag still to do
+icon	tea_leaf	new		x	x			seen large on the sheet; in the real bag still to do
+icon	tea_leaf_seeds	new		x	x			seen large on the sheet; in the real bag still to do
+icon	vanilla_pod	new		x	x			seen large on the sheet; in the real bag still to do
+icon	vanilla_pod_seeds	new		x	x			seen large on the sheet; in the real bag still to do
+icon	ginger	new		x	x			seen large on the sheet; in the real bag still to do
+icon	ginger_seeds	new		x	x			seen large on the sheet; in the real bag still to do
+icon	mint	new		x	x			seen large on the sheet; in the real bag still to do
+icon	mint_seeds	new		x	x			seen large on the sheet; in the real bag still to do
+icon	hibiscus	new		x	x			seen large on the sheet; in the real bag still to do
+icon	hibiscus_seeds	new		x	x			seen large on the sheet; in the real bag still to do
+icon	sunflower	new		x	x			seen large on the sheet; in the real bag still to do
+icon	sunflower_seeds	new		x	x			seen large on the sheet; in the real bag still to do
+icon	butterfly_pea	new		x	x			seen large on the sheet; in the real bag still to do
+icon	butterfly_pea_seeds	new		x	x			seen large on the sheet; in the real bag still to do
+icon	cosmos	new		x	x			seen large on the sheet; in the real bag still to do
+icon	cosmos_seeds	new		x	x			seen large on the sheet; in the real bag still to do
+icon	cotton	new		x	x			seen large on the sheet; in the real bag still to do
+icon	cotton_seeds	new		x	x			seen large on the sheet; in the real bag still to do
+icon	moonfruit	new		x	x			seen large on the sheet; in the real bag still to do
+icon	moonfruit_seeds	new		x	x			seen large on the sheet; in the real bag still to do
+icon	emberfruit	new		x	x			seen large on the sheet; in the real bag still to do
+icon	emberfruit_seeds	new		x	x			seen large on the sheet; in the real bag still to do
+icon	stormberry	new		x	x			seen large on the sheet; in the real bag still to do
+icon	stormberry_seeds	new		x	x			seen large on the sheet; in the real bag still to do
+icon	ghost_pepper_lantern	new		x	x			seen large on the sheet; in the real bag still to do
+icon	ghost_pepper_lantern_seeds	new		x	x			seen large on the sheet; in the real bag still to do
+icon	first_seed_fruit	new		x	x			seen large on the sheet; in the real bag still to do
+icon	first_seed_fruit_seeds	new		x	x			seen large on the sheet; in the real bag still to do
+icon	potato	new		x	x			seen large on the sheet; in the real bag still to do
+icon	potato_seeds	new		x	x			seen large on the sheet; in the real bag still to do
+icon	wheat	new		x	x			seen large on the sheet; in the real bag still to do
+icon	wheat_seeds	new		x	x			seen large on the sheet; in the real bag still to do
+icon	blueberry	new		x	x			seen large on the sheet; in the real bag still to do
+icon	blueberry_seeds	new		x	x			seen large on the sheet; in the real bag still to do
+icon	lavender	new		x	x			seen large on the sheet; in the real bag still to do
+icon	lavender_seeds	new		x	x			seen large on the sheet; in the real bag still to do
+icon	tulip	new		x	x			seen large on the sheet; in the real bag still to do
+icon	tulip_seeds	new		x	x			seen large on the sheet; in the real bag still to do
+icon	artichoke	new		x	x			seen large on the sheet; in the real bag still to do
+icon	artichoke_seeds	new		x	x			seen large on the sheet; in the real bag still to do
+icon	snow_lotus	new		x	x			seen large on the sheet; in the real bag still to do
+icon	snow_lotus_seeds	new		x	x			seen large on the sheet; in the real bag still to do
+icon	singing_bellflower	new		x	x			seen large on the sheet; in the real bag still to do
+icon	singing_bellflower_seeds	new		x	x			seen large on the sheet; in the real bag still to do
+icon	glass_pear	new		x	x			seen large on the sheet; in the real bag still to do
+icon	glass_pear_seeds	new		x	x			seen large on the sheet; in the real bag still to do
+icon	candy_cloud	new		x	x			seen large on the sheet; in the real bag still to do
+icon	candy_cloud_seeds	new		x	x			seen large on the sheet; in the real bag still to do
+icon	clockwork_melon	new		x	x			seen large on the sheet; in the real bag still to do
+icon	clockwork_melon_seeds	new		x	x			seen large on the sheet; in the real bag still to do
+icon	starfall_pumpkin	new		x	x			seen large on the sheet; in the real bag still to do
+icon	starfall_pumpkin_seeds	new		x	x			seen large on the sheet; in the real bag still to do
+icon	coconut	new		x	x			seen large on the sheet; in the real bag still to do
+icon	coconut_sapling	new		x	x			seen large on the sheet; in the real bag still to do
+icon	mango	new		x	x			seen large on the sheet; in the real bag still to do
+icon	mango_sapling	new		x	x			seen large on the sheet; in the real bag still to do
+icon	lychee	new		x	x			seen large on the sheet; in the real bag still to do
+icon	lychee_sapling	new		x	x			seen large on the sheet; in the real bag still to do
+icon	starfruit	new		x	x			seen large on the sheet; in the real bag still to do
+icon	starfruit_sapling	new		x	x			seen large on the sheet; in the real bag still to do
+icon	lime	new		x	x			seen large on the sheet; in the real bag still to do
+icon	lime_sapling	new		x	x			seen large on the sheet; in the real bag still to do
+icon	mandarin	new		x	x			seen large on the sheet; in the real bag still to do
+icon	mandarin_sapling	new		x	x			seen large on the sheet; in the real bag still to do
+icon	cacao	new		x	x			seen large on the sheet; in the real bag still to do
+icon	cacao_sapling	new		x	x			seen large on the sheet; in the real bag still to do
+icon	island_fig	new		x	x			seen large on the sheet; in the real bag still to do
+icon	island_fig_sapling	new		x	x			seen large on the sheet; in the real bag still to do
+icon	pickled_bok_choy	new		x	x			seen large on the sheet; in the real bag still to do
+icon	pickled_long_bean	new		x	x			seen large on the sheet; in the real bag still to do
+icon	pickled_okra	new		x	x			seen large on the sheet; in the real bag still to do
+icon	pickled_red_chili	new		x	x			seen large on the sheet; in the real bag still to do
+icon	pickled_eggplant	new		x	x			seen large on the sheet; in the real bag still to do
+icon	pickled_cucumber	new		x	x			seen large on the sheet; in the real bag still to do
+icon	pickled_pumpkin	new		x	x			seen large on the sheet; in the real bag still to do
+icon	pickled_sweet_potato	new		x	x			seen large on the sheet; in the real bag still to do
+icon	pickled_purple_yam	new		x	x			seen large on the sheet; in the real bag still to do
+icon	pickled_sweet_corn	new		x	x			seen large on the sheet; in the real bag still to do
+icon	pickled_tomato	new		x	x			seen large on the sheet; in the real bag still to do
+icon	pickled_carrot	new		x	x			seen large on the sheet; in the real bag still to do
+icon	pickled_cabbage	new		x	x			seen large on the sheet; in the real bag still to do
+icon	pickled_garlic	new		x	x			seen large on the sheet; in the real bag still to do
+icon	pickled_soybean	new		x	x			seen large on the sheet; in the real bag still to do
+icon	pickled_peanut	new		x	x			seen large on the sheet; in the real bag still to do
+icon	pineapple_jam	new		x	x			seen large on the sheet; in the real bag still to do
+icon	pineapple_cordial	new		x	x			seen large on the sheet; in the real bag still to do
+icon	watermelon_jam	new		x	x			seen large on the sheet; in the real bag still to do
+icon	watermelon_cordial	new		x	x			seen large on the sheet; in the real bag still to do
+icon	strawberry_jam	new		x	x			seen large on the sheet; in the real bag still to do
+icon	strawberry_cordial	new		x	x			seen large on the sheet; in the real bag still to do
+icon	passion_fruit_jam	new		x	x			seen large on the sheet; in the real bag still to do
+icon	passion_fruit_cordial	new		x	x			seen large on the sheet; in the real bag still to do
+icon	banana_jam	new		x	x			seen large on the sheet; in the real bag still to do
+icon	banana_cordial	new		x	x			seen large on the sheet; in the real bag still to do
+icon	roselle_jam	new		x	x			seen large on the sheet; in the real bag still to do
+icon	roselle_cordial	new		x	x			seen large on the sheet; in the real bag still to do
+icon	grapes_jam	new		x	x			seen large on the sheet; in the real bag still to do
+icon	grapes_cordial	new		x	x			seen large on the sheet; in the real bag still to do
+icon	hibiscus_essence	new		x	x			seen large on the sheet; in the real bag still to do
+icon	sunflower_essence	new		x	x			seen large on the sheet; in the real bag still to do
+icon	butterfly_pea_essence	new		x	x			seen large on the sheet; in the real bag still to do
+icon	cosmos_essence	new		x	x			seen large on the sheet; in the real bag still to do
+icon	moonfruit_jam	new		x	x			seen large on the sheet; in the real bag still to do
+icon	moonfruit_cordial	new		x	x			seen large on the sheet; in the real bag still to do
+icon	emberfruit_jam	new		x	x			seen large on the sheet; in the real bag still to do
+icon	emberfruit_cordial	new		x	x			seen large on the sheet; in the real bag still to do
+icon	stormberry_jam	new		x	x			seen large on the sheet; in the real bag still to do
+icon	stormberry_cordial	new		x	x			seen large on the sheet; in the real bag still to do
+icon	pickled_ghost_pepper_lantern	new		x	x			seen large on the sheet; in the real bag still to do
+icon	first_seed_fruit_jam	new		x	x			seen large on the sheet; in the real bag still to do
+icon	first_seed_fruit_cordial	new		x	x			seen large on the sheet; in the real bag still to do
+icon	pickled_potato	new		x	x			seen large on the sheet; in the real bag still to do
+icon	potato_crisps	new		x	x			seen large on the sheet; in the real bag still to do
+icon	blueberry_jam	new		x	x			seen large on the sheet; in the real bag still to do
+icon	blueberry_cordial	new		x	x			seen large on the sheet; in the real bag still to do
+icon	lavender_essence	new		x	x			seen large on the sheet; in the real bag still to do
+icon	tulip_essence	new		x	x			seen large on the sheet; in the real bag still to do
+icon	pickled_artichoke	new		x	x			seen large on the sheet; in the real bag still to do
+icon	snow_lotus_essence	new		x	x			seen large on the sheet; in the real bag still to do
+icon	singing_bellflower_essence	new		x	x			seen large on the sheet; in the real bag still to do
+icon	glass_pear_jam	new		x	x			seen large on the sheet; in the real bag still to do
+icon	glass_pear_cordial	new		x	x			seen large on the sheet; in the real bag still to do
+icon	candy_cloud_jam	new		x	x			seen large on the sheet; in the real bag still to do
+icon	candy_cloud_cordial	new		x	x			seen large on the sheet; in the real bag still to do
+icon	clockwork_melon_jam	new		x	x			seen large on the sheet; in the real bag still to do
+icon	clockwork_melon_cordial	new		x	x			seen large on the sheet; in the real bag still to do
+icon	starfall_pumpkin_jam	new		x	x			seen large on the sheet; in the real bag still to do
+icon	starfall_pumpkin_cordial	new		x	x			seen large on the sheet; in the real bag still to do
+icon	coconut_jam	new		x	x			seen large on the sheet; in the real bag still to do
+icon	mango_jam	new		x	x			seen large on the sheet; in the real bag still to do
+icon	mango_cordial	new		x	x			seen large on the sheet; in the real bag still to do
+icon	lychee_jam	new		x	x			seen large on the sheet; in the real bag still to do
+icon	lychee_cordial	new		x	x			seen large on the sheet; in the real bag still to do
+icon	starfruit_jam	new		x	x			seen large on the sheet; in the real bag still to do
+icon	starfruit_cordial	new		x	x			seen large on the sheet; in the real bag still to do
+icon	lime_jam	new		x	x			seen large on the sheet; in the real bag still to do
+icon	lime_cordial	new		x	x			seen large on the sheet; in the real bag still to do
+icon	mandarin_jam	new		x	x			seen large on the sheet; in the real bag still to do
+icon	mandarin_cordial	new		x	x			seen large on the sheet; in the real bag still to do
+icon	cacao_jam	new		x	x			seen large on the sheet; in the real bag still to do
+icon	cacao_cordial	new		x	x			seen large on the sheet; in the real bag still to do
+icon	island_fig_jam	new		x	x			seen large on the sheet; in the real bag still to do
+icon	island_fig_cordial	new		x	x			seen large on the sheet; in the real bag still to do
+icon	tilapia	new		x	x			seen large on the sheet; in the real bag still to do
+icon	climbing_perch	new		x	x			seen large on the sheet; in the real bag still to do
+icon	river_catfish	new		x	x			seen large on the sheet; in the real bag still to do
+icon	silver_barb	new		x	x			seen large on the sheet; in the real bag still to do
+icon	kissing_gourami	new		x	x			seen large on the sheet; in the real bag still to do
+icon	mahseer	new		x	x			seen large on the sheet; in the real bag still to do
+icon	glass_catfish	new		x	x			seen large on the sheet; in the real bag still to do
+icon	river_prawn	new		x	x			seen large on the sheet; in the real bag still to do
+icon	freshwater_eel	new		x	x			seen large on the sheet; in the real bag still to do
+icon	archerfish	new		x	x			seen large on the sheet; in the real bag still to do
+icon	koi	new		x	x			seen large on the sheet; in the real bag still to do
+icon	betta	new		x	x			seen large on the sheet; in the real bag still to do
+icon	highland_trout	new		x	x			seen large on the sheet; in the real bag still to do
+icon	sardine	new		x	x			seen large on the sheet; in the real bag still to do
+icon	mackerel	new		x	x			seen large on the sheet; in the real bag still to do
+icon	red_snapper	new		x	x			seen large on the sheet; in the real bag still to do
+icon	grouper	new		x	x			seen large on the sheet; in the real bag still to do
+icon	barracuda	new		x	x			seen large on the sheet; in the real bag still to do
+icon	yellowfin_tuna	new		x	x			seen large on the sheet; in the real bag still to do
+icon	squid	new		x	x			seen large on the sheet; in the real bag still to do
+icon	octopus	new		x	x			seen large on the sheet; in the real bag still to do
+icon	flying_fish	new		x	x			seen large on the sheet; in the real bag still to do
+icon	pomfret	new		x	x			seen large on the sheet; in the real bag still to do
+icon	stingray	new		x	x			seen large on the sheet; in the real bag still to do
+icon	moon_jelly	new		x	x			seen large on the sheet; in the real bag still to do
+icon	cuttlefish	new		x	x			seen large on the sheet; in the real bag still to do
+icon	mudskipper	new		x	x			seen large on the sheet; in the real bag still to do
+icon	barramundi	new		x	x			seen large on the sheet; in the real bag still to do
+icon	mud_crab	new		x	x			seen large on the sheet; in the real bag still to do
+icon	mangrove_jack	new		x	x			seen large on the sheet; in the real bag still to do
+icon	green_puffer	new		x	x			seen large on the sheet; in the real bag still to do
+icon	horseshoe_crab	new		x	x			seen large on the sheet; in the real bag still to do
+icon	fiddler_crab	new		x	x			seen large on the sheet; in the real bag still to do
+icon	oyster	new		x	x			seen large on the sheet; in the real bag still to do
+icon	blood_cockle	new		x	x			seen large on the sheet; in the real bag still to do
+icon	electric_ray	new		x	x			seen large on the sheet; in the real bag still to do
+icon	blind_cavefish	new		x	x			seen large on the sheet; in the real bag still to do
+icon	crystal_guppy	new		x	x			seen large on the sheet; in the real bag still to do
+icon	lanternfish	new		x	x			seen large on the sheet; in the real bag still to do
+icon	stone_loach	new		x	x			seen large on the sheet; in the real bag still to do
+icon	glowshrimp	new		x	x			seen large on the sheet; in the real bag still to do
+icon	geode_crab	new		x	x			seen large on the sheet; in the real bag still to do
+icon	drowned_king_crab	new		x	x			seen large on the sheet; in the real bag still to do
+icon	oarfish	new		x	x			seen large on the sheet; in the real bag still to do
+icon	coelacanth	new		x	x			seen large on the sheet; in the real bag still to do
+icon	anglerfish	new		x	x			seen large on the sheet; in the real bag still to do
+icon	old_man_tide	new		x	x			seen large on the sheet; in the real bag still to do
+icon	mirror_carp	new		x	x			seen large on the sheet; in the real bag still to do
+icon	mangrove_phantom	new		x	x			seen large on the sheet; in the real bag still to do
+icon	the_echo_king	new		x	x			seen large on the sheet; in the real bag still to do
+icon	common_grass_butterfly	new		x	x			seen large on the sheet; in the real bag still to do
+icon	blue_morpho	new		x	x			seen large on the sheet; in the real bag still to do
+icon	glasswing	new		x	x			seen large on the sheet; in the real bag still to do
+icon	leaf_butterfly	new		x	x			seen large on the sheet; in the real bag still to do
+icon	paper_kite	new		x	x			seen large on the sheet; in the real bag still to do
+icon	atlas_moth	new		x	x			seen large on the sheet; in the real bag still to do
+icon	luna_moth	new		x	x			seen large on the sheet; in the real bag still to do
+icon	firefly	new		x	x			seen large on the sheet; in the real bag still to do
+icon	rhinoceros_beetle	new		x	x			seen large on the sheet; in the real bag still to do
+icon	rainbow_stag	new		x	x			seen large on the sheet; in the real bag still to do
+icon	jewel_beetle	new		x	x			seen large on the sheet; in the real bag still to do
+icon	ladybird	new		x	x			seen large on the sheet; in the real bag still to do
+icon	red_dragonfly	new		x	x			seen large on the sheet; in the real bag still to do
+icon	blue_dasher	new		x	x			seen large on the sheet; in the real bag still to do
+icon	orchid_mantis	new		x	x			seen large on the sheet; in the real bag still to do
+icon	stick_insect	new		x	x			seen large on the sheet; in the real bag still to do
+icon	field_cricket	new		x	x			seen large on the sheet; in the real bag still to do
+icon	singing_cicada	new		x	x			seen large on the sheet; in the real bag still to do
+icon	weaver_ant	new		x	x			seen large on the sheet; in the real bag still to do
+icon	honeybee	new		x	x			seen large on the sheet; in the real bag still to do
+icon	hermit_crab	new		x	x			seen large on the sheet; in the real bag still to do
+icon	ghost_crab	new		x	x			seen large on the sheet; in the real bag still to do
+icon	banana_spider	new		x	x			seen large on the sheet; in the real bag still to do
+icon	peacock_spider	new		x	x			seen large on the sheet; in the real bag still to do
+icon	giant_snail	new		x	x			seen large on the sheet; in the real bag still to do
+icon	mist_wisp_moth	new		x	x			seen large on the sheet; in the real bag still to do
 icon	wild_pegaga	new	x	x	x	x	x	how it grows and how it looks in the bag
 icon	wild_ginger_flower	new	x	x	x	x	x	how it grows and how it looks in the bag
 icon	straw_mushroom	new	x	x	x	x	x	how it grows and how it looks in the bag
@@ -305,479 +305,479 @@ icon	scallop_shell	new	x	x	x	x	x	how it grows and how it looks in the bag
 icon	starfish	new	x	x	x	x	x	how it grows and how it looks in the bag
 icon	wood	new						
 icon	hardwood	new						
-icon	stone	old						
-icon	plant_fiber	old						
-icon	clay	old						
-icon	coal	old						
-icon	copper_ore	old						
-icon	iron_ore	old						
-icon	gold_ore	old						
-icon	starmetal_ore	old						
-icon	copper_bar	old						
-icon	iron_bar	old						
-icon	gold_bar	old						
-icon	starmetal_bar	old						
-icon	river_quartz	old						
-icon	beach_glass	old						
-icon	amber_drop	old						
-icon	rose_quartz	old						
-icon	amethyst	old						
-icon	moonstone	old						
-icon	topaz	old						
-icon	aquamarine	old						
-icon	jade	old						
-icon	sapphire	old						
-icon	emerald	old						
-icon	ruby	old						
-icon	diamond	old						
-icon	white_pearl	old						
-icon	black_pearl	old						
-icon	cracked_kendi	old						
-icon	clay_toy_buffalo	old						
-icon	old_seed_jar	old						
-icon	tin_animal_money	old						
-icon	trade_bead_string	old						
-icon	brass_betel_box	old						
-icon	shadow_puppet	old						
-icon	shipwreck_coin	old						
-icon	ship_bell	old						
-icon	brass_sextant	old						
-icon	barnacled_bottle	old						
-icon	captains_spyglass	old						
-icon	megalodon_tooth	old						
-icon	bone_flute	old						
-icon	stone_tortoise	old						
-icon	trilobite_fossil	old						
-icon	fern_fossil	old						
-icon	amber_mosquito	old						
-icon	dinosaur_footprint	old						
-icon	miners_lamp	old						
-icon	petrified_wood	old						
-icon	bronze_drum	old						
-icon	canoe_prow	old						
-icon	salt_pot	old						
-icon	whale_song_stone	old						
-icon	moon_dial	old						
-icon	cave_painting_slab	old						
-icon	miners_journal	old						
-icon	slime_jelly	old						
-icon	bat_wing	old						
-icon	crab_claw_tip	old						
-icon	cave_moss	old						
-icon	spore_dust	old						
-icon	bone_shard	old						
-icon	spider_silk	old						
-icon	ghost_wisp	old						
-icon	golem_core	old						
-icon	frog_croak_sac	old						
-icon	king_crab_crown	old						
-icon	stone_guardian_eye	old						
-icon	egg	old						
-icon	brown_egg	old						
-icon	duck_egg	old						
-icon	goat_milk	old						
-icon	buffalo_milk	old						
-icon	cow_milk	old						
-icon	wool_bundle	old						
-icon	silk_cocoon	old						
-icon	rabbit_charm_foot	old						
-icon	fish_roe	old						
-icon	black_roe	old						
-icon	honey	old						
-icon	jungle_honey	old						
-icon	kaya_spread	old						
-icon	fresh_cheese	old						
+icon	stone	new		x	x			seen large on the sheet; in the real bag still to do
+icon	plant_fiber	new		x	x			seen large on the sheet; in the real bag still to do
+icon	clay	new		x	x			seen large on the sheet; in the real bag still to do
+icon	coal	new		x	x			seen large on the sheet; in the real bag still to do
+icon	copper_ore	new		x	x			seen large on the sheet; in the real bag still to do
+icon	iron_ore	new		x	x			seen large on the sheet; in the real bag still to do
+icon	gold_ore	new		x	x			seen large on the sheet; in the real bag still to do
+icon	starmetal_ore	new		x	x			seen large on the sheet; in the real bag still to do
+icon	copper_bar	new		x	x			seen large on the sheet; in the real bag still to do
+icon	iron_bar	new		x	x			seen large on the sheet; in the real bag still to do
+icon	gold_bar	new		x	x			seen large on the sheet; in the real bag still to do
+icon	starmetal_bar	new		x	x			seen large on the sheet; in the real bag still to do
+icon	river_quartz	new		x	x			seen large on the sheet; in the real bag still to do
+icon	beach_glass	new		x	x			seen large on the sheet; in the real bag still to do
+icon	amber_drop	new		x	x			seen large on the sheet; in the real bag still to do
+icon	rose_quartz	new		x	x			seen large on the sheet; in the real bag still to do
+icon	amethyst	new		x	x			seen large on the sheet; in the real bag still to do
+icon	moonstone	new		x	x			seen large on the sheet; in the real bag still to do
+icon	topaz	new		x	x			seen large on the sheet; in the real bag still to do
+icon	aquamarine	new		x	x			seen large on the sheet; in the real bag still to do
+icon	jade	new		x	x			seen large on the sheet; in the real bag still to do
+icon	sapphire	new		x	x			seen large on the sheet; in the real bag still to do
+icon	emerald	new		x	x			seen large on the sheet; in the real bag still to do
+icon	ruby	new		x	x			seen large on the sheet; in the real bag still to do
+icon	diamond	new		x	x			seen large on the sheet; in the real bag still to do
+icon	white_pearl	new		x	x			seen large on the sheet; in the real bag still to do
+icon	black_pearl	new		x	x			seen large on the sheet; in the real bag still to do
+icon	cracked_kendi	new		x	x			seen large on the sheet; in the real bag still to do
+icon	clay_toy_buffalo	new		x	x			seen large on the sheet; in the real bag still to do
+icon	old_seed_jar	new		x	x			seen large on the sheet; in the real bag still to do
+icon	tin_animal_money	new		x	x			seen large on the sheet; in the real bag still to do
+icon	trade_bead_string	new		x	x			seen large on the sheet; in the real bag still to do
+icon	brass_betel_box	new		x	x			seen large on the sheet; in the real bag still to do
+icon	shadow_puppet	new		x	x			seen large on the sheet; in the real bag still to do
+icon	shipwreck_coin	new		x	x			seen large on the sheet; in the real bag still to do
+icon	ship_bell	new		x	x			seen large on the sheet; in the real bag still to do
+icon	brass_sextant	new		x	x			seen large on the sheet; in the real bag still to do
+icon	barnacled_bottle	new		x	x			seen large on the sheet; in the real bag still to do
+icon	captains_spyglass	new		x	x			seen large on the sheet; in the real bag still to do
+icon	megalodon_tooth	new		x	x			seen large on the sheet; in the real bag still to do
+icon	bone_flute	new		x	x			seen large on the sheet; in the real bag still to do
+icon	stone_tortoise	new		x	x			seen large on the sheet; in the real bag still to do
+icon	trilobite_fossil	new		x	x			seen large on the sheet; in the real bag still to do
+icon	fern_fossil	new		x	x			seen large on the sheet; in the real bag still to do
+icon	amber_mosquito	new		x	x			seen large on the sheet; in the real bag still to do
+icon	dinosaur_footprint	new		x	x			seen large on the sheet; in the real bag still to do
+icon	miners_lamp	new		x	x			seen large on the sheet; in the real bag still to do
+icon	petrified_wood	new		x	x			seen large on the sheet; in the real bag still to do
+icon	bronze_drum	new		x	x			seen large on the sheet; in the real bag still to do
+icon	canoe_prow	new		x	x			seen large on the sheet; in the real bag still to do
+icon	salt_pot	new		x	x			seen large on the sheet; in the real bag still to do
+icon	whale_song_stone	new		x	x			seen large on the sheet; in the real bag still to do
+icon	moon_dial	new		x	x			seen large on the sheet; in the real bag still to do
+icon	cave_painting_slab	new		x	x			seen large on the sheet; in the real bag still to do
+icon	miners_journal	new		x	x			seen large on the sheet; in the real bag still to do
+icon	slime_jelly	new		x	x			seen large on the sheet; in the real bag still to do
+icon	bat_wing	new		x	x			seen large on the sheet; in the real bag still to do
+icon	crab_claw_tip	new		x	x			seen large on the sheet; in the real bag still to do
+icon	cave_moss	new		x	x			seen large on the sheet; in the real bag still to do
+icon	spore_dust	new		x	x			seen large on the sheet; in the real bag still to do
+icon	bone_shard	new		x	x			seen large on the sheet; in the real bag still to do
+icon	spider_silk	new		x	x			seen large on the sheet; in the real bag still to do
+icon	ghost_wisp	new		x	x			seen large on the sheet; in the real bag still to do
+icon	golem_core	new		x	x			seen large on the sheet; in the real bag still to do
+icon	frog_croak_sac	new		x	x			seen large on the sheet; in the real bag still to do
+icon	king_crab_crown	new		x	x			seen large on the sheet; in the real bag still to do
+icon	stone_guardian_eye	new		x	x			seen large on the sheet; in the real bag still to do
+icon	egg	new		x	x			seen large on the sheet; in the real bag still to do
+icon	brown_egg	new		x	x			seen large on the sheet; in the real bag still to do
+icon	duck_egg	new		x	x			seen large on the sheet; in the real bag still to do
+icon	goat_milk	new		x	x			seen large on the sheet; in the real bag still to do
+icon	buffalo_milk	new		x	x			seen large on the sheet; in the real bag still to do
+icon	cow_milk	new		x	x			seen large on the sheet; in the real bag still to do
+icon	wool_bundle	new		x	x			seen large on the sheet; in the real bag still to do
+icon	silk_cocoon	new		x	x			seen large on the sheet; in the real bag still to do
+icon	rabbit_charm_foot	new		x	x			seen large on the sheet; in the real bag still to do
+icon	fish_roe	new		x	x			seen large on the sheet; in the real bag still to do
+icon	black_roe	new		x	x			seen large on the sheet; in the real bag still to do
+icon	honey	new		x	x			seen large on the sheet; in the real bag still to do
+icon	jungle_honey	new		x	x			seen large on the sheet; in the real bag still to do
+icon	kaya_spread	new		x	x			seen large on the sheet; in the real bag still to do
+icon	fresh_cheese	new		x	x			seen large on the sheet; in the real bag still to do
 icon	goat_cheese	new						
-icon	buffalo_curd	old						
-icon	cotton_cloth	old						
-icon	wool_cloth	old						
-icon	silk_cloth	old						
-icon	ground_coffee	old						
-icon	dried_tea	old						
-icon	cocoa_powder	old						
-icon	smoked_fish	old						
-icon	fine_smoked_fish	old						
-icon	royal_smoked_fish	old						
-icon	coconut_milk	old						
-icon	coconut_oil	old						
-icon	milled_rice	old						
-icon	rice_flour	old						
-icon	tofu	old						
-icon	tempeh	old						
-icon	soy_sauce	old						
-icon	fish_sauce	old						
-icon	salted_roe	old						
-icon	caviar	old						
-icon	charcoal_block	old						
-icon	sugar	old						
-icon	sea_salt	old						
-icon	rice_noodles	old						
-icon	egg_noodles	old						
-icon	cooking_oil	old						
-icon	vinegar	old						
-icon	broken_flipflop	old						
-icon	soggy_newspaper	old						
-icon	tin_can	old						
-icon	plastic_bottle	old						
-icon	tangled_net	old						
-icon	hoe_0	old						
-icon	hoe_1	old						
-icon	hoe_2	old						
-icon	hoe_3	old						
-icon	hoe_4	old						
-icon	can_0	old						
-icon	can_1	old						
-icon	can_2	old						
-icon	can_3	old						
-icon	can_4	old						
-icon	axe_0	old						
-icon	axe_1	old						
-icon	axe_2	old						
-icon	axe_3	old						
-icon	axe_4	old						
-icon	pick_0	old						
-icon	pick_1	old						
-icon	pick_2	old						
-icon	pick_3	old						
-icon	pick_4	old						
-icon	sickle_0	old						
-icon	sickle_1	old						
-icon	sickle_2	old						
-icon	sickle_3	old						
-icon	sickle_4	old						
-icon	rod_0	old						
-icon	rod_1	old						
-icon	rod_2	old						
-icon	rod_3	old						
-icon	rod_4	old						
-icon	net_0	old						
-icon	bamboo_stick	old						
-icon	farm_parang	old						
-icon	palm_slingshot	old						
-icon	bamboo_blowpipe	old						
-icon	kerambit	old						
-icon	bronze_gong_hammer	old						
-icon	coral_trident	old						
-icon	monsoon_bow	old						
-icon	straw_farmer_hat	old						
-icon	fishers_bucket_hat	old						
-icon	flower_crown	old						
-icon	miners_headlamp	old						
-icon	leaf_umbrella_hat	old						
-icon	explorers_pith_hat	old						
-icon	cat_ears	old						
-icon	chefs_toque	old						
-icon	beekeepers_veil	old						
-icon	moon_rabbit_ears	old						
-icon	golden_farmer_hat	old						
-icon	lucky_coin	old						
-icon	seed_pouch	old						
-icon	swift_anklet	old						
-icon	magnet_stone	old						
-icon	friendship_beads	old						
-icon	healing_locket	old						
-icon	moon_ring	old						
-icon	star_compass	old						
-icon	trail_boots	old						
-icon	reef_shoes	old						
-icon	miners_boots	old						
-icon	chair	old						
-icon	table	old						
-icon	floor_lamp	old						
-icon	daybed	old						
-icon	rug	old						
-icon	bookshelf	old						
-icon	folding_screen	old						
-icon	planter	old						
-icon	drum_stool	old						
-icon	cabinet	old						
-icon	aquarium	old						
-icon	wall_shrine	old						
-icon	soil_and_patience	old						
-icon	a_year_of_rice	old						
-icon	the_whispering_orchard	old						
-icon	leaves_you_can_eat	old						
-icon	rocks_for_beginners	old						
-icon	knots_hooks_and_lies	old						
-icon	reading_the_tide	old						
-icon	sambal_in_ten_lessons	old						
-icon	grandmothers_do_not_measure	old						
-icon	storage_chest	old						
-icon	preserves_crock	old						
-icon	cordial_press	old						
-icon	clay_furnace	old						
-icon	beehive_box	old						
-icon	cheese_churn	old						
-icon	loom	old						
-icon	smokehouse	old						
-icon	rice_mill	old						
-icon	ferment_barrel	old						
-icon	seed_extractor	old						
-icon	recycler	old						
-icon	gem_garden	old						
-icon	mushroom_log	old						
-icon	fish_trap	old						
-icon	simple_sprinkler	old						
-icon	good_sprinkler	old						
-icon	scarecrow	old						
-icon	bamboo_torch	old						
-icon	stone_lantern	old						
-icon	fence	old						
-icon	garden_gate	old						
-icon	garden_path	old						
-icon	basic_fertilizer	old						
-icon	growth_tonic	old						
-icon	worm_bait	old						
-icon	glow_bait	old						
-icon	cork_bobber	old						
-icon	treasure_lure	old						
-icon	palm_bomb	old						
-icon	jamu_tonic	old						
-icon	royal_jamu	old						
-icon	home_totem	old						
-icon	rain_totem	old						
-icon	campfire	old						
-icon	mini_shipping_box	old						
-icon	scrap_map	old						
-icon	sailors_map	old						
-icon	message_in_a_bottle	old						
-icon	sealed_chest	old						
-icon	mossy_geode	old						
-icon	shell_pendant	old						
-icon	sea_pearl_shard	old						
-icon	golden_coconut	old						
-icon	buffalo_bell	old						
-icon	tin_ore	old						
-icon	silver_ore	old						
-icon	plank	old						
-icon	hardwood_beam	old						
-icon	paper	old						
-icon	glass_sand	old						
-icon	shell_powder	old						
-icon	tin_bar	old						
-icon	silver_bar	old						
-icon	butter	old						
-icon	buffalo_cream	old						
-icon	flower_dye	old						
-icon	indigo_dye	old						
-icon	turmeric_dye	old						
-icon	cut_river_quartz	old						
-icon	cut_beach_glass	old						
-icon	cut_amber_drop	old						
-icon	cut_rose_quartz	old						
-icon	cut_amethyst	old						
-icon	cut_moonstone	old						
-icon	cut_topaz	old						
-icon	cut_aquamarine	old						
-icon	cut_jade	old						
-icon	cut_sapphire	old						
-icon	cut_emerald	old						
-icon	cut_ruby	old						
-icon	cut_diamond	old						
-icon	rattan_weave	old						
-icon	brick	old						
-icon	glass_pane	old						
-icon	coloured_glass	old						
-icon	bronze_bar	old						
-icon	steel_bar	old						
-icon	moonsilver_bar	old						
-icon	wheat_flour	old						
-icon	animal_mash	old						
-icon	country_loaf	old						
-icon	butter_roti	old						
-icon	coconut_bun	old						
-icon	jam_pastry	old						
-icon	cheese_bread	old						
-icon	spice_biscuits	old						
-icon	chocolate_cake	old						
-icon	island_fruitcake	old						
-icon	wedding_tower_cake	old						
-icon	reserve_cordial	old						
-icon	aged_village_cheese	old						
-icon	cave_goat_cheese	old						
-icon	beetle_lacquer	old						
-icon	crawler_wax	old						
-icon	writing_ink	old						
-icon	bug_meal	old						
-icon	silk_thread	old						
-icon	foragers_tea	old						
-icon	specimen_frame	old						
-icon	caviar_gift_box	old						
-icon	gem_lamp	old						
-icon	wild_salve	old						
-icon	lotus_soap	old						
-icon	monster_tonic	old						
-icon	perfume_of_senja	old						
-icon	silver_ring	old						
-icon	pearl_earrings	old						
-icon	gold_pendant	old						
-icon	thread_spool	old						
-icon	spider_cord	old						
-icon	dyed_cloth	old						
-icon	village_shirt	old						
-icon	wool_shawl	old						
-icon	work_gloves	old						
-icon	lucky_plush	old						
-icon	gear	old						
-icon	copper_wire	old						
-icon	circuit	old						
-icon	engine	old						
-icon	golem_motor	old						
-icon	clockwork_buffalo	old						
-icon	storm_lantern	old						
-icon	kampung_radio	old						
-icon	brass_telescope	old						
-icon	breakfast_basket	old						
-icon	picnic_hamper	old						
-icon	fishers_crate	old						
-icon	sawmill_bench	old						
-icon	clay_oven	old						
-icon	apothecary_table	old						
-icon	ageing_cask	old						
-icon	jewellers_bench	old						
-icon	tailors_table	old						
-icon	parts_bench	old						
-icon	packing_table	old						
-icon	sapphire_diver_amulet	old						
-icon	emerald_ranger_clasp	old						
-icon	storm_cell	old						
-icon	tool_table	old						
-icon	storm_mast	old						
-icon	tempo_coil	old						
-icon	season_dome	old						
-icon	twin_gate	old						
-icon	crab_porter	old						
-icon	monkey_foreman	old						
-icon	drone_station	old						
-icon	golem_farmhand	old						
-icon	grafting_knife	old						
-icon	potting_trowel	old						
-icon	hornbill_whistle	old						
-icon	yesterday_glass	old						
-icon	salmon	mid						
-icon	water_wood	old						
-icon	miracle_fruit	old						
-icon	old_coin	old						
-icon	burnt_loaf	old						
+icon	buffalo_curd	new		x	x			seen large on the sheet; in the real bag still to do
+icon	cotton_cloth	new		x	x			seen large on the sheet; in the real bag still to do
+icon	wool_cloth	new		x	x			seen large on the sheet; in the real bag still to do
+icon	silk_cloth	new		x	x			seen large on the sheet; in the real bag still to do
+icon	ground_coffee	new		x	x			seen large on the sheet; in the real bag still to do
+icon	dried_tea	new		x	x			seen large on the sheet; in the real bag still to do
+icon	cocoa_powder	new		x	x			seen large on the sheet; in the real bag still to do
+icon	smoked_fish	new		x	x			seen large on the sheet; in the real bag still to do
+icon	fine_smoked_fish	new		x	x			seen large on the sheet; in the real bag still to do
+icon	royal_smoked_fish	new		x	x			seen large on the sheet; in the real bag still to do
+icon	coconut_milk	new		x	x			seen large on the sheet; in the real bag still to do
+icon	coconut_oil	new		x	x			seen large on the sheet; in the real bag still to do
+icon	milled_rice	new		x	x			seen large on the sheet; in the real bag still to do
+icon	rice_flour	new		x	x			seen large on the sheet; in the real bag still to do
+icon	tofu	new		x	x			seen large on the sheet; in the real bag still to do
+icon	tempeh	new		x	x			seen large on the sheet; in the real bag still to do
+icon	soy_sauce	new		x	x			seen large on the sheet; in the real bag still to do
+icon	fish_sauce	new		x	x			seen large on the sheet; in the real bag still to do
+icon	salted_roe	new		x	x			seen large on the sheet; in the real bag still to do
+icon	caviar	new		x	x			seen large on the sheet; in the real bag still to do
+icon	charcoal_block	new		x	x			seen large on the sheet; in the real bag still to do
+icon	sugar	new		x	x			seen large on the sheet; in the real bag still to do
+icon	sea_salt	new		x	x			seen large on the sheet; in the real bag still to do
+icon	rice_noodles	new		x	x			seen large on the sheet; in the real bag still to do
+icon	egg_noodles	new		x	x			seen large on the sheet; in the real bag still to do
+icon	cooking_oil	new		x	x			seen large on the sheet; in the real bag still to do
+icon	vinegar	new		x	x			seen large on the sheet; in the real bag still to do
+icon	broken_flipflop	new		x	x			seen large on the sheet; in the real bag still to do
+icon	soggy_newspaper	new		x	x			seen large on the sheet; in the real bag still to do
+icon	tin_can	new		x	x			seen large on the sheet; in the real bag still to do
+icon	plastic_bottle	new		x	x			seen large on the sheet; in the real bag still to do
+icon	tangled_net	new		x	x			seen large on the sheet; in the real bag still to do
+icon	hoe_0	new		x	x			seen large on the sheet; in the real bag still to do
+icon	hoe_1	new		x	x			seen large on the sheet; in the real bag still to do
+icon	hoe_2	new		x	x			seen large on the sheet; in the real bag still to do
+icon	hoe_3	new		x	x			seen large on the sheet; in the real bag still to do
+icon	hoe_4	new		x	x			seen large on the sheet; in the real bag still to do
+icon	can_0	new		x	x			seen large on the sheet; in the real bag still to do
+icon	can_1	new		x	x			seen large on the sheet; in the real bag still to do
+icon	can_2	new		x	x			seen large on the sheet; in the real bag still to do
+icon	can_3	new		x	x			seen large on the sheet; in the real bag still to do
+icon	can_4	new		x	x			seen large on the sheet; in the real bag still to do
+icon	axe_0	new		x	x			seen large on the sheet; in the real bag still to do
+icon	axe_1	new		x	x			seen large on the sheet; in the real bag still to do
+icon	axe_2	new		x	x			seen large on the sheet; in the real bag still to do
+icon	axe_3	new		x	x			seen large on the sheet; in the real bag still to do
+icon	axe_4	new		x	x			seen large on the sheet; in the real bag still to do
+icon	pick_0	new		x	x			seen large on the sheet; in the real bag still to do
+icon	pick_1	new		x	x			seen large on the sheet; in the real bag still to do
+icon	pick_2	new		x	x			seen large on the sheet; in the real bag still to do
+icon	pick_3	new		x	x			seen large on the sheet; in the real bag still to do
+icon	pick_4	new		x	x			seen large on the sheet; in the real bag still to do
+icon	sickle_0	new		x	x			seen large on the sheet; in the real bag still to do
+icon	sickle_1	new		x	x			seen large on the sheet; in the real bag still to do
+icon	sickle_2	new		x	x			seen large on the sheet; in the real bag still to do
+icon	sickle_3	new		x	x			seen large on the sheet; in the real bag still to do
+icon	sickle_4	new		x	x			seen large on the sheet; in the real bag still to do
+icon	rod_0	new		x	x			seen large on the sheet; in the real bag still to do
+icon	rod_1	new		x	x			seen large on the sheet; in the real bag still to do
+icon	rod_2	new		x	x			seen large on the sheet; in the real bag still to do
+icon	rod_3	new		x	x			seen large on the sheet; in the real bag still to do
+icon	rod_4	new		x	x			seen large on the sheet; in the real bag still to do
+icon	net_0	new		x	x			seen large on the sheet; in the real bag still to do
+icon	bamboo_stick	new		x	x			seen large on the sheet; in the real bag still to do
+icon	farm_parang	new		x	x			seen large on the sheet; in the real bag still to do
+icon	palm_slingshot	new		x	x			seen large on the sheet; in the real bag still to do
+icon	bamboo_blowpipe	new		x	x			seen large on the sheet; in the real bag still to do
+icon	kerambit	new		x	x			seen large on the sheet; in the real bag still to do
+icon	bronze_gong_hammer	new		x	x			seen large on the sheet; in the real bag still to do
+icon	coral_trident	new		x	x			seen large on the sheet; in the real bag still to do
+icon	monsoon_bow	new		x	x			seen large on the sheet; in the real bag still to do
+icon	straw_farmer_hat	new		x	x			seen large on the sheet; in the real bag still to do
+icon	fishers_bucket_hat	new		x	x			seen large on the sheet; in the real bag still to do
+icon	flower_crown	new		x	x			seen large on the sheet; in the real bag still to do
+icon	miners_headlamp	new		x	x			seen large on the sheet; in the real bag still to do
+icon	leaf_umbrella_hat	new		x	x			seen large on the sheet; in the real bag still to do
+icon	explorers_pith_hat	new		x	x			seen large on the sheet; in the real bag still to do
+icon	cat_ears	new		x	x			seen large on the sheet; in the real bag still to do
+icon	chefs_toque	new		x	x			seen large on the sheet; in the real bag still to do
+icon	beekeepers_veil	new		x	x			seen large on the sheet; in the real bag still to do
+icon	moon_rabbit_ears	new		x	x			seen large on the sheet; in the real bag still to do
+icon	golden_farmer_hat	new		x	x			seen large on the sheet; in the real bag still to do
+icon	lucky_coin	new		x	x			seen large on the sheet; in the real bag still to do
+icon	seed_pouch	new		x	x			seen large on the sheet; in the real bag still to do
+icon	swift_anklet	new		x	x			seen large on the sheet; in the real bag still to do
+icon	magnet_stone	new		x	x			seen large on the sheet; in the real bag still to do
+icon	friendship_beads	new		x	x			seen large on the sheet; in the real bag still to do
+icon	healing_locket	new		x	x			seen large on the sheet; in the real bag still to do
+icon	moon_ring	new		x	x			seen large on the sheet; in the real bag still to do
+icon	star_compass	new		x	x			seen large on the sheet; in the real bag still to do
+icon	trail_boots	new		x	x			seen large on the sheet; in the real bag still to do
+icon	reef_shoes	new		x	x			seen large on the sheet; in the real bag still to do
+icon	miners_boots	new		x	x			seen large on the sheet; in the real bag still to do
+icon	chair	new		x	x			seen large on the sheet; in the real bag still to do
+icon	table	new		x	x			seen large on the sheet; in the real bag still to do
+icon	floor_lamp	new		x	x			seen large on the sheet; in the real bag still to do
+icon	daybed	new		x	x			seen large on the sheet; in the real bag still to do
+icon	rug	new		x	x			seen large on the sheet; in the real bag still to do
+icon	bookshelf	new		x	x			seen large on the sheet; in the real bag still to do
+icon	folding_screen	new		x	x			seen large on the sheet; in the real bag still to do
+icon	planter	new		x	x			seen large on the sheet; in the real bag still to do
+icon	drum_stool	new		x	x			seen large on the sheet; in the real bag still to do
+icon	cabinet	new		x	x			seen large on the sheet; in the real bag still to do
+icon	aquarium	new		x	x			seen large on the sheet; in the real bag still to do
+icon	wall_shrine	new		x	x			seen large on the sheet; in the real bag still to do
+icon	soil_and_patience	new		x	x			seen large on the sheet; in the real bag still to do
+icon	a_year_of_rice	new		x	x			seen large on the sheet; in the real bag still to do
+icon	the_whispering_orchard	new		x	x			seen large on the sheet; in the real bag still to do
+icon	leaves_you_can_eat	new		x	x			seen large on the sheet; in the real bag still to do
+icon	rocks_for_beginners	new		x	x			seen large on the sheet; in the real bag still to do
+icon	knots_hooks_and_lies	new		x	x			seen large on the sheet; in the real bag still to do
+icon	reading_the_tide	new		x	x			seen large on the sheet; in the real bag still to do
+icon	sambal_in_ten_lessons	new		x	x			seen large on the sheet; in the real bag still to do
+icon	grandmothers_do_not_measure	new		x	x			seen large on the sheet; in the real bag still to do
+icon	storage_chest	new		x	x			seen large on the sheet; in the real bag still to do
+icon	preserves_crock	new		x	x			seen large on the sheet; in the real bag still to do
+icon	cordial_press	new		x	x			seen large on the sheet; in the real bag still to do
+icon	clay_furnace	new		x	x			seen large on the sheet; in the real bag still to do
+icon	beehive_box	new		x	x			seen large on the sheet; in the real bag still to do
+icon	cheese_churn	new		x	x			seen large on the sheet; in the real bag still to do
+icon	loom	new		x	x			seen large on the sheet; in the real bag still to do
+icon	smokehouse	new		x	x			seen large on the sheet; in the real bag still to do
+icon	rice_mill	new		x	x			seen large on the sheet; in the real bag still to do
+icon	ferment_barrel	new		x	x			seen large on the sheet; in the real bag still to do
+icon	seed_extractor	new		x	x			seen large on the sheet; in the real bag still to do
+icon	recycler	new		x	x			seen large on the sheet; in the real bag still to do
+icon	gem_garden	new		x	x			seen large on the sheet; in the real bag still to do
+icon	mushroom_log	new		x	x			seen large on the sheet; in the real bag still to do
+icon	fish_trap	new		x	x			seen large on the sheet; in the real bag still to do
+icon	simple_sprinkler	new		x	x			seen large on the sheet; in the real bag still to do
+icon	good_sprinkler	new		x	x			seen large on the sheet; in the real bag still to do
+icon	scarecrow	new		x	x			seen large on the sheet; in the real bag still to do
+icon	bamboo_torch	new		x	x			seen large on the sheet; in the real bag still to do
+icon	stone_lantern	new		x	x			seen large on the sheet; in the real bag still to do
+icon	fence	new		x	x			seen large on the sheet; in the real bag still to do
+icon	garden_gate	new		x	x			seen large on the sheet; in the real bag still to do
+icon	garden_path	new		x	x			seen large on the sheet; in the real bag still to do
+icon	basic_fertilizer	new		x	x			seen large on the sheet; in the real bag still to do
+icon	growth_tonic	new		x	x			seen large on the sheet; in the real bag still to do
+icon	worm_bait	new		x	x			seen large on the sheet; in the real bag still to do
+icon	glow_bait	new		x	x			seen large on the sheet; in the real bag still to do
+icon	cork_bobber	new		x	x			seen large on the sheet; in the real bag still to do
+icon	treasure_lure	new		x	x			seen large on the sheet; in the real bag still to do
+icon	palm_bomb	new		x	x			seen large on the sheet; in the real bag still to do
+icon	jamu_tonic	new		x	x			seen large on the sheet; in the real bag still to do
+icon	royal_jamu	new		x	x			seen large on the sheet; in the real bag still to do
+icon	home_totem	new		x	x			seen large on the sheet; in the real bag still to do
+icon	rain_totem	new		x	x			seen large on the sheet; in the real bag still to do
+icon	campfire	new		x	x			seen large on the sheet; in the real bag still to do
+icon	mini_shipping_box	new		x	x			seen large on the sheet; in the real bag still to do
+icon	scrap_map	new		x	x			seen large on the sheet; in the real bag still to do
+icon	sailors_map	new		x	x			seen large on the sheet; in the real bag still to do
+icon	message_in_a_bottle	new		x	x			seen large on the sheet; in the real bag still to do
+icon	sealed_chest	new		x	x			seen large on the sheet; in the real bag still to do
+icon	mossy_geode	new		x	x			seen large on the sheet; in the real bag still to do
+icon	shell_pendant	new		x	x			seen large on the sheet; in the real bag still to do
+icon	sea_pearl_shard	new		x	x			seen large on the sheet; in the real bag still to do
+icon	golden_coconut	new		x	x			seen large on the sheet; in the real bag still to do
+icon	buffalo_bell	new		x	x			seen large on the sheet; in the real bag still to do
+icon	tin_ore	new		x	x			seen large on the sheet; in the real bag still to do
+icon	silver_ore	new		x	x			seen large on the sheet; in the real bag still to do
+icon	plank	new		x	x			seen large on the sheet; in the real bag still to do
+icon	hardwood_beam	new		x	x			seen large on the sheet; in the real bag still to do
+icon	paper	new		x	x			seen large on the sheet; in the real bag still to do
+icon	glass_sand	new		x	x			seen large on the sheet; in the real bag still to do
+icon	shell_powder	new		x	x			seen large on the sheet; in the real bag still to do
+icon	tin_bar	new		x	x			seen large on the sheet; in the real bag still to do
+icon	silver_bar	new		x	x			seen large on the sheet; in the real bag still to do
+icon	butter	new		x	x			seen large on the sheet; in the real bag still to do
+icon	buffalo_cream	new		x	x			seen large on the sheet; in the real bag still to do
+icon	flower_dye	new		x	x			seen large on the sheet; in the real bag still to do
+icon	indigo_dye	new		x	x			seen large on the sheet; in the real bag still to do
+icon	turmeric_dye	new		x	x			seen large on the sheet; in the real bag still to do
+icon	cut_river_quartz	new		x	x			seen large on the sheet; in the real bag still to do
+icon	cut_beach_glass	new		x	x			seen large on the sheet; in the real bag still to do
+icon	cut_amber_drop	new		x	x			seen large on the sheet; in the real bag still to do
+icon	cut_rose_quartz	new		x	x			seen large on the sheet; in the real bag still to do
+icon	cut_amethyst	new		x	x			seen large on the sheet; in the real bag still to do
+icon	cut_moonstone	new		x	x			seen large on the sheet; in the real bag still to do
+icon	cut_topaz	new		x	x			seen large on the sheet; in the real bag still to do
+icon	cut_aquamarine	new		x	x			seen large on the sheet; in the real bag still to do
+icon	cut_jade	new		x	x			seen large on the sheet; in the real bag still to do
+icon	cut_sapphire	new		x	x			seen large on the sheet; in the real bag still to do
+icon	cut_emerald	new		x	x			seen large on the sheet; in the real bag still to do
+icon	cut_ruby	new		x	x			seen large on the sheet; in the real bag still to do
+icon	cut_diamond	new		x	x			seen large on the sheet; in the real bag still to do
+icon	rattan_weave	new		x	x			seen large on the sheet; in the real bag still to do
+icon	brick	new		x	x			seen large on the sheet; in the real bag still to do
+icon	glass_pane	new		x	x			seen large on the sheet; in the real bag still to do
+icon	coloured_glass	new		x	x			seen large on the sheet; in the real bag still to do
+icon	bronze_bar	new		x	x			seen large on the sheet; in the real bag still to do
+icon	steel_bar	new		x	x			seen large on the sheet; in the real bag still to do
+icon	moonsilver_bar	new		x	x			seen large on the sheet; in the real bag still to do
+icon	wheat_flour	new		x	x			seen large on the sheet; in the real bag still to do
+icon	animal_mash	new		x	x			seen large on the sheet; in the real bag still to do
+icon	country_loaf	new		x	x			seen large on the sheet; in the real bag still to do
+icon	butter_roti	new		x	x			seen large on the sheet; in the real bag still to do
+icon	coconut_bun	new		x	x			seen large on the sheet; in the real bag still to do
+icon	jam_pastry	new		x	x			seen large on the sheet; in the real bag still to do
+icon	cheese_bread	new		x	x			seen large on the sheet; in the real bag still to do
+icon	spice_biscuits	new		x	x			seen large on the sheet; in the real bag still to do
+icon	chocolate_cake	new		x	x			seen large on the sheet; in the real bag still to do
+icon	island_fruitcake	new		x	x			seen large on the sheet; in the real bag still to do
+icon	wedding_tower_cake	new		x	x			seen large on the sheet; in the real bag still to do
+icon	reserve_cordial	new		x	x			seen large on the sheet; in the real bag still to do
+icon	aged_village_cheese	new		x	x			seen large on the sheet; in the real bag still to do
+icon	cave_goat_cheese	new		x	x			seen large on the sheet; in the real bag still to do
+icon	beetle_lacquer	new		x	x			seen large on the sheet; in the real bag still to do
+icon	crawler_wax	new		x	x			seen large on the sheet; in the real bag still to do
+icon	writing_ink	new		x	x			seen large on the sheet; in the real bag still to do
+icon	bug_meal	new		x	x			seen large on the sheet; in the real bag still to do
+icon	silk_thread	new		x	x			seen large on the sheet; in the real bag still to do
+icon	foragers_tea	new		x	x			seen large on the sheet; in the real bag still to do
+icon	specimen_frame	new		x	x			seen large on the sheet; in the real bag still to do
+icon	caviar_gift_box	new		x	x			seen large on the sheet; in the real bag still to do
+icon	gem_lamp	new		x	x			seen large on the sheet; in the real bag still to do
+icon	wild_salve	new		x	x			seen large on the sheet; in the real bag still to do
+icon	lotus_soap	new		x	x			seen large on the sheet; in the real bag still to do
+icon	monster_tonic	new		x	x			seen large on the sheet; in the real bag still to do
+icon	perfume_of_senja	new		x	x			seen large on the sheet; in the real bag still to do
+icon	silver_ring	new		x	x			seen large on the sheet; in the real bag still to do
+icon	pearl_earrings	new		x	x			seen large on the sheet; in the real bag still to do
+icon	gold_pendant	new		x	x			seen large on the sheet; in the real bag still to do
+icon	thread_spool	new		x	x			seen large on the sheet; in the real bag still to do
+icon	spider_cord	new		x	x			seen large on the sheet; in the real bag still to do
+icon	dyed_cloth	new		x	x			seen large on the sheet; in the real bag still to do
+icon	village_shirt	new		x	x			seen large on the sheet; in the real bag still to do
+icon	wool_shawl	new		x	x			seen large on the sheet; in the real bag still to do
+icon	work_gloves	new		x	x			seen large on the sheet; in the real bag still to do
+icon	lucky_plush	new		x	x			seen large on the sheet; in the real bag still to do
+icon	gear	new		x	x			seen large on the sheet; in the real bag still to do
+icon	copper_wire	new		x	x			seen large on the sheet; in the real bag still to do
+icon	circuit	new		x	x			seen large on the sheet; in the real bag still to do
+icon	engine	new		x	x			seen large on the sheet; in the real bag still to do
+icon	golem_motor	new		x	x			seen large on the sheet; in the real bag still to do
+icon	clockwork_buffalo	new		x	x			seen large on the sheet; in the real bag still to do
+icon	storm_lantern	new		x	x			seen large on the sheet; in the real bag still to do
+icon	kampung_radio	new		x	x			seen large on the sheet; in the real bag still to do
+icon	brass_telescope	new		x	x			seen large on the sheet; in the real bag still to do
+icon	breakfast_basket	new		x	x			seen large on the sheet; in the real bag still to do
+icon	picnic_hamper	new		x	x			seen large on the sheet; in the real bag still to do
+icon	fishers_crate	new		x	x			seen large on the sheet; in the real bag still to do
+icon	sawmill_bench	new		x	x			seen large on the sheet; in the real bag still to do
+icon	clay_oven	new		x	x			seen large on the sheet; in the real bag still to do
+icon	apothecary_table	new		x	x			seen large on the sheet; in the real bag still to do
+icon	ageing_cask	new		x	x			seen large on the sheet; in the real bag still to do
+icon	jewellers_bench	new		x	x			seen large on the sheet; in the real bag still to do
+icon	tailors_table	new		x	x			seen large on the sheet; in the real bag still to do
+icon	parts_bench	new		x	x			seen large on the sheet; in the real bag still to do
+icon	packing_table	new		x	x			seen large on the sheet; in the real bag still to do
+icon	sapphire_diver_amulet	new		x	x			seen large on the sheet; in the real bag still to do
+icon	emerald_ranger_clasp	new		x	x			seen large on the sheet; in the real bag still to do
+icon	storm_cell	new		x	x			seen large on the sheet; in the real bag still to do
+icon	tool_table	new		x	x			seen large on the sheet; in the real bag still to do
+icon	storm_mast	new		x	x			seen large on the sheet; in the real bag still to do
+icon	tempo_coil	new		x	x			seen large on the sheet; in the real bag still to do
+icon	season_dome	new		x	x			seen large on the sheet; in the real bag still to do
+icon	twin_gate	new		x	x			seen large on the sheet; in the real bag still to do
+icon	crab_porter	new		x	x			seen large on the sheet; in the real bag still to do
+icon	monkey_foreman	new		x	x			seen large on the sheet; in the real bag still to do
+icon	drone_station	new		x	x			seen large on the sheet; in the real bag still to do
+icon	golem_farmhand	new		x	x			seen large on the sheet; in the real bag still to do
+icon	grafting_knife	new		x	x			seen large on the sheet; in the real bag still to do
+icon	potting_trowel	new		x	x			seen large on the sheet; in the real bag still to do
+icon	hornbill_whistle	new		x	x			seen large on the sheet; in the real bag still to do
+icon	yesterday_glass	new		x	x			seen large on the sheet; in the real bag still to do
+icon	salmon	new		x	x			seen large on the sheet; in the real bag still to do
+icon	water_wood	new		x	x			seen large on the sheet; in the real bag still to do
+icon	miracle_fruit	new		x	x			seen large on the sheet; in the real bag still to do
+icon	old_coin	new		x	x			seen large on the sheet; in the real bag still to do
+icon	burnt_loaf	new		x	x			seen large on the sheet; in the real bag still to do
 icon	snowdrop	new	x	x	x	x	x	how it grows and how it looks in the bag
 icon	winterberry	new	x	x	x	x	x	how it grows and how it looks in the bag
-icon	nells_loaf	old						
-icon	three_day_rice	old						
-icon	finns_drawing	old						
-icon	halloween_sweets	old						
-icon	muddy_tin_box	old						
-icon	heavy_old_key	old						
-icon	letters_for_bala	old						
-icon	steamed_rice	old						
-icon	fried_egg	old						
-icon	grilled_fish	old						
-icon	garden_salad	old						
-icon	coconut_water	old						
-icon	tomato_soup	old						
-icon	roasted_corn	old						
-icon	banana_fritters	old						
-icon	rain_fritters	old						
-icon	sweet_potato_balls	old						
-icon	tomato_omelette	old						
-icon	garlic_greens	old						
+icon	nells_loaf	new		x	x			seen large on the sheet; in the real bag still to do
+icon	three_day_rice	new		x	x			seen large on the sheet; in the real bag still to do
+icon	finns_drawing	new		x	x			seen large on the sheet; in the real bag still to do
+icon	halloween_sweets	new		x	x			seen large on the sheet; in the real bag still to do
+icon	muddy_tin_box	new		x	x			seen large on the sheet; in the real bag still to do
+icon	heavy_old_key	new		x	x			seen large on the sheet; in the real bag still to do
+icon	letters_for_bala	new		x	x			seen large on the sheet; in the real bag still to do
+icon	steamed_rice	new		x	x			seen large on the sheet; in the real bag still to do
+icon	fried_egg	new		x	x			seen large on the sheet; in the real bag still to do
+icon	grilled_fish	new		x	x			seen large on the sheet; in the real bag still to do
+icon	garden_salad	new		x	x			seen large on the sheet; in the real bag still to do
+icon	coconut_water	new		x	x			seen large on the sheet; in the real bag still to do
+icon	tomato_soup	new		x	x			seen large on the sheet; in the real bag still to do
+icon	roasted_corn	new		x	x			seen large on the sheet; in the real bag still to do
+icon	banana_fritters	new		x	x			seen large on the sheet; in the real bag still to do
+icon	rain_fritters	new		x	x			seen large on the sheet; in the real bag still to do
+icon	sweet_potato_balls	new		x	x			seen large on the sheet; in the real bag still to do
+icon	tomato_omelette	new		x	x			seen large on the sheet; in the real bag still to do
+icon	garlic_greens	new		x	x			seen large on the sheet; in the real bag still to do
 icon	pumpkin_porridge	new						
-icon	kaya_toast	old						
-icon	blue_pea_tea	old						
-icon	ginger_tea	old						
-icon	mint_lime_soda	old						
-icon	hibiscus_cooler	old						
-icon	hot_chocolate	old						
-icon	kampung_coffee	old						
-icon	nasi_goreng	old						
-icon	nasi_kerabu	old						
-icon	nasi_ulam	old						
-icon	bubur_lambuk	old						
-icon	mushroom_risotto	old						
-icon	fried_noodles	old						
-icon	tofu_satay	old						
-icon	spring_rolls	old						
-icon	lucky_pan	old						
-icon	eggplant_boats	old						
-icon	corn_chowder	old						
-icon	fried_stars	old						
-icon	seaweed_soup	old						
+icon	kaya_toast	new		x	x			seen large on the sheet; in the real bag still to do
+icon	blue_pea_tea	new		x	x			seen large on the sheet; in the real bag still to do
+icon	ginger_tea	new		x	x			seen large on the sheet; in the real bag still to do
+icon	mint_lime_soda	new		x	x			seen large on the sheet; in the real bag still to do
+icon	hibiscus_cooler	new		x	x			seen large on the sheet; in the real bag still to do
+icon	hot_chocolate	new		x	x			seen large on the sheet; in the real bag still to do
+icon	kampung_coffee	new		x	x			seen large on the sheet; in the real bag still to do
+icon	nasi_goreng	new		x	x			seen large on the sheet; in the real bag still to do
+icon	nasi_kerabu	new		x	x			seen large on the sheet; in the real bag still to do
+icon	nasi_ulam	new		x	x			seen large on the sheet; in the real bag still to do
+icon	bubur_lambuk	new		x	x			seen large on the sheet; in the real bag still to do
+icon	mushroom_risotto	new		x	x			seen large on the sheet; in the real bag still to do
+icon	fried_noodles	new		x	x			seen large on the sheet; in the real bag still to do
+icon	tofu_satay	new		x	x			seen large on the sheet; in the real bag still to do
+icon	spring_rolls	new		x	x			seen large on the sheet; in the real bag still to do
+icon	lucky_pan	new		x	x			seen large on the sheet; in the real bag still to do
+icon	eggplant_boats	new		x	x			seen large on the sheet; in the real bag still to do
+icon	corn_chowder	new		x	x			seen large on the sheet; in the real bag still to do
+icon	fried_stars	new		x	x			seen large on the sheet; in the real bag still to do
+icon	seaweed_soup	new		x	x			seen large on the sheet; in the real bag still to do
 icon	grilled_squid	new						
-icon	steamed_pomfret	old						
-icon	sweet_sour_fish	old						
-icon	oyster_omelette	old						
-icon	crab_bisque	old						
-icon	chili_crab	old						
-icon	sushi_boat	old						
-icon	salmon_on_a_plank	old						
-icon	king_crab_boil	old						
-icon	mushroom_cream_soup	old						
-icon	cheese_toast	old						
-icon	potato_butter_mash	old						
-icon	blueberry_roti	old						
-icon	artichoke_fritters	old						
-icon	truffle_noodles	old						
-icon	grape_bread	old						
-icon	bahulu	old						
-icon	layer_cake	old						
-icon	pumpkin_pie	old						
-icon	carrot_cake	old						
-icon	pineapple_tarts	old						
-icon	purple_yam_cake	old						
-icon	passion_pavlova	old						
-icon	lychee_jelly	old						
-icon	mango_sticky_rice	old						
-icon	coconut_candy	old						
-icon	peanut_brittle	old						
-icon	vanilla_custard	old						
-icon	fig_and_cheese	old						
-icon	watermelon_ice	old						
-icon	explorers_ration	old						
-icon	miners_stew	old						
-icon	farmers_lunchbox	old						
-icon	lucky_dumplings	old						
-icon	guardian_broth	old						
-icon	island_high_tea	old						
-icon	cloud_floss	old						
-icon	storm_pudding	old						
-icon	snow_lotus_tea	old						
-icon	feast_of_banana_creek	old						
-icon	fx_lamp	old						
-icon	fx_cart	old						
-icon	fx_hay	old						
-icon	fx_crate	old						
-icon	fx_bed	old						
-icon	fx_kitchen	old						
-icon	fx_calendar	old						
-icon	fx_album	old						
-icon	morning_loaf	old						
-icon	flower_garland	old						
-stands on the farm	chair	mid						
-stands on the farm	table	mid						
-stands on the farm	floor_lamp	mid						
-stands on the farm	daybed	mid						
-stands on the farm	rug	mid						
-stands on the farm	bookshelf	mid						
-stands on the farm	folding_screen	mid						
-stands on the farm	planter	mid						
-stands on the farm	drum_stool	mid						
-stands on the farm	cabinet	mid						
-stands on the farm	aquarium	mid						
-stands on the farm	wall_shrine	old						
+icon	steamed_pomfret	new		x	x			seen large on the sheet; in the real bag still to do
+icon	sweet_sour_fish	new		x	x			seen large on the sheet; in the real bag still to do
+icon	oyster_omelette	new		x	x			seen large on the sheet; in the real bag still to do
+icon	crab_bisque	new		x	x			seen large on the sheet; in the real bag still to do
+icon	chili_crab	new		x	x			seen large on the sheet; in the real bag still to do
+icon	sushi_boat	new		x	x			seen large on the sheet; in the real bag still to do
+icon	salmon_on_a_plank	new		x	x			seen large on the sheet; in the real bag still to do
+icon	king_crab_boil	new		x	x			seen large on the sheet; in the real bag still to do
+icon	mushroom_cream_soup	new		x	x			seen large on the sheet; in the real bag still to do
+icon	cheese_toast	new		x	x			seen large on the sheet; in the real bag still to do
+icon	potato_butter_mash	new		x	x			seen large on the sheet; in the real bag still to do
+icon	blueberry_roti	new		x	x			seen large on the sheet; in the real bag still to do
+icon	artichoke_fritters	new		x	x			seen large on the sheet; in the real bag still to do
+icon	truffle_noodles	new		x	x			seen large on the sheet; in the real bag still to do
+icon	grape_bread	new		x	x			seen large on the sheet; in the real bag still to do
+icon	bahulu	new		x	x			seen large on the sheet; in the real bag still to do
+icon	layer_cake	new		x	x			seen large on the sheet; in the real bag still to do
+icon	pumpkin_pie	new		x	x			seen large on the sheet; in the real bag still to do
+icon	carrot_cake	new		x	x			seen large on the sheet; in the real bag still to do
+icon	pineapple_tarts	new		x	x			seen large on the sheet; in the real bag still to do
+icon	purple_yam_cake	new		x	x			seen large on the sheet; in the real bag still to do
+icon	passion_pavlova	new		x	x			seen large on the sheet; in the real bag still to do
+icon	lychee_jelly	new		x	x			seen large on the sheet; in the real bag still to do
+icon	mango_sticky_rice	new		x	x			seen large on the sheet; in the real bag still to do
+icon	coconut_candy	new		x	x			seen large on the sheet; in the real bag still to do
+icon	peanut_brittle	new		x	x			seen large on the sheet; in the real bag still to do
+icon	vanilla_custard	new		x	x			seen large on the sheet; in the real bag still to do
+icon	fig_and_cheese	new		x	x			seen large on the sheet; in the real bag still to do
+icon	watermelon_ice	new		x	x			seen large on the sheet; in the real bag still to do
+icon	explorers_ration	new		x	x			seen large on the sheet; in the real bag still to do
+icon	miners_stew	new		x	x			seen large on the sheet; in the real bag still to do
+icon	farmers_lunchbox	new		x	x			seen large on the sheet; in the real bag still to do
+icon	lucky_dumplings	new		x	x			seen large on the sheet; in the real bag still to do
+icon	guardian_broth	new		x	x			seen large on the sheet; in the real bag still to do
+icon	island_high_tea	new		x	x			seen large on the sheet; in the real bag still to do
+icon	cloud_floss	new		x	x			seen large on the sheet; in the real bag still to do
+icon	storm_pudding	new		x	x			seen large on the sheet; in the real bag still to do
+icon	snow_lotus_tea	new		x	x			seen large on the sheet; in the real bag still to do
+icon	feast_of_banana_creek	new		x	x			seen large on the sheet; in the real bag still to do
+icon	fx_lamp	new		x	x			seen large on the sheet; in the real bag still to do
+icon	fx_cart	new		x	x			seen large on the sheet; in the real bag still to do
+icon	fx_hay	new		x	x			seen large on the sheet; in the real bag still to do
+icon	fx_crate	new		x	x			seen large on the sheet; in the real bag still to do
+icon	fx_bed	new		x	x			seen large on the sheet; in the real bag still to do
+icon	fx_kitchen	new		x	x			seen large on the sheet; in the real bag still to do
+icon	fx_calendar	new		x	x			seen large on the sheet; in the real bag still to do
+icon	fx_album	new		x	x			seen large on the sheet; in the real bag still to do
+icon	morning_loaf	new		x	x			seen large on the sheet; in the real bag still to do
+icon	flower_garland	new		x	x			seen large on the sheet; in the real bag still to do
+stands on the farm	chair	new						drawn anew; not yet looked at set down by the player
+stands on the farm	table	new						drawn anew; not yet looked at set down by the player
+stands on the farm	floor_lamp	new						drawn anew; not yet looked at set down by the player
+stands on the farm	daybed	new						drawn anew; not yet looked at set down by the player
+stands on the farm	rug	new						drawn anew; not yet looked at set down by the player
+stands on the farm	bookshelf	new						drawn anew; not yet looked at set down by the player
+stands on the farm	folding_screen	new						drawn anew; not yet looked at set down by the player
+stands on the farm	planter	new						drawn anew; not yet looked at set down by the player
+stands on the farm	drum_stool	new						drawn anew; not yet looked at set down by the player
+stands on the farm	cabinet	new						drawn anew; not yet looked at set down by the player
+stands on the farm	aquarium	new						drawn anew; not yet looked at set down by the player
+stands on the farm	wall_shrine	new						drawn anew; not yet looked at set down by the player
 stands on the farm	storage_chest	new	x	x	x	x	x	
-stands on the farm	preserves_crock	old						
-stands on the farm	cordial_press	old						
-stands on the farm	clay_furnace	old						
+stands on the farm	preserves_crock	new	x	x	x	x		summer and autumn not filmed yet
+stands on the farm	cordial_press	new	x	x	x	x		summer and autumn not filmed yet
+stands on the farm	clay_furnace	new	x	x	x	x		summer and autumn not filmed yet
 stands on the farm	beehive_box	new	x	x	x	x	x	
-stands on the farm	cheese_churn	old						
-stands on the farm	loom	old						
-stands on the farm	smokehouse	old						
-stands on the farm	rice_mill	old						
-stands on the farm	ferment_barrel	old						
-stands on the farm	seed_extractor	old						
-stands on the farm	recycler	old						
-stands on the farm	gem_garden	old						
-stands on the farm	mushroom_log	old						
-stands on the farm	fish_trap	old						
+stands on the farm	cheese_churn	new	x	x	x	x		summer and autumn not filmed yet
+stands on the farm	loom	new	x	x	x	x		summer and autumn not filmed yet
+stands on the farm	smokehouse	new	x	x	x	x		summer and autumn not filmed yet
+stands on the farm	rice_mill	new	x	x	x	x		summer and autumn not filmed yet
+stands on the farm	ferment_barrel	new	x	x	x	x		summer and autumn not filmed yet
+stands on the farm	seed_extractor	new	x	x	x	x		summer and autumn not filmed yet
+stands on the farm	recycler	new	x	x	x	x		summer and autumn not filmed yet
+stands on the farm	gem_garden	new	x	x	x	x		summer and autumn not filmed yet
+stands on the farm	mushroom_log	new	x	x	x	x		summer and autumn not filmed yet
+stands on the farm	fish_trap	new	x	x	x	x		summer and autumn not filmed yet
 stands on the farm	simple_sprinkler	new	x	x	x	x	x	
 stands on the farm	good_sprinkler	new	x	x	x	x	x	
 stands on the farm	scarecrow	new	x	x	x	x	x	
@@ -788,31 +788,31 @@ stands on the farm	garden_gate	new	x	x	x	x	x
 stands on the farm	garden_path	new	x	x	x	x	x	06mb-two-paths.js
 stands on the farm	campfire	new	x	x	x	x	x	
 stands on the farm	mini_shipping_box	new	x	x	x	x	x	
-stands on the farm	sawmill_bench	old						
-stands on the farm	clay_oven	old						
-stands on the farm	apothecary_table	old						
-stands on the farm	ageing_cask	old						
-stands on the farm	jewellers_bench	old						
-stands on the farm	tailors_table	old						
-stands on the farm	parts_bench	old						
-stands on the farm	packing_table	old						
-stands on the farm	tool_table	old						
-stands on the farm	storm_mast	old						
-stands on the farm	tempo_coil	old						
-stands on the farm	season_dome	old						
-stands on the farm	twin_gate	old						
-stands on the farm	crab_porter	old						
-stands on the farm	monkey_foreman	old						
-stands on the farm	drone_station	mid						
-stands on the farm	golem_farmhand	old						
-stands on the farm	fx_lamp	mid						
-stands on the farm	fx_cart	mid						
-stands on the farm	fx_hay	mid						
-stands on the farm	fx_crate	mid						
-stands on the farm	fx_bed	mid						
-stands on the farm	fx_kitchen	mid						
-stands on the farm	fx_calendar	mid						
-stands on the farm	fx_album	mid						
+stands on the farm	sawmill_bench	new	x	x	x	x		summer and autumn not filmed yet
+stands on the farm	clay_oven	new	x	x	x	x		summer and autumn not filmed yet
+stands on the farm	apothecary_table	new	x	x	x	x		summer and autumn not filmed yet
+stands on the farm	ageing_cask	new	x	x	x	x		summer and autumn not filmed yet
+stands on the farm	jewellers_bench	new	x	x	x	x		summer and autumn not filmed yet
+stands on the farm	tailors_table	new	x	x	x	x		summer and autumn not filmed yet
+stands on the farm	parts_bench	new	x	x	x	x		summer and autumn not filmed yet
+stands on the farm	packing_table	new	x	x	x	x		summer and autumn not filmed yet
+stands on the farm	tool_table	new	x	x	x	x		summer and autumn not filmed yet
+stands on the farm	storm_mast	new	x	x	x	x		summer and autumn not filmed yet
+stands on the farm	tempo_coil	new	x	x	x	x		summer and autumn not filmed yet
+stands on the farm	season_dome	new	x	x	x	x		summer and autumn not filmed yet
+stands on the farm	twin_gate	new	x	x	x	x		summer and autumn not filmed yet
+stands on the farm	crab_porter	new	x	x	x	x		summer and autumn not filmed yet
+stands on the farm	monkey_foreman	new	x	x	x	x		summer and autumn not filmed yet
+stands on the farm	drone_station	new						drawn anew; not yet looked at set down by the player
+stands on the farm	golem_farmhand	new	x	x	x	x		summer and autumn not filmed yet
+stands on the farm	fx_lamp	new						drawn anew; not yet looked at set down by the player
+stands on the farm	fx_cart	new						drawn anew; not yet looked at set down by the player
+stands on the farm	fx_hay	new						drawn anew; not yet looked at set down by the player
+stands on the farm	fx_crate	new						drawn anew; not yet looked at set down by the player
+stands on the farm	fx_bed	new						drawn anew; not yet looked at set down by the player
+stands on the farm	fx_kitchen	new						drawn anew; not yet looked at set down by the player
+stands on the farm	fx_calendar	new						drawn anew; not yet looked at set down by the player
+stands on the farm	fx_album	new						drawn anew; not yet looked at set down by the player
 building	hall	new	x	x	x			still to see: every season at night in the game
 building	museum	new	x	x	x			still to see: every season at night in the game
 building	oldhouse	new	x	x	x	x		still to see: every season at night in the game
@@ -919,236 +919,236 @@ building	barn!0	new	x	x		x		seen side by side at normal size, not yet dot by dot
 building	shed!0	new	x	x				seen side by side at normal size, not yet dot by dot
 building	coop!0	new	x	x		x		seen side by side at normal size, not yet dot by dot
 building	silo!0	new	x	x		x		seen side by side at normal size, not yet dot by dot
-thing in a shop	s_forge	mid						
-thing in a shop	s_shelf	mid						
-thing in a shop	c_wall	mid						
-thing in a shop	c_walln	mid						
-thing in a shop	k_wall	mid						
-thing in a shop	m_wall	mid						
-thing in a shop	s_wall	mid						
-thing in a shop	w_wall	mid						
-thing in a shop	w_walln	mid						
-thing in a shop	wall	mid						
-thing in a shop	wn	mid						
-thing in a shop	m_pillar	mid						
-thing in a shop	c_shelf	mid						
-thing in a shop	sh3	mid						
-thing in a shop	sh2	mid						
-thing in a shop	k_shelf	mid						
-thing in a shop	sh1	mid						
-thing in a shop	sh4	mid						
-thing in a shop	w_robe	mid						
-thing in a shop	m_clock	mid						
-thing in a shop	w_clock	mid						
-thing in a shop	w_bed	mid						
-thing in a shop	w_timber	mid						
-thing in a shop	w_dresser	mid						
-thing in a shop	k_fridge	mid						
-thing in a shop	k_lamp	mid						
-thing in a shop	w_lamp	mid						
-thing in a shop	c_cot	mid						
-thing in a shop	s_barrel2	mid						
-thing in a shop	c_counter	mid						
-thing in a shop	counter	mid						
-thing in a shop	k_counter	mid						
-thing in a shop	m_counter	mid						
-thing in a shop	s_counter	mid						
-thing in a shop	w_counter	mid						
-thing in a shop	k_stove1	mid						
-thing in a shop	c_screen	mid						
-thing in a shop	c_case	mid						
-thing in a shop	m_case0	mid						
-thing in a shop	m_case1	mid						
-thing in a shop	m_case2	mid						
-thing in a shop	m_case3	mid						
-thing in a shop	m_case4	mid						
-thing in a shop	m_case5	mid						
-thing in a shop	m_case6	mid						
-thing in a shop	m_case7	mid						
-thing in a shop	k_stove2	mid						
-thing in a shop	sacks	mid						
-thing in a shop	w_sofa	mid						
-thing in a shop	bin1	mid						
-thing in a shop	bin2	mid						
-thing in a shop	bin3	mid						
-thing in a shop	w_bench	mid						
-thing in a shop	barrel	mid						
-thing in a shop	display	mid						
-thing in a shop	bigpot	mid						
-thing in a shop	c_pot	mid						
-thing in a shop	k_pot	mid						
-thing in a shop	m_pot	mid						
-thing in a shop	c_desk	mid						
-thing in a shop	s_bench	mid						
-thing in a shop	w_chair	mid						
-thing in a shop	m_globe	mid						
-thing in a shop	crates	mid						
-thing in a shop	hang	mid						
-thing in a shop	w_table	mid						
-thing in a shop	k_table0	mid						
-thing in a shop	k_table1	mid						
-thing in a shop	k_table2	mid						
-thing in a shop	c_bench	mid						
-thing in a shop	m_bench	mid						
-thing in a shop	s_anvil	mid						
-thing in a shop	s_crates	mid						
-thing in a shop	s_sacks	mid						
-thing in a shop	night	mid						
-thing in a shop	s_barrel	mid						
-thing in a shop	w_night	mid						
-thing in a shop	c_night	mid						
-thing in a shop	cat	mid						
-thing in a shop	k_stool	mid						
-thing in a room	canopy	mid						
-thing in a room	oven	mid						
-thing in a room	g_herb	mid						
-thing in a room	shelf2	mid						
-thing in a room	g_bread	mid						
-thing in a room	g_bread1	mid						
-thing in a room	g_fish	mid						
-thing in a room	g_fish1	mid						
-thing in a room	g_shell	mid						
-thing in a room	shelf0	mid						
-thing in a room	shelf1	mid						
-thing in a room	shelf3	mid						
-thing in a room	post	mid						
-thing in a room	bunk	mid						
-thing in a room	ladder	mid						
-thing in a room	pole	mid						
-thing in a room	wardrobe	mid						
-thing in a room	bookcase	mid						
-thing in a room	china	mid						
-thing in a room	surfrack	mid						
-thing in a room	surfrack1	mid						
-thing in a room	range	mid						
-thing in a room	bookcase1	mid						
-thing in a room	gclock	mid						
-thing in a room	bigbed	mid						
-thing in a room	stairs	mid						
-thing in a room	hearth	mid						
-thing in a room	dresser	mid						
-thing in a room	arclamp	mid						
-thing in a room	loom	mid						
-thing in a room	cot	mid						
-thing in a room	cot1	mid						
-thing in a room	fridge	mid						
-thing in a room	monstera	mid						
-thing in a room	bigvase	mid						
-thing in a room	cabinet	mid						
-thing in a room	bolts	mid						
-thing in a room	gramophone	mid						
-thing in a room	candelabra	mid						
-thing in a room	floorlamp	mid						
-thing in a room	aquarium	mid						
-thing in a room	engine	mid						
-thing in a room	mannequin3	mid						
-thing in a room	orchid	mid						
-thing in a room	telescope	mid						
-thing in a room	counter_bake	mid						
-thing in a room	counter_fish	mid						
-thing in a room	counter_sew	mid						
-thing in a room	mannequin1	mid						
-thing in a room	lab	mid						
-thing in a room	mannequin0	mid						
-thing in a room	stove0	mid						
-thing in a room	window	mid						
-thing in a room	hatch	mid						
-thing in a room	mannequin2	mid						
-thing in a room	umbrellas	mid						
-thing in a room	bonsai	mid						
-thing in a room	screen	mid						
-thing in a room	case_bird	mid						
-thing in a room	case_fish	mid						
-thing in a room	case_moth0	mid						
-thing in a room	case_moth1	mid						
-thing in a room	case_moth2	mid						
-thing in a room	stove1	mid						
-thing in a room	hammock	mid						
-thing in a room	sofa	mid						
-thing in a room	banner	mid						
-thing in a room	console	mid						
-thing in a room	workbench	mid						
-thing in a room	wingchair	mid						
-thing in a room	wingchair1	mid						
-thing in a room	cauldron	mid						
-thing in a room	planter	mid						
-thing in a room	display1	mid						
-thing in a room	chair	mid						
-thing in a room	desk	mid						
-thing in a room	guitar	mid						
-thing in a room	paddles	mid						
-thing in a room	workbench1	mid						
-thing in a room	altar	mid						
-thing in a room	globe	mid						
-thing in a room	display0	mid						
-thing in a room	display2	mid						
-thing in a room	net	mid						
-thing in a room	mirror	mid						
-thing in a room	oldmap	mid						
-thing in a room	table	mid						
-thing in a room	dining0	mid						
-thing in a room	chalk	mid						
-thing in a room	lantern	mid						
-thing in a room	roundtable0	mid						
-thing in a room	roundtable1	mid						
-thing in a room	roundtable2	mid						
-thing in a room	bin	mid						
-thing in a room	futon	mid						
-thing in a room	bench	mid						
-thing in a room	shoerack	mid						
-thing in a room	barrel1	mid						
-thing in a room	clock	mid						
-thing in a room	dining1	mid						
-thing in a room	trophy	mid						
-thing in a room	barrel0	mid						
-thing in a room	bigpaint	mid						
-thing in a room	dining2	mid						
-thing in a room	plates	mid						
-thing in a room	trunk	mid						
-thing in a room	sacks1	mid						
-thing in a room	tyres	mid						
-thing in a room	windownight	mid						
-thing in a room	crates1	mid						
-thing in a room	hangfern	mid						
-thing in a room	picture0	mid						
-thing in a room	picture1	mid						
-thing in a room	picture2	mid						
-thing in a room	picture3	mid						
-thing in a room	crates	mid						
-thing in a room	sacks	mid						
-thing in a room	toolrack	mid						
-thing in a room	calendar	mid						
-thing in a room	flowerbox	mid						
-thing in a room	album	mid						
-thing in a room	basket	mid						
-thing in a room	coffee	mid						
-thing in a room	trainset	mid						
-thing in a room	beanbag	mid						
-thing in a room	lowtable	mid						
-thing in a room	porthole	mid						
-thing in a room	seat	mid						
-thing in a room	cat0	mid						
-thing in a room	cat1	mid						
-thing in a room	cat2	mid						
-thing in a room	cat3	mid						
-thing in a room	herbs	mid						
-thing in a room	stool	mid						
-thing in a room	petbed	mid						
-thing in a room	petbed1	mid						
-thing in a room	zabuton	mid						
-thing in a room	fairylights	mid						
-thing in a room	hatpegs	mid						
-thing in a room	w_bamboo	mid						
-thing in a room	w_batik	mid						
-thing in a room	w_brick	mid						
-thing in a room	w_dado	mid						
-thing in a room	w_log	mid						
-thing in a room	w_metal	mid						
-thing in a room	w_paper	mid						
-thing in a room	w_plain	mid						
-thing in a room	w_plank	mid						
-thing in a room	w_stripe	mid						
-thing in a room	w_tile	mid						
+thing in a shop	s_forge	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a shop	s_shelf	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a shop	c_wall	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a shop	c_walln	new	x	x	x	x	x	the same wall as by day, only the panes change now
+thing in a shop	k_wall	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a shop	m_wall	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a shop	s_wall	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a shop	w_wall	new	x	x	x	x		seen in the shop by day
+thing in a shop	w_walln	new	x	x	x	x	x	the same wall as by day, only the panes change now
+thing in a shop	wall	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a shop	wn	new	x	x	x	x	x	the same wall as by day, only the panes change now
+thing in a shop	m_pillar	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a shop	c_shelf	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a shop	sh3	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a shop	sh2	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a shop	k_shelf	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a shop	sh1	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a shop	sh4	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a shop	w_robe	new	x	x	x	x		seen in the shop by day
+thing in a shop	m_clock	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a shop	w_clock	new	x	x	x	x		seen in the shop by day
+thing in a shop	w_bed	new	x	x	x	x		seen in the shop by day
+thing in a shop	w_timber	new	x	x	x	x		seen in the shop by day
+thing in a shop	w_dresser	new	x	x	x	x		seen in the shop by day
+thing in a shop	k_fridge	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a shop	k_lamp	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a shop	w_lamp	new	x	x	x	x		seen in the shop by day
+thing in a shop	c_cot	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a shop	s_barrel2	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a shop	c_counter	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a shop	counter	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a shop	k_counter	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a shop	m_counter	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a shop	s_counter	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a shop	w_counter	new	x	x	x	x		seen in the shop by day
+thing in a shop	k_stove1	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a shop	c_screen	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a shop	c_case	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a shop	m_case0	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a shop	m_case1	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a shop	m_case2	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a shop	m_case3	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a shop	m_case4	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a shop	m_case5	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a shop	m_case6	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a shop	m_case7	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a shop	k_stove2	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a shop	sacks	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a shop	w_sofa	new	x	x	x	x		seen in the shop by day
+thing in a shop	bin1	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a shop	bin2	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a shop	bin3	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a shop	w_bench	new	x	x	x	x		seen in the shop by day
+thing in a shop	barrel	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a shop	display	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a shop	bigpot	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a shop	c_pot	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a shop	k_pot	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a shop	m_pot	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a shop	c_desk	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a shop	s_bench	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a shop	w_chair	new	x	x	x	x		seen in the shop by day
+thing in a shop	m_globe	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a shop	crates	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a shop	hang	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a shop	w_table	new	x	x	x	x		seen in the shop by day
+thing in a shop	k_table0	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a shop	k_table1	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a shop	k_table2	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a shop	c_bench	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a shop	m_bench	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a shop	s_anvil	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a shop	s_crates	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a shop	s_sacks	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a shop	night	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a shop	s_barrel	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a shop	w_night	new	x	x	x	x		seen in the shop by day
+thing in a shop	c_night	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a shop	cat	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a shop	k_stool	new	x	x	x	x	x	seen in the shop by day and by night
+thing in a room	canopy	new	x	x	x	x	x	
+thing in a room	oven	new	x	x	x	x		
+thing in a room	g_herb	new	x	x	x	x		
+thing in a room	shelf2	new	x	x	x	x		
+thing in a room	g_bread	new	x	x	x	x		
+thing in a room	g_bread1	new	x	x	x	x		
+thing in a room	g_fish	new	x	x	x	x		
+thing in a room	g_fish1	new	x	x	x	x		
+thing in a room	g_shell	new	x	x	x	x		
+thing in a room	shelf0	new	x	x	x	x	x	
+thing in a room	shelf1	new	x	x	x			not seen in a room yet, only on the sheet
+thing in a room	shelf3	new	x	x	x			not seen in a room yet, only on the sheet
+thing in a room	post	new	x	x	x			not seen in a room yet, only on the sheet
+thing in a room	bunk	new	x	x	x	x		
+thing in a room	ladder	new	x	x	x	x	x	
+thing in a room	pole	new	x	x	x	x		
+thing in a room	wardrobe	new	x	x	x			not seen in a room yet, only on the sheet
+thing in a room	bookcase	new	x	x	x	x	x	
+thing in a room	china	new	x	x	x	x	x	
+thing in a room	surfrack	new	x	x	x	x		
+thing in a room	surfrack1	new	x	x	x			not seen in a room yet, only on the sheet
+thing in a room	range	new	x	x	x	x	x	
+thing in a room	bookcase1	new	x	x	x			not seen in a room yet, only on the sheet
+thing in a room	gclock	new	x	x	x	x	x	
+thing in a room	bigbed	new	x	x	x	x	x	
+thing in a room	stairs	new	x	x	x	x	x	
+thing in a room	hearth	new	x	x	x	x	x	
+thing in a room	dresser	new	x	x	x			not seen in a room yet, only on the sheet
+thing in a room	arclamp	new	x	x	x	x		
+thing in a room	loom	new	x	x	x	x		
+thing in a room	cot	new	x	x	x	x	x	
+thing in a room	cot1	new	x	x	x			not seen in a room yet, only on the sheet
+thing in a room	fridge	new	x	x	x	x	x	
+thing in a room	monstera	new	x	x	x	x		
+thing in a room	bigvase	new	x	x	x	x	x	
+thing in a room	cabinet	new	x	x	x			not seen in a room yet, only on the sheet
+thing in a room	bolts	new	x	x	x	x		
+thing in a room	gramophone	new	x	x	x	x	x	
+thing in a room	candelabra	new	x	x	x	x		
+thing in a room	floorlamp	new	x	x	x	x	x	
+thing in a room	aquarium	new	x	x	x	x		
+thing in a room	engine	new	x	x	x	x	x	
+thing in a room	mannequin3	new	x	x	x	x		
+thing in a room	orchid	new	x	x	x	x	x	
+thing in a room	telescope	new	x	x	x	x	x	
+thing in a room	counter_bake	new	x	x	x	x		
+thing in a room	counter_fish	new	x	x	x	x		
+thing in a room	counter_sew	new	x	x	x	x		
+thing in a room	mannequin1	new	x	x	x	x		
+thing in a room	lab	new	x	x	x	x	x	
+thing in a room	mannequin0	new	x	x	x	x		
+thing in a room	stove0	new	x	x	x	x	x	
+thing in a room	window	new	x	x	x	x	x	
+thing in a room	hatch	new	x	x	x	x	x	
+thing in a room	mannequin2	new	x	x	x	x		
+thing in a room	umbrellas	new	x	x	x	x	x	
+thing in a room	bonsai	new	x	x	x	x	x	
+thing in a room	screen	new	x	x	x			not seen in a room yet, only on the sheet
+thing in a room	case_bird	new	x	x	x			not seen in a room yet, only on the sheet
+thing in a room	case_fish	new	x	x	x	x		
+thing in a room	case_moth0	new	x	x	x	x		
+thing in a room	case_moth1	new	x	x	x	x		
+thing in a room	case_moth2	new	x	x	x	x		
+thing in a room	stove1	new	x	x	x			not seen in a room yet, only on the sheet
+thing in a room	hammock	new	x	x	x	x		
+thing in a room	sofa	new	x	x	x	x		
+thing in a room	banner	new	x	x	x	x	x	
+thing in a room	console	new	x	x	x	x		
+thing in a room	workbench	new	x	x	x	x	x	
+thing in a room	wingchair	new	x	x	x	x		
+thing in a room	wingchair1	new	x	x	x			not seen in a room yet, only on the sheet
+thing in a room	cauldron	new	x	x	x	x		
+thing in a room	planter	new	x	x	x	x	x	
+thing in a room	display1	new	x	x	x	x		
+thing in a room	chair	new	x	x	x	x		
+thing in a room	desk	new	x	x	x	x	x	
+thing in a room	guitar	new	x	x	x	x	x	
+thing in a room	paddles	new	x	x	x	x		
+thing in a room	workbench1	new	x	x	x			not seen in a room yet, only on the sheet
+thing in a room	altar	new	x	x	x	x		
+thing in a room	globe	new	x	x	x	x	x	
+thing in a room	display0	new	x	x	x	x		
+thing in a room	display2	new	x	x	x	x		
+thing in a room	net	new	x	x	x	x		
+thing in a room	mirror	new	x	x	x	x		
+thing in a room	oldmap	new	x	x	x	x		
+thing in a room	table	new	x	x	x	x		
+thing in a room	dining0	new	x	x	x	x	x	
+thing in a room	chalk	new	x	x	x	x	x	
+thing in a room	lantern	new	x	x	x	x		
+thing in a room	roundtable0	new	x	x	x	x	x	
+thing in a room	roundtable1	new	x	x	x			not seen in a room yet, only on the sheet
+thing in a room	roundtable2	new	x	x	x			not seen in a room yet, only on the sheet
+thing in a room	bin	new	x	x	x	x		
+thing in a room	futon	new	x	x	x	x	x	
+thing in a room	bench	new	x	x	x	x	x	
+thing in a room	shoerack	new	x	x	x	x		
+thing in a room	barrel1	new	x	x	x	x	x	
+thing in a room	clock	new	x	x	x	x		
+thing in a room	dining1	new	x	x	x	x	x	
+thing in a room	trophy	new	x	x	x	x	x	
+thing in a room	barrel0	new	x	x	x	x	x	
+thing in a room	bigpaint	new	x	x	x	x		
+thing in a room	dining2	new	x	x	x	x		
+thing in a room	plates	new	x	x	x	x	x	
+thing in a room	trunk	new	x	x	x	x		
+thing in a room	sacks1	new	x	x	x			not seen in a room yet, only on the sheet
+thing in a room	tyres	new	x	x	x	x	x	
+thing in a room	windownight	new	x	x	x	x	x	
+thing in a room	crates1	new	x	x	x			not seen in a room yet, only on the sheet
+thing in a room	hangfern	new	x	x	x	x	x	
+thing in a room	picture0	new	x	x	x			not seen in a room yet, only on the sheet
+thing in a room	picture1	new	x	x	x			not seen in a room yet, only on the sheet
+thing in a room	picture2	new	x	x	x			not seen in a room yet, only on the sheet
+thing in a room	picture3	new	x	x	x			not seen in a room yet, only on the sheet
+thing in a room	crates	new	x	x	x	x	x	
+thing in a room	sacks	new	x	x	x	x	x	
+thing in a room	toolrack	new	x	x	x	x	x	
+thing in a room	calendar	new	x	x	x	x	x	
+thing in a room	flowerbox	new	x	x	x	x	x	
+thing in a room	album	new	x	x	x	x	x	
+thing in a room	basket	new	x	x	x	x	x	
+thing in a room	coffee	new	x	x	x	x	x	
+thing in a room	trainset	new	x	x	x	x	x	
+thing in a room	beanbag	new	x	x	x	x	x	
+thing in a room	lowtable	new	x	x	x	x	x	
+thing in a room	porthole	new	x	x	x	x		
+thing in a room	seat	new	x	x	x	x	x	
+thing in a room	cat0	new	x	x	x			not seen in a room yet, only on the sheet
+thing in a room	cat1	new	x	x	x			not seen in a room yet, only on the sheet
+thing in a room	cat2	new	x	x	x	x	x	
+thing in a room	cat3	new	x	x	x	x		
+thing in a room	herbs	new	x	x	x	x		
+thing in a room	stool	new	x	x	x	x	x	
+thing in a room	petbed	new	x	x	x	x		
+thing in a room	petbed1	new	x	x	x			not seen in a room yet, only on the sheet
+thing in a room	zabuton	new	x	x	x	x	x	
+thing in a room	fairylights	new	x	x	x	x		
+thing in a room	hatpegs	new	x	x	x	x		
+thing in a room	w_bamboo	new	x	x	x	x		
+thing in a room	w_batik	new	x	x	x	x		
+thing in a room	w_brick	new	x	x	x			not seen in a room yet, only on the sheet
+thing in a room	w_dado	new	x	x	x	x	x	
+thing in a room	w_log	new	x	x	x	x	x	
+thing in a room	w_metal	new	x	x	x	x	x	
+thing in a room	w_paper	new	x	x	x	x	x	
+thing in a room	w_plain	new	x	x	x			not seen in a room yet, only on the sheet
+thing in a room	w_plank	new	x	x	x	x		
+thing in a room	w_stripe	new	x	x	x	x	x	
+thing in a room	w_tile	new	x	x	x			not seen in a room yet, only on the sheet
 thing outside	rigtower	new	x	x	x	x	x	rig.py
 thing outside	boat	new	x	x	x	x	x	plaza.py
 thing outside	statue	new	x	x	x	x	x	plaza.py

@@ -9,6 +9,18 @@ For whoever works on this next. **New here? Read `CONTINUE-HERE.md` first.** New
 5. **Say it when something is left out.** The owner asked for raylib, the preview used it, the game does not. That was only said later.
 
 
+## 3 January 2027: the bag, the machines, every room
+- **Every one of the 752 bag pictures is new**, 26 x 26 dots. Modules in `tools/art/hand/`: `harvest packets pantry stuff kit arms larder gifts dishes feast catch small relics wear made machbag furnbag`; each has a dict `ALL`. `pack_hand.py` packs them as `i/NAME`.
+- **Two traps found:** the 51 fish and the eight pieces of the home kit had new pictures, but the game went on showing the old ones (keys `i/NAME_s`, and `it.fix` in `icon()`). After drawing something, look at it IN THE GAME. Both are mended, the old sheet `fish.png` is gone.
+- **`bigfish.py`: the fish on the catch card** are the bag drawings at twice the fineness (`i/NAME_l`, 52 x 52), made by the same code. `bigFish(id)` picks them. Used by the catch card, the item page and the leap out of the water.
+- **All 36 machines and helpers** (`machines1.py` to `machines5.py`, `station.py`): idle, at work (moving parts), finished; what glows at night is its own picture (`m/NAME*`). Smoke: `BREATH` in `10y-two-look.js`. The drone station and its drone are new and larger.
+- **All rooms.** Furniture: `indoors seats beds tables shelves stoves tall store2 wallart`; wall patterns: `roomwalls`; the six shops: `shopkit`; the sea hole in Elder Marlin's floor: `hole`. Packed by **`pack_rooms.py`** (7 seconds) into one sheet, `handr.png`. Keys: `x/` furniture that takes any wood and cloth colour (the dots are stored as steps of a ramp, `HAND9` and `handOf` in `10z-two-rooms.js`), `r/` shop pieces with their own colours, `*` what shines.
+- **Lamps inside** are softer: 2-dot cells, nine steps, woven edges (`10j-light.js`). By day rooms are calmer, so white things are not burnt out. This light is also used OUTSIDE at night: not checked there yet.
+- **`tools/look/hidden.js [least percent] [room]`** says which furniture is hidden behind other furniture. Six rooms were laid out better because of it.
+- Sheets: `docs/art/bag1.png`, `bag2.png`, `machines.png`, `rooms.png`.
+- **Not checked:** the big test has not run since the houses. Machines in summer and autumn, the drone in flight, furniture set down by the player, most bag pictures in the real bag, lamps outside at night. Still old: rugs, mats, floors, people, wild animals, monsters, menus. `docs/REVIEW.tsv` is honest about each one.
+- Next: these checks, then the big test, then people.
+
 ## 2 January 2027, night: every house, whole, broken and half built
 - **All 34 houses and farm buildings are drawn anew and stand in the game**, each with its own shape and its own little story. The brushes are in `tools/art/hand/house.py`, the houses in `farmhouses.py`, `village.py`, `village2.py`, `village3.py`, `village4.py`, `waterside.py`, `wildhouses.py`, `barns.py`. The table of all of them (where the left wall is, where the foot is, chimney, lamps) is `homes.py`. A house is added there and nowhere else.
 - **Seasons:** `house.year(f, 2)` autumn, `year(f, 3)` winter: the same drawing, but roofs carry snow, icicles hang, creepers lose their leaves. Keys `b/NAME_2`, `b/NAME_3`. No snow on the beach. **Night:** `house.night(f)` keeps only what shines (`b/NAME*`).

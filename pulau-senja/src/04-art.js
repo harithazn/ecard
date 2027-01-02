@@ -284,17 +284,16 @@ function picOf(it) {
   return it.cat !== 'dish' && !it.place ? of(it.id) : null;
 }
 // its new picture, if it has one: it is never pressed smaller or pulled larger, in a box of any size it sits in the middle at its own size
-function ownIcon(id) { if (!twoOn || !ITEMS[id] || ITEMS[id].fix || hasTwo('i/' + id + '_s')) return null; const c = two('i/' + id); return c && c.width <= 16 ? c : null; }
+function ownIcon(id) { if (!twoOn || !ITEMS[id] || !hasTwo('i/' + id)) return null; const c = two('i/' + id); return c && c.width <= 16 ? c : null; }
 function iconIn(g, id, x, y, w, h = w) { const c = ownIcon(id); if (c) g.drawImage(c, Math.round(x + (w - c.width) / 2), Math.round(y + (h - c.height) / 2)); else g.drawImage(icon(id, 1), x, y, w, h); }
 function icon(id, small) {
-  const key = small ? id + '/s' : id; if (iconCache[key]) return iconCache[key]; { const f = fishIcon(id); if (f) return iconCache[key] = f; }
-  const it = ITEMS[id]; if (it && it.fix) { const c = fixCv(id, 1), z = Math.min(1, 40 / Math.max(c.width, c.height)), k = document.createElement('canvas'); k.width = k.height = Math.min(40, Math.max(c.width, c.height)); const g = k.getContext('2d'); g.imageSmoothingEnabled = false; g.drawImage(c, (k.width - c.width * z) / 2, k.height - c.height * z, c.width * z, c.height * z); return iconCache[key] = k; } const p = new Px(16, 16), art = it ? it.art : ['rock', '888', 'aaa'];
+  const key = small ? id + '/s' : id; if (iconCache[key]) return iconCache[key];
+  const it = ITEMS[id]; if (it && it.fix && !hasTwo('i/' + id)) { const c = fixCv(id, 1), z = Math.min(1, 40 / Math.max(c.width, c.height)), k = document.createElement('canvas'); k.width = k.height = Math.min(40, Math.max(c.width, c.height)); const g = k.getContext('2d'); g.imageSmoothingEnabled = false; g.drawImage(c, (k.width - c.width * z) / 2, k.height - c.height * z, c.width * z, c.height * z); return iconCache[key] = k; } const p = new Px(16, 16), art = it ? it.art : ['rock', '888', 'aaa'];
   if (Array.isArray(art.rows)) { art.rows.forEach((r, y) => [...r].forEach((ch, x) => { const c = art.palette[ch]; if (c) p.set(x, y, c.replace('#', '')); })); return iconCache[key] = p.canvas(); }
   { const w = it && !small && twoRaw('i/' + id); if (w) return iconCache[key] = w; } // drawn by hand
   { const w = it && wartIcon(id, small); if (w) return iconCache[key] = w; }
   const pic = it && (picOf(it) || !small && !art.rows && bagPic(it));
   if (pic) { const N = small ? 16 : 26, q = new Px(N, N); pic(new Pen(q, small ? .6 : 1, small ? .6 : 1, small ? .62 : 1), q); return iconCache[key] = q.out(-2.8).canvas(); }
-  if (id === 'drone_station' && !small) { const c = droneIcon(); if (c) return iconCache[key] = c; }
   const big = it && it.place && typeof placedSprite === 'function' ? placedSprite(it) : null;
   if (big) { const c = document.createElement('canvas'); c.width = c.height = 32; const g = c.getContext('2d'); g.imageSmoothingEnabled = false; const s = Math.min(1, 32 / Math.max(big.w, big.h)); g.drawImage(big.canvas(), (32 - big.w * s) / 2, (32 - big.h * s) / 2, big.w * s, big.h * s); return iconCache[key] = c; }
   (ICON[art[0]] || ICON.rock)(p, art[1], art[2], art, id); p.out();

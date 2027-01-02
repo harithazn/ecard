@@ -91,6 +91,9 @@ Only then the next thing.
 | snow, autumn | `frost.py` | `drift`, `pile` fallen leaves, `dry_` dry grass, `hips`; ramps `ICE`, `FALL` |
 | boards, metal, pots, glass | `bits.py`, `yard.py` | `boards`, `strap`, `top`, `leg`, `jar`, `box`, `straw` |
 | fences | `fence.py` | five kinds |
+| machines | `machines1.py` to `machines5.py` | `planks`, `rod`, `block`, `hoop`, `rocks`, `arch`, `heat`; three pictures each: idle, at work, finished |
+| rooms | `indoors.py`, then `seats beds tables shelves stoves tall store2 wallart roomwalls shopkit hole` | wood and cloth take any colour (`W1`, `C1` ramps), `shine` and `glow` for night. Pack with `pack_rooms.py` |
+| bag pictures, 26 x 26 | `harvest.py` and the modules after it | `lay`, `orb_`, `tube`, `line_`, `spark`, `sticker`. `bigfish.py` shows how to get a finer, twice as large picture from the same drawing |
 
 Ground, water, cliffs, paths and soil are painted by the game itself, in `src/06m*.js`. The same rules hold there.
 
@@ -119,6 +122,7 @@ A plant is not the same plant all year. Draw its seasons as their own pictures, 
 
 ## In the game
 
+- **Packed is not shown.** Open the real screen where it belongs. Once 59 new bag pictures were ready and the game went on showing the old ones, because an older key came first.
 - What shines at night is its own small picture, cut out of the drawing by `lit(function, box)` in `glow.py`. Windows, lamps, fire.
 - A heap (shoes, umbrellas, glasses): one row after the other from the top down, each thing whole, no dark hole in the middle. A thin thing gets long lines along it, never dots: dots turn an umbrella into a corn cob.
 - Doors, ceilings and ladders: measure against the person (76 dots) before you draw the rest.
