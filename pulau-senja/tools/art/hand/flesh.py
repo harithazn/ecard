@@ -67,3 +67,10 @@ def curve(P, n=60):  # a soft line through its points
     if k == 1: return [tuple(P[0] + (P[1] - P[0]) * s) for s in t]
     from math import comb
     return [tuple(sum(comb(k, i) * (1 - s) ** (k - i) * s ** i * P[i] for i in range(k + 1))) for s in t]
+def plume(e, P, R, ramp, line, by=0, n=26, cuts=None, quill=1):  # one feather along a soft line, R: how wide it is from root to tip
+    Q = curve(P, n); Y, X = np.mgrid[0:e.h, 0:e.w] + .5; D = np.stack([np.hypot(X - x, Y - y) for x, y in Q], -1); i = D.argmin(-1); t = i / (n - 1); w = np.interp(t, np.linspace(0, 1, len(R)), R); m = D.min(-1) < w; T = np.gradient(np.array(Q), axis=0); tx, ty = T[i, 0], T[i, 1]; l = np.hypot(tx, ty) + 1e-6
+    q = np.array(Q); side = ((X - q[i, 0]) * -ty + (Y - q[i, 1]) * tx) / l / np.maximum(w, .5); up = np.sign(-ty * SUN[0] + tx * SUN[1]); L = .56 + .22 * side * up + .1 * t - .1 * (np.abs(side) > .7) * (side * up < 0) - by; e.paint(m, L, ramp, cuts or [.14, .27, .40, .54, .70, .88], line=line); quill and lift(e, Q[5:-4], ramp, quill, thin(m, 1)); return m
+def outline(e, inner, line):  # lines inside a body are soft; only the edge against the world gets the dark line
+    I = [rgb(c) for c in inner]
+    for y, x in zip(*np.nonzero(ring(e.a))):
+        if tuple(e.c[y, x]) in I: e.c[y, x] = rgb(line)
