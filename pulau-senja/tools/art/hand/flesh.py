@@ -55,3 +55,15 @@ def tufts(e, m, L, ramp, size=8, seed=1, r=.68, line=None, off=0, cuts=None, lo=
 def thin(m, n):  # n dots smaller all round
     for _ in range(n): m = m & ~ring(m)
     return m
+def lift(e, pts, ramp, by=1, only=None):  # a line that is only some steps lighter (or darker) than what it runs over
+    R = [rgb(r) for r in ramp]; done = set()
+    for x, y in pts:
+        x, y = int(x), int(y)
+        if (x, y) in done or not (0 <= x < e.w and 0 <= y < e.h) or not e.a[y, x] or (only is not None and not only[y, x]): continue
+        done.add((x, y)); c = tuple(e.c[y, x])
+        if c in R: e.c[y, x] = R[max(0, min(len(R) - 1, R.index(c) + by))]
+def curve(P, n=60):  # a soft line through its points
+    P = np.array(P, float); t = np.linspace(0, 1, n); k = len(P) - 1
+    if k == 1: return [tuple(P[0] + (P[1] - P[0]) * s) for s in t]
+    from math import comb
+    return [tuple(sum(comb(k, i) * (1 - s) ** (k - i) * s ** i * P[i] for i in range(k + 1))) for s in t]
