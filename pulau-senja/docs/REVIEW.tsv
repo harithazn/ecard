@@ -1,0 +1,1998 @@
+group	name	drawn	1	2	3	4	5	note
+icon	bok_choy	old						
+icon	bok_choy_seeds	old						
+icon	long_bean	old						
+icon	long_bean_seeds	old						
+icon	okra	old						
+icon	okra_seeds	old						
+icon	red_chili	old						
+icon	red_chili_seeds	old						
+icon	eggplant	old						
+icon	eggplant_seeds	old						
+icon	cucumber	old						
+icon	cucumber_seeds	old						
+icon	pumpkin	old						
+icon	pumpkin_seeds	old						
+icon	sweet_potato	old						
+icon	sweet_potato_seeds	old						
+icon	purple_yam	old						
+icon	purple_yam_seeds	old						
+icon	sweet_corn	old						
+icon	sweet_corn_seeds	old						
+icon	tomato	old						
+icon	tomato_seeds	old						
+icon	carrot	old						
+icon	carrot_seeds	old						
+icon	cabbage	old						
+icon	cabbage_seeds	old						
+icon	garlic	old						
+icon	garlic_seeds	old						
+icon	soybean	old						
+icon	soybean_seeds	old						
+icon	peanut	old						
+icon	peanut_seeds	old						
+icon	rice	old						
+icon	rice_seeds	old						
+icon	pineapple	old						
+icon	pineapple_seeds	old						
+icon	watermelon	old						
+icon	watermelon_seeds	old						
+icon	strawberry	old						
+icon	strawberry_seeds	old						
+icon	passion_fruit	old						
+icon	passion_fruit_seeds	old						
+icon	banana	old						
+icon	banana_seeds	old						
+icon	roselle	old						
+icon	roselle_seeds	old						
+icon	grapes	old						
+icon	grapes_seeds	old						
+icon	sugarcane	old						
+icon	sugarcane_seeds	old						
+icon	coffee_bean	old						
+icon	coffee_bean_seeds	old						
+icon	tea_leaf	old						
+icon	tea_leaf_seeds	old						
+icon	vanilla_pod	old						
+icon	vanilla_pod_seeds	old						
+icon	ginger	old						
+icon	ginger_seeds	old						
+icon	mint	old						
+icon	mint_seeds	old						
+icon	hibiscus	old						
+icon	hibiscus_seeds	old						
+icon	sunflower	old						
+icon	sunflower_seeds	old						
+icon	butterfly_pea	old						
+icon	butterfly_pea_seeds	old						
+icon	cosmos	old						
+icon	cosmos_seeds	old						
+icon	cotton	old						
+icon	cotton_seeds	old						
+icon	moonfruit	old						
+icon	moonfruit_seeds	old						
+icon	emberfruit	old						
+icon	emberfruit_seeds	old						
+icon	stormberry	old						
+icon	stormberry_seeds	old						
+icon	ghost_pepper_lantern	old						
+icon	ghost_pepper_lantern_seeds	old						
+icon	first_seed_fruit	old						
+icon	first_seed_fruit_seeds	old						
+icon	potato	old						
+icon	potato_seeds	old						
+icon	wheat	old						
+icon	wheat_seeds	old						
+icon	blueberry	old						
+icon	blueberry_seeds	old						
+icon	lavender	old						
+icon	lavender_seeds	old						
+icon	tulip	old						
+icon	tulip_seeds	old						
+icon	artichoke	old						
+icon	artichoke_seeds	old						
+icon	snow_lotus	old						
+icon	snow_lotus_seeds	old						
+icon	singing_bellflower	old						
+icon	singing_bellflower_seeds	old						
+icon	glass_pear	old						
+icon	glass_pear_seeds	old						
+icon	candy_cloud	old						
+icon	candy_cloud_seeds	old						
+icon	clockwork_melon	old						
+icon	clockwork_melon_seeds	old						
+icon	starfall_pumpkin	old						
+icon	starfall_pumpkin_seeds	old						
+icon	coconut	old						
+icon	coconut_sapling	old						
+icon	mango	old						
+icon	mango_sapling	old						
+icon	lychee	old						
+icon	lychee_sapling	old						
+icon	starfruit	old						
+icon	starfruit_sapling	old						
+icon	lime	old						
+icon	lime_sapling	old						
+icon	mandarin	old						
+icon	mandarin_sapling	old						
+icon	cacao	old						
+icon	cacao_sapling	old						
+icon	island_fig	old						
+icon	island_fig_sapling	old						
+icon	pickled_bok_choy	old						
+icon	pickled_long_bean	old						
+icon	pickled_okra	old						
+icon	pickled_red_chili	old						
+icon	pickled_eggplant	old						
+icon	pickled_cucumber	old						
+icon	pickled_pumpkin	old						
+icon	pickled_sweet_potato	old						
+icon	pickled_purple_yam	old						
+icon	pickled_sweet_corn	old						
+icon	pickled_tomato	old						
+icon	pickled_carrot	old						
+icon	pickled_cabbage	old						
+icon	pickled_garlic	old						
+icon	pickled_soybean	old						
+icon	pickled_peanut	old						
+icon	pineapple_jam	old						
+icon	pineapple_cordial	old						
+icon	watermelon_jam	old						
+icon	watermelon_cordial	old						
+icon	strawberry_jam	old						
+icon	strawberry_cordial	old						
+icon	passion_fruit_jam	old						
+icon	passion_fruit_cordial	old						
+icon	banana_jam	old						
+icon	banana_cordial	old						
+icon	roselle_jam	old						
+icon	roselle_cordial	old						
+icon	grapes_jam	old						
+icon	grapes_cordial	old						
+icon	hibiscus_essence	old						
+icon	sunflower_essence	old						
+icon	butterfly_pea_essence	old						
+icon	cosmos_essence	old						
+icon	moonfruit_jam	old						
+icon	moonfruit_cordial	old						
+icon	emberfruit_jam	old						
+icon	emberfruit_cordial	old						
+icon	stormberry_jam	old						
+icon	stormberry_cordial	old						
+icon	pickled_ghost_pepper_lantern	old						
+icon	first_seed_fruit_jam	old						
+icon	first_seed_fruit_cordial	old						
+icon	pickled_potato	old						
+icon	potato_crisps	old						
+icon	blueberry_jam	old						
+icon	blueberry_cordial	old						
+icon	lavender_essence	old						
+icon	tulip_essence	old						
+icon	pickled_artichoke	old						
+icon	snow_lotus_essence	old						
+icon	singing_bellflower_essence	old						
+icon	glass_pear_jam	old						
+icon	glass_pear_cordial	old						
+icon	candy_cloud_jam	old						
+icon	candy_cloud_cordial	old						
+icon	clockwork_melon_jam	old						
+icon	clockwork_melon_cordial	old						
+icon	starfall_pumpkin_jam	old						
+icon	starfall_pumpkin_cordial	old						
+icon	coconut_jam	old						
+icon	mango_jam	old						
+icon	mango_cordial	old						
+icon	lychee_jam	old						
+icon	lychee_cordial	old						
+icon	starfruit_jam	old						
+icon	starfruit_cordial	old						
+icon	lime_jam	old						
+icon	lime_cordial	old						
+icon	mandarin_jam	old						
+icon	mandarin_cordial	old						
+icon	cacao_jam	old						
+icon	cacao_cordial	old						
+icon	island_fig_jam	old						
+icon	island_fig_cordial	old						
+icon	tilapia	mid						
+icon	climbing_perch	mid						
+icon	river_catfish	mid						
+icon	silver_barb	mid						
+icon	kissing_gourami	mid						
+icon	mahseer	mid						
+icon	glass_catfish	mid						
+icon	river_prawn	mid						
+icon	freshwater_eel	mid						
+icon	archerfish	mid						
+icon	koi	mid						
+icon	betta	mid						
+icon	highland_trout	mid						
+icon	sardine	mid						
+icon	mackerel	mid						
+icon	red_snapper	mid						
+icon	grouper	mid						
+icon	barracuda	mid						
+icon	yellowfin_tuna	mid						
+icon	squid	mid						
+icon	octopus	mid						
+icon	flying_fish	mid						
+icon	pomfret	mid						
+icon	stingray	mid						
+icon	moon_jelly	mid						
+icon	cuttlefish	mid						
+icon	mudskipper	mid						
+icon	barramundi	mid						
+icon	mud_crab	mid						
+icon	mangrove_jack	mid						
+icon	green_puffer	mid						
+icon	horseshoe_crab	mid						
+icon	fiddler_crab	mid						
+icon	oyster	mid						
+icon	blood_cockle	mid						
+icon	electric_ray	mid						
+icon	blind_cavefish	mid						
+icon	crystal_guppy	mid						
+icon	lanternfish	mid						
+icon	stone_loach	mid						
+icon	glowshrimp	mid						
+icon	geode_crab	mid						
+icon	drowned_king_crab	mid						
+icon	oarfish	mid						
+icon	coelacanth	mid						
+icon	anglerfish	mid						
+icon	old_man_tide	mid						
+icon	mirror_carp	mid						
+icon	mangrove_phantom	mid						
+icon	the_echo_king	mid						
+icon	common_grass_butterfly	old						
+icon	blue_morpho	old						
+icon	glasswing	old						
+icon	leaf_butterfly	old						
+icon	paper_kite	old						
+icon	atlas_moth	old						
+icon	luna_moth	old						
+icon	firefly	old						
+icon	rhinoceros_beetle	old						
+icon	rainbow_stag	old						
+icon	jewel_beetle	old						
+icon	ladybird	old						
+icon	red_dragonfly	old						
+icon	blue_dasher	old						
+icon	orchid_mantis	old						
+icon	stick_insect	old						
+icon	field_cricket	old						
+icon	singing_cicada	old						
+icon	weaver_ant	old						
+icon	honeybee	old						
+icon	hermit_crab	old						
+icon	ghost_crab	old						
+icon	banana_spider	old						
+icon	peacock_spider	old						
+icon	giant_snail	old						
+icon	mist_wisp_moth	old						
+icon	wild_pegaga	old						
+icon	wild_ginger_flower	old						
+icon	straw_mushroom	old						
+icon	oyster_mushroom	old						
+icon	wood_ear	old						
+icon	red_cap	old						
+icon	wild_honeycomb	old						
+icon	rattan_cane	old						
+icon	jungle_vine	old						
+icon	bamboo_fungus	old						
+icon	damar_resin	old						
+icon	wild_raspberry	old						
+icon	highland_blueberry	old						
+icon	mountain_sage	old						
+icon	edelweiss	old						
+icon	pine_resin	old						
+icon	wild_tea_flower	old						
+icon	mangrove_apple	old						
+icon	sea_purslane	old						
+icon	nipah_fruit	old						
+icon	mangrove_honey	old						
+icon	swamp_lily	old						
+icon	driftwood	old						
+icon	sea_grapes	old						
+icon	nori_weed	old						
+icon	beach_morning_glory	old						
+icon	sunset_coral	old						
+icon	ash_truffle	old						
+icon	cloudberry	old						
+icon	cowrie_shell	old						
+icon	conch_shell	old						
+icon	scallop_shell	old						
+icon	starfish	old						
+icon	wood	new						
+icon	hardwood	new						
+icon	stone	old						
+icon	plant_fiber	old						
+icon	clay	old						
+icon	coal	old						
+icon	copper_ore	old						
+icon	iron_ore	old						
+icon	gold_ore	old						
+icon	starmetal_ore	old						
+icon	copper_bar	old						
+icon	iron_bar	old						
+icon	gold_bar	old						
+icon	starmetal_bar	old						
+icon	river_quartz	old						
+icon	beach_glass	old						
+icon	amber_drop	old						
+icon	rose_quartz	old						
+icon	amethyst	old						
+icon	moonstone	old						
+icon	topaz	old						
+icon	aquamarine	old						
+icon	jade	old						
+icon	sapphire	old						
+icon	emerald	old						
+icon	ruby	old						
+icon	diamond	old						
+icon	white_pearl	old						
+icon	black_pearl	old						
+icon	cracked_kendi	old						
+icon	clay_toy_buffalo	old						
+icon	old_seed_jar	old						
+icon	tin_animal_money	old						
+icon	trade_bead_string	old						
+icon	brass_betel_box	old						
+icon	shadow_puppet	old						
+icon	shipwreck_coin	old						
+icon	ship_bell	old						
+icon	brass_sextant	old						
+icon	barnacled_bottle	old						
+icon	captains_spyglass	old						
+icon	megalodon_tooth	old						
+icon	bone_flute	old						
+icon	stone_tortoise	old						
+icon	trilobite_fossil	old						
+icon	fern_fossil	old						
+icon	amber_mosquito	old						
+icon	dinosaur_footprint	old						
+icon	miners_lamp	old						
+icon	petrified_wood	old						
+icon	bronze_drum	old						
+icon	canoe_prow	old						
+icon	salt_pot	old						
+icon	whale_song_stone	old						
+icon	moon_dial	old						
+icon	cave_painting_slab	old						
+icon	miners_journal	old						
+icon	slime_jelly	old						
+icon	bat_wing	old						
+icon	crab_claw_tip	old						
+icon	cave_moss	old						
+icon	spore_dust	old						
+icon	bone_shard	old						
+icon	spider_silk	old						
+icon	ghost_wisp	old						
+icon	golem_core	old						
+icon	frog_croak_sac	old						
+icon	king_crab_crown	old						
+icon	stone_guardian_eye	old						
+icon	egg	old						
+icon	brown_egg	old						
+icon	duck_egg	old						
+icon	goat_milk	old						
+icon	buffalo_milk	old						
+icon	cow_milk	old						
+icon	wool_bundle	old						
+icon	silk_cocoon	old						
+icon	rabbit_charm_foot	old						
+icon	fish_roe	old						
+icon	black_roe	old						
+icon	honey	old						
+icon	jungle_honey	old						
+icon	kaya_spread	old						
+icon	fresh_cheese	old						
+icon	goat_cheese	new						
+icon	buffalo_curd	old						
+icon	cotton_cloth	old						
+icon	wool_cloth	old						
+icon	silk_cloth	old						
+icon	ground_coffee	old						
+icon	dried_tea	old						
+icon	cocoa_powder	old						
+icon	smoked_fish	old						
+icon	fine_smoked_fish	old						
+icon	royal_smoked_fish	old						
+icon	coconut_milk	old						
+icon	coconut_oil	old						
+icon	milled_rice	old						
+icon	rice_flour	old						
+icon	tofu	old						
+icon	tempeh	old						
+icon	soy_sauce	old						
+icon	fish_sauce	old						
+icon	salted_roe	old						
+icon	caviar	old						
+icon	charcoal_block	old						
+icon	sugar	old						
+icon	sea_salt	old						
+icon	rice_noodles	old						
+icon	egg_noodles	old						
+icon	cooking_oil	old						
+icon	vinegar	old						
+icon	broken_flipflop	old						
+icon	soggy_newspaper	old						
+icon	tin_can	old						
+icon	plastic_bottle	old						
+icon	tangled_net	old						
+icon	hoe_0	old						
+icon	hoe_1	old						
+icon	hoe_2	old						
+icon	hoe_3	old						
+icon	hoe_4	old						
+icon	can_0	old						
+icon	can_1	old						
+icon	can_2	old						
+icon	can_3	old						
+icon	can_4	old						
+icon	axe_0	old						
+icon	axe_1	old						
+icon	axe_2	old						
+icon	axe_3	old						
+icon	axe_4	old						
+icon	pick_0	old						
+icon	pick_1	old						
+icon	pick_2	old						
+icon	pick_3	old						
+icon	pick_4	old						
+icon	sickle_0	old						
+icon	sickle_1	old						
+icon	sickle_2	old						
+icon	sickle_3	old						
+icon	sickle_4	old						
+icon	rod_0	old						
+icon	rod_1	old						
+icon	rod_2	old						
+icon	rod_3	old						
+icon	rod_4	old						
+icon	net_0	old						
+icon	bamboo_stick	old						
+icon	farm_parang	old						
+icon	palm_slingshot	old						
+icon	bamboo_blowpipe	old						
+icon	kerambit	old						
+icon	bronze_gong_hammer	old						
+icon	coral_trident	old						
+icon	monsoon_bow	old						
+icon	straw_farmer_hat	old						
+icon	fishers_bucket_hat	old						
+icon	flower_crown	old						
+icon	miners_headlamp	old						
+icon	leaf_umbrella_hat	old						
+icon	explorers_pith_hat	old						
+icon	cat_ears	old						
+icon	chefs_toque	old						
+icon	beekeepers_veil	old						
+icon	moon_rabbit_ears	old						
+icon	golden_farmer_hat	old						
+icon	lucky_coin	old						
+icon	seed_pouch	old						
+icon	swift_anklet	old						
+icon	magnet_stone	old						
+icon	friendship_beads	old						
+icon	healing_locket	old						
+icon	moon_ring	old						
+icon	star_compass	old						
+icon	trail_boots	old						
+icon	reef_shoes	old						
+icon	miners_boots	old						
+icon	chair	old						
+icon	table	old						
+icon	floor_lamp	old						
+icon	daybed	old						
+icon	rug	old						
+icon	bookshelf	old						
+icon	folding_screen	old						
+icon	planter	old						
+icon	drum_stool	old						
+icon	cabinet	old						
+icon	aquarium	old						
+icon	wall_shrine	old						
+icon	soil_and_patience	old						
+icon	a_year_of_rice	old						
+icon	the_whispering_orchard	old						
+icon	leaves_you_can_eat	old						
+icon	rocks_for_beginners	old						
+icon	knots_hooks_and_lies	old						
+icon	reading_the_tide	old						
+icon	sambal_in_ten_lessons	old						
+icon	grandmothers_do_not_measure	old						
+icon	storage_chest	old						
+icon	preserves_crock	old						
+icon	cordial_press	old						
+icon	clay_furnace	old						
+icon	beehive_box	old						
+icon	cheese_churn	old						
+icon	loom	old						
+icon	smokehouse	old						
+icon	rice_mill	old						
+icon	ferment_barrel	old						
+icon	seed_extractor	old						
+icon	recycler	old						
+icon	gem_garden	old						
+icon	mushroom_log	old						
+icon	fish_trap	old						
+icon	simple_sprinkler	old						
+icon	good_sprinkler	old						
+icon	scarecrow	old						
+icon	bamboo_torch	old						
+icon	stone_lantern	old						
+icon	fence	old						
+icon	garden_gate	old						
+icon	garden_path	old						
+icon	basic_fertilizer	old						
+icon	growth_tonic	old						
+icon	worm_bait	old						
+icon	glow_bait	old						
+icon	cork_bobber	old						
+icon	treasure_lure	old						
+icon	palm_bomb	old						
+icon	jamu_tonic	old						
+icon	royal_jamu	old						
+icon	home_totem	old						
+icon	rain_totem	old						
+icon	campfire	old						
+icon	mini_shipping_box	old						
+icon	scrap_map	old						
+icon	sailors_map	old						
+icon	message_in_a_bottle	old						
+icon	sealed_chest	old						
+icon	mossy_geode	old						
+icon	shell_pendant	old						
+icon	sea_pearl_shard	old						
+icon	golden_coconut	old						
+icon	buffalo_bell	old						
+icon	tin_ore	old						
+icon	silver_ore	old						
+icon	plank	old						
+icon	hardwood_beam	old						
+icon	paper	old						
+icon	glass_sand	old						
+icon	shell_powder	old						
+icon	tin_bar	old						
+icon	silver_bar	old						
+icon	butter	old						
+icon	buffalo_cream	old						
+icon	flower_dye	old						
+icon	indigo_dye	old						
+icon	turmeric_dye	old						
+icon	cut_river_quartz	old						
+icon	cut_beach_glass	old						
+icon	cut_amber_drop	old						
+icon	cut_rose_quartz	old						
+icon	cut_amethyst	old						
+icon	cut_moonstone	old						
+icon	cut_topaz	old						
+icon	cut_aquamarine	old						
+icon	cut_jade	old						
+icon	cut_sapphire	old						
+icon	cut_emerald	old						
+icon	cut_ruby	old						
+icon	cut_diamond	old						
+icon	rattan_weave	old						
+icon	brick	old						
+icon	glass_pane	old						
+icon	coloured_glass	old						
+icon	bronze_bar	old						
+icon	steel_bar	old						
+icon	moonsilver_bar	old						
+icon	wheat_flour	old						
+icon	animal_mash	old						
+icon	country_loaf	old						
+icon	butter_roti	old						
+icon	coconut_bun	old						
+icon	jam_pastry	old						
+icon	cheese_bread	old						
+icon	spice_biscuits	old						
+icon	chocolate_cake	old						
+icon	island_fruitcake	old						
+icon	wedding_tower_cake	old						
+icon	reserve_cordial	old						
+icon	aged_village_cheese	old						
+icon	cave_goat_cheese	old						
+icon	beetle_lacquer	old						
+icon	crawler_wax	old						
+icon	writing_ink	old						
+icon	bug_meal	old						
+icon	silk_thread	old						
+icon	foragers_tea	old						
+icon	specimen_frame	old						
+icon	caviar_gift_box	old						
+icon	gem_lamp	old						
+icon	wild_salve	old						
+icon	lotus_soap	old						
+icon	monster_tonic	old						
+icon	perfume_of_senja	old						
+icon	silver_ring	old						
+icon	pearl_earrings	old						
+icon	gold_pendant	old						
+icon	thread_spool	old						
+icon	spider_cord	old						
+icon	dyed_cloth	old						
+icon	village_shirt	old						
+icon	wool_shawl	old						
+icon	work_gloves	old						
+icon	lucky_plush	old						
+icon	gear	old						
+icon	copper_wire	old						
+icon	circuit	old						
+icon	engine	old						
+icon	golem_motor	old						
+icon	clockwork_buffalo	old						
+icon	storm_lantern	old						
+icon	kampung_radio	old						
+icon	brass_telescope	old						
+icon	breakfast_basket	old						
+icon	picnic_hamper	old						
+icon	fishers_crate	old						
+icon	sawmill_bench	old						
+icon	clay_oven	old						
+icon	apothecary_table	old						
+icon	ageing_cask	old						
+icon	jewellers_bench	old						
+icon	tailors_table	old						
+icon	parts_bench	old						
+icon	packing_table	old						
+icon	sapphire_diver_amulet	old						
+icon	emerald_ranger_clasp	old						
+icon	storm_cell	old						
+icon	tool_table	old						
+icon	storm_mast	old						
+icon	tempo_coil	old						
+icon	season_dome	old						
+icon	twin_gate	old						
+icon	crab_porter	old						
+icon	monkey_foreman	old						
+icon	drone_station	old						
+icon	golem_farmhand	old						
+icon	grafting_knife	old						
+icon	potting_trowel	old						
+icon	hornbill_whistle	old						
+icon	yesterday_glass	old						
+icon	salmon	mid						
+icon	water_wood	old						
+icon	miracle_fruit	old						
+icon	old_coin	old						
+icon	burnt_loaf	old						
+icon	snowdrop	old						
+icon	winterberry	old						
+icon	nells_loaf	old						
+icon	three_day_rice	old						
+icon	finns_drawing	old						
+icon	halloween_sweets	old						
+icon	muddy_tin_box	old						
+icon	heavy_old_key	old						
+icon	letters_for_bala	old						
+icon	steamed_rice	old						
+icon	fried_egg	old						
+icon	grilled_fish	old						
+icon	garden_salad	old						
+icon	coconut_water	old						
+icon	tomato_soup	old						
+icon	roasted_corn	old						
+icon	banana_fritters	old						
+icon	rain_fritters	old						
+icon	sweet_potato_balls	old						
+icon	tomato_omelette	old						
+icon	garlic_greens	old						
+icon	pumpkin_porridge	new						
+icon	kaya_toast	old						
+icon	blue_pea_tea	old						
+icon	ginger_tea	old						
+icon	mint_lime_soda	old						
+icon	hibiscus_cooler	old						
+icon	hot_chocolate	old						
+icon	kampung_coffee	old						
+icon	nasi_goreng	old						
+icon	nasi_kerabu	old						
+icon	nasi_ulam	old						
+icon	bubur_lambuk	old						
+icon	mushroom_risotto	old						
+icon	fried_noodles	old						
+icon	tofu_satay	old						
+icon	spring_rolls	old						
+icon	lucky_pan	old						
+icon	eggplant_boats	old						
+icon	corn_chowder	old						
+icon	fried_stars	old						
+icon	seaweed_soup	old						
+icon	grilled_squid	new						
+icon	steamed_pomfret	old						
+icon	sweet_sour_fish	old						
+icon	oyster_omelette	old						
+icon	crab_bisque	old						
+icon	chili_crab	old						
+icon	sushi_boat	old						
+icon	salmon_on_a_plank	old						
+icon	king_crab_boil	old						
+icon	mushroom_cream_soup	old						
+icon	cheese_toast	old						
+icon	potato_butter_mash	old						
+icon	blueberry_roti	old						
+icon	artichoke_fritters	old						
+icon	truffle_noodles	old						
+icon	grape_bread	old						
+icon	bahulu	old						
+icon	layer_cake	old						
+icon	pumpkin_pie	old						
+icon	carrot_cake	old						
+icon	pineapple_tarts	old						
+icon	purple_yam_cake	old						
+icon	passion_pavlova	old						
+icon	lychee_jelly	old						
+icon	mango_sticky_rice	old						
+icon	coconut_candy	old						
+icon	peanut_brittle	old						
+icon	vanilla_custard	old						
+icon	fig_and_cheese	old						
+icon	watermelon_ice	old						
+icon	explorers_ration	old						
+icon	miners_stew	old						
+icon	farmers_lunchbox	old						
+icon	lucky_dumplings	old						
+icon	guardian_broth	old						
+icon	island_high_tea	old						
+icon	cloud_floss	old						
+icon	storm_pudding	old						
+icon	snow_lotus_tea	old						
+icon	feast_of_banana_creek	old						
+icon	fx_lamp	old						
+icon	fx_cart	old						
+icon	fx_hay	old						
+icon	fx_crate	old						
+icon	fx_bed	old						
+icon	fx_kitchen	old						
+icon	fx_calendar	old						
+icon	fx_album	old						
+icon	morning_loaf	old						
+icon	flower_garland	old						
+stands on the farm	chair	mid						
+stands on the farm	table	mid						
+stands on the farm	floor_lamp	mid						
+stands on the farm	daybed	mid						
+stands on the farm	rug	mid						
+stands on the farm	bookshelf	mid						
+stands on the farm	folding_screen	mid						
+stands on the farm	planter	mid						
+stands on the farm	drum_stool	mid						
+stands on the farm	cabinet	mid						
+stands on the farm	aquarium	mid						
+stands on the farm	wall_shrine	old						
+stands on the farm	storage_chest	old						
+stands on the farm	preserves_crock	old						
+stands on the farm	cordial_press	old						
+stands on the farm	clay_furnace	old						
+stands on the farm	beehive_box	mid						
+stands on the farm	cheese_churn	old						
+stands on the farm	loom	old						
+stands on the farm	smokehouse	old						
+stands on the farm	rice_mill	old						
+stands on the farm	ferment_barrel	old						
+stands on the farm	seed_extractor	old						
+stands on the farm	recycler	old						
+stands on the farm	gem_garden	old						
+stands on the farm	mushroom_log	old						
+stands on the farm	fish_trap	old						
+stands on the farm	simple_sprinkler	mid						
+stands on the farm	good_sprinkler	old						
+stands on the farm	scarecrow	mid						
+stands on the farm	bamboo_torch	old						
+stands on the farm	stone_lantern	old						
+stands on the farm	fence	mid						
+stands on the farm	garden_gate	old						
+stands on the farm	garden_path	old						
+stands on the farm	campfire	old						
+stands on the farm	mini_shipping_box	old						
+stands on the farm	sawmill_bench	old						
+stands on the farm	clay_oven	old						
+stands on the farm	apothecary_table	old						
+stands on the farm	ageing_cask	old						
+stands on the farm	jewellers_bench	old						
+stands on the farm	tailors_table	old						
+stands on the farm	parts_bench	old						
+stands on the farm	packing_table	old						
+stands on the farm	tool_table	old						
+stands on the farm	storm_mast	old						
+stands on the farm	tempo_coil	old						
+stands on the farm	season_dome	old						
+stands on the farm	twin_gate	old						
+stands on the farm	crab_porter	old						
+stands on the farm	monkey_foreman	old						
+stands on the farm	drone_station	mid						
+stands on the farm	golem_farmhand	old						
+stands on the farm	fx_lamp	mid						
+stands on the farm	fx_cart	mid						
+stands on the farm	fx_hay	mid						
+stands on the farm	fx_crate	mid						
+stands on the farm	fx_bed	mid						
+stands on the farm	fx_kitchen	mid						
+stands on the farm	fx_calendar	mid						
+stands on the farm	fx_album	mid						
+building	hall	mid						
+building	museum	mid						
+building	oldhouse	mid						
+building	carpenter	mid						
+building	store	mid						
+building	mill	mid						
+building	home2	mid						
+building	barn	mid						
+building	boathouse	mid						
+building	clinic	mid						
+building	home9	mid						
+building	bakery	mid						
+building	home6	mid						
+building	coop	mid						
+building	cafe	mid						
+building	dewi	mid						
+building	home	mid						
+building	rigmess	mid						
+building	smith	mid						
+building	home3	mid						
+building	home7	mid						
+building	home1	mid						
+building	silo	mid						
+building	cabin	mid						
+building	home5	mid						
+building	smoke	mid						
+building	home4	mid						
+building	hut	mid						
+building	dairy	mid						
+building	pickle	mid						
+building	shed	mid						
+building	fishshop	mid						
+building	glass	mid						
+building	container	mid						
+building	site4	mid						
+building	site5	mid						
+building	site6	mid						
+building	site8	mid						
+building	hall!0	mid						
+building	hall!1	mid						
+building	museum!0	mid						
+building	museum!1	mid						
+building	barn!1	mid						
+building	mill!2	mid						
+building	carpenter!1	mid						
+building	mill!3	mid						
+building	store!1	mid						
+building	barn!2	mid						
+building	barn!3	mid						
+building	home2!1	mid						
+building	mill!1	mid						
+building	carpenter!0	mid						
+building	home2!0	mid						
+building	store!0	mid						
+building	bakery!1	mid						
+building	home6!1	mid						
+building	clinic!1	mid						
+building	coop!1	mid						
+building	bakery!0	mid						
+building	boathouse!0	mid						
+building	boathouse!1	mid						
+building	home6!0	mid						
+building	coop!2	mid						
+building	coop!3	mid						
+building	smith!1	mid						
+building	cafe!1	mid						
+building	clinic!0	mid						
+building	cafe!0	mid						
+building	home!3	mid						
+building	home3!1	mid						
+building	dewi!1	mid						
+building	home1!1	mid						
+building	dewi!0	mid						
+building	smith!0	mid						
+building	silo!2	mid						
+building	home1!0	mid						
+building	silo!3	mid						
+building	home7!1	mid						
+building	home5!1	mid						
+building	cabin!3	mid						
+building	home3!0	mid						
+building	silo!1	mid						
+building	smoke!1	mid						
+building	home5!0	mid						
+building	home7!0	mid						
+building	smoke!2	mid						
+building	smoke!3	mid						
+building	dairy!1	mid						
+building	dairy!2	mid						
+building	dairy!3	mid						
+building	pickle!1	mid						
+building	shed!1	mid						
+building	home4!0	mid						
+building	home4!1	mid						
+building	pickle!3	mid						
+building	pickle!2	mid						
+building	shed!2	mid						
+building	shed!3	mid						
+building	fishshop!1	mid						
+building	glass!0	mid						
+building	fishshop!0	mid						
+building	container!3	mid						
+building	barn!0	mid						
+building	shed!0	mid						
+building	coop!0	mid						
+building	silo!0	mid						
+thing in a shop	s_forge	mid						
+thing in a shop	s_shelf	mid						
+thing in a shop	c_wall	mid						
+thing in a shop	c_walln	mid						
+thing in a shop	k_wall	mid						
+thing in a shop	m_wall	mid						
+thing in a shop	s_wall	mid						
+thing in a shop	w_wall	mid						
+thing in a shop	w_walln	mid						
+thing in a shop	wall	mid						
+thing in a shop	wn	mid						
+thing in a shop	m_pillar	mid						
+thing in a shop	c_shelf	mid						
+thing in a shop	sh3	mid						
+thing in a shop	sh2	mid						
+thing in a shop	k_shelf	mid						
+thing in a shop	sh1	mid						
+thing in a shop	sh4	mid						
+thing in a shop	w_robe	mid						
+thing in a shop	m_clock	mid						
+thing in a shop	w_clock	mid						
+thing in a shop	w_bed	mid						
+thing in a shop	w_timber	mid						
+thing in a shop	w_dresser	mid						
+thing in a shop	k_fridge	mid						
+thing in a shop	k_lamp	mid						
+thing in a shop	w_lamp	mid						
+thing in a shop	c_cot	mid						
+thing in a shop	s_barrel2	mid						
+thing in a shop	c_counter	mid						
+thing in a shop	counter	mid						
+thing in a shop	k_counter	mid						
+thing in a shop	m_counter	mid						
+thing in a shop	s_counter	mid						
+thing in a shop	w_counter	mid						
+thing in a shop	k_stove1	mid						
+thing in a shop	c_screen	mid						
+thing in a shop	c_case	mid						
+thing in a shop	m_case0	mid						
+thing in a shop	m_case1	mid						
+thing in a shop	m_case2	mid						
+thing in a shop	m_case3	mid						
+thing in a shop	m_case4	mid						
+thing in a shop	m_case5	mid						
+thing in a shop	m_case6	mid						
+thing in a shop	m_case7	mid						
+thing in a shop	k_stove2	mid						
+thing in a shop	sacks	mid						
+thing in a shop	w_sofa	mid						
+thing in a shop	bin1	mid						
+thing in a shop	bin2	mid						
+thing in a shop	bin3	mid						
+thing in a shop	w_bench	mid						
+thing in a shop	barrel	mid						
+thing in a shop	display	mid						
+thing in a shop	bigpot	mid						
+thing in a shop	c_pot	mid						
+thing in a shop	k_pot	mid						
+thing in a shop	m_pot	mid						
+thing in a shop	c_desk	mid						
+thing in a shop	s_bench	mid						
+thing in a shop	w_chair	mid						
+thing in a shop	m_globe	mid						
+thing in a shop	crates	mid						
+thing in a shop	hang	mid						
+thing in a shop	w_table	mid						
+thing in a shop	k_table0	mid						
+thing in a shop	k_table1	mid						
+thing in a shop	k_table2	mid						
+thing in a shop	c_bench	mid						
+thing in a shop	m_bench	mid						
+thing in a shop	s_anvil	mid						
+thing in a shop	s_crates	mid						
+thing in a shop	s_sacks	mid						
+thing in a shop	night	mid						
+thing in a shop	s_barrel	mid						
+thing in a shop	w_night	mid						
+thing in a shop	c_night	mid						
+thing in a shop	cat	mid						
+thing in a shop	k_stool	mid						
+thing in a room	canopy	mid						
+thing in a room	oven	mid						
+thing in a room	g_herb	mid						
+thing in a room	shelf2	mid						
+thing in a room	g_bread	mid						
+thing in a room	g_bread1	mid						
+thing in a room	g_fish	mid						
+thing in a room	g_fish1	mid						
+thing in a room	g_shell	mid						
+thing in a room	shelf0	mid						
+thing in a room	shelf1	mid						
+thing in a room	shelf3	mid						
+thing in a room	post	mid						
+thing in a room	bunk	mid						
+thing in a room	ladder	mid						
+thing in a room	pole	mid						
+thing in a room	wardrobe	mid						
+thing in a room	bookcase	mid						
+thing in a room	china	mid						
+thing in a room	surfrack	mid						
+thing in a room	surfrack1	mid						
+thing in a room	range	mid						
+thing in a room	bookcase1	mid						
+thing in a room	gclock	mid						
+thing in a room	bigbed	mid						
+thing in a room	stairs	mid						
+thing in a room	hearth	mid						
+thing in a room	dresser	mid						
+thing in a room	arclamp	mid						
+thing in a room	loom	mid						
+thing in a room	cot	mid						
+thing in a room	cot1	mid						
+thing in a room	fridge	mid						
+thing in a room	monstera	mid						
+thing in a room	bigvase	mid						
+thing in a room	cabinet	mid						
+thing in a room	bolts	mid						
+thing in a room	gramophone	mid						
+thing in a room	candelabra	mid						
+thing in a room	floorlamp	mid						
+thing in a room	aquarium	mid						
+thing in a room	engine	mid						
+thing in a room	mannequin3	mid						
+thing in a room	orchid	mid						
+thing in a room	telescope	mid						
+thing in a room	counter_bake	mid						
+thing in a room	counter_fish	mid						
+thing in a room	counter_sew	mid						
+thing in a room	mannequin1	mid						
+thing in a room	lab	mid						
+thing in a room	mannequin0	mid						
+thing in a room	stove0	mid						
+thing in a room	window	mid						
+thing in a room	hatch	mid						
+thing in a room	mannequin2	mid						
+thing in a room	umbrellas	mid						
+thing in a room	bonsai	mid						
+thing in a room	screen	mid						
+thing in a room	case_bird	mid						
+thing in a room	case_fish	mid						
+thing in a room	case_moth0	mid						
+thing in a room	case_moth1	mid						
+thing in a room	case_moth2	mid						
+thing in a room	stove1	mid						
+thing in a room	hammock	mid						
+thing in a room	sofa	mid						
+thing in a room	banner	mid						
+thing in a room	console	mid						
+thing in a room	workbench	mid						
+thing in a room	wingchair	mid						
+thing in a room	wingchair1	mid						
+thing in a room	cauldron	mid						
+thing in a room	planter	mid						
+thing in a room	display1	mid						
+thing in a room	chair	mid						
+thing in a room	desk	mid						
+thing in a room	guitar	mid						
+thing in a room	paddles	mid						
+thing in a room	workbench1	mid						
+thing in a room	altar	mid						
+thing in a room	globe	mid						
+thing in a room	display0	mid						
+thing in a room	display2	mid						
+thing in a room	net	mid						
+thing in a room	mirror	mid						
+thing in a room	oldmap	mid						
+thing in a room	table	mid						
+thing in a room	dining0	mid						
+thing in a room	chalk	mid						
+thing in a room	lantern	mid						
+thing in a room	roundtable0	mid						
+thing in a room	roundtable1	mid						
+thing in a room	roundtable2	mid						
+thing in a room	bin	mid						
+thing in a room	futon	mid						
+thing in a room	bench	mid						
+thing in a room	shoerack	mid						
+thing in a room	barrel1	mid						
+thing in a room	clock	mid						
+thing in a room	dining1	mid						
+thing in a room	trophy	mid						
+thing in a room	barrel0	mid						
+thing in a room	bigpaint	mid						
+thing in a room	dining2	mid						
+thing in a room	plates	mid						
+thing in a room	trunk	mid						
+thing in a room	sacks1	mid						
+thing in a room	tyres	mid						
+thing in a room	windownight	mid						
+thing in a room	crates1	mid						
+thing in a room	hangfern	mid						
+thing in a room	picture0	mid						
+thing in a room	picture1	mid						
+thing in a room	picture2	mid						
+thing in a room	picture3	mid						
+thing in a room	crates	mid						
+thing in a room	sacks	mid						
+thing in a room	toolrack	mid						
+thing in a room	calendar	mid						
+thing in a room	flowerbox	mid						
+thing in a room	album	mid						
+thing in a room	basket	mid						
+thing in a room	coffee	mid						
+thing in a room	trainset	mid						
+thing in a room	beanbag	mid						
+thing in a room	lowtable	mid						
+thing in a room	porthole	mid						
+thing in a room	seat	mid						
+thing in a room	cat0	mid						
+thing in a room	cat1	mid						
+thing in a room	cat2	mid						
+thing in a room	cat3	mid						
+thing in a room	herbs	mid						
+thing in a room	stool	mid						
+thing in a room	petbed	mid						
+thing in a room	petbed1	mid						
+thing in a room	zabuton	mid						
+thing in a room	fairylights	mid						
+thing in a room	hatpegs	mid						
+thing in a room	w_bamboo	mid						
+thing in a room	w_batik	mid						
+thing in a room	w_brick	mid						
+thing in a room	w_dado	mid						
+thing in a room	w_log	mid						
+thing in a room	w_metal	mid						
+thing in a room	w_paper	mid						
+thing in a room	w_plain	mid						
+thing in a room	w_plank	mid						
+thing in a room	w_stripe	mid						
+thing in a room	w_tile	mid						
+thing outside	rigtower	mid						
+thing outside	boat	mid						
+thing outside	statue	mid						
+thing outside	rigflare	mid						
+thing outside	keytree	mid						
+thing outside	rigcrane	mid						
+thing outside	stairs9	mid						
+thing outside	dead0	mid						
+thing outside	dead1	mid						
+thing outside	frame9	mid						
+thing outside	lostclock	mid						
+thing outside	breadwagon	mid						
+thing outside	bigoven0	mid						
+thing outside	bigoven1	mid						
+thing outside	board	mid						
+thing outside	well	mid						
+thing outside	lostdoor	mid						
+thing outside	trishaw	mid						
+thing outside	booth	mid						
+thing outside	lamp	mid						
+thing outside	stallr	mid						
+thing outside	stallt	mid						
+thing outside	fishtable	mid						
+thing outside	gate	mid						
+thing outside	icecart	mid						
+thing outside	pole	mid						
+thing outside	ladderw	mid						
+thing outside	ticketboat	mid						
+thing outside	breadrack	mid						
+thing outside	parasol0	mid						
+thing outside	parasol1	mid						
+thing outside	parasol2	mid						
+thing outside	heights	mid						
+thing outside	tidepole	mid						
+thing outside	scare	mid						
+thing outside	berg2	mid						
+thing outside	umbrlamp	mid						
+animal	buff	new						
+thing outside	stump	mid						
+thing outside	dstation0	mid						
+thing outside	dstation1	mid						
+thing outside	dstation2	mid						
+thing outside	dstation3	mid						
+thing outside	dstation4	mid						
+thing outside	suitcases	mid						
+thing outside	loft	mid						
+thing outside	rocker	mid						
+thing outside	spadepost	mid						
+thing outside	bellpost	mid						
+thing outside	clothes	mid						
+thing outside	nets	mid						
+thing outside	cart	mid						
+animal	donkey	new						
+thing outside	mayordesk	mid						
+thing outside	sheet00	mid						
+thing outside	sheet01	mid						
+thing outside	pen	mid						
+thing outside	sheet10	mid						
+thing outside	sheet11	mid						
+thing outside	sheet20	mid						
+thing outside	sheet21	mid						
+thing outside	sheet30	mid						
+thing outside	sheet31	mid						
+animal	cow	new						
+thing outside	ballot	mid						
+thing outside	nameb	mid						
+thing outside	rigvalve	mid						
+animal	sheep	new						
+thing outside	sockline	mid						
+animal	goat	new						
+thing outside	wreck	mid						
+thing outside	hive	mid						
+thing outside	bushb	mid						
+thing outside	losttable	mid						
+thing outside	mailbox	mid						
+animal	peafowl	new						
+thing outside	berg0	mid						
+animal	dog	new						
+animal	spotdog	new						
+thing outside	crabpot	mid						
+thing outside	offer	mid						
+thing outside	lantern2	mid						
+thing outside	roll	mid						
+thing outside	sn_body	mid						
+animal	monkey	new						
+thing outside	crates	mid						
+thing outside	fence	mid						
+thing outside	plot9	mid						
+thing outside	fence_2	mid						
+thing outside	lostpile1	mid						
+water plant	reed0	mid						
+water plant	reed2	mid						
+thing outside	boatup0	mid						
+thing outside	boatup1	mid						
+thing outside	boatup2	mid						
+thing outside	fence_1	mid						
+thing outside	longtable	mid						
+thing outside	sellbox	mid						
+thing outside	tub	mid						
+thing outside	lightjar	mid						
+thing outside	fence_11	mid						
+thing outside	fence_12	mid						
+thing outside	fence_13	mid						
+thing outside	fence_14	mid						
+thing outside	fence_15	mid						
+thing outside	fence_4	mid						
+thing outside	fence_5	mid						
+thing outside	fence_6	mid						
+thing outside	fence_7	mid						
+thing outside	fence_8	mid						
+thing outside	rowboat	mid						
+thing outside	bigstump	mid						
+thing outside	fence_10	mid						
+thing outside	ironstump	mid						
+thing outside	barrel1	mid						
+thing outside	barrels	mid						
+thing outside	bench	mid						
+thing outside	fence_0	mid						
+thing outside	fence_3	mid						
+thing outside	fence_9	mid						
+thing outside	gate2	mid						
+thing outside	post1	mid						
+thing outside	pots	mid						
+water plant	reed1	mid						
+animal	hen	new						
+animal	hen2	new						
+thing outside	bales	mid						
+thing outside	barrow	mid						
+thing outside	basalt	mid						
+thing outside	boulder1	mid						
+thing outside	harvest	mid						
+thing outside	castle	mid						
+thing outside	goldrock	mid						
+thing outside	songpots	mid						
+thing outside	dronew	mid						
+thing outside	dronez	mid						
+thing outside	meteor	new						
+animal	blackcat	new						
+animal	cat	new						
+animal	duck	new						
+animal	greycat	new						
+animal	rabbit	new						
+thing outside	lostpile0	mid						
+thing outside	lostpile2	mid						
+thing outside	scrap2	mid						
+thing outside	sprink	mid						
+thing outside	boulder0	mid						
+thing outside	boulder2	mid						
+thing outside	droneb	mid						
+thing outside	dronef	mid						
+thing outside	drones	mid						
+thing outside	fern1	mid						
+thing outside	post0	mid						
+thing outside	wtrough	mid						
+animal	catsit	new						
+thing outside	bush	mid						
+thing outside	busho	mid						
+thing outside	bushp	mid						
+thing outside	bushv	mid						
+thing outside	bushw	mid						
+thing outside	fbox	mid						
+thing outside	fern2	mid						
+thing outside	ghost0	mid						
+thing outside	ghost1	mid						
+thing outside	hedge	mid						
+thing outside	bushs	mid						
+thing outside	sn_head2	mid						
+water plant	wfern0	mid						
+thing outside	toyboat	mid						
+animal	quail	new						
+thing outside	berg1	mid						
+thing outside	lily	mid						
+thing outside	scrap1	mid						
+thing outside	snowrock1	mid						
+thing outside	thistle	mid						
+thing outside	trough	mid						
+thing outside	fpost	mid						
+thing outside	searock1	mid						
+thing outside	spiral	mid						
+thing outside	stumpa	mid						
+thing outside	stumpb	mid						
+water plant	wfern1	mid						
+thing outside	aroid	mid						
+thing outside	fern4	mid						
+thing outside	lilac	mid						
+thing outside	log0	mid						
+thing outside	palmlet	mid						
+thing outside	planto	mid						
+thing outside	plantp	mid						
+thing outside	plantw	mid						
+thing outside	sunny	mid						
+thing outside	tulipp	mid						
+thing outside	tulipy	mid						
+thing outside	bunt	mid						
+thing outside	candy	mid						
+thing outside	coral	mid						
+thing outside	log1	mid						
+thing outside	marig	mid						
+thing outside	rosy	mid						
+thing outside	sapling	mid						
+thing outside	buoy0	mid						
+thing outside	buoy1	mid						
+thing outside	sn_hat0	mid						
+thing outside	sn_head1	mid						
+thing outside	daisy	mid						
+thing outside	dande	mid						
+thing outside	fern3	mid						
+thing outside	kelp	mid						
+thing outside	parcel1	mid						
+thing outside	penny	mid						
+thing outside	quilt0	mid						
+thing outside	quilt1	mid						
+thing outside	quilt2	mid						
+thing outside	quilt3	mid						
+thing outside	scrap0	mid						
+thing outside	searock0	mid						
+thing outside	sn_hat3	mid						
+thing outside	sn_melt	mid						
+thing outside	violet	mid						
+thing outside	fern5	mid						
+thing outside	fside	mid						
+thing outside	snowrock0	mid						
+thing outside	htrough	mid						
+animal	catnap	new						
+animal	silkworm	new						
+thing outside	cloverp	mid						
+thing outside	cloverw	mid						
+thing outside	rockb	mid						
+thing outside	scrap4	mid						
+thing outside	sn_hat2	mid						
+thing outside	sn_head0	mid						
+thing outside	blue	mid						
+thing outside	brown	mid						
+thing outside	nest	mid						
+thing outside	scrap3	mid						
+thing outside	rocka	mid						
+thing outside	parcel0	mid						
+thing outside	sn_hat1	mid						
+thing outside	rockc	mid						
+thing outside	sn_arms2	mid						
+thing outside	sn_wet	mid						
+water plant	lotus0	mid						
+water plant	lotus1	mid						
+thing outside	ball	mid						
+thing outside	parcel2	mid						
+thing outside	sn_arms0	mid						
+thing outside	sn_arms1	mid						
+thing outside	tyrefender	mid						
+thing outside	mat0	mid						
+thing outside	mat1	mid						
+thing outside	mat2	mid						
+thing outside	moth	mid						
+thing outside	bee	mid						
+thing outside	twigb	mid						
+thing outside	clover	mid						
+thing outside	frail	mid						
+thing outside	sn_hat4	mid						
+thing outside	rock1	mid						
+thing outside	twigc	mid						
+thing outside	twiga	mid						
+thing outside	rock2	mid						
+thing outside	sn_nose0	mid						
+thing outside	rock3	mid						
+thing outside	sn_nose2	mid						
+thing outside	sn_nose1	mid						
+crop, other	sunf0	mid						
+crop, other	sunf1	mid						
+crop, other	cassava0	mid						
+crop, other	cassava1	mid						
+crop, other	corn0	mid						
+crop, other	corn1	mid						
+crop, other	yam0	mid						
+crop, other	yam1	mid						
+crop, other	cherry0	mid						
+crop, other	cherry1	mid						
+crop, other	sunb0	new						
+crop, other	sunb1	new						
+crop	corn1	new						
+crop	corn0	new						
+crop, other	cucumber0	mid						
+crop, other	cucumber1	mid						
+crop, other	malabar0	mid						
+crop, other	malabar1	mid						
+crop	sunf0	mid						
+crop	sunf1	mid						
+crop, other	taro0	mid						
+crop, other	taro1	mid						
+crop, other	lotus0	mid						
+crop, other	lotus1	mid						
+crop, other	amar1	mid						
+crop, other	amar0	mid						
+crop	tomato0	new						
+crop, other	sprC0	new						
+crop, other	sprC1	new						
+crop	tomato1	new						
+crop	eggp0	mid						
+crop	eggp1	mid						
+crop	pine0	mid						
+crop	pine1	mid						
+crop, other	chili0	mid						
+crop, other	chili1	mid						
+crop	chili0	new						
+crop	chili1	new						
+crop, other	melon0	new						
+crop, other	melon1	new						
+crop	paddy1	mid						
+crop	paddy0	mid						
+crop, other	daikon0	mid						
+crop, other	daikon1	mid						
+crop, other	mustard0	mid						
+crop, other	mustard1	mid						
+crop, other	sprB0	new						
+crop, other	sprB1	new						
+crop, other	sweetp1	mid						
+crop, other	carrot0	mid						
+crop, other	carrot1	mid						
+crop, other	shallot0	mid						
+crop, other	shallot1	mid						
+crop, other	sweetp0	mid						
+crop	pump0	new						
+crop	pump1	new						
+crop	carrot0	new						
+crop	carrot1	new						
+crop	melon0	mid						
+crop	melon1	mid						
+crop	cabb0	new						
+crop	cabb1	new						
+crop	sprB0	mid						
+crop	sprB1	mid						
+crop	straw0	new						
+crop	straw1	new						
+crop, other	sprA1	new						
+crop, other	sprA0	new						
+crop	paddyS0	mid						
+crop	paddyS1	mid						
+crop	sprA0	mid						
+crop	sprA1	mid						
+crop, other	seed0	new						
+crop, other	seed1	new						
+winter	bare1n	mid						
+winter	bare1s	mid						
+winter	bare2s	mid						
+winter	bare0n	mid						
+winter	bare0s	mid						
+winter	bare2n	mid						
+winter	thin0s	mid						
+winter	thin0n	mid						
+winter	thin1s	mid						
+winter	thin1n	mid						
+winter	rose0n	mid						
+winter	rose0s	mid						
+winter	heap4	mid						
+winter	weed2	mid						
+winter	leaf2	mid						
+winter	heap3	mid						
+winter	weed1	mid						
+winter	weed0	mid						
+winter	heap2	mid						
+winter	leaf1	mid						
+winter	heap5	mid						
+winter	hole	mid						
+winter	weed3	mid						
+winter	berry1	mid						
+winter	dry2	mid						
+winter	berry0	mid						
+winter	dry1	mid						
+winter	leaf0	mid						
+winter	heap1	mid						
+winter	dry0	mid						
+winter	heap6	mid						
+winter	heap0	mid						
+crop	wheat0	new						
+crop	wheat1	new						
+crop	potato0	new						
+crop	potato1	new						
+crop	banana0	new						
+crop	banana1	new						
+crop	sunflower0	new						
+crop	sunflower1	new						
+crop	sugarcane0	new						
+crop	sugarcane1	new						
+crop	yam0	new						
+crop	yam1	new						
+crop	firstseed0	new						
+crop	firstseed1	new						
+crop	longbean0	new						
+crop	longbean1	new						
+crop	vanilla0	new						
+crop	vanilla1	new						
+crop	candycloud0	new						
+crop	candycloud1	new						
+crop	glasspear0	new						
+crop	glasspear1	new						
+crop	butterflypea0	new						
+crop	butterflypea1	new						
+crop	passionfruit0	new						
+crop	passionfruit1	new						
+crop	roselle0	new						
+crop	roselle1	new						
+crop	okra0	new						
+crop	okra1	new						
+crop	moonfruit0	new						
+crop	moonfruit1	new						
+crop	cucumber0	new						
+crop	cucumber1	new						
+crop	ghostpepper0	new						
+crop	ghostpepper1	new						
+crop	ginger0	new						
+crop	ginger1	new						
+crop	coffee0	new						
+crop	coffee1	new						
+crop	pineapple0	new						
+crop	pineapple1	new						
+crop	artichoke0	new						
+crop	artichoke1	new						
+crop	grapes0	new						
+crop	grapes1	new						
+crop	cosmos0	new						
+crop	cosmos1	new						
+crop	emberfruit0	new						
+crop	emberfruit1	new						
+crop	stormberry0	new						
+crop	stormberry1	new						
+crop	eggplant0	new						
+crop	eggplant1	new						
+crop	hibiscus0	new						
+crop	hibiscus1	new						
+crop	bellflower0	new						
+crop	bellflower1	new						
+crop	garlic0	new						
+crop	garlic1	new						
+crop	tulip0	new						
+crop	tulip1	new						
+crop	cotton0	new						
+crop	cotton1	new						
+crop	soybean0	new						
+crop	soybean1	new						
+crop	starfall0	new						
+crop	starfall1	new						
+crop	rice0	new						
+crop	rice1	new						
+crop	clockmelon0	new						
+crop	clockmelon1	new						
+crop	mint0	new						
+crop	mint1	new						
+crop	blueberry0	new						
+crop	blueberry1	new						
+crop	lavender0	new						
+crop	lavender1	new						
+crop	tea0	new						
+crop	tea1	new						
+crop	snowlotus0	new						
+crop	snowlotus1	new						
+crop	sweetpotato0	new						
+crop	sweetpotato1	new						
+crop	peanut0	new						
+crop	peanut1	new						
+crop	bokchoy0	new						
+crop	bokchoy1	new						
+crop, other	vineC0	new						
+crop, other	vineC1	new						
+crop, other	oddC0	new						
+crop, other	oddC1	new						
+crop, other	grassC0	new						
+crop, other	grassC1	new						
+crop, other	vineB0	new						
+crop, other	vineB1	new						
+crop, other	oddB0	new						
+crop, other	oddB1	new						
+crop, other	grassB0	new						
+crop, other	grassB1	new						
+crop, other	lowC0	new						
+crop, other	lowC1	new						
+crop, other	lowB0	new						
+crop, other	lowB1	new						
+wild creature	y096	old						
+wild creature	y094	old						
+wild creature	y100	old						
+wild creature	y077	old						
+wild creature	y075	old						
+wild creature	y084	old						
+wild creature	y086	old						
+wild creature	y064	old						
+wild creature	y073	old						
+wild creature	y068	old						
+wild creature	y059	old						
+wild creature	y071	old						
+wild creature	y085	old						
+wild creature	y079	old						
+wild creature	y093	old						
+wild creature	y036	old						
+wild creature	y080	old						
+wild creature	y048	old						
+wild creature	y055	old						
+wild creature	y065	old						
+wild creature	y072	old						
+wild creature	y050	old						
+wild creature	y049	old						
+wild creature	y070	old						
+wild creature	y045	old						
+wild creature	y054	old						
+wild creature	y035	old						
+wild creature	y053	old						
+wild creature	y091	old						
+wild creature	y046	old						
+wild creature	y067	old						
+wild creature	y081	old						
+wild creature	y040	old						
+wild creature	y018	old						
+wild creature	y076	old						
+wild creature	y052	old						
+wild creature	y041	old						
+wild creature	y042	old						
+wild creature	y066	old						
+wild creature	y060	old						
+wild creature	y083	old						
+wild creature	y058	old						
+wild creature	y061	old						
+wild creature	y063	old						
+wild creature	y025	old						
+wild creature	y002	old						
+wild creature	y037	old						
+wild creature	y019	old						
+wild creature	y013	old						
+rig	rigtower	old						
+landmark	lighthouse0	old						
+landmark	lighthouse8	old						
+landmark	temple	old						
+landmark	windmill	old						
+rig	2	old						
+rig	3	old						
+rig	4	old						
+landmark	volcano	old						
+landmark	boat	old						
+landmark	altar	old						
+landmark	cave	old						
+landmark	statue	old						
+landmark	pillar2	old						
+landmark	pillar0	old						
+landmark	board	old						
+landmark	trishaw	old						
+landmark	pillar1	old						
+forest wonder	banyan	old						
+forest wonder	mirror	old						
+forest wonder	gate	old						
+forest wonder	chest	old						
+forest wonder	faces	old						
+rig	1	old						
+forest wonder	bell	old						
+forest wonder	drum	old						
+forest wonder	hive	old						
+forest wonder	path	old						
+landmark	pillar3	old						
+rig	0	old						
+forest wonder	harp	old						
+forest wonder	spring	old						
+forest wonder	hot	old						
+forest wonder	water	old						
+forest wonder	cellar	old						
+rig	rigvalve	old						
+forest wonder	eggs	old						
+monster	caves_boss_50	old						
+monster	caves_boss_100	old						
+monster	temple_boss_30	old						
+monster	caves_boss_25	old						
+monster	temple_boss_60	old						
+monster	volcano_boss_50	old						
+monster	caves_boss_75	old						
+monster	volcano_boss_100	old						
+monster	caves_25_slime	old						
+monster	temple_30_mimic	old						
+monster	caves_60_mimic	old						
+monster	volcano_30_golem	old						
+monster	caves_30_golem	old						
+monster	temple_00_frog	old						
+monster	temple_25_golem	old						
+monster	temple_45_mummy	old						
+monster	caves_00_slime	old						
+monster	caves_78_imp	old						
+monster	volcano_00_slime	old						
+monster	volcano_35_imp	old						
+monster	volcano_80_lion	old						
+monster	caves_05_mushroom	old						
+monster	temple_10_imp	old						
+monster	temple_40_ghost	old						
+monster	volcano_60_snake	old						
+monster	volcano_70_fire	old						
+monster	caves_50_skeleton	old						
+monster	caves_75_ghost	old						
+monster	caves_85_spider	old						
+monster	temple_20_mummy	old						
+monster	volcano_15_fire	old						
+monster	caves_00_bat	old						
+monster	temple_05_snake	old						
+monster	caves_10_crab	old						
+monster	caves_15_frog	old						
+monster	caves_55_snake	old						
+monster	volcano_50_skeleton	old						
+monster	caves_25_spider	old						
+monster	volcano_00_lizard	old						
+monster	caves_38_bat	old						
+monster	temple_00_jelly	old						
+monster	volcano_08_bat	old						
+fruit tree	avocado	old						
+fruit tree	breadfruit	old						
+fruit tree	cacao	old						
+fruit tree	calamansi	old						
+fruit tree	cashew_apple	old						
+fruit tree	cempedak	old						
+fruit tree	cinnamon_bark	old						
+fruit tree	clove_bud	old						
+fruit tree	coconut	old						
+fruit tree	custard_apple	old						
+fruit tree	durian	old						
+fruit tree	emperor_durian	old						
+fruit tree	frangipani	old						
+fruit tree	golden_mango	old						
+fruit tree	guava	old						
+fruit tree	island_fig	old						
+fruit tree	jackfruit	old						
+fruit tree	kaffir_lime	old						
+fruit tree	langsat	old						
+fruit tree	lime	old						
+fruit tree	longan	old						
+fruit tree	lychee	old						
+fruit tree	mandarin	old						
+fruit tree	mango	old						
+fruit tree	mangosteen	old						
+fruit tree	miracle_berry	old						
+fruit tree	noni	old						
+fruit tree	nutmeg	old						
+fruit tree	pink_guava	old						
+fruit tree	pomelo	old						
+fruit tree	rambutan	old						
+fruit tree	rose_apple	old						
+fruit tree	sapodilla	old						
+fruit tree	soursop	old						
+fruit tree	starfruit	old						
+fruit tree	tamarind	old						
+wild tree	fruit	old						
+wild tree	jungle	old						
+wild tree	mangrove	old						
+wild tree	palm	old						
+wild tree	pine	old						
+wild tree	bloom	old						
+wild tree	ember	old						
+wild tree	mist	old						
+person	harun, Elder Henry, body and walk	mid						
+person	harun, Elder Henry, face in talks	mid						
+person	siti, Auntie Rosie, body and walk	mid						
+person	siti, Auntie Rosie, face in talks	mid						
+person	jaya, Miles, body and walk	mid						
+person	jaya, Miles, face in talks	mid						
+person	wan, Granny Joy, body and walk	mid						
+person	wan, Granny Joy, face in talks	mid						
+person	aiman, Finn, body and walk	mid						
+person	aiman, Finn, face in talks	mid						
+person	bala, Captain Bala, body and walk	mid						
+person	bala, Captain Bala, face in talks	mid						
+person	budi, Benny, body and walk	mid						
+person	budi, Benny, face in talks	mid						
+person	ravi, Ravi, body and walk	mid						
+person	ravi, Ravi, face in talks	mid						
+person	melur, Jasmine, body and walk	mid						
+person	melur, Jasmine, face in talks	mid						
+person	rimba, Old Moss, body and walk	mid						
+person	rimba, Old Moss, face in talks	mid						
+person	mei, Mei Lin, body and walk	mid						
+person	mei, Mei Lin, face in talks	mid						
+person	nurul, Nora, body and walk	mid						
+person	nurul, Nora, face in talks	mid						
+person	anjali, Dr. Anjali, body and walk	mid						
+person	anjali, Dr. Anjali, face in talks	mid						
+person	dewi, Talia, body and walk	mid						
+person	dewi, Talia, face in talks	mid						
+person	hana, Hana, body and walk	mid						
+person	hana, Hana, face in talks	mid						
+person	suri, Ada, body and walk	mid						
+person	suri, Ada, face in talks	mid						
+person	lani, Lani, body and walk	mid						
+person	lani, Lani, face in talks	mid						
+person	rosnah, Bonnie, body and walk	mid						
+person	rosnah, Bonnie, face in talks	mid						
+person	kasim, Gus, body and walk	mid						
+person	kasim, Gus, face in talks	mid						
+person	lampu, Wick, body and walk	mid						
+person	lampu, Wick, face in talks	mid						
+person	tukang, Old Cog, body and walk	mid						
+person	tukang, Old Cog, face in talks	mid						
+person	laut, Elder Marlin, body and walk	mid						
+person	laut, Elder Marlin, face in talks	mid						
+person	tuah, Old Arthur, body and walk	mid						
+person	tuah, Old Arthur, face in talks	mid						
+person	teo, Teo, body and walk	mid						
+person	teo, Teo, face in talks	mid						
+person	kai, Kai, body and walk	mid						
+person	kai, Kai, face in talks	mid						
+person	barnaby, Mayor Barnaby, body and walk	mid						
+person	barnaby, Mayor Barnaby, face in talks	mid						
+person	otto, Otto, body and walk	mid						
+person	otto, Otto, face in talks	mid						
+person	nell, Nell, body and walk	mid						
+person	nell, Nell, face in talks	mid						
+ground	grass	mid						
+ground	grass, tall and mown	mid						
+ground	sand	mid						
+ground	dirt path (walkway)	mid						
+ground	stone square (pavement)	mid						
+ground	planks of the jetty	mid						
+ground	planks of the bridge	mid						
+ground	cliff, face	mid						
+ground	cliff, top edge	mid						
+ground	jungle floor	mid						
+ground	mud	mid						
+ground	cave floor	mid						
+ground	cave wall	mid						
+ground	lava	mid						
+ground	ash	mid						
+ground	ice	mid						
+ground	dug soil, dry	mid						
+ground	dug soil, wet	mid						
+ground	soil, every joint (16)	mid						
+ground	rice field and its bank	mid						
+ground	creek, deep	mid						
+ground	creek, shallow	mid						
+ground	creek bed, dry	mid						
+ground	pond	mid						
+ground	sea	mid						
+ground	sea foam and wet sand	mid						
+ground	tide pools	mid						
+ground	garden path, wood	mid						
+ground	garden path, stone	mid						
+ground	garden path, shell	mid						
+ground	garden path, terracotta	mid						
+ground	road	mid						
+ground	steps and stairs outside	mid						
+joints	grass to sand	mid						
+joints	grass to dirt path	mid						
+joints	grass to pavement	mid						
+joints	grass to cliff	mid						
+joints	grass to water	mid						
+joints	sand to water	mid						
+joints	sand to jetty	mid						
+joints	jetty, its posts in the water	mid						
+joints	jetty, its end and ladders	mid						
+joints	bridge, its rails	mid						
+joints	bridge to land on both sides	mid						
+joints	dirt path to bridge	mid						
+joints	pavement to dirt path	mid						
+joints	pavement to shop door	mid						
+joints	mud to water	mid						
+joints	jungle floor to grass	mid						
+joints	soil to grass	mid						
+joints	snow on every ground	mid						
+joints	edge of each map, way out	mid						
+light and weather	sun and shadow of things	mid						
+light and weather	cloud shadow	mid						
+light and weather	morning	mid						
+light and weather	evening	mid						
+light and weather	night	mid						
+light and weather	lamp light on ground	mid						
+light and weather	rain	mid						
+light and weather	puddles	mid						
+light and weather	storm and lightning	mid						
+light and weather	wind in grass	mid						
+light and weather	snow falling	mid						
+light and weather	snow lying	mid						
+light and weather	snow melting	mid						
+light and weather	fog	mid						
+light and weather	fireflies	mid						
+light and weather	blossom, leaves and seeds in the air	mid						
+light and weather	stars and moon in water	mid						
+light and weather	reflection in water	mid						
+light and weather	sparkles on ripe things	mid						
+light and weather	dust, chips and splashes	mid						
+light and weather	smoke and steam	mid						
+light and weather	footprints	mid						
+signs and menus	title picture	mid						
+signs and menus	wooden frame of menus	mid						
+signs and menus	buttons	mid						
+signs and menus	slots of the bag	mid						
+signs and menus	hot bar	mid						
+signs and menus	clock and day panel	mid						
+signs and menus	coins	mid						
+signs and menus	hearts	mid						
+signs and menus	energy bar	mid						
+signs and menus	health bar	mid						
+signs and menus	speech box	mid						
+signs and menus	letters and newspaper	mid						
+signs and menus	map of the island	mid						
+signs and menus	tool tips	mid						
+signs and menus	marks over heads	mid						
+signs and menus	cursor	mid						
+signs and menus	touch buttons	mid						
+signs and menus	fishing ring	mid						
+signs and menus	cooking and making screens	mid						
+signs and menus	shop screens	mid						
+signs and menus	calendar	mid						
+signs and menus	quest list	mid						
+signs and menus	letters of the font	mid						
+signs and menus	app icon	mid						
+places as a whole	farm, each season	mid						
+places as a whole	village, each season	mid						
+places as a whole	beach, each season	mid						
+places as a whole	jungle, each season	mid						
+places as a whole	mountain, each season	mid						
+places as a whole	mangrove, each season	mid						
+places as a whole	sea by boat	mid						
+places as a whole	under the sea	mid						
+places as a whole	the rig	mid						
+places as a whole	greenhouse	mid						
+places as a whole	your house, every size	mid						
+places as a whole	Rosie's store	mid						
+places as a whole	bakery	mid						
+places as a whole	fish shop	mid						
+places as a whole	tailor	mid						
+places as a whole	smith	mid						
+places as a whole	carpenter	mid						
+places as a whole	museum	mid						
+places as a whole	hall	mid						
+places as a whole	clinic	mid						
+places as a whole	cafe	mid						
+places as a whole	every home of the village	mid						
+places as a whole	mine floors	mid						
+places as a whole	temple	mid						
+places as a whole	volcano	mid						
+places as a whole	farm buildings inside	mid						
+festivals and scenes	each festival, its booths	mid						
+festivals and scenes	each festival, its game	mid						
+festivals and scenes	each festival, its lights	mid						
+festivals and scenes	arrival scene	mid						
+festivals and scenes	dinner scene	mid						
+festivals and scenes	storm scene	mid						
+festivals and scenes	wedding	mid						
+festivals and scenes	election	mid						
+festivals and scenes	burned and mended village	mid						
+festivals and scenes	night scenes	mid						
+festivals and scenes	dream and memory pictures	mid						
+festivals and scenes	end of the year	mid						
+person	you: body, each skin	mid						
+person	you: walk, run, swim, row	mid						
+person	you: every hair	mid						
+person	you: every hat	mid						
+person	you: every coat and trouser	mid						
+person	you: every tool in the hand	mid						
+person	you: fishing, eating, sleeping, joy	mid						
+person	you: face in talks	mid						

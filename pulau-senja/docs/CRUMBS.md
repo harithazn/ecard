@@ -9,6 +9,16 @@ For whoever works on this next. **New here? Read `CONTINUE-HERE.md` first.** New
 5. **Say it when something is left out.** The owner asked for raylib, the preview used it, the game does not. That was only said later.
 
 
+## 2 January 2027, later that night: every picture of the game, five reviews each
+The owner saw old fences and an old scarecrow beside the new crops, and then said: **"Dont settled until you review every assets for 5 times. One by one. Every thing in the game. Every inch of it. Even something that is combines by more than one assets. All. Even the bridge, jeti and all"** and **"Even pavement, walkway too"**.
+
+- **The list:** `docs/REVIEW.tsv`, 1,997 lines: group, name, how it is drawn now (`old` = big dots of the first game, `mid` = the finer look, `new` = redrawn one by one), five reviews, a note. Joined things, ground, joints, weather, menus, whole places and festivals have lines of their own.
+- **Make the list again** after something was added: `node build.js && node tools/review/list.js`. It keeps all marks.
+- **Put a mark:** `python3 tools/review/mark.py "stands on the farm" fence,scarecrow 123n "what was wrong"`. How far we are: `python3 tools/review/mark.py`.
+- **The five reviews:** 1 shape and size next to a person; 2 colour and shade; 3 line and every dot, looked at large; 4 in the game beside its neighbours, and where pieces join; 5 at night, in every season, moving.
+- **A mark is a promise:** you looked at it yourself, large, and what was wrong is put right. Never mark a whole group because one picture of it was good.
+- **Order:** what stands on the farm, then ground and joints (soil, path, pavement, jetty, bridge, shore, cliff), then rocks and trees, item pictures, fish, houses, rooms, people, monsters, menus, festivals.
+
 ## 2 January 2027, night: drawn by hand, one at a time
 
 The owner: "Make sheet asset style and art and colour style matched to them. Deep learn", and then: **"I want you to act like a real artist that take its time to really work on an asset. Not like a template robot that mass produce."** So: no recolour over everything as the answer. One asset, built, looked at large, put right, then the next. Show it, then go on.
