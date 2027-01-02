@@ -76,6 +76,8 @@ Only then the next thing.
 | market | `market.py` | `awning` striped cloth with a scalloped edge, `under` the dark inside of a stall, `tiles` a small tiled roof, `blanket` snow on that roof, `stonering` a ring of laid stones seen from above, `hang` moss that hangs down, `parasol`, `paper` a pinned note, `basket` and `basket_lip` (fill between the two), `jam`, `loafs`, `tray`, `tag` |
 | shore | `shore.py` | `hull` a clinker boat from the side and a little from above, `seat`, `oar`, `coil` rope, `chock` sand blown against a thing, `buoy`, `star`, `shirt` cloth on a line (sheet, shirt, pants, dress) |
 | finds | `finds.py` | `tuft_` small leaves that belong together (no line between them, one line round them all: use it for every crown, feather leaf or star flower), `frnd` a feather leaf, `berry` many drops in rows, `lump` a faceted stone of resin, `comb` honeycomb, `toad` and `fan` mushrooms, `hoop` a rolled cane, `orb` a round berry, `land` sand at the foot, `snowbell`, `lobed` a soft round leaf |
+| square and harbour | `plaza.py` | `worm` a long scaly body with belly plates, `fins`, `basin` a round stone pool, `hood` a cloth roof over canes, `wheel_on` a wheel in front of something, `tubes` a frame of bent tube |
+| steel, machines at sea | `rig.py` | `bar` a steel beam, `corr` corrugated iron with rust, `plate` a deck with a warning edge, `pane` a window with curtains, `pipe` and `flange`, `drum`, `near` distance to any soft line (for rings, ropes, tubes), `plank` driftwood in sand, `netball`, `frond`, `gull`, `flame(k)`, `deckrose` worn paint |
 | stone | `stone.py` | `rock` from flat planes, `moss`, `snow`, `pebs`, `val` soft noise |
 | wood | `timber.py` | `stick`, `bark`, `log_`, `disc_` a cut with rings |
 | snow, autumn | `frost.py` | `drift`, `pile` fallen leaves, `dry_` dry grass, `hips`; ramps `ICE`, `FALL` |
@@ -95,6 +97,8 @@ Ground, water, cliffs, paths and soil are painted by the game itself, in `src/06
 - **Metal:** a dark band, a narrow bright one beside it, rivets.
 - **Snow:** a cushion, thick in the middle and thin at its ends, with its own cool line (`'5468a0'`), blue in the shade. Snow on a bush lies on the leaves that look up.
 - **Water:** its real edge is crooked; see "water" in the crumbs.
+- **Red and white paint:** the light side is orange red, never white. Start at a light of .50, not .60: the first try of red steel always came out chalk white.
+- **Something that stands in the world needs a small story you can see:** blinds half down like eyelids on a crane that is asleep, two yellow eyes in a pipe, tomatoes in an oil drum. One per thing.
 - **Gold, glass, berries:** one spark at the upper left, light thrown back at the lower right.
 
 ## Seasons
@@ -102,6 +106,8 @@ Ground, water, cliffs, paths and soil are painted by the game itself, in `src/06
 A plant is not the same plant all year. Draw its seasons as their own pictures, with the season behind the name: `p/bushv_0` spring, `_2` autumn, `_3` winter. The name without a number is summer and is used when a season has none. Hydrangea: green young balls, blue and violet, faded rose, dry brown heads with white caps. Berries stay in winter, camellias flower in the snow, other bushes are bare twigs. Stone and wood get their snow by themselves (`snowLay` in `src/14z-two-seasons.js`).
 
 ## In the game
+
+- What shines at night is its own small picture: `NIGHT` in `plaza.py` and `rig.py`. Windows, lamps, fire.
 
 - Pictures from the sheet `hand` carry `c.body = 2`: they show exactly the colours you painted, and the light engine leaves them alone. A picture made out of others must hand `body` on, or it gets hard stripes.
 - Names: `p/` stands outside, `m/` stands on the farm, `f/` fence, `c/` crop, `w/` winter and autumn, `i/` item icon (26 dots square). A picture with an old name takes the place of the old one.

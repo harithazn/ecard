@@ -1149,12 +1149,12 @@ thing in a room	w_plain	mid
 thing in a room	w_plank	mid						
 thing in a room	w_stripe	mid						
 thing in a room	w_tile	mid						
-thing outside	rigtower	mid						
-thing outside	boat	mid						
-thing outside	statue	mid						
-thing outside	rigflare	mid						
+thing outside	rigtower	new	x	x	x	x	x	rig.py
+thing outside	boat	new	x	x	x	x	x	plaza.py
+thing outside	statue	new	x	x	x	x	x	plaza.py
+thing outside	rigflare	new	x	x	x	x	x	rig.py
 thing outside	keytree	mid						
-thing outside	rigcrane	mid						
+thing outside	rigcrane	new	x	x	x	x	x	rig.py
 thing outside	stairs9	mid						
 thing outside	dead0	new	x	x	x	x	x	shrub.py, own seasons
 thing outside	dead1	new	x	x	x	x	x	shrub.py, own seasons
@@ -1166,7 +1166,7 @@ thing outside	bigoven1	mid
 thing outside	board	new	x	x	x	x	x	market.py, shore.py
 thing outside	well	new	x	x	x			drawn, but stands nowhere in the game yet
 thing outside	lostdoor	mid						
-thing outside	trishaw	mid						
+thing outside	trishaw	new	x	x	x	x	x	plaza.py
 thing outside	booth	mid						
 thing outside	lamp	new	x	x	x	x	x	street.py
 thing outside	stallr	new	x	x	x			drawn, but stands nowhere in the game yet
@@ -1182,7 +1182,7 @@ thing outside	parasol0	new	x	x	x	x	x	market.py, shore.py
 thing outside	parasol1	new	x	x	x	x	x	market.py, shore.py
 thing outside	parasol2	new	x	x	x	x	x	market.py, shore.py
 thing outside	heights	mid						
-thing outside	tidepole	mid						
+thing outside	tidepole	new	x	x	x	x	x	plaza.py
 thing outside	scare	mid						
 thing outside	berg2	mid						
 thing outside	umbrlamp	mid						
@@ -1205,7 +1205,7 @@ animal	donkey	new
 thing outside	mayordesk	mid						
 thing outside	sheet00	mid						
 thing outside	sheet01	mid						
-thing outside	pen	mid						
+thing outside	pen	new	x	x	x	x	x	rig.py
 thing outside	sheet10	mid						
 thing outside	sheet11	mid						
 thing outside	sheet20	mid						
@@ -1215,11 +1215,11 @@ thing outside	sheet31	mid
 animal	cow	new						
 thing outside	ballot	mid						
 thing outside	nameb	mid						
-thing outside	rigvalve	mid						
+thing outside	rigvalve	new	x	x	x	x	x	rig.py
 animal	sheep	new						
 thing outside	sockline	mid						
 animal	goat	new						
-thing outside	wreck	mid						
+thing outside	wreck	new	x	x	x	x	x	rig.py
 thing outside	hive	mid						
 thing outside	bushb	new	x	x	x	x	x	shrub.py, own seasons
 thing outside	losttable	mid						
@@ -1342,7 +1342,7 @@ thing outside	plantw	new	x	x	x	x	x	shrub.py, own seasons
 thing outside	sunny	new	x	x	x	x	x	meadow.py
 thing outside	tulipp	new	x	x	x	x	x	meadow.py
 thing outside	tulipy	new	x	x	x	x	x	meadow.py
-thing outside	bunt	mid						
+thing outside	bunt	new	x	x	x	x	x	plaza.py
 thing outside	candy	new	x	x	x	x	x	meadow.py
 thing outside	coral	new	x	x	x	x	x	meadow.py
 thing outside	log1	new	x	x	x	x	x	stone.py, timber.py
@@ -1356,7 +1356,7 @@ thing outside	sn_head1	mid
 thing outside	daisy	new	x	x	x	x	x	meadow.py
 thing outside	dande	new	x	x	x	x	x	meadow.py
 thing outside	fern3	new	x	x	x	x	x	
-thing outside	kelp	mid						
+thing outside	kelp	new	x	x	x	x	x	rig.py
 thing outside	parcel1	mid						
 thing outside	penny	new	x	x	x	x	x	meadow.py
 thing outside	quilt0	mid						
@@ -1763,7 +1763,7 @@ wild creature	y002	old
 wild creature	y037	old						
 wild creature	y019	old						
 wild creature	y013	old						
-rig	rigtower	old						
+rig	rigtower	new	x	x	x	x	x	rig.py
 landmark	lighthouse0	old						
 landmark	lighthouse8	old						
 landmark	temple	old						
@@ -1772,14 +1772,14 @@ rig	2	old
 rig	3	old						
 rig	4	old						
 landmark	volcano	old						
-landmark	boat	old						
+landmark	boat	new	x	x	x	x	x	plaza.py
 landmark	altar	old						
 landmark	cave	old						
-landmark	statue	old						
+landmark	statue	new	x	x	x	x	x	plaza.py
 landmark	pillar2	old						
 landmark	pillar0	old						
 landmark	board	old						
-landmark	trishaw	old						
+landmark	trishaw	new	x	x	x	x	x	plaza.py
 landmark	pillar1	old						
 forest wonder	banyan	old						
 forest wonder	mirror	old						
@@ -1798,7 +1798,7 @@ forest wonder	spring	old
 forest wonder	hot	old						
 forest wonder	water	old						
 forest wonder	cellar	old						
-rig	rigvalve	old						
+rig	rigvalve	new	x	x	x	x	x	rig.py
 forest wonder	eggs	old						
 monster	caves_boss_50	old						
 monster	caves_boss_100	old						

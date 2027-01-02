@@ -9,6 +9,17 @@ For whoever works on this next. **New here? Read `CONTINUE-HERE.md` first.** New
 5. **Say it when something is left out.** The owner asked for raylib, the preview used it, the game does not. That was only said later.
 
 
+## 2 January 2027: the square, the harbour and the rig
+- **`tools/art/hand/plaza.py`**: the sea serpent fountain, trishaw, tide pole, flag string, the big harbour boat. **`tools/art/hand/rig.py`**: salmon pen with a walk of boards, kelp line, the captain's wreck (it lies on the sand, not in water), drill tower with its hut, flame pipe, sleeping crane, big tap, and new for the bare deck: drums with tomatoes, fire hose, pipes with a cat in them, a painted compass rose.
+- **The village has a heart now:** the fountain stood in no map of the second game although people talk about it. It is at 41,31 on its own round of paving (`m.square(43, 30.4, ...)`), one wish a day works. The trishaw stands at 61,31. The flag string moved to 50 to 59. Festivals, places, village and fishing in the big test pass with it.
+- **They live:** `fountainRuns`, `flareBurns`, `salmonSwim` in `10y-two-look.js`, called from `10b-life.js`. The flame has four pictures (`p/flame0` to `3`), salmon swim in the pens in winter when the captain is back.
+- **Light at night for single things:** a dict `NIGHT = {'boat': (function that draws only the lit parts on the same canvas, [[x, y, 0, size], ...])}` in the drawing file; `pack_hand.py` makes `p/NAME*` and the lamp points from it. Add the file to `for mod in (plaza, rig):`.
+- **Paint on the ground:** `m.marks = [['deckrose', x, y]]` in a map lays the picture `p/deckrose` flat under everything.
+- A picture that has its own winter (`_3`) gets no second snow from `snowLay` any more.
+- **When `pack_hand.py` stops with an error the old sheet stays and the build still says PASS.** Look for the line "723 pictures".
+- Lines for `ONE` go before `P = {}`, next to the plaza line.
+- Next: festival and quest things (see the list in the section below), then mangrove roots, shrine pillars, machines.
+
 ## 2 January 2027, early morning: the ground, one thing at a time
 Owner: "Even the bridge, jeti and all", "Even pavement, walkway too", "Remember, one by one".
 - **The art style is a skill now** (owner: "make it a skill in git so if your pc dead, the next know this style and direction"): `.claude/skills/banana-creek-art/SKILL.md`. With it came `docs/art/` (finished sheets) and `tools/art/hand/look/`: `one.py` (one thing large beside a person), `family.py` (many side by side), `pairs.py` (before and after from two commits), `yard.js` (things put into the running game, any season and hour). When you learn something about drawing, write it into the skill.

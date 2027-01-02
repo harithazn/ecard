@@ -1,7 +1,7 @@
 # What stands where people meet: the fountain with the sea serpent, the trishaw, the gate, the string of flags, the pole that measures the tide
 from market import *
 from finds import orb, arm, tuft_
-from shore import hull, coil, NAVY, NVL, ROPE, RPL, MINT, MTL
+from shore import hull, coil, NAVY, NVL, ROPE, RPL, MINT, MTL, SANDR
 from stone import drip
 from bits import boards
 PATINA = ['0c2c3c', '18525c', '2c7c78', '50a894', '8cd0b0', 'c8f0cc', 'f8fff0']; PTL = '081c2c'; BELLY = ['5c6844', '8c9858', 'bcc470', 'e0e094', 'f6f4bc', 'fffce0', 'ffffff']; GILD = ['5c2c10', '985414', 'd08c1c', 'f4bc34', 'fcdc6c', 'fff4b0', 'ffffff']; GIDL = '34180c'; CREAMG = ['4c4454', '746a74', '9c9294', 'c4bab0', 'e2d8c8', 'f6f0e0', 'fffef8']; JET = ['4c90c8', '80bce4', 'b4e0f4', 'dcf4fc', 'ffffff', 'ffffff', 'ffffff']

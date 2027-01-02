@@ -63,6 +63,21 @@ const footed = (c, warm) => { const yr = c && S && MAP ? yearNow() : 1, L = yr =
   const c = twoAt('p/' + k, 'x', two('p/' + k).width / 2, h => h - 1); if (!c) return plain(id); if (k.startsWith('lamp')) { c.lampy = /^lampd/.test(k) ? undefined : 1; return c; } return out && yearNow() === 3 && !WARMLAND() ? snowLay(c, c.height > 50 ? 6 : 4) : c; }; }
 { const plain = lampSprite; lampSprite = () => { const on = MAP && !MAP.indoor && S && (S.time > 1079 || S.time < 380 || S.weather === 'storm'), c = twoOn && twoAt('p/' + ofYear(on ? 'lamp' : 'lampd'), 'l', 8, h => h - 2); if (c && on) c.lampy = 1; return c || plain(); }; } // cool glass by day, a warm light from dusk on
 // flags on a string between two poles: the wind goes along them, slice by slice
+// the sea serpent's water runs: light drops falling down the jet, small drops jumping up, and rings in the pool (dots counted from the foot of the picture)
+function fountainRuns(put, g, b) {
+  const X = b.x * T + b.w * 8 - camX, Y = (b.y + 1) * T - 1 - camY, dot = (x, y, w, h, c, a) => { g.globalAlpha = a; g.fillStyle = c; g.fillRect(half(X + x / 2), half(Y + y / 2), w / 2, h / 2); };
+  put((b.y + 1) * T - 1.9, () => {
+    for (let i = 0; i < 11; i++) { const q = (clock * .85 + i / 11) % 1, t = q * .35 + q * q * .65; dot(28 + 9 * Math.pow(t, .55) + (i % 3) - 1, -131 + 106 * t, 1, 2 + t * 5 | 0, i % 3 ? '#ffffff' : '#a8e4f4', .9); }
+    for (let r = 0; r < 2; r++) { const q = (clock * .7 + r / 2) % 1, R = 2 + q * 11; for (let k = 0; k < 14; k++) { const w = k / 14 * TAU, x = 37 + Math.cos(w) * R, y = -23 + Math.sin(w) * R * .36; if (x < 45 && y < -18 && y > -30) dot(x, y, k % 2 ? 2 : 1, 1, '#e8fcff', (1 - q) * .8); } }
+    for (let i = 0; i < 5; i++) { const q = (clock * 1.5 + i * .37) % 1, v = ((i * 7 + (clock * 1.5 + i * .37 | 0) * 3) % 9) - 4; dot(37 + v * q * 1.5, -24 - Math.sin(q * Math.PI) * (4 + i), 1, 1, '#ffffff', .9); } g.globalAlpha = 1;
+  });
+}
+// the flame on the rig never stands still
+function flareBurns(put, g, b) { const c = two('p/flame' + (clock * 7 + b.x | 0) % 4); if (!c) return; c.shine = 1; put((b.y + 1) * T - 1.9, () => g.drawImage(c, half(b.x * T + b.w * 8 - c.ax - camX), half((b.y + 1) * T - 1 - 90 - c.ay - camY))); }
+// winter: seven salmon go round and round in each pen, the big ones outside
+function salmonSwim(put, g, b) {
+  const X = b.x * T + b.w * 8, Y = (b.y + 1) * T - 20; put((b.y + 1) * T - 2.2, () => { for (let i = 0; i < 7; i++) { const a = clock * (.5 + i % 3 * .13) + i * 2.1 + b.x, r = [25, 17, 29, 12, 22, 27, 8][i], c = two('p/salmon' + (clock * 5 + i * 1.7 | 0) % 4); if (!c) return; const x = X + Math.cos(a) * r, y = Y + Math.sin(a) * r * .30 - 1, back = Math.sin(a) > 0; g.save(); g.globalAlpha = .82; g.translate(half(x - camX), half(y - camY)); if (back) g.scale(-1, 1); g.drawImage(c, -c.ax, -c.ay); g.restore(); } });
+}
 function twoBunting(put, g, x0, y, x1) {
   const p = two('p/' + ofYear('pole')), b = two('p/bunt'), foot = y * T + 14, ax = x0 * T + 8, W = (x1 - x0) * T; for (const x of [x0, x1]) put(foot, () => { shadow(x * T + 8, foot, 10); g.drawImage(p, Math.round(x * T + 8 - p.ax - camX), Math.round(foot - p.ay - camY)); });
   put(foot + 26, () => { if (gpu) recFoot = (foot - camY) * 2; const n = Math.max(1, Math.ceil(W / b.width)), w = W / n, cut = Math.min(b.width / 2, Math.round(w / 25) * 12.5 + 4); for (let s = 0; s < n; s++) for (let i = 0; i < w; i += 4) { const e = Math.min(4, w - i), sx = i < cut ? i : b.width - (w - i), t = Math.sin(Math.PI * (i + 2) / w), X = ax + s * w + i; if (X - camX < -4 || X - camX > VW) continue; g.drawImage(b, Math.round(sx * 2) / 2, 0, e, b.height, half(X - camX), half(foot - 45 - camY + Math.sin(clock * 1.7 + X * .042) * (.5 + wind * 1.2) * t), e, b.height); } });
