@@ -1958,13 +1958,13 @@ ground	dug soil, dry	new	x	x	x	x	x	06mc-two-soil.js
 ground	dug soil, wet	new	x	x	x	x	x	06mc-two-soil.js
 ground	soil, every joint (16)	new	x	x	x	x	x	06mc-two-soil.js
 ground	rice field and its bank	new	x	x	x	x	x	06mc-two-soil.js
-ground	creek, deep	mid						
-ground	creek, shallow	mid						
+ground	creek, deep	new	x	x	x	x	x	06mf-two-water.js
+ground	creek, shallow	new	x	x	x	x	x	06mf-two-water.js
 ground	creek bed, dry	new	x	x	x	x	x	
-ground	pond	mid						
-ground	sea	mid						
+ground	pond	new	x	x	x	x	x	06mf-two-water.js
+ground	sea	new	x	x	x	x	x	06mf-two-water.js
 ground	sea foam and wet sand	new	x	x	x	x	x	06ma-two-works.js
-ground	tide pools	mid						
+ground	tide pools	new	x	x	x	x	x	06mf-two-water.js
 ground	garden path, wood	new	x	x	x	x	x	06mb-two-paths.js
 ground	garden path, stone	new	x	x	x	x	x	06mb-two-paths.js
 ground	garden path, shell	new	x	x	x	x	x	06mb-two-paths.js
@@ -1975,7 +1975,7 @@ joints	grass to sand	new	x	x	x	x	x
 joints	grass to dirt path	new	x	x	x	x	x	
 joints	grass to pavement	new	x	x	x	x	x	
 joints	grass to cliff	new	x	x	x	x	x	06md-two-cliffs.js
-joints	grass to water	mid						
+joints	grass to water	new	x	x	x	x	x	06mf-two-water.js
 joints	sand to water	new	x	x	x	x	x	
 joints	sand to jetty	new	x	x	x	x	x	
 joints	jetty, its posts in the water	new	x	x	x	x	x	
@@ -2007,7 +2007,7 @@ light and weather	fog	mid
 light and weather	fireflies	mid						
 light and weather	blossom, leaves and seeds in the air	mid						
 light and weather	stars and moon in water	mid						
-light and weather	reflection in water	mid						
+light and weather	reflection in water	new	x	x	x	x	x	10j-light.js
 light and weather	sparkles on ripe things	mid						
 light and weather	dust, chips and splashes	mid						
 light and weather	smoke and steam	mid						
