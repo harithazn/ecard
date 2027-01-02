@@ -270,39 +270,39 @@ icon	banana_spider	old
 icon	peacock_spider	old						
 icon	giant_snail	old						
 icon	mist_wisp_moth	old						
-icon	wild_pegaga	old						
-icon	wild_ginger_flower	old						
-icon	straw_mushroom	old						
-icon	oyster_mushroom	old						
-icon	wood_ear	old						
-icon	red_cap	old						
-icon	wild_honeycomb	old						
-icon	rattan_cane	old						
-icon	jungle_vine	old						
-icon	bamboo_fungus	old						
-icon	damar_resin	old						
-icon	wild_raspberry	old						
-icon	highland_blueberry	old						
-icon	mountain_sage	old						
-icon	edelweiss	old						
-icon	pine_resin	old						
-icon	wild_tea_flower	old						
-icon	mangrove_apple	old						
-icon	sea_purslane	old						
-icon	nipah_fruit	old						
-icon	mangrove_honey	old						
-icon	swamp_lily	old						
-icon	driftwood	old						
-icon	sea_grapes	old						
-icon	nori_weed	old						
-icon	beach_morning_glory	old						
-icon	sunset_coral	old						
-icon	ash_truffle	old						
-icon	cloudberry	old						
-icon	cowrie_shell	old						
-icon	conch_shell	old						
-icon	scallop_shell	old						
-icon	starfish	old						
+icon	wild_pegaga	new	x	x	x	x	x	how it grows and how it looks in the bag
+icon	wild_ginger_flower	new	x	x	x	x	x	how it grows and how it looks in the bag
+icon	straw_mushroom	new	x	x	x	x	x	how it grows and how it looks in the bag
+icon	oyster_mushroom	new	x	x	x	x	x	how it grows and how it looks in the bag
+icon	wood_ear	new	x	x	x	x	x	how it grows and how it looks in the bag
+icon	red_cap	new	x	x	x	x	x	how it grows and how it looks in the bag
+icon	wild_honeycomb	new	x	x	x	x	x	how it grows and how it looks in the bag
+icon	rattan_cane	new	x	x	x	x	x	how it grows and how it looks in the bag
+icon	jungle_vine	new	x	x	x	x	x	how it grows and how it looks in the bag
+icon	bamboo_fungus	new	x	x	x	x	x	how it grows and how it looks in the bag
+icon	damar_resin	new	x	x	x	x	x	how it grows and how it looks in the bag
+icon	wild_raspberry	new	x	x	x	x	x	how it grows and how it looks in the bag
+icon	highland_blueberry	new	x	x	x	x	x	how it grows and how it looks in the bag
+icon	mountain_sage	new	x	x	x	x	x	how it grows and how it looks in the bag
+icon	edelweiss	new	x	x	x	x	x	how it grows and how it looks in the bag
+icon	pine_resin	new	x	x	x	x	x	how it grows and how it looks in the bag
+icon	wild_tea_flower	new	x	x	x	x	x	how it grows and how it looks in the bag
+icon	mangrove_apple	new	x	x	x	x	x	how it grows and how it looks in the bag
+icon	sea_purslane	new	x	x	x	x	x	how it grows and how it looks in the bag
+icon	nipah_fruit	new	x	x	x	x	x	how it grows and how it looks in the bag
+icon	mangrove_honey	new	x	x	x	x	x	how it grows and how it looks in the bag
+icon	swamp_lily	new	x	x	x	x	x	how it grows and how it looks in the bag
+icon	driftwood	new	x	x	x	x	x	how it grows and how it looks in the bag
+icon	sea_grapes	new	x	x	x	x	x	how it grows and how it looks in the bag
+icon	nori_weed	new	x	x	x	x	x	how it grows and how it looks in the bag
+icon	beach_morning_glory	new	x	x	x	x	x	how it grows and how it looks in the bag
+icon	sunset_coral	new	x	x	x	x	x	how it grows and how it looks in the bag
+icon	ash_truffle	new	x	x	x	x	x	how it grows and how it looks in the bag
+icon	cloudberry	new	x	x	x	x	x	how it grows and how it looks in the bag
+icon	cowrie_shell	new	x	x	x	x	x	how it grows and how it looks in the bag
+icon	conch_shell	new	x	x	x	x	x	how it grows and how it looks in the bag
+icon	scallop_shell	new	x	x	x	x	x	how it grows and how it looks in the bag
+icon	starfish	new	x	x	x	x	x	how it grows and how it looks in the bag
 icon	wood	new						
 icon	hardwood	new						
 icon	stone	old						
@@ -659,8 +659,8 @@ icon	water_wood	old
 icon	miracle_fruit	old						
 icon	old_coin	old						
 icon	burnt_loaf	old						
-icon	snowdrop	old						
-icon	winterberry	old						
+icon	snowdrop	new	x	x	x	x	x	how it grows and how it looks in the bag
+icon	winterberry	new	x	x	x	x	x	how it grows and how it looks in the bag
 icon	nells_loaf	old						
 icon	three_day_rice	old						
 icon	finns_drawing	old						

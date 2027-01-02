@@ -283,6 +283,9 @@ function picOf(it) {
   if (it.grows && it.art && it.art[0] === 'seed') { const f = of(it.grows); return f && ((a, q) => { const k = a.k; a.p([3, 2, 21, 2, 22, 23, 2, 23], 'f0d8a0').p([3, 1, 21, 1, 21, 5, 3, 5], CROPS[it.grows].kind === 'W' ? '4a6ac8' : 'b8643a').l(3, 6, 21, 6, 'fff4d4', 1); const p2 = new Px(q.w, q.h); f(new Pen(p2, a.x + 4.6 * k, a.y + 6.8 * k, k * .62)); q.blit(p2.out(-2.4), 0, 0); }); }
   return it.cat !== 'dish' && !it.place ? of(it.id) : null;
 }
+// its new picture, if it has one: it is never pressed smaller or pulled larger, in a box of any size it sits in the middle at its own size
+function ownIcon(id) { if (!twoOn || !ITEMS[id] || ITEMS[id].fix || hasTwo('i/' + id + '_s')) return null; const c = two('i/' + id); return c && c.width <= 16 ? c : null; }
+function iconIn(g, id, x, y, w, h = w) { const c = ownIcon(id); if (c) g.drawImage(c, Math.round(x + (w - c.width) / 2), Math.round(y + (h - c.height) / 2)); else g.drawImage(icon(id, 1), x, y, w, h); }
 function icon(id, small) {
   const key = small ? id + '/s' : id; if (iconCache[key]) return iconCache[key]; { const f = fishIcon(id); if (f) return iconCache[key] = f; }
   const it = ITEMS[id]; if (it && it.fix) { const c = fixCv(id, 1), z = Math.min(1, 40 / Math.max(c.width, c.height)), k = document.createElement('canvas'); k.width = k.height = Math.min(40, Math.max(c.width, c.height)); const g = k.getContext('2d'); g.imageSmoothingEnabled = false; g.drawImage(c, (k.width - c.width * z) / 2, k.height - c.height * z, c.width * z, c.height * z); return iconCache[key] = k; } const p = new Px(16, 16), art = it ? it.art : ['rock', '888', 'aaa'];

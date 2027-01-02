@@ -75,6 +75,7 @@ Only then the next thing.
 | street things | `street.py` | `barrel`, `crate`, `vase` a pot with its rim seen from above (draw it first, then the plant, so the plant stands in it), `strawy` and `bale` hay, `wheel`, `heap` fruit with dark between, `logs_end` firewood, `white` snow on an edge, `topsnow` snow that follows a crown |
 | market | `market.py` | `awning` striped cloth with a scalloped edge, `under` the dark inside of a stall, `tiles` a small tiled roof, `blanket` snow on that roof, `stonering` a ring of laid stones seen from above, `hang` moss that hangs down, `parasol`, `paper` a pinned note, `basket` and `basket_lip` (fill between the two), `jam`, `loafs`, `tray`, `tag` |
 | shore | `shore.py` | `hull` a clinker boat from the side and a little from above, `seat`, `oar`, `coil` rope, `chock` sand blown against a thing, `buoy`, `star`, `shirt` cloth on a line (sheet, shirt, pants, dress) |
+| finds | `finds.py` | `tuft_` small leaves that belong together (no line between them, one line round them all: use it for every crown, feather leaf or star flower), `frnd` a feather leaf, `berry` many drops in rows, `lump` a faceted stone of resin, `comb` honeycomb, `toad` and `fan` mushrooms, `hoop` a rolled cane, `orb` a round berry, `land` sand at the foot, `snowbell`, `lobed` a soft round leaf |
 | stone | `stone.py` | `rock` from flat planes, `moss`, `snow`, `pebs`, `val` soft noise |
 | wood | `timber.py` | `stick`, `bark`, `log_`, `disc_` a cut with rings |
 | snow, autumn | `frost.py` | `drift`, `pile` fallen leaves, `dry_` dry grass, `hips`; ramps `ICE`, `FALL` |
@@ -87,6 +88,7 @@ Ground, water, cliffs, paths and soil are painted by the game itself, in `src/06
 
 - **Leaves:** pick the leaf first (broad and shiny, narrow and grey, with teeth, in pairs). Outer ones first, young light ones in the middle. A hole in the middle of a plant is dark, a gap at its edge stays open.
 - **Small flowers:** petals parted by one soft dot (`sep`). Give the flower's own line to `all_round(..., own_=(line,))`, or it gets a second one.
+- **Many very small leaves** (crowns, feather leaves, stars): never one dark line per leaf, that turns into a dark blot. Lay them without a line, then one line round them all (`tuft_`).
 - **Leaves that must be read one by one** (clover): set dot by dot.
 - **Stone:** broken into planes, each plane one light. Cracks jump sideways and are never straight. Grey nearly neutral: a violet grey turns bright blue at night. The top is not white, white is snow.
 - **Bark and old wood:** long plates that wander. Never rows of bricks. Thin wood has corners; without them it looks like a sausage.

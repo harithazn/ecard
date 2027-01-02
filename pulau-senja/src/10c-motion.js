@@ -43,7 +43,7 @@ function updateMotion(dt) {
 function drawMotes(g, floor) { const f = floor ? 1 : 0;
   for (const p of mo) { if (p.t < 0 || (p.k === 'star' && p.flat || p.k === 'wave' ? 1 : 0) !== f || !inView(p.x, p.y, 70)) continue; const x = p.x - camX, y = p.y - p.z - camY, q = p.t / p.l;
     if (p.k === 'bit') { g.globalAlpha = Math.min(1, (p.l - p.t) * 5); g.fillStyle = p.c; g.fillRect(x | 0, y | 0, p.s, p.s); }
-    else if (p.k === 'icon') { g.globalAlpha = Math.min(1, (p.l - p.t) * 6); g.drawImage(icon(p.id, 1), x - 7 | 0, y - 7 | 0, 14, 14); }
+    else if (p.k === 'icon') { g.globalAlpha = Math.min(1, (p.l - p.t) * 6); iconIn(g, p.id, x - 7 | 0, y - 7 | 0, 14, 14); }
     else if (p.k === 'poof') { g.globalAlpha = (p.a || 1) * (1 - q) ** .8; const w = clamp(Math.round(p.s), 1, 16); g.drawImage(poofSpr(w, p.c), x - w / 2 | 0, y - w / 2 | 0); }
     else if (p.k === 'star') { const n = 1 + Math.round(Math.sin(q * Math.PI) * 2); g.globalAlpha = 1; g.drawImage(starSpr(p.flat ? Math.min(2, n) : n, p.c), (x | 0) - 4, (y | 0) - 4); }
     else if (p.k === 'leaf') { g.globalAlpha = Math.min(1, (p.l - p.t) * 2); g.fillStyle = p.c; const a = p.down ? 0 : Math.floor(p.t * 7 + p.p) % 3; g.fillRect(x | 0, y | 0, a === 1 ? 1 : 3, a === 0 ? 1 : 2); }

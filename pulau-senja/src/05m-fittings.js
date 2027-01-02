@@ -70,7 +70,7 @@ Object.assign(PIECE, {
 // ---- drawing: a sprite is 8 px wider than its footprint. Item pictures are laid over it, so a shelf shows what the shop really sells
 function pieceSprite(k, o = {}) {
   const D = PIECE[k], w = o.w || D[0], d = { a: WOODC, b: 'c8483a', v: 0, ...o }; return spr('pc' + k + w + [d.a, d.b, d.top, d.v, d.till, d.jar, d.cloth, d.bare, d.ic && d.ic.join('.')].join(), () => {
-    const p = piecePx(k, { ...d, w }), c = p.canvas(); if (p.ic && p.ic.length) { const g = c.getContext('2d'); g.imageSmoothingEnabled = false; for (const [id, x, y, s] of p.ic) if (ITEMS[id]) { const i = icon(id, 1), z = Math.min(1, s / Math.max(i.width, i.height)); g.drawImage(i, Math.round(x + (s - i.width * z) / 2), Math.round(y + s - i.height * z), i.width * z, i.height * z); } if (p.lip) g.drawImage(p.canvas(), ...p.lip, ...p.lip); } return c;
+    const p = piecePx(k, { ...d, w }), c = p.canvas(); if (p.ic && p.ic.length) { const g = c.getContext('2d'); g.imageSmoothingEnabled = false; for (const [id, x, y, s] of p.ic) if (ITEMS[id]) { const own = ownIcon(id); if (own && s > 9) { g.drawImage(own, Math.round(x + (s - own.width) / 2), Math.round(y + s - own.height)); continue; } const i = icon(id, 1), z = Math.min(1, s / Math.max(i.width, i.height)); g.drawImage(i, Math.round(x + (s - i.width * z) / 2), Math.round(y + s - i.height * z), i.width * z, i.height * z); } if (p.lip) g.drawImage(p.canvas(), ...p.lip, ...p.lip); } return c;
   });
 }
 function piecePx(k, o) { const D = PIECE[k], w = o.w || D[0], p = new Px(w * 16 + 8, D[2] + 2); D[3](p, 4, w * 16 + 3, D[2], o); return edge1(p); }
