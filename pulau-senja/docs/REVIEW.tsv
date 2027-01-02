@@ -1260,9 +1260,9 @@ thing outside	fence_6	mid
 thing outside	fence_7	mid						
 thing outside	fence_8	mid						
 thing outside	rowboat	mid						
-thing outside	bigstump	mid						
+thing outside	bigstump	new	x	x	x	x	x	stone.py, timber.py
 thing outside	fence_10	mid						
-thing outside	ironstump	mid						
+thing outside	ironstump	new	x	x	x	x	x	stone.py, timber.py
 thing outside	barrel1	mid						
 thing outside	barrels	mid						
 thing outside	bench	mid						
@@ -1277,11 +1277,11 @@ animal	hen	new
 animal	hen2	new						
 thing outside	bales	mid						
 thing outside	barrow	mid						
-thing outside	basalt	mid						
-thing outside	boulder1	mid						
+thing outside	basalt	new	x	x	x	x	x	stone.py, timber.py
+thing outside	boulder1	new	x	x	x	x	x	stone.py, timber.py
 thing outside	harvest	mid						
 thing outside	castle	mid						
-thing outside	goldrock	mid						
+thing outside	goldrock	new	x	x	x	x	x	stone.py, timber.py
 thing outside	songpots	mid						
 thing outside	dronew	mid						
 thing outside	dronez	mid						
@@ -1295,8 +1295,8 @@ thing outside	lostpile0	mid
 thing outside	lostpile2	mid						
 thing outside	scrap2	mid						
 thing outside	sprink	mid						
-thing outside	boulder0	mid						
-thing outside	boulder2	mid						
+thing outside	boulder0	new	x	x	x	x	x	stone.py, timber.py
+thing outside	boulder2	new	x	x	x	x	x	stone.py, timber.py
 thing outside	droneb	mid						
 thing outside	dronef	mid						
 thing outside	drones	mid						
@@ -1322,19 +1322,19 @@ animal	quail	new
 thing outside	berg1	mid						
 thing outside	lily	mid						
 thing outside	scrap1	mid						
-thing outside	snowrock1	mid						
+thing outside	snowrock1	new	x	x	x	x	x	stone.py, timber.py
 thing outside	thistle	new	x	x	x	x	x	meadow.py
 thing outside	trough	mid						
 thing outside	fpost	mid						
-thing outside	searock1	mid						
+thing outside	searock1	new	x	x	x	x	x	stone.py, timber.py
 thing outside	spiral	new	x	x	x	x	x	meadow.py
-thing outside	stumpa	mid						
-thing outside	stumpb	mid						
+thing outside	stumpa	new	x	x	x	x	x	stone.py, timber.py
+thing outside	stumpb	new	x	x	x	x	x	stone.py, timber.py
 water plant	wfern1	new	x	x	x	x	x	pond.py
 thing outside	aroid	new	x	x	x	x	x	meadow.py
 thing outside	fern4	new	x	x	x	x	x	
 thing outside	lilac	new	x	x	x	x	x	meadow.py
-thing outside	log0	mid						
+thing outside	log0	new	x	x	x	x	x	stone.py, timber.py
 thing outside	palmlet	new	x	x	x	x	x	meadow.py
 thing outside	planto	mid						
 thing outside	plantp	mid						
@@ -1345,7 +1345,7 @@ thing outside	tulipy	new	x	x	x	x	x	meadow.py
 thing outside	bunt	mid						
 thing outside	candy	new	x	x	x	x	x	meadow.py
 thing outside	coral	new	x	x	x	x	x	meadow.py
-thing outside	log1	mid						
+thing outside	log1	new	x	x	x	x	x	stone.py, timber.py
 thing outside	marig	new	x	x	x	x	x	meadow.py
 thing outside	rosy	new	x	x	x	x	x	meadow.py
 thing outside	sapling	mid						
@@ -1364,19 +1364,19 @@ thing outside	quilt1	mid
 thing outside	quilt2	mid						
 thing outside	quilt3	mid						
 thing outside	scrap0	mid						
-thing outside	searock0	mid						
+thing outside	searock0	new	x	x	x	x	x	stone.py, timber.py
 thing outside	sn_hat3	mid						
 thing outside	sn_melt	mid						
 thing outside	violet	new	x	x	x	x	x	meadow.py
 thing outside	fern5	new	x	x	x	x	x	
 thing outside	fside	mid						
-thing outside	snowrock0	mid						
+thing outside	snowrock0	new	x	x	x	x	x	stone.py, timber.py
 thing outside	htrough	mid						
 animal	catnap	new						
 animal	silkworm	new						
 thing outside	cloverp	new	x	x	x	x	x	meadow.py
 thing outside	cloverw	new	x	x	x	x	x	meadow.py
-thing outside	rockb	mid						
+thing outside	rockb	new	x	x	x	x	x	stone.py, timber.py
 thing outside	scrap4	mid						
 thing outside	sn_hat2	mid						
 thing outside	sn_head0	mid						
@@ -1384,10 +1384,10 @@ thing outside	blue	mid
 thing outside	brown	mid						
 thing outside	nest	mid						
 thing outside	scrap3	mid						
-thing outside	rocka	mid						
+thing outside	rocka	new	x	x	x	x	x	stone.py, timber.py
 thing outside	parcel0	mid						
 thing outside	sn_hat1	mid						
-thing outside	rockc	mid						
+thing outside	rockc	new	x	x	x	x	x	stone.py, timber.py
 thing outside	sn_arms2	mid						
 thing outside	sn_wet	mid						
 water plant	lotus0	new	x	x	x	x	x	pond.py
@@ -1402,16 +1402,16 @@ thing outside	mat1	mid
 thing outside	mat2	mid						
 thing outside	moth	mid						
 thing outside	bee	mid						
-thing outside	twigb	mid						
+thing outside	twigb	new	x	x	x	x	x	stone.py, timber.py
 thing outside	clover	new	x	x	x	x	x	meadow.py
 thing outside	frail	mid						
 thing outside	sn_hat4	mid						
-thing outside	rock1	mid						
-thing outside	twigc	mid						
-thing outside	twiga	mid						
-thing outside	rock2	mid						
+thing outside	rock1	new	x	x	x	x	x	stone.py, timber.py
+thing outside	twigc	new	x	x	x	x	x	stone.py, timber.py
+thing outside	twiga	new	x	x	x	x	x	stone.py, timber.py
+thing outside	rock2	new	x	x	x	x	x	stone.py, timber.py
 thing outside	sn_nose0	mid						
-thing outside	rock3	mid						
+thing outside	rock3	new	x	x	x	x	x	stone.py, timber.py
 thing outside	sn_nose2	mid						
 thing outside	sn_nose1	mid						
 crop, other	sunf0	mid						
@@ -1500,26 +1500,26 @@ winter	thin1s	mid
 winter	thin1n	mid						
 winter	rose0n	mid						
 winter	rose0s	mid						
-winter	heap4	mid						
-winter	weed2	mid						
-winter	leaf2	mid						
-winter	heap3	mid						
-winter	weed1	mid						
-winter	weed0	mid						
-winter	heap2	mid						
-winter	leaf1	mid						
-winter	heap5	mid						
-winter	hole	mid						
-winter	weed3	mid						
-winter	berry1	mid						
-winter	dry2	mid						
-winter	berry0	mid						
-winter	dry1	mid						
-winter	leaf0	mid						
-winter	heap1	mid						
-winter	dry0	mid						
-winter	heap6	mid						
-winter	heap0	mid						
+winter	heap4	new	x	x	x	x	x	frost.py
+winter	weed2	new	x	x	x	x	x	frost.py
+winter	leaf2	new	x	x	x	x	x	frost.py
+winter	heap3	new	x	x	x	x	x	frost.py
+winter	weed1	new	x	x	x	x	x	frost.py
+winter	weed0	new	x	x	x	x	x	frost.py
+winter	heap2	new	x	x	x	x	x	frost.py
+winter	leaf1	new	x	x	x	x	x	frost.py
+winter	heap5	new	x	x	x	x	x	frost.py
+winter	hole	new	x	x	x	x	x	frost.py
+winter	weed3	new	x	x	x	x	x	frost.py
+winter	berry1	new	x	x	x	x	x	frost.py
+winter	dry2	new	x	x	x	x	x	frost.py
+winter	berry0	new	x	x	x	x	x	frost.py
+winter	dry1	new	x	x	x	x	x	frost.py
+winter	leaf0	new	x	x	x	x	x	frost.py
+winter	heap1	new	x	x	x	x	x	frost.py
+winter	dry0	new	x	x	x	x	x	frost.py
+winter	heap6	new	x	x	x	x	x	frost.py
+winter	heap0	new	x	x	x	x	x	frost.py
 crop	wheat0	new						
 crop	wheat1	new						
 crop	potato0	new						
