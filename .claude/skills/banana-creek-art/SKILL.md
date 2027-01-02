@@ -73,6 +73,8 @@ Only then the next thing.
 | small flowers | `meadow.py` | `face` a flower of petals, `ruff` many narrow petals in rings |
 | bushes | `shrub.py` | `head` leaves like feathers round a middle, `twigs` a bare bush, `iced` and `lumps` snow on leaves, `bed` snow at the foot, `front` a planter of wood, clay or stone |
 | street things | `street.py` | `barrel`, `crate`, `vase` a pot with its rim seen from above (draw it first, then the plant, so the plant stands in it), `strawy` and `bale` hay, `wheel`, `heap` fruit with dark between, `logs_end` firewood, `white` snow on an edge, `topsnow` snow that follows a crown |
+| market | `market.py` | `awning` striped cloth with a scalloped edge, `under` the dark inside of a stall, `tiles` a small tiled roof, `blanket` snow on that roof, `stonering` a ring of laid stones seen from above, `hang` moss that hangs down, `parasol`, `paper` a pinned note, `basket` and `basket_lip` (fill between the two), `jam`, `loafs`, `tray`, `tag` |
+| shore | `shore.py` | `hull` a clinker boat from the side and a little from above, `seat`, `oar`, `coil` rope, `chock` sand blown against a thing, `buoy`, `star`, `shirt` cloth on a line (sheet, shirt, pants, dress) |
 | stone | `stone.py` | `rock` from flat planes, `moss`, `snow`, `pebs`, `val` soft noise |
 | wood | `timber.py` | `stick`, `bark`, `log_`, `disc_` a cut with rings |
 | snow, autumn | `frost.py` | `drift`, `pile` fallen leaves, `dry_` dry grass, `hips`; ramps `ICE`, `FALL` |
