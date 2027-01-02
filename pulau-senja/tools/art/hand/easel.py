@@ -3,10 +3,27 @@
 import numpy as np
 from PIL import Image
 SUN = np.array([-.48, -.72, .5]); SUN = SUN / np.linalg.norm(SUN)
+Z = [1.]  # how large we draw: 1 is the drawing's own size. Shapes get smaller, lines stay one dot, and what is set dot by dot (eyes, beaks, feet) keeps its dots
+def px(n): return int(np.ceil(n * Z[0] - 1e-6))
+def G(h, w): return (np.mgrid[0:px(h), 0:px(w)] + .5) / Z[0]
+def size(z):
+    def on(f):
+        def g(*a, **k):
+            old = Z[0]; Z[0] = z
+            try: return f(*a, **k)
+            finally: Z[0] = old
+        g.z = z; return g
+    return on
+def spot(pts, at=None):  # where dots land when we draw smaller: the group moves, its dots stay side by side
+    pts = list(pts); z = Z[0]
+    if z == 1 or not pts: return pts
+    if at is None and len(pts) > 8: return [(x * z, y * z) for x, y in pts]
+    ax, ay = at or pts[0]; return [(int(ax * z) + int(x) - int(ax), int(ay * z) + int(y) - int(ay)) for x, y in pts]
 def rgb(h): return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
 class Easel:
-    def __init__(s, w, h): s.w, s.h = w, h; s.c = np.zeros((h, w, 3), int); s.a = np.zeros((h, w), bool); s.part = np.zeros((h, w), int); s.n = 0; s.lines = {}
-    def grid(s): y, x = np.mgrid[0:s.h, 0:s.w]; return x + .5, y + .5
+    def __init__(s, w, h): w, h = px(w), px(h); s.at = None; s.w, s.h = w, h; s.c = np.zeros((h, w, 3), int); s.a = np.zeros((h, w), bool); s.part = np.zeros((h, w), int); s.n = 0; s.lines = {}
+    def grid(s): y, x = (np.mgrid[0:s.h, 0:s.w] + .5) / Z[0]; return x, y
+    def has(s, x, y): x, y = int(x * Z[0]), int(y * Z[0]); return 0 <= x < s.w and 0 <= y < s.h and s.a[y, x]
     # paint a part: mask, light 0..1, ramp from dark to light, edges between the steps. line: colour of its contour (None: no contour)
     def paint(s, m, light, ramp, cuts=None, line=None, lit=None, where='all'):
         s.n += 1; cuts = cuts or [(i + 1) / len(ramp) for i in range(len(ramp) - 1)]; k = np.digitize(light, cuts); C = np.array([rgb(r) for r in ramp]); s.c[m] = C[np.clip(k, 0, len(ramp) - 1)][m]; s.a |= m; s.part[m] = s.n
@@ -15,7 +32,8 @@ class Easel:
             if lit: t = e & (~up | ~lf) & dn & rt; s.c[t] = rgb(lit)
         return s.n
     def dots(s, pts, col):
-        for x, y in pts:
+        for x, y in spot(pts, s.at):
+            x, y = int(x), int(y)
             if 0 <= x < s.w and 0 <= y < s.h: s.c[y, x] = rgb(col); s.a[y, x] = True
     def wipe(s, pts):
         for x, y in pts: s.a[y, x] = False
@@ -32,7 +50,7 @@ def show(ims, path, z=14, bg=(146, 190, 92), cols=3):
     S.save(path)
 # clay: a height field seen from the front and a little from above. f(x, y, z) < 0 is inside. Gives mask, normal and depth
 def clay(w, h, f, tilt=32, zr=40, step=.5, scale=1):
-    t = np.radians(tilt); y, x = np.mgrid[0:h, 0:w]; x = x + .5; y = y + .5; D = np.full((h, w), np.nan); fwd = np.array([0, np.sin(t), -np.cos(t)])  # the eye looks down a little
+    t = np.radians(tilt); y, x = G(h, w); h, w = y.shape; D = np.full((h, w), np.nan); fwd = np.array([0, np.sin(t), -np.cos(t)])  # the eye looks down a little
     def at(z): return x, y * np.cos(t) - z * np.sin(t), z * np.cos(t) + y * np.sin(t)
     hit = np.zeros((h, w), bool); Z = np.zeros((h, w))
     for z in np.arange(zr, -zr, -step):

@@ -19,7 +19,10 @@ The owner: "Make sheet asset style and art and colour style matched to them. Dee
 - **Sizes in the field:** a tile is 32 fine dots. A low plant may be 48 wide and 37 high, no more, or the row in front hides the fruit. Wheat may be 60 high. Checked in a field planted tile to tile.
 - **Icons:** `icon(id)` takes `i/<id>` from art/two first (`twoRaw`), 26 dots square.
 - **Learned ramps** (`tools/style/ramps.page.js`, used by `STY.pic`): numbers only, per kind, hue and light. Good for showing where a colour should go; not put over the game.
-- **Next:** the other animals (cat, dog, hen, duck, rabbit, buffalo, quail, goose, pig), because next to the new cow they look flat; then the other field plants; then furniture of wood.
+- **Then all the other animals:** hen (white, russet), duck, quail, rabbit (a real hop), peacock, monkey, silkworm, buffalo, three cats (walking, sitting, asleep), two dogs. No old animal picture is left.
+- **Size:** `@size(.82)` over a drawing makes it smaller the right way: shapes shrink, lines stay one dot, eyes, beaks and feet keep their dots (`spot` in easel.py). Never scale a finished picture. Hen, duck, quail and rabbit are .8 to .82, the silkworm .66, because a hen must not reach the back of a cow.
+- `pack_hand.py` takes about 15 seconds on four cores.
+- **Next:** the other field plants; then furniture of wood; then rocks, fish, houses, people.
 
 ## 2 January 2027, last: our drawings next to the benchmark, 333 pairs by job
 Asked for by the owner. 17 sheets (crops, harvest, wild, fish, stones, goods, food, tools, machines, furniture, animals, monsters, houses, trees, people, faces), three pictures each: benchmark, ours now, ours in the new style. They were sent in the chat only. **They must never come into git, the game, the wiki or a page**: half of every sheet is somebody else's art.

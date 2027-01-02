@@ -37,3 +37,6 @@ How it was found: 43,063 pictures of the benchmark (335 files) and 3,797 of ours
 - The dye codes in furniture (green 255) must not be touched.
 - Do it once on the sheets in `art/` and in the colour lists of the code, not while the game runs: a big house takes up to a second.
 - Player colours, faces, menus.
+
+## Where this is used now
+By hand, in `tools/art/hand/`: every ramp there follows the rules above (6 or 7 steps, light turning yellow, shade turning violet or wine red, a coloured dark line, lines inside a body softer than the line against the world). `tools/style/ramps.page.js` holds the measured numbers; it shows where a colour should go and is not put over the game.

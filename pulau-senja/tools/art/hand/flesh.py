@@ -26,7 +26,7 @@ def curls(m, L, size=7, seed=1, amp=.22, edge=.16):
     gap = d1 - d0; cush = -(u * .5 + v * .8); return L + amp * np.clip(cush, -1, 1) * .8 - edge * (gap < .95) * (cush < .15), (u, v, gap, i[..., 0])
 # hair: short strokes that follow the body, seen only where one shade goes over into the next
 def hair(shape, flow=(1, .35), length=6, seed=1):
-    rng = np.random.default_rng(seed); h, w = shape; n = rng.uniform(-1, 1, (h, w)); out = np.zeros((h, w)); fx, fy = np.array(flow) / np.hypot(*flow)
+    rng = np.random.default_rng(seed); h, w = px(shape[0]), px(shape[1]); n = rng.uniform(-1, 1, (h, w)); out = np.zeros((h, w)); fx, fy = np.array(flow) / np.hypot(*flow)
     for t in np.arange(-length / 2, length / 2 + .1, 1): out += np.roll(np.roll(n, int(round(t * fy)), 0), int(round(t * fx)), 1)
     return out / out.std()
 def ring(m): p = np.pad(m, 1); return m & ~(p[:-2, 1:-1] & p[2:, 1:-1] & p[1:-1, :-2] & p[1:-1, 2:])
@@ -55,9 +55,9 @@ def tufts(e, m, L, ramp, size=8, seed=1, r=.68, line=None, off=0, cuts=None, lo=
 def thin(m, n):  # n dots smaller all round
     for _ in range(n): m = m & ~ring(m)
     return m
-def lift(e, pts, ramp, by=1, only=None):  # a line that is only some steps lighter (or darker) than what it runs over
+def lift(e, pts, ramp, by=1, only=None, raw=0):  # a line that is only some steps lighter (or darker) than what it runs over
     R = [rgb(r) for r in ramp]; done = set()
-    for x, y in pts:
+    for x, y in (pts if raw else spot(pts)):
         x, y = int(x), int(y)
         if (x, y) in done or not (0 <= x < e.w and 0 <= y < e.h) or not e.a[y, x] or (only is not None and not only[y, x]): continue
         done.add((x, y)); c = tuple(e.c[y, x])
@@ -68,7 +68,7 @@ def curve(P, n=60):  # a soft line through its points
     from math import comb
     return [tuple(sum(comb(k, i) * (1 - s) ** (k - i) * s ** i * P[i] for i in range(k + 1))) for s in t]
 def plume(e, P, R, ramp, line, by=0, n=26, cuts=None, quill=1):  # one feather along a soft line, R: how wide it is from root to tip
-    Q = curve(P, n); Y, X = np.mgrid[0:e.h, 0:e.w] + .5; D = np.stack([np.hypot(X - x, Y - y) for x, y in Q], -1); i = D.argmin(-1); t = i / (n - 1); w = np.interp(t, np.linspace(0, 1, len(R)), R); m = D.min(-1) < w; T = np.gradient(np.array(Q), axis=0); tx, ty = T[i, 0], T[i, 1]; l = np.hypot(tx, ty) + 1e-6
+    Q = curve(P, n); X, Y = e.grid(); D = np.stack([np.hypot(X - x, Y - y) for x, y in Q], -1); i = D.argmin(-1); t = i / (n - 1); w = np.interp(t, np.linspace(0, 1, len(R)), R); m = D.min(-1) < w; T = np.gradient(np.array(Q), axis=0); tx, ty = T[i, 0], T[i, 1]; l = np.hypot(tx, ty) + 1e-6
     q = np.array(Q); side = ((X - q[i, 0]) * -ty + (Y - q[i, 1]) * tx) / l / np.maximum(w, .5); up = np.sign(-ty * SUN[0] + tx * SUN[1]); L = .56 + .22 * side * up + .1 * t - .1 * (np.abs(side) > .7) * (side * up < 0) - by; e.paint(m, L, ramp, cuts or [.14, .27, .40, .54, .70, .88], line=line); quill and lift(e, Q[5:-4], ramp, quill, thin(m, 1)); return m
 def outline(e, inner, line):  # lines inside a body are soft; only the edge against the world gets the dark line
     I = [rgb(c) for c in inner]
