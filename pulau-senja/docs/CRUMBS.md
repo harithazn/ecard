@@ -9,6 +9,11 @@ For whoever works on this next. **New here? Read `CONTINUE-HERE.md` first.** New
 5. **Say it when something is left out.** The owner asked for raylib, the preview used it, the game does not. That was only said later.
 
 
+## 2 January 2027, later: the colour style is written, still a TEST
+- Owner asked: study all of the benchmark one by one, come to a style, test it on ours, "this includes outline and everything". Style and numbers: `docs/COLOUR.md`. Program: `tools/style/style.page.js`.
+- One example was sent (farm corner now and new, a tulip and a stone lantern step by step). The game, `art/` and `dist` are unchanged. **Waiting for the owner's yes.**
+- Next: all our things next to the matching ones of the benchmark, in the chat only. Those pictures never go into git, the game or a page.
+
 ## 2 January 2027 (UTC): colour study. A test only, the game is unchanged
 The owner asked to study again how the benchmark plays with colour ("their colour choice is so good"). Measured in OKLCH, things in their colours beside ours. Waiting for the owner's word on the before and after picture.
 - **Light ends keep their colour.** Theirs get stronger towards the light (crops 9, 17, 18 from dark to light). Ours go pale there (10, 15, 11). This is the biggest difference.
