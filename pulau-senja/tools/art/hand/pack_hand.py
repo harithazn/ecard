@@ -18,6 +18,8 @@ import farm1
 ONE += [('m/storage_chest', farm1.chest, None, 26, 47), ('m/simple_sprinkler', farm1.sprink1, None, 26, 50), ('m/good_sprinkler', farm1.sprink2, None, 28, 54), ('m/beehive_box', farm1.hive, None, 30, 70), ('m/mini_shipping_box', farm1.shipbox, None, 25, 47)] + [(f'm/campfire/{v}', farm1.fire, v, 28, 57) for v in range(3)] + [(f'm/bee/{v}', farm1.bee, v, 4, 4) for v in (0, 1)]
 import wild
 ONE += [(f'p/{n}', getattr(wild, n), None, x, y) for n, x, y in (('fern1', 42, 60), ('fern3', 28, 34), ('fern4', 30, 44), ('fern5', 25, 36))]
+import pond
+ONE += [(f'g/{n}', getattr(pond, n), None, x, y) for n, x, y in (('pads0', 20, 20), ('pads1', 25, 24), ('pads2', 18, 18), ('lotus0', 22, 30), ('lotus1', 24, 40), ('lotus2', 24, 27), ('reed0', 25, 69), ('reed1', 17, 63), ('reed2', 21, 51), ('wfern0', 27, 47), ('wfern1', 23, 53))]
 import works
 ONE += [(f'm/rail/{k}', works.rail, k, 23, 48) for k in range(5)] + [(f'p/post{k}', works.post, k, 20, 66) for k in range(3)]
 SIX = [('sheep', sheep.draw, None, 58.7, 68.5), ('goat', goat.draw, None, 49.6, 68.2), ('donkey', donkey.draw, None, 58.3, 74.5), ('cow', cow.draw, None, 57, 72), ('hen', hen.draw, hen.WHITE, 29, 47), ('hen2', hen.draw, hen.RUSSET, 29, 47), ('duck', duck.draw, None, 29, 44), ('rabbit', rabbit.draw, None, 27, 45.5), ('quail', quail.draw, None, 20, 35), ('buff', buffalo.draw, None, 60, 89.5),

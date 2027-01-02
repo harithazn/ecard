@@ -36,19 +36,18 @@ const DEEP = {
   swamp: { at: [6, 13, 21, 30, 42], tint: [[168, 196, 140], [120, 168, 124], [76, 140, 116], [48, 112, 104], [36, 88, 92], [28, 70, 80]], mix: [.18, .38, .58, .76, .88, .94], bed: BEDMUD },
 };
 function stoneAt(px, W, H, x, y, rx, ry, p, ok) { for (let j = -(ry | 0) - 1; j <= (ry | 0) + 1; j++) for (let i = -(rx | 0) - 1; i <= (rx | 0) + 1; i++) { const q = Math.pow(Math.abs(i) / (rx + .3), 2.4) + Math.pow(Math.abs(j) / (ry + .3), 2.4), Y = Math.round(y + j), X = Math.round(x + i); if (q > 1 || Y < 0 || X < 0 || Y >= H || X >= W) continue; const k = Y * W + X; if (ok && !ok(k)) continue; px[k] = p[clamp(Math.round(2.2 - i / rx * .8 - j / ry * 1.3 - (q > .6 && i + j > 0 ? 1.4 : 0)), 0, 4)]; } }
-const PADG = pal32('14602c', '1c7c30', '2c9c34', '48b83c', '74d048', 'a4e468', 'd0f498');
 // the water of a map: here only a flat colour and where things go (stones, lily pads, reeds). The painting itself is in 06mf-two-water.js
 const BANKMUD = pal32('2a1e1a', '3c2c22', '4c3a2a', '5c4832', '6c563c', '7a6446', '8a7452');
 function* paintWater(m, c, W, H, px, ty, spots) {
   const S = maskOf(ty, t => t === G.WATER || t === G.PLANK), wet = maskOf(ty, t => t === G.WATER); let any = 0; for (let i = 0; i < wet.length; i++) any += wet[i]; if (!any) return null; yield;
-  const kind = waterKind(m), D = DEEP[kind], sea = kind === 'sea', R = mulberry(m.seed + 41), d = nearest(maskOf(S, s => !s), W, H).d; yield; const e = nearest(S, W, H).d, in_ = [], flat = D.tint.map(([r, g, b], q) => mixed(D.bed[3], r, g, b, D.mix[q])); yield; m.pads = []; m.rocks = [];
+  const kind = waterKind(m), D = DEEP[kind], sea = kind === 'sea', R = mulberry(m.seed + 41), d = nearest(maskOf(S, s => !s), W, H).d; yield; const e = nearest(S, W, H).d, in_ = [], flat = D.tint.map(([r, g, b], q) => mixed(D.bed[3], r, g, b, D.mix[q])); yield; m.rocks = [];
   for (let i = 0; i < S.length; i++) { if (!(i & 131071)) yield; if (!wet[i]) continue; let q = 0; while (q < 5 && d[i] >= D.at[q]) q++; px[i] = flat[q]; if (d[i] > 3 && d[i] < (sea ? 50 : 22)) in_.push(i); }
   const any_ = f => { for (let k = 0; k < 30; k++) { const i = in_[R() * in_.length | 0]; if (i !== undefined && f(i)) return i; } return -1; };
   if (!sea) {
     for (let i = 0; i < S.length; i++) if (!S[i] && e[i] <= 3 && ty[i] !== G.CLIFF && ty[i] !== G.STONE) px[i] = e[i] <= 1.6 ? (ty[i] === G.MUD ? BANKMUD : BANK2)[1] : mixed(px[i], 60, 64, 24, .4); yield;
     const edge = []; for (let i = W * 6; i < S.length - W * 6; i++) if (!S[i] && e[i] <= 1.5 && (ty[i] === G.GRASS || ty[i] === G.JUNGLE || ty[i] === G.MUD || ty[i] === G.DIRT)) edge.push(i); const got = m.rocks;
     for (let n = edge.length / 70 | 0; n > 0; n--) { const i = edge[R() * edge.length | 0], X = i % W, Y = i / W | 0, near = 2 + (R() * 4 | 0); for (let k = 0; k < near; k++) { const x = X + (R() - .5) * 16, y = Y + (R() - .5) * 8, j = (y | 0) * W + (x | 0); if (e[j] < 3.4 && d[j] < 3) got.push([x, y, [2.4, 3, 4, 5.2, 6][R() * 5 | 0]]); } } got.sort((a, b) => a[1] - b[1]); yield;
-    if (m.id !== 'mangrove' && !coldNow()) for (let n = Math.max(2, in_.length / 2600 | 0); n > 0; n--) { const i = any_(k => d[k] > 7 && d[k] < 18); if (i < 0) break; const x = i % W, y = i / W | 0; for (let k = 0, N = 1 + (R() * 3 | 0); k < N; k++) { const X = x + (k ? (R() - .5) * 30 | 0 : 0), Y = y + (k ? (R() - .5) * 18 | 0 : 0), r = 4 + (R() * 3 | 0), q = Y * W + X; if (!(d[q] > r + 1)) continue; m.pads.push([X, Y, r, (R() - .5) * 5]); if (r > 4 && R() < .5) spots.push(['lotus' + (R() * 2 | 0), X, Y]); } }
+    if (m.id !== 'mangrove' && !coldNow()) for (let n = Math.max(2, in_.length / 2600 | 0); n > 0; n--) { const i = any_(k => d[k] > 7 && d[k] < 18); if (i < 0) break; const x = i % W, y = i / W | 0; if (d[i] > 11) spots.push([(R() < .45 ? 'lotus' : 'pads') + (R() * 3 | 0), x, y]); }
     for (let n = coldNow() ? 0 : edge.length / 60 | 0; n > 0; n--) { const i = edge[R() * edge.length | 0]; spots.push([['reed0', 'reed1', 'reed0', 'reed2', 'wfern0', 'wfern1'][R() * 6 | 0], i % W, (i / W | 0) + 3]); }
   }
   m.seaOf = { d, e, S }; return m.seaOf;
@@ -87,10 +86,9 @@ const coldNow = () => !!S && S.season === 3;
 const HIKEEP = 3, hiOrder = [];
 { const plain = groundSteps; groundSteps = function* (m) {
   const c = yield* plain(m); if (!HIGROUND(m) || c.hi) return c; const key = groundKey(m); if (key && gcache[key] === c) delete gcache[key];
-  const W = c.width, H = c.height, px = c.px, ty = c.ty, spots = []; const pud = yield* dryPuddles(m, W, H, ty); wetMap(c, W, H, ty); yield; yield* paintWater(m, c, W, H, px, ty, spots); const pads = m.pads || []; c.wk = yield* paintWorks(m, W, H, px, ty, pud); c.shore = yield* shoreField(m, W, H, ty); const out = yield* paintGrass(m, c, W, H, px, ty, c.shd);
+  const W = c.width, H = c.height, px = c.px, ty = c.ty, spots = []; const pud = yield* dryPuddles(m, W, H, ty); wetMap(c, W, H, ty); yield; yield* paintWater(m, c, W, H, px, ty, spots); c.wk = yield* paintWorks(m, W, H, px, ty, pud); c.shore = yield* shoreField(m, W, H, ty); const out = yield* paintGrass(m, c, W, H, px, ty, c.shd);
   const q = mk(W * 2, H * 2), g = q.getContext('2d'), im = g.createImageData(W * 2, H * 2); new Uint32Array(im.data.buffer).set(out); g.putImageData(im, 0, 0); yield;
-  const lids = c.lids = [], leaf = new Set(PADG); // what floats or stands in the water is painted once more above the waves and the fish
-  for (const [x, y, r] of pads) { const w = Math.ceil(r * 1.4) * 2 + 2, h = r * 2 + 2, X = x * 2 - w, Y = y * 2 - h, k = mk(w * 2, h * 2), z = k.getContext('2d'), I = z.createImageData(w * 2, h * 2), o = new Uint32Array(I.data.buffer); let n = 0; for (let j = 0; j < h * 2; j++) for (let i = 0; i < w * 2; i++) { const a = X + i, b = Y + j; if (a < 0 || b < 0 || a >= W * 2 || b >= H * 2) continue; const v = out[b * W * 2 + a]; if (leaf.has(v)) { o[j * w * 2 + i] = v; n++; } } if (n) { z.putImageData(I, 0, 0); lids.push([fine(k), X / 2, Y / 2]); } }
+  const lids = c.lids = []; // what floats or stands in the water is painted once more above the waves and the fish
   spots.sort((a, b) => a[2] - b[2]); for (const [k, x, y] of spots) { let s = two('g/' + k); if (s && S && S.season === 2) s = leafTo(s, 'late'); if (s) { g.drawImage(s.hi, x * 2 - s.ax * 2, y * 2 - s.ay * 2); lids.push([s, x - s.ax, y - s.ay]); } }
   const s = c.getContext('2d'); s.imageSmoothingEnabled = false; s.drawImage(q, 0, 0, W, H); c.hi = q; c.px = c.ty = c.shd = c.wk = m.lean = m.litter = m.seaOf = null;
   if (key) { gcache[key] = c; const k = hiOrder.indexOf(key); if (k >= 0) hiOrder.splice(k, 1); hiOrder.push(key); while (hiOrder.length > HIKEEP) { const o = hiOrder.shift(); if (gcache[o]) { delete gcache[o]; const n = gorder.indexOf(o); if (n >= 0) gorder.splice(n, 1); } } } else m.canvas = c;

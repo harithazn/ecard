@@ -1239,8 +1239,8 @@ thing outside	fence	mid
 thing outside	plot9	mid						
 thing outside	fence_2	mid						
 thing outside	lostpile1	mid						
-water plant	reed0	mid						
-water plant	reed2	mid						
+water plant	reed0	new	x	x	x	x	x	pond.py
+water plant	reed2	new	x	x	x	x	x	pond.py
 thing outside	boatup0	mid						
 thing outside	boatup1	mid						
 thing outside	boatup2	mid						
@@ -1272,7 +1272,7 @@ thing outside	fence_9	mid
 thing outside	gate2	mid						
 thing outside	post1	new						
 thing outside	pots	mid						
-water plant	reed1	mid						
+water plant	reed1	new	x	x	x	x	x	pond.py
 animal	hen	new						
 animal	hen2	new						
 thing outside	bales	mid						
@@ -1316,7 +1316,7 @@ thing outside	ghost1	mid
 thing outside	hedge	mid						
 thing outside	bushs	mid						
 thing outside	sn_head2	mid						
-water plant	wfern0	mid						
+water plant	wfern0	new	x	x	x	x	x	pond.py
 thing outside	toyboat	mid						
 animal	quail	new						
 thing outside	berg1	mid						
@@ -1330,7 +1330,7 @@ thing outside	searock1	mid
 thing outside	spiral	mid						
 thing outside	stumpa	mid						
 thing outside	stumpb	mid						
-water plant	wfern1	mid						
+water plant	wfern1	new	x	x	x	x	x	pond.py
 thing outside	aroid	mid						
 thing outside	fern4	new	x	x	x	x	x	
 thing outside	lilac	mid						
@@ -1390,8 +1390,8 @@ thing outside	sn_hat1	mid
 thing outside	rockc	mid						
 thing outside	sn_arms2	mid						
 thing outside	sn_wet	mid						
-water plant	lotus0	mid						
-water plant	lotus1	mid						
+water plant	lotus0	new	x	x	x	x	x	pond.py
+water plant	lotus1	new	x	x	x	x	x	pond.py
 thing outside	ball	mid						
 thing outside	parcel2	mid						
 thing outside	sn_arms0	mid						
@@ -1710,6 +1710,10 @@ fence	4.9	new	x	x	x	x	x
 fence	4.10	new	x	x	x	x	x	
 fence	4.11	new	x	x	x	x	x	
 thing outside	post2	new						
+water plant	lotus2	new	x	x	x	x	x	pond.py
+water plant	pads1	new	x	x	x	x	x	pond.py
+water plant	pads2	new	x	x	x	x	x	pond.py
+water plant	pads0	new	x	x	x	x	x	pond.py
 wild creature	y096	old						
 wild creature	y094	old						
 wild creature	y100	old						
