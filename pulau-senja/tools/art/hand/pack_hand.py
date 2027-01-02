@@ -4,21 +4,24 @@ import json, os, numpy as np
 from PIL import Image
 here = os.path.dirname(os.path.abspath(__file__)); OUT = here + '/../../../art/two/'
 import hen, duck, cat, dog, rabbit, buffalo, quail, peafowl, monkey, silkworm, pumpkin, cabbage, strawberry, potato, melon, wheat, sheep, goat, cow, donkey, meteor, sign, table
+import importlib, sprout
+# one plant per file, c/<file>0 and c/<file>1, the second with its light still from the upper left. They stand in the middle of their picture
+PLANTS = '''tomato eggplant corn chili carrot pineapple sunflower rice bokchoy garlic mint longbean tulip blueberry lavender artichoke butterflypea cucumber okra passionfruit hibiscus cotton sweetpotato yam peanut ginger roselle grapes cosmos soybean banana sugarcane tea coffee vanilla bellflower stormberry candycloud emberfruit clockmelon glasspear ghostpepper starfall snowlotus moonfruit firstseed'''.split()
 P = {}
 # what there is: key, how to draw it, where it stands. None: the middle of its foot
-ONE = [(f'c/{n}{v}', m, v, ax + (v if n == 'pump' else 0), None) for n, m, ax in (('pump', pumpkin, 27), ('cabb', cabbage, 31), ('straw', strawberry, 25), ('potato', potato, 25.5), ('wheat', wheat, 28)) for v in (0, 1)] + [(f'd/melon{v}', melon, v, 32, None) for v in (0, 1)] + [('p/meteor', meteor, None, 38, 48)]
+ONE = [(f'c/{n}{v}', m, v, ax + (v if n == 'pump' else 0), None) for n, m, ax in (('pump', pumpkin, 27), ('cabb', cabbage, 31), ('straw', strawberry, 25), ('potato', potato, 25.5), ('wheat', wheat, 28)) for v in (0, 1)] + [(f'd/melon{v}', melon, v, 32, None) for v in (0, 1)] + [(f'c/{n}{v}', importlib.import_module(n), v, None, None) for n in PLANTS for v in (0, 1)] + [(f'd/{k}{v}', f, v, None, None) for k, f in (('seed', sprout.seed), ('sprA', sprout.small), ('sprB', sprout.middle), ('sprC', sprout.big), ('sunb', sprout.sun), ('grassB', sprout.grassB), ('grassC', sprout.grassC), ('vineB', sprout.vineB), ('vineC', sprout.vineC), ('lowB', sprout.lowB), ('lowC', sprout.lowC), ('oddB', sprout.oddB), ('oddC', sprout.oddC)) for v in (0, 1)] + [('p/meteor', meteor, None, 38, 48)]
 SIX = [('sheep', sheep.draw, None, 58.7, 68.5), ('goat', goat.draw, None, 49.6, 68.2), ('donkey', donkey.draw, None, 58.3, 74.5), ('cow', cow.draw, None, 57, 72), ('hen', hen.draw, hen.WHITE, 29, 47), ('hen2', hen.draw, hen.RUSSET, 29, 47), ('duck', duck.draw, None, 29, 44), ('rabbit', rabbit.draw, None, 27, 45.5), ('quail', quail.draw, None, 20, 35), ('buff', buffalo.draw, None, 60, 89.5),
        ('monkey', monkey.draw, None, 47, 61.5), ('peafowl', peafowl.draw, None, 75, 67), ('silkworm', silkworm.draw, None, 29, 28), ('cat', cat.draw, cat.ORANGE, 33, 47.5), ('blackcat', cat.draw, cat.SOOT, 33, 47.5), ('greycat', cat.draw, cat.SMOKE, 33, 47.5), ('catsit', cat.sit, None, 23, 50), ('catnap', cat.nap, None, 24, 30.5), ('dog', dog.draw, dog.GOLD, 50, 63.5), ('spotdog', dog.draw, dog.SPOT, 50, 63.5)]
 def work(j):
     kind, i, n = j
-    if kind == 1: k, m, v, ax, ay = ONE[i]; return np.array((m.draw() if v is None else m.draw(v)).image())
+    if kind == 1: k, m, v, ax, ay = ONE[i]; m = getattr(m, 'draw', m); return np.array((m() if v is None else m(v)).image())
     name, f, c, ax, ay = SIX[i]; return np.array((f(n) if c is None else f(n, c)).image())
 def cut(I, ax, ay):  # all poses in one frame, cut to what the largest one needs
     ys, xs = np.nonzero(np.any([i[..., 3] for i in I], 0)); x0, y0, x1, y1 = int(xs.min()) & ~1, int(ys.min()) & ~1, int(xs.max()) + 1, int(ys.max()) + 1; return [(i[y0:y1, x0:x1], round(ax - x0, 1), round((y1 if ay is None else ay) - y0, 1)) for i in I]
 from multiprocessing import get_context
 J = [(1, i, 0) for i in range(len(ONE))] + [(6, i, n) for i in range(len(SIX)) for n in range(6)]
 with get_context('fork').Pool(max(1, min(4, os.cpu_count() or 1))) as pool: R = pool.map(work, J, 2)
-for i, (k, m, v, ax, ay) in enumerate(ONE): P[k] = cut([R[i]], ax, ay)[0]
+for i, (k, m, v, ax, ay) in enumerate(ONE): P[k] = cut([R[i]], R[i].shape[1] / 2 if ax is None else ax, ay)[0]
 for i, (name, f, c, ax, ay) in enumerate(SIX):
     z = getattr(f, 'z', 1)  # how large it is drawn
     for n, q in enumerate(cut(R[len(ONE) + i * 6:len(ONE) + i * 6 + 6], ax * z, ay * z)): P[f'a/{name}/{n}'] = q

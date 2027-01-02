@@ -24,7 +24,13 @@ The owner: "Make sheet asset style and art and colour style matched to them. Dee
 - **Sheet and game had different colours, and it was our light, not the engine.** 10j-light.js gave a flat standing picture 94.5 % of its colour at noon and then shaded its edges a second time. Everything on the sheet `hand` now has `c.body = 2`: at noon it shows exactly the colours it was painted in (measured: the sheep 100 %, before 95 %). Evening, rain and lamps still work on it. A picture put together from others must hand on `body`.
 - Town cats: `COATS` in 14z-two-tin.js gives every colour of the drawn ginger cat its partner. If a colour in `cat.py` changes, change `COATKEY` too.
 - `pack_hand.py` takes about 15 seconds on four cores.
-- **Next:** the other field plants; then furniture of wood; then rocks, fish, houses, people.
+- **All 52 crops are drawn by hand now** (46 new ones; before that, about 40 of them still used the tiny pictures of the first game). One file per plant in `tools/art/hand/`, two drawings each, and `green.py` holds the brushes for plants: `lf` a leaf, `broad` a hand of a leaf, `plume` a blade, `twig`, `vine`, `orb` a fruit, `pole`, `earth`, `stamp` a small flower by dots. `Side(w, v)` mirrors the plan and keeps the light in the upper left.
+- **Young plants** are in `sprout.py`: seeds, two first leaves, then a small bush, or a grass, a climber on its stake, low leaves, or silver green for the magic ones. Which crop is which: `YOUNG` in 10y-two-look.js. The sunflower has a shut bud of its own.
+- **To add a crop:** write its file, add its name to `PLANTS` in pack_hand.py, run it, add the id to `CROPPIC` in 10y-two-look.js. Room in the field: about 100 dots wide, 130 high; most are 44 to 60 wide, the banana 70.
+- **Looked at:** every crop ripe on a sheet, and a field planted tile to tile at noon in spring, summer and winter, and at night in autumn. **Not looked at:** the greenhouse and pots.
+- **Five crops shine at night** when they are ripe: ghost pepper lantern (its card always said so), emberfruit, starfall pumpkin, moonfruit, first seed fruit. `CROPGLOW` in 10y-two-look.js, every other plant of a bed is a lamp.
+- **Tests after this, all passed:** tools, machines, nature, places, info, and the breaking tests for world, save and hands (`all.sh crops1`). Run before the night glow was added; that was only looked at. The rest of the big test was not run again.
+- **Next:** furniture of wood; then rocks, fish, houses, people.
 
 ## 2 January 2027, last: our drawings next to the benchmark, 333 pairs by job
 Asked for by the owner. 17 sheets (crops, harvest, wild, fish, stones, goods, food, tools, machines, furniture, animals, monsters, houses, trees, people, faces), three pictures each: benchmark, ours now, ours in the new style. They were sent in the chat only. **They must never come into git, the game, the wiki or a page**: half of every sheet is somebody else's art.
