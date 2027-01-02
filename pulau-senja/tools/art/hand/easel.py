@@ -21,7 +21,7 @@ def spot(pts, at=None):  # where dots land when we draw smaller: the group moves
     ax, ay = at or pts[0]; return [(int(ax * z) + int(x) - int(ax), int(ay * z) + int(y) - int(ay)) for x, y in pts]
 def rgb(h): return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
 class Easel:
-    def __init__(s, w, h): w, h = px(w), px(h); s.at = None; s.w, s.h = w, h; s.c = np.zeros((h, w, 3), int); s.a = np.zeros((h, w), bool); s.part = np.zeros((h, w), int); s.n = 0; s.lines = {}
+    def __init__(s, w, h): s.W, s.H = w, h; w, h = px(w), px(h); s.at = None; s.w, s.h = w, h; s.c = np.zeros((h, w, 3), int); s.a = np.zeros((h, w), bool); s.part = np.zeros((h, w), int); s.n = 0; s.lines = {}
     def grid(s): y, x = (np.mgrid[0:s.h, 0:s.w] + .5) / Z[0]; return x, y
     def has(s, x, y): x, y = int(x * Z[0]), int(y * Z[0]); return 0 <= x < s.w and 0 <= y < s.h and s.a[y, x]
     # paint a part: mask, light 0..1, ramp from dark to light, edges between the steps. line: colour of its contour (None: no contour)
