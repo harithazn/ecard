@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>World Fair park</title>
+<meta name="claude:search" content="A walkable pixel art theme park. Drag or pinch to move around eleven streets with 102 moving rides from around the world, food stalls, trees and 420 walking guests. Tap a ride for its name and country, pick one from a list to fly there, switch between day and night. Theme park builder, funfair, amusement park art test.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600&family=Nunito:wght@600;800&display=swap">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#2c60c4;color:#fff6e0;font:600 16px/1.4 Nunito,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;image-rendering:pixelated}
+button,input{font:inherit;color:inherit;border:0;border-radius:6px;min-height:44px}
+button{background:#4c1430;padding:0 14px;cursor:pointer;box-shadow:inset 0 -4px #2c0818,inset 0 2px #84284c}
+button:active{box-shadow:inset 0 3px #2c0818}
+:focus-visible{outline:3px solid #fce058;outline-offset:2px}
+.top{position:fixed;left:10px;right:10px;top:10px;display:flex;gap:8px;align-items:center;pointer-events:none}
+.top>*{pointer-events:auto}
+.sign{background:#bc2c2c;border:4px solid #f8d050;border-radius:8px;padding:4px 12px;line-height:1.05;margin-right:auto;box-shadow:0 4px #2e1610}
+h1{font:600 24px/1.05 "Pixelify Sans",monospace;margin:0}
+.sign p{margin:2px 0 0;font-size:13px}
+#zoom{position:fixed;right:10px;bottom:10px;display:grid;gap:8px}
+#zoom button{width:48px;font-size:24px;padding:0}
+#card{position:fixed;left:10px;bottom:10px;max-width:calc(100% - 84px);background:#242c34f2;border:3px solid #f8d050;border-radius:8px;padding:10px 14px}
+#card b{display:block;font:600 24px/1.1 "Pixelify Sans",monospace}
+#card span{color:#bce454}
+#list{position:fixed;inset:0 0 0 auto;width:min(380px,100%);background:#242c34;padding:12px;display:flex;flex-direction:column;gap:10px;border-left:4px solid #f8d050}
+#list header{display:flex;gap:8px}
+#list input{flex:1;background:#fff6e0;color:#2e1610;padding:0 12px;font-size:16px}
+#names{overflow-y:auto;display:grid;gap:4px;align-content:start}
+#names button{background:#34404c;box-shadow:none;text-align:left;display:flex;justify-content:space-between;gap:10px;align-items:center;padding:6px 12px}
+#names span{color:#bce454;font-size:14px;text-align:right}
+#load{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:#242c34;border:3px solid #f8d050;border-radius:8px;padding:14px 20px;text-align:center}
+#load i{display:block;height:10px;background:#f8d050;width:0;margin-top:8px;border-radius:3px}
+[hidden]{display:none!important}
+</style></head><body>
+<canvas id="park" aria-label="The park. Drag to move, pinch or use the buttons to zoom, tap a ride for its name."></canvas>
+<div class="top"><div class="sign"><h1>World Fair</h1><p id="count">102 rides</p></div><button id="night">Night</button><button id="open">Rides</button></div>
+<div id="zoom"><button id="in" aria-label="Closer">+</button><button id="out" aria-label="Further away">&minus;</button></div>
+<div id="card" hidden><b></b><span></span></div>
+<div id="list" hidden><header><input id="find" type="search" placeholder="Ride or country" aria-label="Find a ride or a country"><button id="close">Close</button></header><div id="names"></div></div>
+<div id="load">Opening the gate<i></i></div>
+<script>
+{
+const $ = id => document.getElementById(id), cv = $('park'), g = cv.getContext('2d'), T = 32, WAYS = 'cobble slabs brick deck mosaic wave candy petal glow rubber crazy lava sand asphalt snow'.split(' ');
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, rnd = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.floor(Math.random() * a.length)];
+let things = {}, rows = [], streets = [], aves = [], puts = [], guests = [], cars = [], road = [0, 0], gate = [0, 0], cam = {x: 0, y: 0, z: 1}, fly = null, night = false, chosen = null, coins = [], t = 0, last = 0, D = 1, W = 0, H = 0;
+const pics = new Map();
+function pic(file) {  // null until its pack has arrived
+  const p = pics.get(file); return p && p.complete && p.naturalWidth ? p : null; }
+async function pack(n) {  // a pack is one list: file name, picture as base64 text
+  for (const [f, b] of await fetch(`packs/${n}.json`).then(r => r.json())) { const a = Uint8Array.from(atob(b), c => c.charCodeAt(0)), p = new Image(); p.src = URL.createObjectURL(new Blob([a], {type: 'image/png'})); pics.set(f, p); } }
+function size() { D = Math.min(devicePixelRatio || 1, 3); W = innerWidth; H = innerHeight; cv.width = W * D; cv.height = H * D; }
+function aim(a) {
+  let s = streets.reduce((b, q) => Math.abs(q[0] - a.y) < Math.abs(b[0] - a.y) ? q : b), i = streets.indexOf(s);
+  for (const v of aves) if (Math.abs(v[0] - a.x) < 20 && Math.random() < .6) { const n = streets[Math.max(0, Math.min(streets.length - 1, i + pick([-1, 1])))]; a.tx = v[0] + rnd(-34, 34); a.ty = n[0] + rnd(-30, 34); return; }
+  if (Math.random() < .3) { a.tx = pick(aves)[0]; a.ty = a.y; } else { a.tx = Math.max(s[1], Math.min(s[2], a.x + rnd(-420, 420))); a.ty = s[0] + rnd(-32, 36); } }
+function walk(a, dt) {
+  if (a.cheer > 0) { a.cheer -= dt; return; }
+  const dx = a.tx - a.x, dy = a.ty - a.y, d = Math.hypot(dx, dy);
+  if (d < 3) { if (Math.random() < .2) a.cheer = 1.6; if (Math.random() < .3 && coins.length < 60) coins.push({x: a.x, y: a.y - 42, n: Math.floor(rnd(2, 10)), age: 1.2}); aim(a); return; }
+  const v = a.speed * dt; a.x += dx / d * v; a.y += dy / d * v; a.step += v / 7; a.dir = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 1 : 2) : (dy < 0 ? 3 : 0); }
+const at = (x, y) => (rows[y] || '')[x] || '.';
+function draw(q, f, x, y, flip) {
+  const p = pic(q.file); if (!p) return; const sx = f % q.cols * q.w, sy = Math.floor(f / q.cols) * q.h, X = Math.round(x), Y = Math.round(y - q.footy);
+  if (flip) { g.save(); g.translate(X, 0); g.scale(-1, 1); g.drawImage(p, sx, sy, q.w, q.h, -q.footx, Y, q.w, q.h); g.restore(); } else g.drawImage(p, sx, sy, q.w, q.h, X - q.footx, Y, q.w, q.h); }
+function shade(x, y, w) { g.fillStyle = '#14322838'; const n = Math.round(w / 5); for (let k = -n; k <= n; k++) { const q = Math.round(w / 2 * Math.sqrt(1 - k * k / ((n + 1) * (n + 1)))); g.fillRect(Math.round(x) - q, Math.round(y) + k, 2 * q, 1); } }
+function paint() {
+  const z = cam.z * D, vw = cv.width / z, vh = cv.height / z, x0 = cam.x - vw / 2, y0 = cam.y - vh / 2; g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#2c60c4'; g.fillRect(0, 0, cv.width, cv.height); g.setTransform(z, 0, 0, z, Math.round(-x0 * z), Math.round(-y0 * z)); g.imageSmoothingEnabled = z < 1;
+  const gr = pic('ground/grass.png'), a0 = Math.max(0, Math.floor(x0 / T)), a1 = Math.min(rows[0].length - 1, Math.floor((x0 + vw) / T)), b0 = Math.max(0, Math.floor(y0 / T)), b1 = Math.min(rows.length - 1, Math.floor((y0 + vh) / T)), e = .5 / z;
+  for (let y = b0; y <= b1; y++) for (let x = a0; x <= a1; x++) {
+    const c = at(x, y), k = (x * 7 + y * 13 + x * y) % 11; if (gr) g.drawImage(gr, (k > 4 ? 0 : k) * T, 0, T, T, x * T, y * T, T + e, T + e);
+    if (c !== '.') { const w = pic('ground/' + WAYS[c.charCodeAt(0) - 97] + '.png'), b = (at(x, y - 1) !== '.') | (at(x + 1, y) !== '.') << 1 | (at(x, y + 1) !== '.') << 2 | (at(x - 1, y) !== '.') << 3; if (w) g.drawImage(w, b * T, 0, T, T, x * T, y * T, T + e, T + e); } }
+  const L = [], see = (q, x, y) => x - q.footx < x0 + vw && x - q.footx + q.w > x0 && y - q.footy < y0 + vh && y > y0 - 10;
+  for (const p of puts) if (see(p.q, p.x, p.y)) L.push(p); for (const a of guests) if (see(a.q, a.x, a.y)) L.push(a);
+  const far = rows[0].length * T + 500; cars.forEach((c, i) => { const x = (t * (70 + 14 * i) + i * 900) % far; c.x = i % 2 ? far - 250 - x : x - 250; if (see(c.q, c.x, c.y)) L.push(c); });
+  L.sort((a, b) => a.y - b.y);
+  for (const o of L) { const q = o.q;
+    if (o.speed) { shade(o.x, o.y, 13); draw(q, o.cheer > 0 ? 4 + Math.floor(o.cheer * 6) % 2 : o.dir * 6 + Math.floor(o.step) % 4, o.x, o.y); }
+    else if (o.car) draw(q, Math.floor(t * 8) % q.frames, o.x, o.y, o.flip);
+    else { if (q.kind === 'tree') shade(o.x + 4, o.y, q.w * .6); if (q.kind === 'deco') shade(o.x + 3, o.y, Math.min(q.w * .7, 60)); draw(q, Math.floor((t + o.ph) * q.fps) % q.frames, o.x, o.y); } }
+  g.font = '800 12px Nunito,sans-serif'; g.textAlign = 'center'; for (const c of coins) { g.fillStyle = '#40200c'; g.fillText('+$' + c.n, Math.round(c.x) + 1, Math.round(c.y) + 1); g.fillStyle = '#ffec78'; g.fillText('+$' + c.n, Math.round(c.x), Math.round(c.y)); }
+  if (night) {
+    g.fillStyle = '#100c3e9e'; g.fillRect(x0, y0, vw, vh); g.globalCompositeOperation = 'lighter';
+    for (const p of puts) { const q = p.q, lamp = q.id.startsWith('lamp'); if (!lamp && !['ride', 'shop', 'game', 'house'].includes(q.kind)) continue; const r = lamp ? 86 : Math.min(q.w, q.h) * .8, cy = p.y - q.h * (lamp ? .75 : .45); if (p.x + r < x0 || p.x - r > x0 + vw || cy + r < y0 || cy - r > y0 + vh) continue; const s = g.createRadialGradient(p.x, cy, 0, p.x, cy, r); s.addColorStop(0, lamp ? '#ffc060aa' : '#ffb85888'); s.addColorStop(1, '#ffb85800'); g.fillStyle = s; g.fillRect(p.x - r, cy - r, 2 * r, 2 * r); }
+    g.globalCompositeOperation = 'source-over'; } }
+function keep() { cam.z = Math.max(.25, Math.min(5, cam.z)); cam.x = Math.max(0, Math.min(rows[0].length * T, cam.x)); cam.y = Math.max(0, Math.min(rows.length * T, cam.y)); }
+function loop(now) {
+  const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; if (!calm) { t += dt; for (const a of guests) walk(a, dt); for (const c of coins) { c.age -= dt; c.y -= 18 * dt; } coins = coins.filter(c => c.age > 0); }
+  if (fly) { const k = calm ? 1 : Math.min(1, dt * 5); cam.x += (fly.x - cam.x) * k; cam.y += (fly.y - cam.y) * k; cam.z += (fly.z - cam.z) * k; if (Math.hypot(fly.x - cam.x, fly.y - cam.y) < .6 && Math.abs(fly.z - cam.z) < .01) { Object.assign(cam, fly); fly = null; } }
+  paint(); requestAnimationFrame(loop); }
+function tell(p) { chosen = p; $('card').hidden = !p; if (p) { $('card').firstChild.textContent = p.q.name; $('card').lastChild.textContent = p.q.place === '-' ? '' : p.q.place; } }
+function zoomAt(f, x, y) { const ox = (x - W / 2) / cam.z + cam.x, oy = (y - H / 2) / cam.z + cam.y; fly = null; cam.z = Math.max(.25, Math.min(5, cam.z * f)); cam.x = ox - (x - W / 2) / cam.z; cam.y = oy - (y - H / 2) / cam.z; keep(); }
+const P = new Map(); let moved = 0, gap = 0;
+cv.onpointerdown = e => { cv.setPointerCapture(e.pointerId); P.set(e.pointerId, [e.clientX, e.clientY]); if (P.size === 1) moved = 0; gap = 0; fly = null; };
+cv.onpointermove = e => { const p = P.get(e.pointerId); if (!p) return; const dx = e.clientX - p[0], dy = e.clientY - p[1]; P.set(e.pointerId, [e.clientX, e.clientY]); moved += Math.abs(dx) + Math.abs(dy); cam.x -= dx / cam.z / P.size; cam.y -= dy / cam.z / P.size; if (P.size === 2) { const [a, b] = [...P.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (gap) zoomAt(d / gap, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); gap = d; } keep(); };
+cv.onpointerup = cv.onpointercancel = e => { const tap = P.size === 1 && moved < 8 && e.type === 'pointerup'; P.delete(e.pointerId); gap = 0; if (!tap) return; const x = (e.clientX - W / 2) / cam.z + cam.x, y = (e.clientY - H / 2) / cam.z + cam.y; tell(puts.filter(p => !['tree', 'deco'].includes(p.q.kind) && x > p.x - p.q.footx && x < p.x - p.q.footx + p.q.w && y > p.y - p.q.footy && y < p.y - p.q.footy + p.q.h).sort((a, b) => b.y - a.y)[0] || null); };
+cv.onwheel = e => { e.preventDefault(); zoomAt(Math.exp(-e.deltaY * .0015), e.clientX, e.clientY); };
+$('in').onclick = () => zoomAt(1.5, W / 2, H / 2); $('out').onclick = () => zoomAt(1 / 1.5, W / 2, H / 2);
+$('night').onclick = () => { night = !night; $('night').textContent = night ? 'Day' : 'Night'; };
+$('open').onclick = () => { $('list').hidden = false; names(); }; $('close').onclick = () => $('list').hidden = true; $('find').oninput = names;
+function names() {
+  const f = $('find').value.trim().toLowerCase(), box = $('names'); box.textContent = '';
+  for (const p of puts.filter(p => p.q.kind === 'ride' && (p.q.name + ' ' + p.q.place).toLowerCase().includes(f)).sort((a, b) => a.q.name.localeCompare(b.q.name))) { const b = document.createElement('button'), n = document.createElement('b'), c = document.createElement('span'); n.textContent = p.q.name; c.textContent = p.q.place; b.append(n, c); b.onclick = () => { $('list').hidden = true; const z = Math.min(3, Math.max(1, Math.min(W / (p.q.w + 40), H / (p.q.h + 220)))); fly = {x: p.x - p.q.footx + p.q.w / 2, y: p.y - p.q.h / 2, z}; tell(p); }; box.append(b); }
+  if (!box.children.length) box.textContent = 'No ride with that name or country.'; }
+onkeydown = e => { if (e.target === $('find')) { if (e.key === 'Escape') $('list').hidden = true; return; } const k = {ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1]}[e.key]; if (k) { cam.x += k[0] * 60 / cam.z; cam.y += k[1] * 60 / cam.z; keep(); e.preventDefault(); } if (e.key === '+') zoomAt(1.5, W / 2, H / 2); if (e.key === '-') zoomAt(1 / 1.5, W / 2, H / 2); if (e.key === 'Escape') $('list').hidden = true; };
+addEventListener('resize', size);
+(async () => {
+  const [A, B] = await Promise.all([fetch('packs/park.json').then(r => r.json()), fetch('packs/demo.json').then(r => r.json())]);
+  for (const q of A.things) things[q.kind + '/' + q.id] = q; ({rows, streets, aves, road, gate} = B);
+  puts = B.put.map(([k, x, y]) => ({q: things[k], x, y, ph: Math.random() * 10})).filter(p => p.q);
+  const folk = A.things.filter(q => q.kind === 'guest'), help = A.things.filter(q => q.kind === 'staff' || q.kind === 'mascot');
+  for (let i = 0; i < 420; i++) { const s = pick(streets), a = {q: i % 12 ? pick(folk) : pick(help), x: rnd(s[1], s[2]), y: s[0] + rnd(-32, 36), speed: rnd(26, 52), step: 0, dir: 0, cheer: 0}; aim(a); guests.push(a); }
+  ['bus1', 'bus2', 'bus3', 'van', 'truck'].forEach((k, i) => cars.push({q: things['car/' + k], car: true, flip: i % 2 === 1, x: 0, y: road[i % 2]}));
+  size(); cam = {x: gate[0], y: gate[1] - 130, z: W < 700 ? 1 : 1.5}; $('count').textContent = puts.filter(p => p.q.kind === 'ride').length + ' rides, ' + guests.length + ' guests';
+  const bar = n => $('load').lastChild.style.width = n * 50 + '%'; await pack(0); bar(1); await pack(B.packs); bar(2);  // the gate and the last street first
+  $('load').remove(); requestAnimationFrame(loop);
+  for (let n = B.packs - 1; n > 0; n--) await pack(n);
+})().catch(() => { $('load').textContent = 'The park could not be loaded. Please reload the page.'; });
+}
+</script></body></html>
