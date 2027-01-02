@@ -12,8 +12,12 @@ def inside(e, P):
     for (x0, y0), (x1, y1) in zip(P, P[1:] + P[:1]):
         if y0 != y1: m ^= ((y0 > Y) != (y1 > Y)) & (X < (x1 - x0) * (Y - y0) / (y1 - y0) + x0)
     return m
-def depth(m):  # how far each dot lies from the edge
-    h, w = m.shape; ys, xs = np.nonzero(~np.pad(m, 1)); Y, X = np.mgrid[1:h + 1, 1:w + 1]; return np.where(m, np.sqrt(((X[..., None] - xs) ** 2 + (Y[..., None] - ys) ** 2).min(-1)), 0)
+def depth(m):  # how far each dot lies from the edge. Only the piece itself is measured, and only against the dots right beside it: the nearest outside dot is always one of those
+    o = np.zeros(m.shape); ys, xs = np.nonzero(m)
+    if not len(ys): return o
+    y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1; q = np.pad(m[y0:y1, x0:x1], 1); r = ~q & (np.roll(q, 1, 0) | np.roll(q, -1, 0) | np.roll(q, 1, 1) | np.roll(q, -1, 1)); b, a = np.nonzero(r); ys, xs = ys - y0 + 1, xs - x0 + 1; d = np.empty(len(ys))
+    for i in range(0, len(ys), 4000): d[i:i + 4000] = ((xs[i:i + 4000, None] - a) ** 2 + (ys[i:i + 4000, None] - b) ** 2).min(1)
+    o[ys + y0 - 1, xs + x0 - 1] = np.sqrt(d); return o
 def lay(e, m, L, R, line, cuts=None, part=.62):  # one part: no black line inside the thing. Where it lies over something, that thing gets dark along the edge; the outer line comes at the very end and takes its colour from the part it runs along
     if not hasattr(e, 'own'): e.own = np.zeros((e.h, e.w, 3), int)
     b = grow1(m) & ~m & e.a; b |= np.roll(b, 1, 0) & np.roll(m, 2, 0) & ~m & e.a if part > .8 else b; e.c[b] = (e.c[b] * (1 - part) + np.array(rgb(line)) * part).astype(int); e.paint(m, L, R, cuts or CUT, line=None); e.own[m] = rgb(line); return m
@@ -137,7 +141,7 @@ def peanut_(e):  # a shell with its net, one broken open with two red skins insi
 def orb_(e, x, y, r, R, line, l=0., ry=None, hi=1, part=.62, back=1):  # a round berry: cushion light, a spark, light thrown back lower right
     X, Y = e.grid(); ry = ry or r; u, v = (X - x) / r, (Y - y) / ry; d2 = u * u + v * v; z = np.sqrt(np.clip(1 - d2, 0, 1)); lay(e, d2 < 1, .44 + .42 * (u * SUN[0] + v * SUN[1]) * .92 + .12 * z + l, R, line, part=part)
     if back: e.c[(d2 < .92) & (d2 > .6) & (u > .25) & (v > .3)] = rgb(R[2])
-    if hi: e.dots([(x - r * .42, y - ry * .46)], R[6]); e.dots([(x - r * .42 + 1, y - ry * .46), (x - r * .42, y - ry * .46 + 1)], R[5]) if r > 2.6 else None
+    if hi: e.dots([(x - r * .42, y - ry * .46)], R[min(6, len(R) - 1)]); e.dots([(x - r * .42 + 1, y - ry * .46), (x - r * .42, y - ry * .46 + 1)], R[min(5, len(R) - 1)]) if r > 2.6 else None
 def rice_(e):  # a sheaf: the ears are so heavy that they bow to both sides
     G, GL, K, KL = rice.G, rice.GL, rice.K, rice.KL; gr = lambda t, v: .15 * np.sin(t * 36 + np.sign(v) * 1.2) - .22 * (np.abs(v) < .2) + .03
     for P, l in (([(9.6, 24.6), (12.4, 18), (9.6, 10)], -.05), ([(16.4, 24.6), (13.6, 18), (16.4, 10)], -.15), ([(6.6, 23.6), (12.2, 18), (7.6, 12)], .03), ([(19.4, 23.6), (13.8, 18), (18.4, 12)], -.12), ([(13, 24.8), (13, 16), (13, 8)], .05)): tube(e, P, 1, G, GL, l + .08)
