@@ -28,7 +28,7 @@ Object.assign(MAPDEFS, {
     m.rect(56, 0, 7, 4, G.GRASS).rect(82, 4, 4, 8, G.GRASS); creek(m, [[59, 0], [60, 6], [68, 9], [77, 8], [86, 8]], 5); m.blob(13, 52, 6, 4, G.WATER);
     m.rect(34, 0, 3, 6, G.DIRT).rect(34, 58, 3, 6, G.DIRT).rect(80, 24, 6, 3, G.DIRT);
     m.path([[35, 5], [35, 25], [35, 59]], 2, G.DIRT).path([[13, 13], [20, 16], [35, 25], [82, 25]], 2, G.DIRT);
-    m.bld({ k: 'home', x: 9, y: 11, w: 7, d: 4, door: S && S.houseLv > 1 ? 4 : 3, act: 'house' }); m.bld({ k: 'container', x: 20, y: 11, w: 8, d: 3, door: 5, act: 'home8', name: 'The steel cabin' });
+    m.bld({ k: 'home', x: 9, y: 11, w: 7, d: 4, door: S && S.houseLv > 1 ? 4 : 3, act: 'house' }); m.bld({ k: 'container', x: 21, y: 11, w: 8, d: 3, door: 5, act: 'home8', name: 'The steel cabin' });
     m.bld({ k: 'glass', x: 42, y: 13, w: 7, d: 4, door: 3, act: 'greenhouse' });
     m.exit(34, 0, 3, 1, 'jungle', 35, 56).exit(34, 63, 3, 1, 'beach', 11, 3).exit(85, 24, 1, 3, 'village', 2, 25); m.farm = 1; m.fish = 'r'; return m;
   },

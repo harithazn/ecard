@@ -81,6 +81,7 @@ Only then the next thing.
 | festivals, cloth, food | `fest.py` | `velvet` a hanging cloth with folds and a fringe, `folds`, `bow`, `brolly` an umbrella, `cone`, `scoop`, `candle`, `tart`, `jug`, `posy` flowers in a vase, `towel`, `quilt`, `parcel` |
 | bakery | `bread.py` | `bricks` every brick with its own tone (also round a dome), `loaf_`, `longloaf`, `web` |
 | old things, lost things | `lost.py` | `trunk` a suitcase with belts and stickers, `shoe`, `sock`, `key_`, `bell`, `shutbrolly` a closed umbrella, `rosevine` a climber with roses |
+| houses | `house.py` | `slope`, `gable`, `gambrel`, `conic` roofs (scale, barrel, shake, slate, thatch, tin), `clap`, `vert`, `stonew`, `plaster` walls, `window`, `door`, `shutter`, `flowerbox`, `creeper`, `awning`, `railing`, `signboard`, `lantern`, `chimney`; `year(f, 3)`, `night(f)`, `state(f, 1)` make winter, evening and ruin out of the same drawing |
 | building | `home9.py` | `slab` boards with their own tones, `plank_stack`, `earth` dug ground, `word` small letters |
 | trees | `tree.py` | `leaf_` one leaf as dots, `pad` a cloud of leaves, `arm_` a living branch with bark (several widths along it), `root_`, `snowed` snow on arms, `swing`, `owl` |
 | more trees | `woods.py` | `standard` a whole tree from a plan (trunk, arms, clouds), `boughs` winter twigs from the same plan, `caps` snow on leaves that stay, `strand` hanging willow, `palmleaf`, `crown_p`, `paddle` banana leaf, `tier` fir branches, `stilts` mangrove roots |
@@ -109,6 +110,8 @@ Ground, water, cliffs, paths and soil are painted by the game itself, in `src/06
 - **Gold, glass, berries:** one spark at the upper left, light thrown back at the lower right.
 
 **Trees.** Start with what makes this kind different: how the arms leave the trunk, how large the leaf is, what hangs. Write the plan once (trunk, arms, clouds of leaves) and draw all four seasons from it. Clouds are lit as one big ball each, then every leaf gets its own light edge and dark lower edge; the clouds on the right are darker. Dark holes between clouds make depth. Trunks get thinner upwards and stand on roots, never like a pipe. Leaf size is the best way to tell trees apart: 5 dots for a starfruit tree, 14 for cacao. Small flowers need a dark dot below them or nobody sees them. A solid cone of flowers looks like a toy fir; make it a loose spray.
+
+**Houses.** First the person who lives there, then the shape: what would they have built, what did they repair themselves, what stands outside because it did not fit in? No two houses share a roof colour and a wall colour. A door is higher than a grown-up. One big roof shape that can be read from far away, then one surprise (a boat as a roof, a cake on the ridge, cats). Draw the house once; winter, night, ruin and building site come from the same drawing, so they always fit on top of each other.
 
 ## Seasons
 

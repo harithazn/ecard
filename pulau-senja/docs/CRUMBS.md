@@ -9,6 +9,21 @@ For whoever works on this next. **New here? Read `CONTINUE-HERE.md` first.** New
 5. **Say it when something is left out.** The owner asked for raylib, the preview used it, the game does not. That was only said later.
 
 
+## 2 January 2027, night: every house, whole, broken and half built
+- **All 34 houses and farm buildings are drawn anew and stand in the game**, each with its own shape and its own little story. The brushes are in `tools/art/hand/house.py`, the houses in `farmhouses.py`, `village.py`, `village2.py`, `village3.py`, `village4.py`, `waterside.py`, `wildhouses.py`, `barns.py`. The table of all of them (where the left wall is, where the foot is, chimney, lamps) is `homes.py`. A house is added there and nowhere else.
+- **Seasons:** `house.year(f, 2)` autumn, `year(f, 3)` winter: the same drawing, but roofs carry snow, icicles hang, creepers lose their leaves. Keys `b/NAME_2`, `b/NAME_3`. No snow on the beach. **Night:** `house.night(f)` keeps only what shines (`b/NAME*`).
+- **Broken, half done:** `house.state(f, 1)` takes the same drawing after the great wind (holes in the roof with beams behind, boards over windows, sign on one chain, weeds, empty shelves, cold oven), `state(f, 2)` while people repair it (new battens, bamboo poles, ladder, tiles in stacks), `state(f, 3)` whole with poles. So a ruin is always the ruin of exactly this house. What is only there when somebody lives in it goes through `goods(...)` or `whole()`.
+- **`ruins.py`:** what is left of the four old farm buildings, and `frame()`, a new building while it is only wood. It reads the walls and roofs of the finished house, so the posts stand where the walls will be.
+- Keys: village `!0` broken, `!1` being repaired. Farm `!0` old remains, `!1` wood, `!2` half a roof, `!3` with poles.
+- **Map:** the steel cabin moved one tile to the right (x 21), because the new farmhouse is wider. The lamp of the farm stands at 11,14.
+- **Things on planks and steel have a clean foot:** `p/NAMEb` is the same thing without grass (`DECK` in `pack_hand.py`). `onDeck` in `10y-two-look.js` picks it.
+- **Shadows on the ground have a ragged edge now** (`comp` in `10j-light.js`). The flat ridge of a house threw a shadow with a ruler-straight edge on the snow.
+- The earth of the old farm lots was cut off straight at its border. Mended in `14z-two-sites.js`.
+- The sheets are cut into pieces not higher than 4000 dots, for old phones. `builds.png` and `broken.png` are gone, nobody used them any more. The game is 3 MB smaller.
+- Sheets: `docs/art/houses.png`, `houses-year.png`, `houses-broken.png`.
+- **Not checked:** the big test has not run since the trees. Poles in front of a grown building (`!3`) were only seen at the farmhouse and the coop. In the game not yet seen: smith, museum, hall up close, Talia, the inventor, Kai, the cats, the jungle hut, the first cabin; autumn at night. `docs/REVIEW.tsv` says for each one what was really looked at. Tick there only what you have seen yourself.
+- Next: bag icons, one group at a time. Then rooms, people, wild animals, monsters, machines.
+
 ## 2 January 2027, evening: all the trees
 - **Every tree in the game is drawn anew, one by one.** `tools/art/hand/tree.py`: the great rain tree on the square (swing, owl in its hole in winter, moss, stone ring) and the brushes for all trees. **`woods.py`**: 24 wild trees: kapok, strangler fig, breadfruit, orchid tree, evergreen, liana tree, beach almond, paperbark, tamarind, willow, jacaranda, flame tree, fir, blue spruce, old pine, three palms, three banana plants (leaves, bud, bunch), three mangroves. **`orchard.py`**: the eight fruit trees of the farm, their flowers and fruit, and five steps of growing up (`young(name, step)`), also for the wild sapling.
 - **Connected in `src/14z-two-woods.js`**: `TREEFOLK` says which tree each number of a kind is; `standTree(key)` puts a picture's foot where the tree code wants it; `ORCHARD` lays what hangs (`p/NAME_f` fruit, `p/NAME_b` flowers) over the tree of the season. The old machines that thinned and recoloured trees are not used for these any more.

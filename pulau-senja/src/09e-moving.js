@@ -33,7 +33,7 @@ const propW = p => p.k === 'log' || p.k === 'cart' ? 2 : 1;
 function firstFixtures() {
   if (S.flags.fixtures || MAP.id !== 'farm') return; S.flags.fixtures = 1; const O = objs(), free = (x, y, w) => { for (let i = 0; i < w; i++) { const o = O[K(x + i, y)]; if (SOLIDG.has(MAP.at(x + i, y)) || MAP.solidSet.has(K(x + i, y)) || farmBld(x + i, y) || soil()[K(x + i, y)] || o && ['p', 'px', 'ftree', 'big', 'bigp'].includes(o.t)) return false; } return true; };
   const put = (id, x, y) => { const w = ITEMS[id].wide || 1; for (let r = 0; r < 9; r++) for (let b = -r; b <= r; b++) for (let a = -r; a <= r; a++) if (Math.max(Math.abs(a), Math.abs(b)) === r && free(x + a, y + b, w)) { setSpan(O, x + a, y + b, { t: 'p', id }); return; } };
-  put('fx_crate', 17, 12); put('fx_lamp', 14, 14); put('fx_cart', 30, 11); put('fx_hay', 33, 12); for (let x = 8; x < 34; x++) if (x !== 20 && x !== 21 && MAP.at(x, 6) === G.GRASS && free(x, 6, 1)) O[K(x, 6)] = { t: 'p', id: 'fence' }; refreshLights();
+  put('fx_crate', 17, 12); put('fx_lamp', 11, 14); put('fx_cart', 30, 11); put('fx_hay', 33, 12); for (let x = 8; x < 34; x++) if (x !== 20 && x !== 21 && MAP.at(x, 6) === G.GRASS && free(x, 6, 1)) O[K(x, 6)] = { t: 'p', id: 'fence' }; refreshLights();
 }
 
 // ---- what is standing on a tile, and may it be lifted

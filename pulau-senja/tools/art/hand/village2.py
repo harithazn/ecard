@@ -3,6 +3,7 @@ from village import *
 from market import garlic, chili, banana, parasol, flags
 from bread import loaf_, longloaf
 from fest import tart, jug, bowlof, lampion, CHOC
+loaf_, longloaf, tart, garlic, chili = map(goods, (loaf_, longloaf, tart, garlic, chili))
 HON = ['5c2830', '94502c', 'c4843c', 'e0ac58', 'f0cc80', 'f8e4a8', 'fff8d8']; HNL = '34141c'
 SUGAR = ['8c6078', 'bc94a0', 'dcc0bc', 'f0dccc', 'faf0e0', 'fffaf0', 'ffffff']; SUL = '5c3454'
 PINKW = ['5c1c48', '903460', 'c05478', 'e07c90', 'f4a8a8', 'fcd0c4', 'fff0e4']; PKL = '380c34'
@@ -29,8 +30,8 @@ def cafe(at=1):  # Ravi's Kitchen: half of it is a bar under a straw roof, and w
     for y, L in ((f - 74, 'jgbjygjb'),):
         b = box_(e, ax + 147, y, ax + 279, y + 3); e.paint(b, .62 - .2 * (Y > y + 1.5), OAK, CUT, line=None)
         for i, k in enumerate((ROSEC, SUN, LEAF, COBALT, CARROT, ROSEC, SUN, LEAF)): x = ax + 156 + i * 16.4; z = box_(e, x - 4.4, y - 10 - 2 * (i % 2), x + 4.4, y); e.paint(z, .62 - .05 * (X - x), k, CUT, line=None); rim(e, z, OL); z = box_(e, x - 5, y - 12 - 2 * (i % 2), x + 5, y - 9 - 2 * (i % 2)); e.paint(z, .74, CANV, CUT, line=None); rim(e, z, OL)
-    [garlic(e, ax + 166 + i * 92, f - 96) for i in (0, 1)]; [chili(e, ax + 182 + i * 50, f - 92) for i in (0, 1)]; pot_(e, ax + 176, f - 46, 11, 15); pot_(e, ax + 204, f - 46, 9, 11, COBALT, '0c1440'); [e.dots([(ax + 176 + 1.6 * np.sin(k * .7) + d, f - 68 - k) for k in range(0, 12, 2)], CANV[3]) for d in (-3, 3)]; jug(e, ax + 260, f - 46, h=14, w=4.6)
-    for i, d in enumerate((-7, 0, 7)): orb(e, ax + 232 + d, f - 53, 4, (CARROT, SUN, LEAF)[i], OL, .06, 4, hi=1, back=0)
+    [garlic(e, ax + 166 + i * 92, f - 96) for i in (0, 1)]; [chili(e, ax + 182 + i * 50, f - 92) for i in (0, 1)]; pot_(e, ax + 176, f - 46, 11, 15); pot_(e, ax + 204, f - 46, 9, 11, COBALT, '0c1440'); [e.dots([(ax + 176 + 1.6 * np.sin(k * .7) + d, f - 68 - k) for k in range(0, 12, 2)], CANV[3]) for d in ((-3, 3) if whole() else ())]; jug(e, ax + 260, f - 46, h=14, w=4.6)
+    for i, d in enumerate((-7, 0, 7) if whole() else ()): orb(e, ax + 232 + d, f - 53, 4, (CARROT, SUN, LEAF)[i], OL, .06, 4, hi=1, back=0)
     z = (np.hypot((X - ax - 232) / 12, (Y - f + 50) / 7) < 1) & (Y > f - 50); e.paint(z, .66 - .03 * (X - ax - 232), CANV, CUT, line=None); rim(e, z, '0c1440'); e.dots([(ax + 222 + i * 4, f - 47) for i in range(6)], COBALT[3])
     z = box_(e, ax + 140, f - 46, ax + 286, f - 39); e.paint(z, .80 - .14 * (X - ax - 140) / 146 - .26 * (Y > f - 42) + .05 * (hsh(e, 5, 3) - .5), OAK, CUT, line=None); rim(e, z, OL)
     z = box_(e, ax + 145, f - 39, ax + 281, f - 15); q, r = (X - ax - 145) % 12, (Y - f + 39) % 12; e.paint(z, .84 - .10 * (X - ax - 145) / 136 - .24 * (Y < f - 35), CANV, CUT, line=None); k = (np.abs(q - 6) + np.abs(r - 6) < 4.4) & (np.abs(q - 6) + np.abs(r - 6) > 1.6) | (np.abs(q - 6) + np.abs(r - 6) > 9.6); e.paint(z & k, .52 - .10 * (X - ax - 145) / 136 - .2 * (Y < f - 35), COBALT, CUT, line=None); rim(e, z, '0c1440')
@@ -47,6 +48,7 @@ def cafe(at=1):  # Ravi's Kitchen: half of it is a bar under a straw roof, and w
     bar(e, ax - 14, f - 92, ax - 14, f - 10, 1.5, OAK, OL); e.paint(z, .78 - .008 * (X - ax + 14), OAK, CUT, line=None); rim(e, z, OL); z2 = (np.hypot((X - ax + 14) / 21, (Y - f + 39) / 5) >= 1) & z; shade(e, z2, OAK, 2)
     c0 = ax - 14; u = (X - c0) / 46; t = (Y - f + 122) / 34; m = (np.abs(u) < 1) & (t > 1 - np.sqrt(np.clip(1 - np.abs(u) ** 1.7, 0, 1)) * 1.0) & (t < 1 + .10 * np.abs(np.sin(u * 4 * np.pi))); s = u / np.maximum((1 - (1 - np.clip(t, .004, 1)) ** 2) ** (1 / 1.7), .05); k = np.floor((np.clip(s, -1, .999) * .5 + .5) * 7).astype(int) % 2
     for j, RR in ((0, R), (1, CANV)): e.paint(m & (k == j), .78 - .26 * (u * .5 + .5) - .16 * (t > .94) + .05 * (1 - t) - .06 * j, RR, CUT, line=None)
+    if WHEN[0] == 3: lay(e, m, 7)
     fr = (np.clip(s, -1, .999) * .5 + .5) * 7 % 1; e.c[m & (fr < .05) & (np.abs(s) < .97)] = rgb(RFL); rim(e, m, RFL); orb(e, c0, f - 124, 2.6, BRASS, BRL, .1, 2.6, hi=1, back=0)
     [stool(e, c0 + x, f - 6, 18, TEAL, TL) for x in (-26, 26)]; jug(e, c0 + 6, f - 36, h=13, w=4.4); loaf_(e, c0 - 8, f - 36, 5.4, 6)
     P = [(ax - 60 + i * 2, f - 138 + 14 * np.sin(np.pi * (i * 2) / 52) + i * .1) for i in range(27)]; bar(e, ax - 62, f - 142, ax - 62, f - 4, 1.7, LOGW, LGL); e.dots(P, OL); [orb(e, P[i][0], P[i][1] + 3, 2.4, SUN, BRL, .2, 2.6, hi=1, back=0) for i in (4, 10, 16, 22)]
@@ -64,6 +66,14 @@ def sugarroof(e, x0, x1, y0, y1, seed=1, ax_c=(-999,)):  # a roof under icing: i
     lo = y1 + np.interp(np.arange(e.w), xs, d)[None, :]; lean = 8 * (1 - np.clip((Y - y0) / (y1 - y0), 0, 1)); m = (X > x0 + lean) & (X < x1 - lean) & (Y > y0 + 1.6 * np.sin(X * .11 + 1)) & (Y < lo); n = hsh(e, seed, 16); e.paint(m, .80 - .20 * (X - x0) / (x1 - x0) + .10 * (n - .5) + .09 * np.sin((Y - y0) * .30 + 2.2 * np.sin(X * .045 + seed) + 1.1 * np.sin(X * .13)) - .16 * (np.hypot((X - ax_c[0] - 6) / 42, (Y - y0 - 12) / 11) < 1) - .16 * (lo - Y < 3.2) + .10 * (np.abs(lo - Y - 6) < 1.6) * (Y > y1 - 3) - .05 * (Y - y0 < 3), SUGAR, CUT, line=None); rim(e, m, SUL)
     for i in range(int((x1 - x0) * (y1 - y0) / 92)):
         x, y = g.uniform(x0 + 12, x1 - 12), g.uniform(y0 + 7, y1 - 2); a = g.uniform(0, np.pi); R = (TERRA, SUN, TEAL, COBALT, ROSEC)[i % 5]; L = [(x + k * np.cos(a), y + k * np.sin(a)) for k in np.linspace(-1.9, 1.9, 6)]; e.dots([(p + 1, q + 1) for p, q in L], SUGAR[2]); e.dots([(p, q + 1) for p, q in L], R[2]); e.dots(L, R[4])
+    if STATE[0] in (1, 2):  # the icing broke, and under it one sees how the house is made
+        xx = (X - x0) / (x1 - x0); nn = hsh(e, seed + 4, 7) - .5; nb = hsh(e, seed + 5, 2.4) - .5
+        if STATE[0] == 1: h = np.zeros_like(m); [h.__ior__(np.hypot((X - x0 - (x1 - x0) * a) / rx, (Y - y0 - b) / ry) + nn * .9 + nb * .3 < 1) for a, b, rx, ry in ((.08, 40, 26, 22), (.62, 22, 40, 26), (.83, 48, 26, 16))]
+        else: h = xx + .05 * np.floor((Y - y0) / 12 % 2) * .6 + nn * .14 > .56
+        h &= m & (Y < lo - 5) if STATE[0] == 1 else m & (Y < y1 + 1); gone_ = m & (Y >= y1 + 1) & (xx > .56) if STATE[0] == 2 else h & False; e.a[gone_] = False; ed = grow1(grow1(h)) & m & ~h; e.paint(ed, .46, PINKW, CUT, line=None) if STATE[0] == 1 else None; rafters(e, h, Y - y0, X - x0, NEWW if STATE[0] == 2 else GREYW, NWL if STATE[0] == 2 else GWL, 12, 17, 0., h & (Y < y0 + 14) if STATE[0] == 1 else None, 1. if STATE[0] == 2 else 2.); e.c[h & ~np.roll(h, 2, 0)] = rgb(HOLLOW[0])
+        if STATE[0] == 1:
+            old = m & ~h; shade(e, old & (hsh(e, seed + 6, 9) > .56), SUGAR, 1); e.paint(old & (hsh(e, seed + 7, 5) > .86), .46, MOSSY, CUT, line=None)
+            for a, b in ((.30, 6), (.47, 30), (.70, 52), (.20, 44)): x, y = x0 + (x1 - x0) * a, y0 + b; g2 = rnd(a * 100, b); P_ = []; [P_.append((x := x + g2.uniform(-1.5, 1.9), y := y + 1)) for _ in range(20)]; P_ = [(p, q) for p, q in P_ if old[int(min(q, e.h - 1)), int(p)]]; e.dots(P_, SUL); e.dots([(p + 1, q) for p, q in P_], SUGAR[2])
     return m
 def bigcake(e, x, f):  # the cake on the roof: two layers, cream that ran down, one cherry as big as a head
     X, Y = e.grid()
@@ -72,6 +82,15 @@ def bigcake(e, x, f):  # the cake on the roof: two layers, cream that ran down, 
         dr = y0 + 5 + 5 * np.abs(np.sin((X - x) / w * 7.6 + w)) + 3.4 * np.sqrt(np.clip(1 - ((X - x) / w) ** 2, 0, 1)); z = (np.hypot((X - x) / (w + 1.4), (Y - y0) / 6) < 1) | ((np.abs(X - x) < w + 1.4) & (Y > y0) & (Y < dr)); e.paint(z, .84 - .24 * (X - x) / w / 1.6 - .14 * (dr - Y < 2) + .06 * (Y < y0), SUGAR, CUT, line=None); rim(e, z, SUL)
         for i in range(7 if w > 25 else 5): u = (i - (3 if w > 25 else 2)) / (3.2 if w > 25 else 2.4); orb(e, x + u * w, y1 + 2 + 3 * np.sqrt(max(0, 1 - u * u)), 3.4, SUGAR, SUL, .10 - .1 * u, 3, hi=1, back=0)
     orb(e, x, f - 65, 8.4, TERRA, RFL, .06, 8, hi=1, back=1); [e.dots([(x + k * .45 + d, f - 73 - k) for k in range(13)], LEAF[2 + d]) for d in (0, 1)]; leaf_at(e, x + 5, f - 84, -.3, 13, 3, LEAF, .06)
+cake0 = bigcake
+def bigcake(e, x, f):  # broken: it leans, somebody was hungry, and the cherry rolled away. Half repaired: it has to wait for its roof
+    if STATE[0] == 2: return
+    if STATE[0] != 1: return cake0(e, x, f)
+    A, C = e.a.copy(), e.c.copy(); cake0(e, x, f); new = (e.a & ~A) | (e.c != C).any(-1); N = e.c.copy(); e.a, e.c = A, C; ys, xs = np.nonzero(new); X, Y = e.grid(); bite = np.hypot(X - x - 30, Y - f + 22) < 15 + 2 * np.sin(np.arctan2(Y - f + 22, X - x - 30) * 9); edge = grow1(bite) & new & ~bite
+    for a, b in zip(xs, ys):
+        if b < f - 57 or bite[b, a]: continue
+        q = f - b; xx, yy = a - int(q * .24), b + int((x - a) * .16) + 2
+        if 0 <= xx < e.w and 0 <= yy < e.h: e.c[yy, xx] = rgb(CHOC[1]) if edge[b, a] else N[b, a]; e.a[yy, xx] = True
 def bakery(at=1):  # the Cake Shop: icing for a roof, and the smell of it reaches the fountain. Benny started it with one oven and his grandmother's recipe
     e = Easel(390, 372); ax, f = 44, 344; X, Y = e.grid(); P, PL = PINKW, PKL
     chimney(e, ax + 228, ax + 252, f - 278, f - 216, 'brick', seed=6)
@@ -96,3 +115,4 @@ def bakery(at=1):  # the Cake Shop: icing for a roof, and the smell of it reache
     bushlet(e, ax + 62, f + 5, 12, 6, 'pw', 11); bushlet(e, ax + 94, f + 5, 12, 6, 'wp', 12); bushlet(e, ax + 186, f + 5, 12, 6, 'pw', 13); return e
 def cup_(e, x, f, R):  # a small cake in its paper
     X, Y = e.grid(); z = (np.abs(X - x) < 3.4 + (f - Y) * .22) & (Y > f - 6) & (Y < f); e.paint(z, .58 - .16 * (((X - x + 20) % 2) < 1), CREAMP, CUT, line=None); rim(e, z, PKL); orb(e, x, f - 8, 4.6, R, PKL, .1, 3.6, hi=1, back=0); e.dots([(x, f - 12), (x + 1, f - 12), (x, f - 13)], TERRA[3])
+cup_ = goods(cup_)

@@ -1,6 +1,6 @@
 # The market and the square: stalls with things you would really buy, parasols, the notice board, the well
 from street import *
-from stone import GREY, GL, MOSS, ML
+from stone import GREY, GL, MOSS, ML, BARE
 CANV = ['8c7068', 'b89c84', 'dcc4a0', 'f4e4c4', 'fff6e0', 'fffdf4', 'ffffff']; CVL = '4a302c'; TILE = ['5c1a20', '8c2c28', 'bc4430', 'dc6840', 'f09458', 'fcc488', 'fff0cc']; TLL = '300c16'
 SLATE = ['1c2c44', '2c4460', '446480', '64889c', '90b0b8', 'c0d8d4', 'f0f8f0']; SLL = '0e1626'
 def awning(e, x0, x1, y0, y1, A, AL, n=10, lean=5, B=CANV, BL_=CVL):  # cloth in stripes: it falls forward, bellies a little between its ribs, ends in round flaps with the shade under them
@@ -114,6 +114,7 @@ def board(at=1):  # the notice board under its own little roof of blue slate; iv
     z = (np.abs(X - c) < 34.5) & (np.abs(Y - f + 122.4) < 2.4); e.paint(z, .66 - .2 * (X - c) / 34 - .2 * ((X % 9) < 1), SLATE, CUT, line=None); rim(e, z, SLL)
     if at == 3: blanket(e, (m | z), f - 125, f - 90, .60, 1)
     if at == 3: tufts(e, ((16, f + 1, 4), (88, f + 1, 4))); return e
+    if BARE[0]: return e
     Q = curve([(83, f), (88, f - 14), (80, f - 28), (87, f - 42)], 40); stalk(e, Q[::3], LEAF, 1, 3); [lf(e, *Q[i], 6.4, 2.9, a, .04 - .06 * (k_ % 2), LEAF, LL, None, .1, .6, .8, 1) for k_, (i, a) in enumerate(zip(range(2, 40, 4), (-160, -20, -140, 10, -150, -30, -170, 0, -120, -40)))]
     for x, R, L in ((10, ROSE, RSL), (18, WHITE, WL), (27, VIO, VL), (76, GOLD, MRL), (94, ROSE, RSL)): [lf(e, x, f + 1, 8, 1.8, a, .02, LEAF, LL, None, .2, .6, .7, 0) for a in (-155, -90, -25)]; face(e, x, f - 8 - (x % 3), 4.2, 3.8, 6, R, L, x * 5, None, l=.0, sep=2); e.dots([(x, f - 8 - (x % 3))], GOLD[2] if R is not GOLD else MAR[1])
     return e

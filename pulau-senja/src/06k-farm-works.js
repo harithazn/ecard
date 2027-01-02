@@ -62,7 +62,8 @@ function nagaStatue() {
 }
 { const plain = buildSprite; buildSprite = (k, lv) => WORKLOOK[k] ? spr('fb' + k + lv, () => workHouse(k)) : k === 'mill' ? spr('fbmill', millTower) : k === 'statuegold' ? spr('fbnaga', nagaStatue) : plain(k, lv); }
 // the whole thing as one still picture, for a list, a letter or the drawing
-const buildPic = (k, lv = 1) => k !== 'mill' ? buildSprite(k, lv) : spr('fbmillall', () => { const c = mk(104, 152), g = c.getContext('2d'); g.drawImage(buildSprite('mill', 1), 16, 0); g.drawImage(millSails(5), 0, MILLHUB[1] - 52); return c; });
+const twoSail = n => two('p/sail' + n + (yearNow() === 3 ? '_3' : '')); // drawn by hand: tools/art/hand/barns.py
+const buildPic = (k, lv = 1) => k !== 'mill' ? buildSprite(k, lv) : spr('fbmillall' + yearNow(), () => { const m = buildSprite('mill', 1), w = m.two && twoSail(5); if (w) { const a = m.ax, top = m.ay, X = Math.max(a, w.ax - 32), o = mk(Math.ceil(X + Math.max(m.width - a, 32 + w.width - w.ax)) * 2, Math.ceil(m.height + Math.max(0, w.ay + 150 - top)) * 2), g = o.getContext('2d'), Y = o.height / 2 - m.height; g.imageSmoothingEnabled = false; g.drawImage(m.hi, (X - a) * 2, Y * 2); g.drawImage(w.hi, (X + 32 - w.ax) * 2, (Y + top - 150 - w.ay) * 2); const f = fine(o); f.body = 2; f.two = m.two; return f; } const c = mk(104, 152), g = c.getContext('2d'); g.drawImage(buildSprite('mill', 1), 16, 0); g.drawImage(millSails(5), 0, MILLHUB[1] - 52); return c; });
 
 // ---- what is left of the places that your grandfather had. Each ruin is cut out of the real building, so it matches what will stand there again
 const OLDLOT = { coop: [5, 3, 11, 21], pond: [5, 4, 20, 29], barn: [6, 3, 41, 22], silo: [3, 3, 50, 22], shed: [5, 3, 54, 33], statuegold: [3, 3, 70, 54] }; // wide, deep, and where it lies on the farm: left tile, front row

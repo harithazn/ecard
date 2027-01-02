@@ -5,6 +5,7 @@ def board_(e, x, f, h, R, L_, B, tilt=0.):  # a surfboard: a nose, a stringer, t
     X, Y = e.grid(); t = (f - Y) / h; c = x + tilt * (f - Y); w = 9.4 * np.sqrt(np.clip(np.sin(np.clip(t * .97 + .03, 0, 1) ** .86 * np.pi), 0, 1)); m = (np.abs(X - c) < w) & (t > 0) & (t < 1); e.paint(m, .68 - .036 * (X - c) - .05 * (t < .2), R, CUT, line=None)
     for a, b in ((.30, .36), (.39, .41), (.66, .70)): e.paint(m & (t > a) & (t < b), .78 - .036 * (X - c), B, CUT, line=None)
     e.c[m & (np.abs(X - c) < .7)] = rgb(CANV[5]); rim(e, m, L_)
+@goods
 def drying(e, x0, x1, y, sag, L):  # a line with washing: (at, width, height, ramp, line)
     X, Y = e.grid(); g = lambda x: y + sag * np.sin(np.pi * (x - x0) / (x1 - x0)); e.dots([(x, g(x)) for x in np.arange(x0, x1, .6)], OL)
     for x, w, h, R, L_ in L: m = (X > x) & (X < x + w) & (Y > g(x + w / 2) - .5) & (Y < g(x + w / 2) + h + 1.4 * np.sin(X * .6)); e.paint(m, .66 - .018 * (X - x) + .08 * np.sin(X * .9) - .05 * (Y - y) / h - .16 * (np.abs(Y - g(x + w / 2) - h * .7) < 1.2), R, CUT, line=None); rim(e, m, L_); e.dots([(x + 1, g(x) - 1), (x + 1, g(x)), (x + w - 1, g(x) - 1), (x + w - 1, g(x))], SUN[4])
@@ -40,7 +41,7 @@ def cat(e, x, f, k='o', pose='sit', d=1):  # a cat. d: where it looks. Nothing i
         B = (np.hypot(u / 9.6, (v + 9) / 4.6) < 1) | ((v > -8) & (v < .6) & (np.minimum(np.abs(np.abs(u + .6) - 6), np.abs(np.abs(u + .6) - 3.4)) < 1.2)); H = np.hypot((u - 10) / 5, (v + 14) / 4.4) < 1; hx, hy = 10, -14
     E = np.zeros_like(e.a)
     for s in (-3.2, 2.6): E |= (np.abs(u - hx - s) < (v - hy + 8.4) * .62) & (v > hy - 8.4) & (v < hy - 2)
-    M = T | B | H | E; st = (np.sin((u * .9 + v * .35) * 1.15) > .55) if k in 'og' else np.zeros_like(e.a); e.paint(M, .60 - .020 * (X - x) - .018 * (v + 8) - .16 * (st & (B | T)) + .05 * H, R, CUT, line=None); rim(e, M, L_); shade(e, H & 0 | (B & ~H & (np.hypot((u - hx) / 5.6, (v - hy - 2) / 5) < 1)), R, 1)
+    M = T | B | H | E; st = (np.sin((u * .9 + v * .35) * 1.15) > .55) if k in 'og' else np.zeros_like(e.a); e.paint(M, .60 - .020 * (X - x) - .018 * (v + 8) - .16 * (st & (B | T)) + .05 * H, R, CUT, line=None); rim(e, M, L_); dry(e, grow1(M)); shade(e, (B & ~H & (np.hypot((u - hx) / 5.6, (v - hy - 2) / 5) < 1)), R, 1)
     ex = [(x + d * (hx + a), f + hy) for a in (-1.4, 2.6)]; e.dots(ex, L_ if k != 'b' else SUN[4]); e.dots([(x + d * (hx + 1), f + hy + 2)], ROSEC[3]); z = (B & (np.hypot((u - hx + 1) / 3, (v - hy - 9) / 3.4) < 1)) if pose == 'sit' else np.zeros_like(e.a); e.paint(z, .84, R, CUT, line=None)
 def home5(at=1):  # the house of cats. Nobody knows who lives with whom
     e = Easel(400, 302); ax, f = 42, 276; X, Y = e.grid(); R = SLT; P, PL = MARB, MBL
@@ -70,6 +71,7 @@ def buffalo(e, x, y):  # a water buffalo looks out: wide horns, a soft nose, no 
     z = (np.hypot(u / 11.4, (v + 1) / 11) < 1) | ((np.abs(u) < 10.4 - .16 * (v - 2)) & (v > -1) & (v < 20)); e.paint(z, .58 - .024 * u - .010 * v + .08 * (np.abs(u + 2) < 3) * (v < 12) + .06 * (hsh(e, 3, 2) - .5), BUFF, CUT, line=None); rim(e, z, BFL); z = np.hypot(u / 10.4, (v - 20) / 7) < 1; e.paint(z, .72 - .026 * u - .024 * (v - 20), BUFF, CUT, line=None); rim(e, z, BFL)
     for s in (-1, 1): z = np.hypot((u - s * 4.4) / 2, (v - 19) / 1.7) < 1; e.c[z] = rgb(BFL); z = np.hypot((u - s * 7.4) / 2.2, (v - 3) / 2.2) < 1; e.c[z] = rgb(BFL); e.dots([(x + s * 7.4 - 1, y + 2)], 'ffffff'); e.dots([(x + s * 7.4 - 2 + i, y) for i in range(5)], BUFF[5])
     e.dots([(x - 3 + i, y + 24) for i in range(7)], BFL); tuft = (np.abs(u) < 5 - .3 * (v + 12)) & (v > -13) & (v < -4 + 2 * np.sin(u * 1.7)); e.paint(tuft, .30 + .2 * (hsh(e, 5, 1) - .5), LOGW, CUT, line=None)
+buffalo = goods(buffalo)
 def home6(at=1):  # the buffalo has the bigger half of the house, and it was not asked about that either. Otto and his lunch live next door
     e = Easel(400, 326); ax, f = 44, 300; X, Y = e.grid(); c = ax + 82; R = YELT
     slope(e, ax + 152, ax + 302, f - 216, f - 120, 'barrel', R, YLL, lean=5, rh=12, tw=10, seed=141, odd=OLDT, some=.07); ridge(e, ax + 156, ax + 298, f - 216, R, YLL); chimney(e, ax + 240, ax + 264, f - 254, f - 188, 'stone', seed=8); shade(e, box_(e, ax + 265, f - 212, ax + 273, f - 188), R, 2)
@@ -95,6 +97,7 @@ def home7(at=1):  # an old boat came up this far in the great storm and nobody c
     for x in (c - 48, c + 48): post(e, x, f - 130, f - 22, 4, R, RL, .06)
     # the boat: keel up, lapped planks that run to both ends, a patch
     u = (X - c) / 72; hull = f - 124 - 46 * np.sqrt(np.clip(1 - np.abs(u) ** 2.5, 0, 1)); m = (np.abs(u) < 1) & (Y > hull) & (Y < f - 122 - 2 * u ** 2); t = (Y - hull) / (f - 122 - hull + 1e-6); k = np.floor(t * 5); q = t * 5 - k; e.paint(m, .74 - .30 * (u * .5 + .5) - .16 * t - .16 * (q > .80) + .09 * (q < .20), TERRA, CUT, line=None); e.paint(m & (k == 2), .80 - .26 * (u * .5 + .5) - .16 * (q > .8), CANV, CUT, line=None); rim(e, m, RFL); z = (np.abs(X - c - 30) < 8) & (Y > f - 156) & (Y < f - 143); e.paint(z, .6, OAK, CUT, line=None); rim(e, z, OL); e.dots([(c + 30 + a, f - 149.5 + b) for a in (-6, 6) for b in (-4, 4)], OAK[5]); z = (np.abs(X - c) < 62) & (np.abs(Y - hull - 1.4) < 2.4) & (np.abs(u) < .5); e.paint(z, .72 - .2 * (Y > hull + 2), OAK, CUT, line=None); rim(e, z, OL)
+    if WHEN[0] == 3: d = (11 + 1.8 * np.sin(X * .31) + 1.2 * np.sin(X * .13 + 2)) * np.clip(1 - np.abs(u) ** 2.4 * 1.15, 0, 1); s_ = (Y - hull > -2.6) & (Y - hull < d) & (np.abs(u) < .94) & (d > 1); e.paint(s_, .90 - .16 * u - .22 * (Y > hull + d - 1.6), ICE, CUT, line=None); tp = s_ & ~np.roll(s_, 1, 0) & (Y < hull); e.c[tp] = rgb(SNL_); b_ = m & (Y > hull + d) & (Y < hull + d + 2) & (d > 1); e.c[b_] = rgb(TERRA[1])
     z = (np.abs(X - c) < 76) & (Y > f - 126) & (Y < f - 119); e.paint(z, .76 - .1 * u - .24 * (Y > f - 122), OAK, CUT, line=None); rim(e, z, OL); z = box_(e, c - 20, f - 140, c + 20, f - 127); e.paint(z, .6, INDG, CUT, line=None); rim(e, z, INL); a5 = np.arctan2(X - c, -(Y - f + 133.5)); z = np.hypot(X - c, Y - f + 133.5) < 3.2 + 2.2 * np.cos(a5 * 5); e.paint(z, .86, SUN, CUT, line=None); [e.dots([(c + s * k, f - 133.5 + 1.5 * np.sin(k * .9)) for k in range(8, 18)], CANV[5]) for s in (-1, 1)]
     [railing(e, a, b, f - 21, 22, kind='cross') for a, b in ((ax - 20, c - 52), (c + 52, ax + 308))]
     # oars, a net over the rail, floats, stairs

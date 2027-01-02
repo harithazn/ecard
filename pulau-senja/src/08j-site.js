@@ -12,7 +12,7 @@ function jobHome() { S.job = { k: 'home', p: 0, need: HOMENIGHTS[S.houseLv] || 3
 const canHelp = J => !!J && !J.help && J.need - J.p > 1;
 function dawnSite() { // the last night puts the roof on
   const J = S.job; if (!J) return []; if (J.k !== 'home' && J.i !== undefined && !S.blds[J.i]) { S.job = null; return []; } J.p++; if (J.p < J.need) return [`${CREWNAME} worked on ${jobName(J)}. ${nightsN(jobLeft(J))} to go.`]; S.job = null;
-  if (J.k === 'home') { S.houseLv = Math.min(HOUSES.length - 1, S.houseLv + 1); (S.stood = S.stood || []).push({ home: S.houseLv }); return ['Your house is bigger. The crew was very quiet, for a crew.']; }
+  if (J.k === 'home') { S.houseLv = Math.min(HOUSES.length - 1, S.houseLv + 1); { const O = objsOf('farm'), l = O[K(14, 14)]; if (l && l.id === 'fx_lamp' && !O[K(11, 14)]) { delete O[K(14, 14)]; O[K(11, 14)] = l; } } /* the door of the bigger house is where the lamp stood */ (S.stood = S.stood || []).push({ home: S.houseLv }); return ['Your house is bigger. The crew was very quiet, for a crew.']; }
   if (J.i !== undefined) { const b = S.blds[J.i]; b.lv = Math.min(BUILDS[b.k].up, (b.lv || 1) + 1); (S.stood = S.stood || []).push({ i: J.i, lv: b.lv }); return [`The ${BUILDS[b.k].n} is at level ${b.lv}. ${LEVELS[b.k][b.lv - 1]}.`]; }
   const first = !planDone(J.k); raise(J.k, J.x, J.y, 1); (S.stood = S.stood || []).push({ i: S.blds.length - 1, first: first ? 1 : 0 }); return [`The ${BUILDS[J.k].n} stands. Everybody is waiting for you on the farm.`];
 }

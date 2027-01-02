@@ -56,6 +56,15 @@ ONE += [(f'w/{n}', getattr(frost, n), None, x, y) for n, x, y in (('heap0', 16, 
 ONE += [(f'm/rail/{k}', works.rail, k, 23, 48) for k in range(5)] + [(f'p/post{k}', works.post, k, 20, 66) for k in range(3)]
 SIX = [('sheep', sheep.draw, None, 58.7, 68.5), ('goat', goat.draw, None, 49.6, 68.2), ('donkey', donkey.draw, None, 58.3, 74.5), ('cow', cow.draw, None, 57, 72), ('hen', hen.draw, hen.WHITE, 29, 47), ('hen2', hen.draw, hen.RUSSET, 29, 47), ('duck', duck.draw, None, 29, 44), ('rabbit', rabbit.draw, None, 27, 45.5), ('quail', quail.draw, None, 20, 35), ('buff', buffalo.draw, None, 60, 89.5),
        ('monkey', monkey.draw, None, 47, 61.5), ('peafowl', peafowl.draw, None, 75, 67), ('silkworm', silkworm.draw, None, 29, 28), ('cat', cat.draw, cat.ORANGE, 33, 47.5), ('blackcat', cat.draw, cat.SOOT, 33, 47.5), ('greycat', cat.draw, cat.SMOKE, 33, 47.5), ('catsit', cat.sit, None, 23, 50), ('catnap', cat.nap, None, 24, 30.5), ('dog', dog.draw, dog.GOLD, 50, 63.5), ('spotdog', dog.draw, dog.SPOT, 50, 63.5)]
+# on planks and steel no grass grows: the same things with a clean foot, NAMEb
+import stone
+def clean(m, v):
+    def f():
+        stone.BARE[0] = 1
+        try: return m() if v is None else m(v)
+        finally: stone.BARE[0] = 0
+    return f
+DECK = 'lamp lampd crates harvest bench barrel1 barrels nets lantern2 board'.split(); ONE += [(f'p/{n}b{k[2 + len(n):]}', clean(getattr(m, 'draw', m), v), None, x, y) for k, m, v, x, y in ONE for n in DECK if k in (f'p/{n}', f'p/{n}_2', f'p/{n}_3', f'p/{n}_0')]
 def work(j):
     kind, i, n = j
     if kind == 1: k, m, v, ax, ay = ONE[i]; m = getattr(m, 'draw', m); return np.array((m() if v is None else m(v)).image())
@@ -80,30 +89,35 @@ import glow
 for mod in (plaza, rig, fest, glow):
     at_ = {k: (ax, ay) for k, m, v, ax, ay in ONE}
     for n, (f, L) in mod.NIGHT.items(): P[f'p/{n}*'] = cut([np.array(f().image())], *at_['p/' + n])[0]; LAMPS['p/' + n] = L
-# one sheet, rows by height
-W = 1000; x = y = row = 0; at = {}
-for k in sorted(P, key=lambda k: -P[k][0].shape[0]):
-    h, w = P[k][0].shape[:2]
-    if x + w > W: x = 0; y += row + 1; row = 0
-    at[k] = x, y; row = max(row, h); x += w + 1
-S = np.zeros((y + row, W, 4), np.uint8)
-for k, (x, y) in at.items(): a = P[k][0]; S[y:y + a.shape[0], x:x + a.shape[1]] = a
-S[S[..., 3] == 0] = 0; Image.fromarray(S, 'RGBA').save(OUT + 'hand.png', optimize=True)
-d = json.load(open(OUT + 'map.json'))
-if 'hand' not in d['a']: d['a'].append('hand')
-n = d['a'].index('hand')
-for k, (x, y) in at.items(): a, ax, ay = P[k]; d['m'][k] = [n, x, y, a.shape[1], a.shape[0], ax, ay]
-for k in [k for k in d['m'] if k.endswith('*') and k not in at and k[:-1] in at]: del d['m'][k]; d['lamp'].pop(k[:-1], None)  # a light of an older picture would hang in the air beside the new one
-d['lamp'].update(LAMPS)
+# the houses: every one in summer, in autumn and under snow, and what shines in them
+import homes
+HJ = homes.JOBS; SMOKE = {}; HL = {}
+with get_context('fork').Pool(max(1, min(4, os.cpu_count() or 1))) as pool: HR = pool.map(homes.work, range(len(HJ)), 2)
+for (k, f, ax, ay), (a, L) in zip(HJ, HR):
+    P[k] = cut([a], ax, ay)[0]
+    if k[2:].replace('!3', '') in homes.H: l, s = homes.places(k, L); HL.update({q + y: v for q, v in l.items() for y in ('', '_2', '_3')}); SMOKE.update({q + y: v for q, v in s.items() for y in ('', '_2', '_3')})
+LAMPS.update(HL)
+# the sheets, rows by height: hand for everything, handb for the houses, handw for the houses in autumn and winter
+d = json.load(open(OUT + 'map.json')); size = []
+def sheet(name, K, W, part=0):  # not higher than 4000 dots, because old phones cannot hold more in one piece: what is left goes into the next one
+    x = y = row = 0; at = {}; rest = []; first = name; name = name + str(part or '')
+    for k in sorted(K, key=lambda k: -P[k][0].shape[0]):
+        h, w = P[k][0].shape[:2]
+        if x + w > W: x = 0; y += row + 1; row = 0
+        if rest or y + h > 4000: rest.append(k); continue
+        at[k] = x, y; row = max(row, h); x += w + 1
+    S = np.zeros((y + row, W, 4), np.uint8)
+    for k, (x, y) in at.items(): a = P[k][0]; S[y:y + a.shape[0], x:x + a.shape[1]] = a
+    S[S[..., 3] == 0] = 0; Image.fromarray(S, 'RGBA').save(OUT + name + '.png', optimize=True); size.append((name, len(K), S.shape[:2], os.path.getsize(OUT + name + '.png')))
+    if name not in d['a']: d['a'].append(name)
+    n = d['a'].index(name)
+    for k, (x, y) in at.items(): a, ax, ay = P[k]; d['m'][k] = [n, x, y, a.shape[1], a.shape[0], ax, ay]
+    if rest: sheet(first, rest, W, part + 1)
+B = [k for k in P if k.startswith('b/')]; sheet('hand', [k for k in P if k not in set(B)], 1000); sheet('handb', [k for k in B if '_' not in k and '!' not in k], 1500); sheet('handw', [k for k in B if '_' in k and '!' not in k], 1500); sheet('hands', [k for k in B if '!' in k and '_' not in k], 1500); sheet('handz', [k for k in B if '!' in k and '_' in k], 1500)
+for k in [k for k in d['m'] if k.endswith('*') and k not in P and k[:-1] in P]: del d['m'][k]; d['lamp'].pop(k[:-1], None)  # a light of an older picture would hang in the air beside the new one
+for k in [k for k in d['m'] if k.startswith('b/') and '!' in k and k not in P]: del d['m'][k]; d['lamp'].pop(k.rstrip('*'), None)
+for k in homes.H: d['smoke'].pop('b/' + k, None); d['lamp'].pop('b/' + k, None); d['m'][f'b/{k}_2*'] = d['m'][f'b/{k}*']
+d['lamp'].update(LAMPS); d['smoke'].update(SMOKE)
+used = sorted({v[0] for v in d['m'].values()}); d['a'] = [d['a'][i] for i in used]; d['m'] = {k: [used.index(v[0])] + v[1:] for k, v in d['m'].items()}  # a sheet that nobody needs any more stays out of the game
 json.dump(d, open(OUT + 'map.json', 'w'), separators=(',', ':'))
-# the clinic's sign, also where a pole of the scaffold or a fallen plank hangs in front of it: only dots that showed the old sign change
-old = here + '/clinic-old-sign.png'; SH = {q: Image.open(OUT + q + '.png').convert('RGBA') for q in ('builds', 'broken')}; X0, Y0 = 105, 125; BW, BH = 47, 49
-def spot(k): m = d['m'][k]; return d['a'][m[0]], m[1], m[2]
-q, bx, by = spot('b/clinic')
-if not os.path.exists(old): SH[q].crop((bx + X0, by + Y0, bx + X0 + BW, by + Y0 + BH)).save(old)
-O = np.array(Image.open(old).convert('RGBA')).astype(int); a = sign.draw().image(); a = np.array(a.crop(a.getbbox())); N = O.copy(); oy, ox = (BH - a.shape[0]) // 2 + 1, (BW - a.shape[1]) // 2
-N[oy:oy + a.shape[0], ox:ox + a.shape[1]] = np.where(a[..., 3:] > 0, a, N[oy:oy + a.shape[0], ox:ox + a.shape[1]])
-for k, dy in (('b/clinic', 0), ('b/clinic!1', 0), ('b/clinic!0', -10)):
-    q, bx, by = spot(k); R = np.array(SH[q]); s = np.s_[by + Y0 + dy:by + Y0 + dy + BH, bx + X0:bx + X0 + BW]; c = R[s].astype(int); f = np.clip(c[..., :3].sum(-1) / np.maximum(1, O[..., :3].sum(-1)), .3, 1.15); same = (np.abs(c[..., :3] - O[..., :3] * f[..., None]).max(-1) < (999 if k == 'b/clinic' else 34)); f = np.where((np.abs(f - 1) < .12) | (k == 'b/clinic'), 1, f)[..., None]; M = np.concatenate([np.clip(N[..., :3] * f, 0, 255), N[..., 3:]], -1).astype(int); print(k, 'dots of the old sign found:', int(same.sum()), 'of', same.size); c[same] = M[same]; R[s] = c; SH[q] = Image.fromarray(R.astype(np.uint8), 'RGBA')
-for q, i in SH.items(): i.save(OUT + q + '.png', optimize=True)
-print(len(P), 'pictures', S.shape, os.path.getsize(OUT + 'hand.png'))
+print(len(P), 'pictures', size)

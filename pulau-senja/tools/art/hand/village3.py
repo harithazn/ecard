@@ -78,7 +78,7 @@ def home3(at=1):  # the yarn shop: every colour that Talia ever dyed stands in t
     C_ = ((CARROT, RFL), (INDG, INL), (SUN, BRL), (TEAL, TL), (TERRA, RFL), (ROSEC, PKL), (CANV, OL), (VIO_, VLL), (LEAF, '0c2a30'))
     for j, y in enumerate((f - 72, f - 44)):
         b = box_(e, ax + 129, y, ax + 271, y + 3); e.paint(b, .70 - .2 * (Y > y + 1.4), OAK, CUT, line=None); rim(e, b, OL)
-        for i in range(10): r_, l_ = C_[(i * 2 + j * 5) % 9]; skein(e, ax + 137 + i * 14, y, r_, l_)
+        for i in range(10) if whole() else (1, 6, 7) if j else (3, 9): r_, l_ = C_[(i * 2 + j * 5) % 9]; skein(e, ax + 137 + i * 14, y, r_, l_)
     for x in (ax + 172, ax + 228): z = box_(e, x - 1.6, f - 100, x + 1.6, f - 38); e.paint(z, .84 - .07 * (X - x), TRIM, CUT, line=None); rim(e, z, WHL)
     e.dots([(ax + 132 + i, f - 96 + i) for i in range(14)] + [(ax + 137 + i, f - 96 + i) for i in range(6)], 'ffffff'); awning(e, ax + 118, ax + 282, f - 122, f - 104, PLUM, PLL, n=11)
     signboard(e, ax + 62, f - 148, ax + 98, f - 110, chain=8); x, y = ax + 79, f - 129; orb(e, x, y, 9.5, ROSEC, PKL, .06, 9, hi=1, back=0); [e.dots([(x + 7.6 * np.cos(t) * np.cos(a) - 3 * np.sin(t) * np.sin(a), y + 7.6 * np.cos(t) * np.sin(a) + 3 * np.sin(t) * np.cos(a)) for t in np.linspace(-.4, 2.8, 26)], ROSEC[1]) for a in (.5, 1.1, 2.3)]; bar(e, x + 2, y - 2, x + 15, y - 13, .9, OAK, OL); e.dots([(x + 4 + i, y + 9 + (i % 3 > 1)) for i in range(12)], ROSEC[2])

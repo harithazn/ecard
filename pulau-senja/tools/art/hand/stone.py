@@ -42,7 +42,9 @@ def rock(e, planes, R=GREY, line=GL, seed=1, rough=1.1, cracks=(), pits=6, grain
 def moss(e, M, top, seed=3, deep=5., R=MOSS, line=None):  # a cushion on what faces the sky: thick above, in tongues below. top: function x -> where it begins to hang
     h, w = e.a.shape; X, Y = e.grid(); n = val(w, h, 2.6, seed); m = M & (Y < top(X) + (n - .5) * deep * 1.6); q = val(w, h, 1.7, seed + 4); d = top(X) + (n - .5) * deep * 1.6 - Y
     sh = np.roll(np.roll(m, 2, 0), 1, 1) & M & ~m; shade(e, sh, GREY, 1); e.paint(m, .43 + .55 * (q - .5) + .035 * np.clip(d, 0, 7) - .14 * ((X - X[M].min()) / (np.ptp(X[M]) + 1) - .4) - .16 * (d < 1.3), R, CUT, line=None); return m
+BARE = [0]  # 1: it stands on planks or steel, and there no grass grows
 def tufts(e, P, R=MOSS):  # grass that grows against the foot
+    if BARE[0]: return
     for x, y, n in P:
         for k in range(n): a = np.radians(-90 + (k - (n - 1) / 2) * 26); ln = 4.5 - abs(k - (n - 1) / 2) * .9; e.dots([(x + k - n / 2 + np.cos(a) * t, y + np.sin(a) * t) for t in np.arange(0, ln, .5)], R[2 + (k + n) % 3])
 def pebs(e, P, R=GREY, line=GL):

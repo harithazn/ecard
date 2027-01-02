@@ -813,112 +813,112 @@ stands on the farm	fx_bed	mid
 stands on the farm	fx_kitchen	mid						
 stands on the farm	fx_calendar	mid						
 stands on the farm	fx_album	mid						
-building	hall	mid						
-building	museum	mid						
-building	oldhouse	mid						
-building	carpenter	mid						
-building	store	mid						
-building	mill	mid						
-building	home2	mid						
-building	barn	mid						
-building	boathouse	mid						
-building	clinic	mid						
-building	home9	mid						
-building	bakery	mid						
-building	home6	mid						
-building	coop	mid						
-building	cafe	mid						
-building	dewi	mid						
-building	home	mid						
-building	rigmess	mid						
-building	smith	mid						
-building	home3	mid						
-building	home7	mid						
-building	home1	mid						
-building	silo	mid						
-building	cabin	mid						
-building	home5	mid						
-building	smoke	mid						
-building	home4	mid						
-building	hut	mid						
-building	dairy	mid						
-building	pickle	mid						
-building	shed	mid						
-building	fishshop	mid						
-building	glass	mid						
-building	container	mid						
-building	site4	mid						
-building	site5	mid						
-building	site6	mid						
-building	site8	mid						
-building	hall!0	mid						
-building	hall!1	mid						
-building	museum!0	mid						
-building	museum!1	mid						
-building	barn!1	mid						
-building	mill!2	mid						
-building	carpenter!1	mid						
-building	mill!3	mid						
-building	store!1	mid						
-building	barn!2	mid						
-building	barn!3	mid						
-building	home2!1	mid						
-building	mill!1	mid						
-building	carpenter!0	mid						
-building	home2!0	mid						
-building	store!0	mid						
-building	bakery!1	mid						
-building	home6!1	mid						
-building	clinic!1	mid						
-building	coop!1	mid						
-building	bakery!0	mid						
-building	boathouse!0	mid						
-building	boathouse!1	mid						
-building	home6!0	mid						
-building	coop!2	mid						
-building	coop!3	mid						
-building	smith!1	mid						
-building	cafe!1	mid						
-building	clinic!0	mid						
-building	cafe!0	mid						
-building	home!3	mid						
-building	home3!1	mid						
-building	dewi!1	mid						
-building	home1!1	mid						
-building	dewi!0	mid						
-building	smith!0	mid						
-building	silo!2	mid						
-building	home1!0	mid						
-building	silo!3	mid						
-building	home7!1	mid						
-building	home5!1	mid						
-building	cabin!3	mid						
-building	home3!0	mid						
-building	silo!1	mid						
-building	smoke!1	mid						
-building	home5!0	mid						
-building	home7!0	mid						
-building	smoke!2	mid						
-building	smoke!3	mid						
-building	dairy!1	mid						
-building	dairy!2	mid						
-building	dairy!3	mid						
-building	pickle!1	mid						
-building	shed!1	mid						
-building	home4!0	mid						
-building	home4!1	mid						
-building	pickle!3	mid						
-building	pickle!2	mid						
-building	shed!2	mid						
-building	shed!3	mid						
-building	fishshop!1	mid						
-building	glass!0	mid						
-building	fishshop!0	mid						
-building	container!3	mid						
-building	barn!0	mid						
-building	shed!0	mid						
-building	coop!0	mid						
-building	silo!0	mid						
+building	hall	new	x	x	x			still to see: every season at night in the game
+building	museum	new	x	x	x			still to see: every season at night in the game
+building	oldhouse	new	x	x	x	x		still to see: every season at night in the game
+building	carpenter	new	x	x	x	x		still to see: every season at night in the game
+building	store	new	x	x	x	x		still to see: every season at night in the game
+building	mill	new	x	x	x	x		still to see: every season at night in the game
+building	home2	new	x	x	x			still to see: every season at night in the game
+building	barn	new	x	x	x	x		still to see: every season at night in the game
+building	boathouse	new	x	x	x	x		still to see: every season at night in the game
+building	clinic	new	x	x	x	x		still to see: every season at night in the game
+building	home9	new	x	x	x			still to see: every season at night in the game
+building	bakery	new	x	x	x	x		still to see: every season at night in the game
+building	home6	new	x	x	x	x		still to see: every season at night in the game
+building	coop	new	x	x	x	x		still to see: every season at night in the game
+building	cafe	new	x	x	x	x		still to see: every season at night in the game
+building	dewi	new	x	x	x			still to see: every season at night in the game
+building	home	new	x	x	x	x		still to see: every season at night in the game
+building	rigmess	new	x	x	x	x		still to see: every season at night in the game
+building	smith	new	x	x	x			still to see: every season at night in the game
+building	home3	new	x	x	x	x		still to see: every season at night in the game
+building	home7	new	x	x	x	x		still to see: every season at night in the game
+building	home1	new	x	x	x	x		still to see: every season at night in the game
+building	silo	new	x	x	x			still to see: every season at night in the game
+building	cabin	new	x	x	x			still to see: every season at night in the game
+building	home5	new	x	x	x			still to see: every season at night in the game
+building	smoke	new	x	x	x			still to see: every season at night in the game
+building	home4	new	x	x	x			still to see: every season at night in the game
+building	hut	new	x	x	x			still to see: every season at night in the game
+building	dairy	new	x	x	x	x		still to see: every season at night in the game
+building	pickle	new	x	x	x			still to see: every season at night in the game
+building	shed	new	x	x	x			still to see: every season at night in the game
+building	fishshop	new	x	x	x	x		still to see: every season at night in the game
+building	glass	new	x	x	x			still to see: every season at night in the game
+building	container	new	x	x	x	x		still to see: every season at night in the game
+building	site4	new						redrawn, not reviewed yet
+building	site5	new						redrawn, not reviewed yet
+building	site6	new						redrawn, not reviewed yet
+building	site8	new						redrawn, not reviewed yet
+building	hall!0	new	x	x				seen side by side at normal size, not yet dot by dot
+building	hall!1	new	x	x				seen side by side at normal size, not yet dot by dot
+building	museum!0	new	x	x				seen side by side at normal size, not yet dot by dot
+building	museum!1	new	x	x				seen side by side at normal size, not yet dot by dot
+building	barn!1	new	x	x		x		seen side by side at normal size, not yet dot by dot
+building	mill!2	new	x	x				seen side by side at normal size, not yet dot by dot
+building	carpenter!1	new	x	x				seen side by side at normal size, not yet dot by dot
+building	mill!3	new						redrawn, not reviewed yet
+building	store!1	new	x	x	x			seen side by side at normal size, not yet dot by dot
+building	barn!2	new	x	x				seen side by side at normal size, not yet dot by dot
+building	barn!3	new						redrawn, not reviewed yet
+building	home2!1	new	x	x				seen side by side at normal size, not yet dot by dot
+building	mill!1	new	x	x				seen side by side at normal size, not yet dot by dot
+building	carpenter!0	new	x	x				seen side by side at normal size, not yet dot by dot
+building	home2!0	new	x	x				seen side by side at normal size, not yet dot by dot
+building	store!0	new	x	x	x			seen side by side at normal size, not yet dot by dot
+building	bakery!1	new	x	x		x		seen side by side at normal size, not yet dot by dot
+building	home6!1	new	x	x				seen side by side at normal size, not yet dot by dot
+building	clinic!1	new	x	x		x		seen side by side at normal size, not yet dot by dot
+building	coop!1	new	x	x				seen side by side at normal size, not yet dot by dot
+building	bakery!0	new	x	x				seen side by side at normal size, not yet dot by dot
+building	boathouse!0	new	x	x				seen side by side at normal size, not yet dot by dot
+building	boathouse!1	new	x	x				seen side by side at normal size, not yet dot by dot
+building	home6!0	new	x	x				seen side by side at normal size, not yet dot by dot
+building	coop!2	new	x	x				seen side by side at normal size, not yet dot by dot
+building	coop!3	new						redrawn, not reviewed yet
+building	smith!1	new	x	x				seen side by side at normal size, not yet dot by dot
+building	cafe!1	new	x	x		x		seen side by side at normal size, not yet dot by dot
+building	clinic!0	new	x	x				seen side by side at normal size, not yet dot by dot
+building	cafe!0	new	x	x				seen side by side at normal size, not yet dot by dot
+building	home!3	new	x	x		x		seen side by side at normal size, not yet dot by dot
+building	home3!1	new	x	x				seen side by side at normal size, not yet dot by dot
+building	dewi!1	new	x	x				seen side by side at normal size, not yet dot by dot
+building	home1!1	new	x	x				seen side by side at normal size, not yet dot by dot
+building	dewi!0	new	x	x				seen side by side at normal size, not yet dot by dot
+building	smith!0	new	x	x				seen side by side at normal size, not yet dot by dot
+building	silo!2	new	x	x				seen side by side at normal size, not yet dot by dot
+building	home1!0	new	x	x		x		seen side by side at normal size, not yet dot by dot
+building	silo!3	new						redrawn, not reviewed yet
+building	home7!1	new	x	x				seen side by side at normal size, not yet dot by dot
+building	home5!1	new	x	x				seen side by side at normal size, not yet dot by dot
+building	cabin!3	new						redrawn, not reviewed yet
+building	home3!0	new	x	x		x		seen side by side at normal size, not yet dot by dot
+building	silo!1	new	x	x				seen side by side at normal size, not yet dot by dot
+building	smoke!1	new	x	x				seen side by side at normal size, not yet dot by dot
+building	home5!0	new	x	x				seen side by side at normal size, not yet dot by dot
+building	home7!0	new	x	x				seen side by side at normal size, not yet dot by dot
+building	smoke!2	new	x	x				seen side by side at normal size, not yet dot by dot
+building	smoke!3	new						redrawn, not reviewed yet
+building	dairy!1	new	x	x				seen side by side at normal size, not yet dot by dot
+building	dairy!2	new	x	x				seen side by side at normal size, not yet dot by dot
+building	dairy!3	new						redrawn, not reviewed yet
+building	pickle!1	new	x	x				seen side by side at normal size, not yet dot by dot
+building	shed!1	new	x	x				seen side by side at normal size, not yet dot by dot
+building	home4!0	new	x	x				seen side by side at normal size, not yet dot by dot
+building	home4!1	new	x	x				seen side by side at normal size, not yet dot by dot
+building	pickle!3	new						redrawn, not reviewed yet
+building	pickle!2	new	x	x				seen side by side at normal size, not yet dot by dot
+building	shed!2	new	x	x				seen side by side at normal size, not yet dot by dot
+building	shed!3	new						redrawn, not reviewed yet
+building	fishshop!1	new	x	x				seen side by side at normal size, not yet dot by dot
+building	glass!0	new	x	x		x		seen side by side at normal size, not yet dot by dot
+building	fishshop!0	new	x	x				seen side by side at normal size, not yet dot by dot
+building	container!3	new						redrawn, not reviewed yet
+building	barn!0	new	x	x		x		seen side by side at normal size, not yet dot by dot
+building	shed!0	new	x	x				seen side by side at normal size, not yet dot by dot
+building	coop!0	new	x	x		x		seen side by side at normal size, not yet dot by dot
+building	silo!0	new	x	x		x		seen side by side at normal size, not yet dot by dot
 thing in a shop	s_forge	mid						
 thing in a shop	s_shelf	mid						
 thing in a shop	c_wall	mid						
