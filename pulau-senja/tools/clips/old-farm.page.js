@@ -1,4 +1,5 @@
 // Runs in the page, inside the game: the farm of somebody who has played for years. Everything in it is a thing the player can really own and put there.
+// The animals stay on their side of the flowers.
 // oldFarm(crop): the field of fifty lies under the house, x 13 to 17, y 18 to 27
 const FX = 13, FY = 18;
 const oldFarm = (crop, season, d, t) => {
@@ -24,7 +25,7 @@ const oldFarm = (crop, season, d, t) => {
   for (const y of [18, 21, 24, 27]) put('beehive_box', FX - 4, y + 1); for (let y = FY - 1; y < FY + 12; y++) for (const x of [FX - 3, FX + 7]) plant(y % 6 < 3 ? 'cosmos' : 'tulip', x, y);
   put('drone_station', 21, 17, { fuel: 30, water: DRONE.tank }); put('stone_lantern', FX - 1, 13); put('stone_lantern', FX + 4, 15); put('stone_lantern', FX + 1, FY + 14); put('stone_lantern', FX + 3, FY + 14); put('bamboo_torch', 9, 14);
   for (let y = 35; y < 39; y++) for (let x = 0; x < 6; x++) { plant('cabbage', 5 + x, y); plant('rice', 20 + x, y); }
-  spawnAnimals(); refreshLights(); S.equip.hat = 'straw_farmer_hat'; lookN++;
+  S.found[crop] = S.found[crop] || 1; spawnAnimals(); { const plain = update; if (!window.herded) update = dt => { plain(dt); if (MAP && MAP.id === 'farm') for (const a of animals) { const left = (/cow|buffalo|goat|sheep/.test(a.d.k) ? 24 : 21.5) * 16; if (a.x < left) { a.x = left; a.vx = Math.abs(a.vx || 0); a.dir = 1; } } }; window.herded = 1; } refreshLights(); S.equip.hat = 'straw_farmer_hat'; lookN++;
 };
 // the flowers are thirsty again, so the drone has something to do
 const thirsty = () => { const So = soil(); for (const k in So) if (/cosmos|tulip|cabbage/.test(So[k].c)) So[k].w = 0; };

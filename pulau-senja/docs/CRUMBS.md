@@ -9,6 +9,15 @@ For whoever works on this next. **New here? Read `CONTINUE-HERE.md` first.** New
 5. **Say it when something is left out.** The owner asked for raylib, the preview used it, the game does not. That was only said later.
 
 
+## 2 January 2027 (UTC): colour study. A test only, the game is unchanged
+The owner asked to study again how the benchmark plays with colour ("their colour choice is so good"). Measured in OKLCH, things in their colours beside ours. Waiting for the owner's word on the before and after picture.
+- **Light ends keep their colour.** Theirs get stronger towards the light (crops 9, 17, 18 from dark to light). Ours go pale there (10, 15, 11). This is the biggest difference.
+- **Shadows are never grey.** In their crops 0 of 100 dark dots are grey, in ours 72. Theirs are dark teal, green or plum.
+- **The ground is calm and bright, things are darker.** Their grass has 6 colours and varies by 6 steps of light, ours by 11. Things stand about 20 steps darker than the grass, ours hardly at all.
+- **Few colours.** 8 in a crop, 7 in a thing to carry, 18 in a person. Ours: 50, 21, 30. 44 of 100 of their colours are used by more than one thing, 17 of ours.
+- **Not louder.** On average their colours are as strong as ours. Ours already turn from cool shade to warm light, more than theirs. So never just turn the colour up: the owner called that a kindergarten game.
+- `tools/look/grade.page.js` puts these rules over our pictures (load it after `old-farm.page.js`, then `GR.on()`). First try made the sand and the lamps too orange: brown, sand and lamp yellow now stay nearly as they were. If the owner says yes: do it once on the sheets in `art/` and on the ground colours, not while playing.
+
 ## 1 January 2027, after the festival films (UTC): a calm film of the harvest, and an old farm to film in
 The owner asked for a satisfying farming clip: fifty of the same crop, no rush, on a farm that looks played for years ("That is not a very good setup" about a bare field).
 - `node tools/clips/farm.js film FOLDER harvest` makes it. `ROWS=1 node tools/clips/farm.js look FOLDER harvest` shows the whole story in stills with only one row picked, in about two minutes. `look FOLDER farm` shows only the farm.
