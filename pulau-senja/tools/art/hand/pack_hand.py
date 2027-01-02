@@ -32,9 +32,10 @@ ONE += [(f'p/{n}', getattr(street, n), None, x, y) for n, x, y in (('crates', 40
 import market, shore
 ONE += [(f'p/{n}', getattr(market, n), None, x, y) for n, x, y in (('stallr', 75, 118), ('stallt', 75, 118), ('parasol0', 56, 106), ('parasol1', 56, 106), ('parasol2', 56, 106), ('board', 52, 133), ('well', 52, 138), ('well_3', 52, 138), ('board_3', 52, 133), ('stallt_3', 75, 118))]
 ONE += [(f'p/{n}', getattr(shore, n), None, x, y) for n, x, y in (('boatup0', 68, 51), ('boatup1', 68, 51), ('boatup2', 68, 51), ('rowboat', 68, 47), ('nets', 58, 88), ('buoy0', 16, 41), ('buoy1', 16, 41), ('castle', 30, 46), ('crabpot', 22, 65), ('pole', 16, 108), ('pole_3', 16, 108), ('lantern2', 23, 66), ('clothes', 73, 89), ('sellbox', 40, 54), ('fishtable', 62, 116))]
-import plaza, rig
+import plaza, rig, fest
 ONE += [(f'p/{n}', getattr(plaza, n), None, x, y) for n, x, y in (('statue', 62, 179), ('statue_3', 62, 179), ('trishaw', 72, 128), ('tidepole', 20, 101), ('tidepole_3', 20, 101), ('bunt', 177, 35), ('boat', 121, 180), ('boat_3', 121, 180))]
 ONE += [(f'p/{n}', getattr(rig, n), None, x, y) for n, x, y in (('pen', 95, 119), ('pen_3', 95, 119), ('kelp', 80, 32), ('kelp_3', 80, 32), ('wreck', 95, 93), ('rigtower', 100, 296), ('rigtower_3', 100, 296), ('rigflare', 26, 202), ('rigflare_3', 26, 202), ('rigcrane', 44, 208), ('rigcrane_3', 44, 208), ('rigvalve', 94, 106), ('rigvalve_3', 94, 106), ('drums', 42, 89), ('hose', 33, 61), ('tubestack', 51, 57), ('deckrose', 82, 72))]
+ONE += [(f'p/{n}', getattr(fest, m), None, x, y) for n, m, x, y in (('booth', 'prizebooth', 86, 152), ('booth_2', 'prizebooth_2', 86, 152), ('booth_3', 'prizebooth_3', 86, 152), ('icecart', 'icecart', 65, 150), ('longtable', 'longtable', 107, 76), ('tub', 'tub', 50, 74), ('songpots', 'songpots', 62, 69))]
 ONE += [(f'p/flame{k}', rig.flame, k, 20, 47) for k in range(4)] + [(f'p/salmon{k}', rig.salmon, k, 12, 6) for k in range(4)]
 import shrub
 ONE += [(f'p/{n}', getattr(shrub, n), None, x, y) for n, x, y in (*((q, *dict(bush=(37, 51), busho=(37, 53), bushp=(38, 55), bushv=(39, 55), bushw=(40, 53), bushs=(28, 47), bushb=(46, 76), hedge=(31, 45), planto=(33, 43), plantp=(33, 43), plantw=(33, 49))[q[:-2]]) for q in 'bush_2 bush_3 busho_0 busho_3 bushp_2 bushp_3 bushv_0 bushv_2 bushv_3 bushw_2 bushw_3 bushs_2 bushs_3 bushb_2 bushb_3 hedge_3 planto_3 plantp_2 plantp_3 plantw_3'.split()), ('bush', 37, 51), ('busho', 37, 53), ('bushp', 38, 55), ('bushv', 39, 55), ('bushw', 40, 53), ('bushs', 28, 47), ('bushb', 46, 76), ('hedge', 31, 45), ('planto', 33, 43), ('plantp', 33, 43), ('plantw', 33, 49), ('sapling', 21, 63), ('dead0', 48, 116), ('dead1', 48, 116))]
@@ -63,7 +64,7 @@ for k in finds.SHORE_ + finds.WOODS_ + finds.HILLS_:
     a = np.array(getattr(finds, k)().image()); ys, xs = np.nonzero(a[..., 3]); a = a[ys.min():ys.max() + 1, xs.min():xs.max() + 1]; P['f/' + k] = a, a.shape[1] / 2, a.shape[0]; P['i/' + k] = np.array(getattr(finds, k + '_b')().image()), 13, 26
 # what shines at night: the lit parts alone (key with a star) and the places where light falls from
 LAMPS = {}
-for mod in (plaza, rig):
+for mod in (plaza, rig, fest):
     at_ = {k: (ax, ay) for k, m, v, ax, ay in ONE}
     for n, (f, L) in mod.NIGHT.items(): P[f'p/{n}*'] = cut([np.array(f().image())], *at_['p/' + n])[0]; LAMPS['p/' + n] = L
 # one sheet, rows by height

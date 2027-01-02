@@ -22,7 +22,7 @@ const festDraw = [];
 // one drawing out of art/two, standing with its feet on (x, y). z: other pictures on top of it, on the same spot
 function standTwo(put, g, k, x, y, o = {}) {
   if (!inView(x, y, 110)) return; const dark = o.lamp && isDark(); if (dark) addLight(x, y - 40, 74, 'ffc060', .8);
-  put(o.at || y, () => { if (!o.flat) shadow(x, y - 1, o.w || 20, .3); for (const q of [k, ...(o.z || [])]) { const c = two('p/' + q); if (c) g.drawImage(c, half(x - c.ax - camX), half(y - c.ay - camY)); } if (dark) { const n = two('p/' + k + '*'); if (n) { n.shine = 1; g.drawImage(n, half(x - n.ax - camX), half(y - n.ay - camY)); } } });
+  put(o.at || y, () => { if (!o.flat) shadow(x, y - 1, o.w || 20, .3); for (const q of [k, ...(o.z || [])]) { const c = two('p/' + ofYear(q)); if (c) g.drawImage(c, half(x - c.ax - camX), half(y - c.ay - camY)); } if (dark) { const n = two('p/' + ofYear(k) + '*'); if (n) { n.shine = 1; g.drawImage(n, half(x - n.ax - camX), half(y - n.ay - camY)); } } });
 }
 const atThing = t => { const [tx, ty] = target(), [px, py] = tileP(), D = DV[P.dir], inn = (x, y) => x >= t.x - (t.pad || 0) && x < t.x + (t.w || 1) + (t.pad || 0) && y > t.y - (t.d || 1) - (t.pad || 0) && y <= t.y + (t.pad || 0); return inn(tx, ty) || inn(px + D[0], py + D[1]) || t.pad && inn(px, py); };
 const festPerson = {}; // festival -> (villager, today) => what the button does with somebody there, or nothing
