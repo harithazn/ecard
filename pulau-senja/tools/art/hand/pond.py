@@ -67,9 +67,9 @@ def blade(e, P, w, R=REED, line=None, l=0.):  # a long narrow leaf with a fold a
     cast(e, m, R, by=1, dx=1, dy=1); e.paint(m, .50 + l + .15 * np.clip(side, -1, 1) + .26 * (t - .35), R, CUT, line=None)
 def stalk(e, Q, R=REED, a=2, b=4, n=90):
     q = [(x, y) for x, y in (curve(Q, n) if len(Q) < 9 else Q)]; e.dots([(x + 1, y) for x, y in q], R[a]); e.dots(q, R[b])
-def all_round(e, line=RL, *ramps):  # the one dark line, round the whole clump, not under its foot; towards the foot it gets dark
+def all_round(e, line=RL, *ramps, own_=()):  # the one dark line, round the whole clump, not under its foot; towards the foot it gets dark
     X, Y = e.grid(); own = np.zeros_like(e.a)
-    for c in (CBL, SNL, IRL): own |= e.a & (np.abs(e.c.astype(int) - np.array(rgb(c))).sum(-1) < 3)
+    for c in (CBL, SNL, IRL, *own_): own |= e.a & (np.abs(e.c.astype(int) - np.array(rgb(c))).sum(-1) < 3)
     ys = np.nonzero(e.a.any(1))[0].max(); 
     for R in ramps or (REED,): shade(e, e.a & (Y > ys - 7 + 2 * np.sin(X * 1.7)), R, 1); shade(e, e.a & (Y > ys - 2), R, 1)
     k = grow1(e.a & ~own) & ~e.a & (Y < ys + 1); e.c[k] = rgb(line); e.a |= k

@@ -1310,7 +1310,7 @@ thing outside	bushp	mid
 thing outside	bushv	mid						
 thing outside	bushw	mid						
 thing outside	fbox	mid						
-thing outside	fern2	mid						
+thing outside	fern2	new	x	x	x	x	x	meadow.py
 thing outside	ghost0	mid						
 thing outside	ghost1	mid						
 thing outside	hedge	mid						
@@ -1323,42 +1323,42 @@ thing outside	berg1	mid
 thing outside	lily	mid						
 thing outside	scrap1	mid						
 thing outside	snowrock1	mid						
-thing outside	thistle	mid						
+thing outside	thistle	new	x	x	x	x	x	meadow.py
 thing outside	trough	mid						
 thing outside	fpost	mid						
 thing outside	searock1	mid						
-thing outside	spiral	mid						
+thing outside	spiral	new	x	x	x	x	x	meadow.py
 thing outside	stumpa	mid						
 thing outside	stumpb	mid						
 water plant	wfern1	new	x	x	x	x	x	pond.py
-thing outside	aroid	mid						
+thing outside	aroid	new	x	x	x	x	x	meadow.py
 thing outside	fern4	new	x	x	x	x	x	
-thing outside	lilac	mid						
+thing outside	lilac	new	x	x	x	x	x	meadow.py
 thing outside	log0	mid						
-thing outside	palmlet	mid						
+thing outside	palmlet	new	x	x	x	x	x	meadow.py
 thing outside	planto	mid						
 thing outside	plantp	mid						
 thing outside	plantw	mid						
-thing outside	sunny	mid						
-thing outside	tulipp	mid						
-thing outside	tulipy	mid						
+thing outside	sunny	new	x	x	x	x	x	meadow.py
+thing outside	tulipp	new	x	x	x	x	x	meadow.py
+thing outside	tulipy	new	x	x	x	x	x	meadow.py
 thing outside	bunt	mid						
-thing outside	candy	mid						
-thing outside	coral	mid						
+thing outside	candy	new	x	x	x	x	x	meadow.py
+thing outside	coral	new	x	x	x	x	x	meadow.py
 thing outside	log1	mid						
-thing outside	marig	mid						
-thing outside	rosy	mid						
+thing outside	marig	new	x	x	x	x	x	meadow.py
+thing outside	rosy	new	x	x	x	x	x	meadow.py
 thing outside	sapling	mid						
 thing outside	buoy0	mid						
 thing outside	buoy1	mid						
 thing outside	sn_hat0	mid						
 thing outside	sn_head1	mid						
-thing outside	daisy	mid						
-thing outside	dande	mid						
+thing outside	daisy	new	x	x	x	x	x	meadow.py
+thing outside	dande	new	x	x	x	x	x	meadow.py
 thing outside	fern3	new	x	x	x	x	x	
 thing outside	kelp	mid						
 thing outside	parcel1	mid						
-thing outside	penny	mid						
+thing outside	penny	new	x	x	x	x	x	meadow.py
 thing outside	quilt0	mid						
 thing outside	quilt1	mid						
 thing outside	quilt2	mid						
@@ -1367,15 +1367,15 @@ thing outside	scrap0	mid
 thing outside	searock0	mid						
 thing outside	sn_hat3	mid						
 thing outside	sn_melt	mid						
-thing outside	violet	mid						
+thing outside	violet	new	x	x	x	x	x	meadow.py
 thing outside	fern5	new	x	x	x	x	x	
 thing outside	fside	mid						
 thing outside	snowrock0	mid						
 thing outside	htrough	mid						
 animal	catnap	new						
 animal	silkworm	new						
-thing outside	cloverp	mid						
-thing outside	cloverw	mid						
+thing outside	cloverp	new	x	x	x	x	x	meadow.py
+thing outside	cloverw	new	x	x	x	x	x	meadow.py
 thing outside	rockb	mid						
 thing outside	scrap4	mid						
 thing outside	sn_hat2	mid						
@@ -1403,7 +1403,7 @@ thing outside	mat2	mid
 thing outside	moth	mid						
 thing outside	bee	mid						
 thing outside	twigb	mid						
-thing outside	clover	mid						
+thing outside	clover	new	x	x	x	x	x	meadow.py
 thing outside	frail	mid						
 thing outside	sn_hat4	mid						
 thing outside	rock1	mid						
