@@ -78,6 +78,10 @@ Only then the next thing.
 | finds | `finds.py` | `tuft_` small leaves that belong together (no line between them, one line round them all: use it for every crown, feather leaf or star flower), `frnd` a feather leaf, `berry` many drops in rows, `lump` a faceted stone of resin, `comb` honeycomb, `toad` and `fan` mushrooms, `hoop` a rolled cane, `orb` a round berry, `land` sand at the foot, `snowbell`, `lobed` a soft round leaf |
 | square and harbour | `plaza.py` | `worm` a long scaly body with belly plates, `fins`, `basin` a round stone pool, `hood` a cloth roof over canes, `wheel_on` a wheel in front of something, `tubes` a frame of bent tube |
 | steel, machines at sea | `rig.py` | `bar` a steel beam, `corr` corrugated iron with rust, `plate` a deck with a warning edge, `pane` a window with curtains, `pipe` and `flange`, `drum`, `near` distance to any soft line (for rings, ropes, tubes), `plank` driftwood in sand, `netball`, `frond`, `gull`, `flame(k)`, `deckrose` worn paint |
+| festivals, cloth, food | `fest.py` | `velvet` a hanging cloth with folds and a fringe, `folds`, `bow`, `brolly` an umbrella, `cone`, `scoop`, `candle`, `tart`, `jug`, `posy` flowers in a vase, `towel`, `quilt`, `parcel` |
+| bakery | `bread.py` | `bricks` every brick with its own tone (also round a dome), `loaf_`, `longloaf`, `web` |
+| old things, lost things | `lost.py` | `trunk` a suitcase with belts and stickers, `shoe`, `sock`, `key_`, `bell`, `shutbrolly` a closed umbrella, `rosevine` a climber with roses |
+| building | `home9.py` | `slab` boards with their own tones, `plank_stack`, `earth` dug ground, `word` small letters |
 | stone | `stone.py` | `rock` from flat planes, `moss`, `snow`, `pebs`, `val` soft noise |
 | wood | `timber.py` | `stick`, `bark`, `log_`, `disc_` a cut with rings |
 | snow, autumn | `frost.py` | `drift`, `pile` fallen leaves, `dry_` dry grass, `hips`; ramps `ICE`, `FALL` |
@@ -107,7 +111,9 @@ A plant is not the same plant all year. Draw its seasons as their own pictures, 
 
 ## In the game
 
-- What shines at night is its own small picture: `NIGHT` in `plaza.py` and `rig.py`. Windows, lamps, fire.
+- What shines at night is its own small picture, cut out of the drawing by `lit(function, box)` in `glow.py`. Windows, lamps, fire.
+- A heap (shoes, umbrellas, glasses): one row after the other from the top down, each thing whole, no dark hole in the middle. A thin thing gets long lines along it, never dots: dots turn an umbrella into a corn cob.
+- Doors, ceilings and ladders: measure against the person (76 dots) before you draw the rest.
 
 - Pictures from the sheet `hand` carry `c.body = 2`: they show exactly the colours you painted, and the light engine leaves them alone. A picture made out of others must hand `body` on, or it gets hard stripes.
 - Names: `p/` stands outside, `m/` stands on the farm, `f/` fence, `c/` crop, `w/` winter and autumn, `i/` item icon (26 dots square). A picture with an old name takes the place of the old one.

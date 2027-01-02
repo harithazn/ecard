@@ -1153,39 +1153,39 @@ thing outside	rigtower	new	x	x	x	x	x	rig.py
 thing outside	boat	new	x	x	x	x	x	plaza.py
 thing outside	statue	new	x	x	x	x	x	plaza.py
 thing outside	rigflare	new	x	x	x	x	x	rig.py
-thing outside	keytree	mid						
+thing outside	keytree	new	x	x	x	x	x	fest.py, bread.py, lost.py
 thing outside	rigcrane	new	x	x	x	x	x	rig.py
-thing outside	stairs9	mid						
+thing outside	stairs9	new	x	x	x	x		not seen at night yet
 thing outside	dead0	new	x	x	x	x	x	shrub.py, own seasons
 thing outside	dead1	new	x	x	x	x	x	shrub.py, own seasons
-thing outside	frame9	mid						
-thing outside	lostclock	mid						
-thing outside	breadwagon	mid						
-thing outside	bigoven0	mid						
-thing outside	bigoven1	mid						
+thing outside	frame9	new	x	x	x	x		not seen at night yet
+thing outside	lostclock	new	x	x	x	x	x	fest.py, bread.py, lost.py
+thing outside	breadwagon	new	x	x	x			not seen in the running game yet
+thing outside	bigoven0	new	x	x	x			not seen in the running game yet
+thing outside	bigoven1	new	x	x	x	x	x	fest.py, bread.py, lost.py
 thing outside	board	new	x	x	x	x	x	market.py, shore.py
 thing outside	well	new	x	x	x			drawn, but stands nowhere in the game yet
-thing outside	lostdoor	mid						
+thing outside	lostdoor	new	x	x	x			not seen in the running game yet
 thing outside	trishaw	new	x	x	x	x	x	plaza.py
-thing outside	booth	mid						
+thing outside	booth	new	x	x	x	x	x	fest.py, bread.py, lost.py
 thing outside	lamp	new	x	x	x	x	x	street.py
 thing outside	stallr	new	x	x	x			drawn, but stands nowhere in the game yet
 thing outside	stallt	new	x	x	x	x	x	market.py, shore.py
 thing outside	fishtable	new	x	x	x	x	x	market.py, shore.py
 thing outside	gate	mid						
-thing outside	icecart	mid						
+thing outside	icecart	new	x	x	x	x		not seen at night yet
 thing outside	pole	new	x	x	x	x	x	market.py, shore.py
 thing outside	ladderw	mid						
-thing outside	ticketboat	mid						
-thing outside	breadrack	mid						
+thing outside	ticketboat	new	x	x	x	x	x	fest.py, bread.py, lost.py
+thing outside	breadrack	new	x	x	x	x	x	fest.py, bread.py, lost.py
 thing outside	parasol0	new	x	x	x	x	x	market.py, shore.py
 thing outside	parasol1	new	x	x	x	x	x	market.py, shore.py
 thing outside	parasol2	new	x	x	x	x	x	market.py, shore.py
-thing outside	heights	mid						
+thing outside	heights	new	x	x	x	x		not seen at night yet
 thing outside	tidepole	new	x	x	x	x	x	plaza.py
 thing outside	scare	mid						
 thing outside	berg2	mid						
-thing outside	umbrlamp	mid						
+thing outside	umbrlamp	new	x	x	x	x	x	fest.py, bread.py, lost.py
 animal	buff	new						
 thing outside	stump	mid						
 thing outside	dstation0	mid						
@@ -1193,62 +1193,62 @@ thing outside	dstation1	mid
 thing outside	dstation2	mid						
 thing outside	dstation3	mid						
 thing outside	dstation4	mid						
-thing outside	suitcases	mid						
-thing outside	loft	mid						
-thing outside	rocker	mid						
-thing outside	spadepost	mid						
-thing outside	bellpost	mid						
+thing outside	suitcases	new	x	x	x	x	x	fest.py, bread.py, lost.py
+thing outside	loft	new	x	x	x	x		not seen at night yet
+thing outside	rocker	new	x	x	x			not seen in the running game yet
+thing outside	spadepost	new	x	x	x	x		not seen at night yet
+thing outside	bellpost	new	x	x	x	x	x	fest.py, bread.py, lost.py
 thing outside	clothes	new	x	x	x			drawn, but stands nowhere in the game yet
 thing outside	nets	new	x	x	x	x	x	market.py, shore.py
 thing outside	cart	new	x	x	x	x	x	street.py
 animal	donkey	new						
-thing outside	mayordesk	mid						
-thing outside	sheet00	mid						
-thing outside	sheet01	mid						
+thing outside	mayordesk	new	x	x	x			not seen in the running game yet
+thing outside	sheet00	new	x	x	x	x		not seen at night yet
+thing outside	sheet01	new	x	x	x	x		not seen at night yet
 thing outside	pen	new	x	x	x	x	x	rig.py
-thing outside	sheet10	mid						
-thing outside	sheet11	mid						
-thing outside	sheet20	mid						
-thing outside	sheet21	mid						
-thing outside	sheet30	mid						
-thing outside	sheet31	mid						
+thing outside	sheet10	new	x	x	x	x		not seen at night yet
+thing outside	sheet11	new	x	x	x	x		not seen at night yet
+thing outside	sheet20	new	x	x	x	x		not seen at night yet
+thing outside	sheet21	new	x	x	x	x		not seen at night yet
+thing outside	sheet30	new	x	x	x	x		not seen at night yet
+thing outside	sheet31	new	x	x	x	x		not seen at night yet
 animal	cow	new						
-thing outside	ballot	mid						
+thing outside	ballot	new	x	x	x	x		not seen at night yet
 thing outside	nameb	mid						
 thing outside	rigvalve	new	x	x	x	x	x	rig.py
 animal	sheep	new						
-thing outside	sockline	mid						
+thing outside	sockline	new	x	x	x	x	x	fest.py, bread.py, lost.py
 animal	goat	new						
 thing outside	wreck	new	x	x	x	x	x	rig.py
 thing outside	hive	mid						
 thing outside	bushb	new	x	x	x	x	x	shrub.py, own seasons
-thing outside	losttable	mid						
+thing outside	losttable	new	x	x	x	x	x	fest.py, bread.py, lost.py
 thing outside	mailbox	new	x	x	x			street.py; not shown in the game yet
 animal	peafowl	new						
 thing outside	berg0	mid						
 animal	dog	new						
 animal	spotdog	new						
 thing outside	crabpot	new	x	x	x	x	x	market.py, shore.py
-thing outside	offer	mid						
+thing outside	offer	new	x	x	x	x	x	fest.py, bread.py, lost.py
 thing outside	lantern2	new	x	x	x	x	x	market.py, shore.py
 thing outside	roll	new	x	x	x	x	x	street.py
 thing outside	sn_body	mid						
 animal	monkey	new						
 thing outside	crates	new	x	x	x	x	x	street.py
 thing outside	fence	mid						
-thing outside	plot9	mid						
+thing outside	plot9	new	x	x	x	x		not seen at night yet
 thing outside	fence_2	mid						
-thing outside	lostpile1	mid						
+thing outside	lostpile1	new	x	x	x	x	x	fest.py, bread.py, lost.py
 water plant	reed0	new	x	x	x	x	x	pond.py
 water plant	reed2	new	x	x	x	x	x	pond.py
 thing outside	boatup0	new	x	x	x	x	x	market.py, shore.py
 thing outside	boatup1	new	x	x	x			drawn, but stands nowhere in the game yet
 thing outside	boatup2	new	x	x	x	x	x	market.py, shore.py
 thing outside	fence_1	mid						
-thing outside	longtable	mid						
+thing outside	longtable	new	x	x	x	x		not seen at night yet
 thing outside	sellbox	new	x	x	x	x	x	market.py, shore.py
-thing outside	tub	mid						
-thing outside	lightjar	mid						
+thing outside	tub	new	x	x	x	x		not seen at night yet
+thing outside	lightjar	new	x	x	x	x	x	fest.py, bread.py, lost.py
 thing outside	fence_11	mid						
 thing outside	fence_12	mid						
 thing outside	fence_13	mid						
@@ -1282,7 +1282,7 @@ thing outside	boulder1	new	x	x	x	x	x	stone.py, timber.py
 thing outside	harvest	new	x	x	x	x	x	street.py
 thing outside	castle	new	x	x	x	x	x	market.py, shore.py
 thing outside	goldrock	new	x	x	x	x	x	stone.py, timber.py
-thing outside	songpots	mid						
+thing outside	songpots	new	x	x	x	x	x	fest.py, bread.py, lost.py
 thing outside	dronew	mid						
 thing outside	dronez	mid						
 thing outside	meteor	new						
@@ -1291,8 +1291,8 @@ animal	cat	new
 animal	duck	new						
 animal	greycat	new						
 animal	rabbit	new						
-thing outside	lostpile0	mid						
-thing outside	lostpile2	mid						
+thing outside	lostpile0	new	x	x	x	x	x	fest.py, bread.py, lost.py
+thing outside	lostpile2	new	x	x	x	x	x	fest.py, bread.py, lost.py
 thing outside	scrap2	mid						
 thing outside	sprink	mid						
 thing outside	boulder0	new	x	x	x	x	x	stone.py, timber.py
@@ -1309,7 +1309,7 @@ thing outside	busho	new	x	x	x	x	x	shrub.py, own seasons
 thing outside	bushp	new	x	x	x	x	x	shrub.py, own seasons
 thing outside	bushv	new	x	x	x	x	x	shrub.py, own seasons
 thing outside	bushw	new	x	x	x	x	x	shrub.py, own seasons
-thing outside	fbox	mid						
+thing outside	fbox	new	x	x	x			not seen in the running game yet
 thing outside	fern2	new	x	x	x	x	x	meadow.py
 thing outside	ghost0	mid						
 thing outside	ghost1	mid						
@@ -1317,7 +1317,7 @@ thing outside	hedge	new	x	x	x	x	x	shrub.py, own seasons
 thing outside	bushs	new	x	x	x	x	x	shrub.py, own seasons
 thing outside	sn_head2	mid						
 water plant	wfern0	new	x	x	x	x	x	pond.py
-thing outside	toyboat	mid						
+thing outside	toyboat	new	x	x	x	x	x	fest.py, bread.py, lost.py
 animal	quail	new						
 thing outside	berg1	mid						
 thing outside	lily	mid						
@@ -1357,12 +1357,12 @@ thing outside	daisy	new	x	x	x	x	x	meadow.py
 thing outside	dande	new	x	x	x	x	x	meadow.py
 thing outside	fern3	new	x	x	x	x	x	
 thing outside	kelp	new	x	x	x	x	x	rig.py
-thing outside	parcel1	mid						
+thing outside	parcel1	new	x	x	x	x		not seen at night yet
 thing outside	penny	new	x	x	x	x	x	meadow.py
-thing outside	quilt0	mid						
-thing outside	quilt1	mid						
-thing outside	quilt2	mid						
-thing outside	quilt3	mid						
+thing outside	quilt0	new	x	x	x	x		not seen at night yet
+thing outside	quilt1	new	x	x	x	x		not seen at night yet
+thing outside	quilt2	new	x	x	x	x		not seen at night yet
+thing outside	quilt3	new	x	x	x	x		not seen at night yet
 thing outside	scrap0	mid						
 thing outside	searock0	new	x	x	x	x	x	stone.py, timber.py
 thing outside	sn_hat3	mid						
@@ -1385,21 +1385,21 @@ thing outside	brown	mid
 thing outside	nest	mid						
 thing outside	scrap3	mid						
 thing outside	rocka	new	x	x	x	x	x	stone.py, timber.py
-thing outside	parcel0	mid						
+thing outside	parcel0	new	x	x	x	x		not seen at night yet
 thing outside	sn_hat1	mid						
 thing outside	rockc	new	x	x	x	x	x	stone.py, timber.py
 thing outside	sn_arms2	mid						
 thing outside	sn_wet	mid						
 water plant	lotus0	new	x	x	x	x	x	pond.py
 water plant	lotus1	new	x	x	x	x	x	pond.py
-thing outside	ball	mid						
-thing outside	parcel2	mid						
+thing outside	ball	new	x	x	x	x		not seen at night yet
+thing outside	parcel2	new	x	x	x	x		not seen at night yet
 thing outside	sn_arms0	mid						
 thing outside	sn_arms1	mid						
 thing outside	tyrefender	mid						
-thing outside	mat0	mid						
-thing outside	mat1	mid						
-thing outside	mat2	mid						
+thing outside	mat0	new	x	x	x	x		not seen at night yet
+thing outside	mat1	new	x	x	x	x		not seen at night yet
+thing outside	mat2	new	x	x	x	x		not seen at night yet
 thing outside	moth	mid						
 thing outside	bee	mid						
 thing outside	twigb	new	x	x	x	x	x	stone.py, timber.py
