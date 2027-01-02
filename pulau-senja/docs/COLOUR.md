@@ -28,7 +28,7 @@ How it was found: 43,063 pictures of the benchmark (335 files) and 3,797 of ours
    - Between a pink flower and a green leaf there is never a mixed brown line: each dot takes the nearest material alone.
    - Bars and seams inside a thing stay dark (L 32 or less). Eyes, seeds and buttons are not lines and stay as they are.
    - People, animals and monsters: closed line, L 30 to 35. Houses: L 23 to 37. Trees: L 24 to 38.
-6. **Few colours, by material.** Leaf, cloth, metal, stone: about six steps each. Two materials never melt into one.
+6. **Few colours, by material.** Two steps that look almost the same become one; there is NO fixed number of colours for a picture (a fixed number made roofs flat and ate small things). Two materials never melt into one. What stands out from its surroundings (an eye, a button, a handle, a flag, a mushroom on a stump) always stays. The dark of an eye stays dark.
 7. **Calm ground.** Grass and sand have half the contrast they had. No grey dots in the grass.
 8. **No dither. No extra strength all over.** Turning everything up looked like a kindergarten.
 

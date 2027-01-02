@@ -9,6 +9,14 @@ For whoever works on this next. **New here? Read `CONTINUE-HERE.md` first.** New
 5. **Say it when something is left out.** The owner asked for raylib, the preview used it, the game does not. That was only said later.
 
 
+## 2 January 2027, last: our drawings next to the benchmark, 333 pairs by job
+Asked for by the owner. 17 sheets (crops, harvest, wild, fish, stones, goods, food, tools, machines, furniture, animals, monsters, houses, trees, people, faces), three pictures each: benchmark, ours now, ours in the new style. They were sent in the chat only. **They must never come into git, the game, the wiki or a page**: half of every sheet is somebody else's art.
+What the sheets taught:
+- The style tool had faults that only show on many drawings: fixed in `tools/style/style.page.js` (rule 6 in `COLOUR.md` is new: no fixed number of colours, what stands out stays, eyes stay dark, a line goes on round the corner).
+- Ours is stronger: houses, machines, monsters, faces, fish.
+- Ours is weaker and worth a redraw one day (**not asked for, ask first**): wheat in the field reads as corn cobs; the plants of pumpkin, strawberry, cabbage and potato are low in their square; sheep, goat and donkey are flat, no fur; goat cheese reads as cake; pumpkin porridge reads as a whole pumpkin; grilled squid has no plate; the clinic's sign is a pouch and reads as a shop; the meteorite reads as a plain rock; wooden furniture is pale.
+- Still open: the owner's yes or no to the new colours in the game. The game, `art/` and `dist` are unchanged.
+
 ## 2 January 2027, later: the colour style is written, still a TEST
 - Owner asked: study all of the benchmark one by one, come to a style, test it on ours, "this includes outline and everything". Style and numbers: `docs/COLOUR.md`. Program: `tools/style/style.page.js`.
 - One example was sent (farm corner now and new, a tulip and a stone lantern step by step). The game, `art/` and `dist` are unchanged. **Waiting for the owner's yes.**
