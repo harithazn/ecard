@@ -16,7 +16,9 @@ function houseLamps(put, g, c, bx, by) { put(by - 1.9, () => litWindows(g, c, bx
 // ---- what stands about
 const VARY = (L, v) => L[Math.abs(v | 0) % L.length];
 const PROPPIC = { bush: ['bush', 'busho', 'bushp', 'bushv', 'bushw', 'bushs'], bigbush: ['bushb', 'bushb', 'bushp', 'bushb', 'bushw'], hedge: ['hedge', 'bush'], fern: ['fern1', 'fern4', 'fern2', 'fern5', 'fern3'], bench: ['bench'], bin: ['barrel1'], drum: ['barrel1', 'barrels'], binopen: ['crates'], bike: ['cart'], crates: ['crates'], pots: ['pots'], stall: ['stallr', 'stallt'], parasol: ['parasol0', 'parasol1', 'parasol2'], mat: ['mat0', 'mat1', 'mat2'], boatup: ['boatup0', 'boatup1', 'boatup2'], nets: ['nets'], hay: ['bales', 'roll'], cart: ['cart'], log: ['log0', 'log1'], boulder: ['boulder0', 'boulder1', 'boulder2'], lantern: ['lantern2'], planter: ['planto', 'plantp', 'plantw'], post: ['post0', 'post1', 'post2'], buoy: ['buoy0', 'buoy1'], searock: ['searock0', 'searock1'], sandcastle: ['castle'], pole: ['pole'], well: ['well'], nest: ['nest'] };
-{ const plain = propSpr; propSpr = (k, v) => twoOn && PROPPIC[k] && twoFoot('p/' + VARY(PROPPIC[k], v), k === 'mat' ? 0 : 1) || plain(k, v); }
+// nobody clips a hedge in the jungle: there it is a wild bush. A plant has its own picture for a season: p/NAME_0 spring, _2 autumn, _3 winter. Without one it shows its summer picture
+const ofYear = n => { const s = yearNow(), k = n + '_' + s; return s !== 1 && TWOA.m['p/' + k] ? k : n; }, OWNYEAR = c => !!c && c.body === 2 && /^p\/(bush|hedge|plant)/.test(c.two || '');
+{ const plain = propSpr; propSpr = (k, v) => twoOn && PROPPIC[k] && twoFoot('p/' + ofYear(VARY(PROPPIC[k === 'hedge' && MAP && !/village|farm/.test(MAP.id) ? 'bush' : k], v)), k === 'mat' ? 0 : 1) || plain(k, v); }
 const DECORPIC = { tuft: ['cloverw', 'clover', 'daisy', 'cloverp'], daisy: ['daisy', 'daisy', 'violet', 'sunny'], clover: ['clover', 'cloverw', 'cloverp'], fern: ['fern5', 'fern3', 'spiral'], pebble: ['rock3', 'rock2', 'rock1'], bloom: ['candy', 'coral', 'lilac', 'marig', 'rosy', 'sunny', 'tulipp', 'tulipy'], bigleaf: ['aroid', 'penny', 'aroid'], reed: ['reed0', 'reed1', 'reed2'] };
 // some small plants stand alone, some in twos, no two spots alike
 const CLUMPS = [[[0, 0]], [[-5, -4], [4, 0]], [[1, -2]], [[4, -5], [-4, 0]]];
@@ -27,7 +29,7 @@ function twoClump(k, n, tight) { // k: the picture, n: which arrangement
 }
 const LONE = new Set(['fern5', 'fern3', 'aroid', 'penny', 'spiral']);
 { const plain = decorSprite; decorSprite = (k, v, base) => { const L = twoOn && DECORPIC[k]; if (!L) return plain(k, v, base); const n = VARY(L, v); return twoAt(k === 'reed' ? 'g/' + n : twoClump('p/' + n, k === 'pebble' ? 1 : Math.abs(v * 7 + n.length) % 4, LONE.has(n) ? .9 : 0) || 'p/' + n, 'd', 8, () => 16) || plain(k, v, base); }; }
-{ const plain = bushSprite, L = ['bush', 'busho', 'bushp', 'bushv', 'bushw', 'bushs']; bushSprite = v => twoOn && twoAt('p/' + VARY(L, v), 'o', 14, () => 21) || plain(v); }
+{ const plain = bushSprite, L = ['bush', 'busho', 'bushp', 'bushv', 'bushw', 'bushs']; bushSprite = v => twoOn && twoAt('p/' + ofYear(VARY(L, v)), 'o', 14, () => 21) || plain(v); }
 { const plain = weedSprite, L = { '': ['thistle', 'dande', 'palmlet', 'spiral', 'aroid', 'fern3'], beach: ['dande', 'spiral'] }; weedSprite = (v, land) => twoOn && !/coral|ember|mist/.test(land || '') && twoAt(twoClump('p/' + VARY(L[land] || L[''], v), v % 4, .8) || 'p/dande', 'w', 9, () => 16) || plain(v, land); }
 { const plain = twigSprite; twigSprite = v => twoOn && twoAt('p/twig' + 'abc'[v % 3], 't', 10, () => 14) || plain(v); }
 { const plain = stumpSprite; stumpSprite = (v = 0) => twoOn && twoAt('p/stump' + 'acb'[v % 3], 'u', 12, () => 19) || plain(v); }

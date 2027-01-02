@@ -1156,8 +1156,8 @@ thing outside	rigflare	mid
 thing outside	keytree	mid						
 thing outside	rigcrane	mid						
 thing outside	stairs9	mid						
-thing outside	dead0	mid						
-thing outside	dead1	mid						
+thing outside	dead0	new	x	x	x	x	x	shrub.py, own seasons
+thing outside	dead1	new	x	x	x	x	x	shrub.py, own seasons
 thing outside	frame9	mid						
 thing outside	lostclock	mid						
 thing outside	breadwagon	mid						
@@ -1221,7 +1221,7 @@ thing outside	sockline	mid
 animal	goat	new						
 thing outside	wreck	mid						
 thing outside	hive	mid						
-thing outside	bushb	mid						
+thing outside	bushb	new	x	x	x	x	x	shrub.py, own seasons
 thing outside	losttable	mid						
 thing outside	mailbox	mid						
 animal	peafowl	new						
@@ -1304,17 +1304,17 @@ thing outside	fern1	new	x	x	x	x	x
 thing outside	post0	new						
 thing outside	wtrough	mid						
 animal	catsit	new						
-thing outside	bush	mid						
-thing outside	busho	mid						
-thing outside	bushp	mid						
-thing outside	bushv	mid						
-thing outside	bushw	mid						
+thing outside	bush	new	x	x	x	x	x	shrub.py, own seasons
+thing outside	busho	new	x	x	x	x	x	shrub.py, own seasons
+thing outside	bushp	new	x	x	x	x	x	shrub.py, own seasons
+thing outside	bushv	new	x	x	x	x	x	shrub.py, own seasons
+thing outside	bushw	new	x	x	x	x	x	shrub.py, own seasons
 thing outside	fbox	mid						
 thing outside	fern2	new	x	x	x	x	x	meadow.py
 thing outside	ghost0	mid						
 thing outside	ghost1	mid						
-thing outside	hedge	mid						
-thing outside	bushs	mid						
+thing outside	hedge	new	x	x	x	x	x	shrub.py, own seasons
+thing outside	bushs	new	x	x	x	x	x	shrub.py, own seasons
 thing outside	sn_head2	mid						
 water plant	wfern0	new	x	x	x	x	x	pond.py
 thing outside	toyboat	mid						
@@ -1336,9 +1336,9 @@ thing outside	fern4	new	x	x	x	x	x
 thing outside	lilac	new	x	x	x	x	x	meadow.py
 thing outside	log0	new	x	x	x	x	x	stone.py, timber.py
 thing outside	palmlet	new	x	x	x	x	x	meadow.py
-thing outside	planto	mid						
-thing outside	plantp	mid						
-thing outside	plantw	mid						
+thing outside	planto	new	x	x	x	x	x	shrub.py, own seasons
+thing outside	plantp	new	x	x	x	x	x	shrub.py, own seasons
+thing outside	plantw	new	x	x	x	x	x	shrub.py, own seasons
 thing outside	sunny	new	x	x	x	x	x	meadow.py
 thing outside	tulipp	new	x	x	x	x	x	meadow.py
 thing outside	tulipy	new	x	x	x	x	x	meadow.py

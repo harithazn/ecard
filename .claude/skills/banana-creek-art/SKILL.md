@@ -48,6 +48,8 @@ Look at the finished sheets in `pulau-senja/docs/art/` before you draw the first
     `python3 tools/art/hand/look/pairs.py COMMIT "16 Bushes" 4 3 480 240 84b054 p/bush:Bush ...`
     Short, plain words. Show it before it goes into a release.
 
+    For plants show the whole year: `look/year.py COMMIT "16 Bushes" 2 3 246 210 p/bush:Bush ...`
+
 Only then the next thing.
 
 ## The five reviews

@@ -34,11 +34,13 @@ def twigs(e, x, f, L, R=BARK, seed=0, snow=1, tips=None):  # a bush without leav
     if snow:
         n = val(e.w, e.h, 3, seed + 1); up = M & ~np.roll(M, 1, 0) & ~np.roll(M, 2, 0) & (n > .42); P = np.argwhere(up); e.dots([(c, r_ - 1) for r_, c in P], 'ffffff'); e.dots([(c, r_) for r_, c in P], 'dce8f8')
     return T
+def lip(e, m):  # the lower edge of snow: one blue row, above it a pale one. Single dots that stick out are taken away first
+    b = m & ~np.roll(m, -1, 0); u = np.roll(b, -1, 0) & m; e.c[u] = rgb(ICE[3]); e.c[b] = rgb(ICE[1])
 def bed(e, x, f, w, seed=0, l=0.):  # the snow it stands in
-    X, Y = e.grid(); m = ((X - x) / w) ** 2 + ((Y - f + .5) / 3.4) ** 2 < 1 + .3 * (val(e.w, e.h, 3, seed) - .5); m &= Y > f - 3; e.paint(m, .82 + l - .2 * (X - x) / w - .2 * (Y > f + .5), ICE, CUT, line=None); b = m & ~np.roll(m, -1, 0); e.c[b] = rgb(ICE[1])
+    X, Y = e.grid(); m = ((X - x) / w) ** 2 + ((Y - f + .5) / 3.4) ** 2 < 1 + .3 * (val(e.w, e.h, 3, seed) - .5); m &= Y > f - 3; e.paint(m, .82 + l - .2 * (X - x) / w - .2 * (Y > f + .5), ICE, CUT, line=None); b = m & ~np.roll(m, -1, 0); e.c[b] = rgb(ICE[1]); e.a &= (Y < f + 3.6) & ((Y < f + 1) | m)
 def lumps(e, L):  # snow that has slid together on a bush: (x, y, half width, height)
     X, Y = e.grid(); n = val(e.w, e.h, 2.6, 17) - .5
-    for x, y, w, h in L: u = (X - x) / w; m = (np.abs(u) < 1) & (Y > y - h * np.sqrt(np.clip(1 - u * u, 0, 1)) + n) & (Y < y + 1.6 + 2.4 * n + .8 * np.sin(X * 1.5)); e.paint(m, .80 - .22 * u - .12 * (Y > y), ICE, CUT, line=None); rim(e, m & ~np.roll(m, -1, 0), ICE[1])
+    for x, y, w, h in L: u = (X - x) / w; m = (np.abs(u) < 1) & (Y > y - h * np.sqrt(np.clip(1 - u * u, 0, 1)) + n) & (Y < y + 1.8 + 1.6 * n + .9 * np.sin(X * .62 + x)); e.paint(m, .80 - .22 * u - .12 * (Y > y), ICE, CUT, line=None); lip(e, m)
 def stems(e, x, f, L): [stick(e, [(x + a * .3, f), (x + a, f - b)], 1.6, -.1, ends=(0, 0)) for a, b in L]
 EMBER = ['5c1420', '941c24', 'c83c24', 'ec6c2c', 'fca044', 'fcd078', 'fff0c0']; EML = '2c0c18'; AMBER = ['64340c', '985414', 'd08420', 'f0b030', 'fcd458', 'fcf09c', 'fffcdc']; AML = '301808'; FADE = ['3c4428', '5c6430', '8c8c3c', 'bcb04c', 'dcd070', 'f4ecac', 'fffce0']
 def bush(R=GLOSS, line=GLS):  # the plain one: broad shiny leaves, new ones yellow green; fire red in autumn
@@ -101,7 +103,7 @@ def bushv_3():  # dry heads, each with a white cap. Leave them on: they keep the
         for _ in range(int(r_ * r_ * 1.1)):
             a, b = (g.random(2) * 2 - 1) * r_
             if np.hypot(a, b / .88) < r_ - 1.2: l = .62 - .24 * a / r_ - .34 * b / r_ + .24 * (g.random() - .5); e.dots([(x + a, y + b), (x + a + 1, y + b)], HYB[np.digitize(l, CUT)]); e.dots([(x + a, y + b + 1)], HYB[max(0, np.digitize(l, CUT) - 2)])
-        u = (X - x) / r_; c = (np.abs(u) < .86) & (Y > y - r_ * .88 - 2.5 * np.sqrt(np.clip(1 - u * u, 0, 1))) & (Y < y - r_ * .30 + 1.3 * np.sin(X * 1.3 + x)); e.paint(c, .84 - .24 * u, ICE, CUT, line=None); rim(e, c & ~np.roll(c, -1, 0), ICE[1])
+        u = (X - x) / r_; c = (np.abs(u) < .86) & (Y > y - r_ * .30 - r_ * .84 * np.sqrt(np.clip(1 - u * u, 0, 1))) & (Y < y - r_ * .30 + 1.5 * np.sin(X * .66 + x)); e.paint(c, .84 - .24 * u, ICE, CUT, line=None); lip(e, c)
     all_round(e, HL, BARK, HYB, own_=(HL, ICE[1])); bed(e, 39, f, 20, 7); return e
 def bushw(at=1):  # jasmine: a loose bush, thin arms hang out of it, small leaves in pairs, white stars that open in the evening
     e = Easel(80, 56); f = 52; L = round_leaf(GLOSS, 5.6, 2.1)
@@ -140,9 +142,9 @@ def bushb_3():  # high bare rods, a dry seed cup on every tip
 def hedge(at=1):  # clipped with shears: straight sides that are not quite straight, tiny leaves, one shoot the gardener missed
     e = Easel(62, 48); f = 44; X, Y = e.grid(); n = val(e.w, e.h, 4, 5) - .5; g = np.random.default_rng(7); top = f - 29; side = lambda y: 4 + 1.6 * np.sin(y * .5)
     for x, y in ((16, f), (31, f), (46, f)): stick(e, [(x, y), (x + 1, y - 7)], 1.7, -.1, ends=(0, 0))
-    m = (X > 5 + 2.4 * n) & (X < 57 + 2.4 * n) & (Y > top + 2 * n) & (Y < f - 3 + 3 * n); e.paint(m, .34 - .10 * (X > 46) - .08 * (Y > f - 10), DEEP, CUT, line=None); P = [(x, y) for y in np.arange(f - 3, top - 1, -2.5) for x in np.arange(6, 58, 2.9)]
+    m = (X > 5 + 2.4 * n) & (X < 57 + 2.4 * n) & (Y > top + 2 * n) & (Y < f - 3 + 3 * n); e.paint(m, .38 - .10 * (X > 46) - .08 * (Y > f - 10), DEEP, CUT, line=None); P = [(x, y) for y in np.arange(f - 3, top - 1, -2.5) for x in np.arange(6, 58, 2.9)]
     for x, y in P:
-        x, y = x + (g.random() - .5) * 2.4, y + (g.random() - .5) * 2; t = (y - top) / 27; lf(e, x, y, 5.2, 2.2, g.choice([-150, -30, -100, 165, 15, -60]), (.40 if t < .2 else .24) - .22 * t - .14 * (x > 44) + .16 * (g.random() - .5), DEEP, DEEP[1], None, .1, .62, .7, 0, over=True)
+        x, y = x + (g.random() - .5) * 2.4, y + (g.random() - .5) * 2; t = (y - top) / 27; lf(e, x, y, 5.2, 2.2, g.choice([-150, -30, -100, 165, 15, -60]), (.46 if t < .2 else .31) - .22 * t - .14 * (x > 44) + .16 * (g.random() - .5), DEEP, DEEP[1], None, .1, .62, .7, 0, over=True)
     stalk(e, [(40, top + 2), (41, top - 4), (43, top - 8)], DEEP, 3, 5); [lf(e, a, b, 4.6, 1.7, d, .2, DEEP, DEEP[0], None, .1, .62, .7, 0) for a, b, d in ((41, top - 3, -150), (42, top - 5, -20), (43, top - 7, -100))]
     close(e, DEEP); all_round(e, '081c28', DEEP, own_=(DEEP[0],)); 
     if at == 3:
@@ -186,7 +188,7 @@ def fir(e, x, y, ln, a, l=0.):  # a cut fir twig
     for k, (u, v) in enumerate(P[1:]): z = 5 - 3 * k / 14; [e.dots([(u + np.cos(np.radians(a + d)) * q, v + np.sin(np.radians(a + d)) * q)], DEEP[min(5, max(0, int(2 + l * 6 + (q > z * .5) * 1.5 - (d > 0) * 1.2)))]) for d in (-52, 52) for q in np.arange(0, z, .7)]
     e.dots(P, BARK[2])
 def snowbox(e, x0, x1, y):  # snow on the rim of a box
-    X, Y = e.grid(); n = val(e.w, e.h, 3, 23) - .5; u = (X - (x0 + x1) / 2) / ((x1 - x0) / 2); m = (np.abs(u) < 1) & (Y > y - 2.6 * np.sqrt(np.clip(1 - u ** 6, 0, 1)) + 2 * n) & (Y < y + 2 + 3 * n + np.sin(X * .9)); e.paint(m, .84 - .2 * u - .1 * (Y > y + .5), ICE, CUT, line=None); rim(e, m & ~np.roll(m, -1, 0), ICE[1])
+    X, Y = e.grid(); n = val(e.w, e.h, 3, 23) - .5; u = (X - (x0 + x1) / 2) / ((x1 - x0) / 2); m = (np.abs(u) < 1) & (Y > y - 2.6 * np.sqrt(np.clip(1 - u ** 6, 0, 1)) + 2 * n) & (Y < y + 2 + 2 * n + 1.3 * np.sin(X * .52)); e.paint(m, .84 - .2 * u - .1 * (Y > y + .5), ICE, CUT, line=None); lip(e, m)
 def planto_3():  # fir twigs and red berries
     e = Easel(66, 46); f = 42; front(e, 7, 59, f - 15, f, BARK, BL, 'wood')
     for x, a, n, l in ((12, -150, 11, .0), (20, -118, 15, .1), (30, -95, 16, .12), (41, -75, 16, .06), (50, -52, 14, .0), (55, -25, 10, -.06), (26, -60, 14, .04), (38, -120, 14, .08), (16, -80, 13, .08), (48, -95, 14, .0)): fir(e, x, f - 15, n, a, l)
@@ -196,12 +198,12 @@ def plantp_2():  # heather and a purple cabbage
     e = Easel(66, 46); f = 42; front(e, 9, 57, f - 15, f, CLAYR, '2c1018', 'clay'); L = round_leaf(SAGE, 6, 2.3)
     for x, y, r, l, s in ((17, f - 18, 8, .0, 85), (49, f - 18, 8, -.12, 88)): head(e, x, y, r, L, l, seed=s, rings=2)
     g = np.random.default_rng(3)
-    for k in range(15): x = 10 + k * 3.3; h_ = 12 + 5 * g.random(); a = (g.random() - .5) * 4; stalk(e, [(x, f - 15), (x + a, f - 15 - h_)], SAGE, 2, 4); [e.dots([(x + a * t + d, f - 15 - h_ * t)], PET[c]) for t in np.linspace(.3, 1, 9) for d, c in ((-1, 4), (0, 3), (1, 1 + int(t * 8) % 2))]
+    for k in range(28): x = 9.5 + (k * 9 % 28) * 1.7; h_ = 10 + 8 * g.random() - .006 * (x - 33) ** 2; a = (x - 33) * .18 + (g.random() - .5) * 5; stalk(e, [(x, f - 15), (x + a, f - 15 - h_)], SAGE, 1, 3); [e.dots([(x + a * t + d, f - 15 - h_ * t)], PET[min(5, c + int(g.random() * 2))] if g.random() < .8 else SAGE[2]) for t in np.linspace(.3, 1, 9) for d, c in ((-1, 3), (0, 2), (1, 1))]
     for x, y, z in ((23, f - 19, 1), (43, f - 19, 1)): ruff(e, x, y, 9 * z, 7.4 * z, ((1, 8), (.78, 7)), SAGE, '0e2c2c', l=.0, seed=x); ruff(e, x, y - .5, 6 * z, 5 * z, ((1, 7), (.66, 5), (.36, 3)), PET, PET[0], l=-.02, seed=x + 1)
     all_round(e, '0e2c2c', SAGE, own_=(SAGE[0], PET[0], PET[1], '2c1018')); return e
 def plantp_3():  # winter heather
     e = Easel(66, 46); f = 42; front(e, 9, 57, f - 15, f, CLAYR, '2c1018', 'clay'); g = np.random.default_rng(5)
-    for k in range(34): x = 9 + (k * 5 % 34) * 1.42; h_ = 9 + 7 * g.random() - .008 * (x - 33) ** 2; a = (x - 33) * .14 + (g.random() - .5) * 3; stalk(e, [(x, f - 14), (x + a, f - 15 - h_)], DEEP, 2, 3); R = CAM if k % 3 else WHITE; [e.dots([(x + a * t + d, f - 15 - h_ * t)], R[c]) for t in np.linspace(.3, 1, 8) for d, c in ((-1, 4), (0, 3), (1, 1 + int(t * 7) % 2))]
+    for k in range(30): x = 9.5 + (k * 7 % 30) * 1.6; h_ = 8 + 9 * g.random() - .008 * (x - 33) ** 2; a = (x - 33) * .2 + (g.random() - .5) * 5; stalk(e, [(x, f - 14), (x + a, f - 15 - h_)], DEEP, 1, 3); R = WHITE if 20 < x < 33 else CAM; [e.dots([(x + a * t + d, f - 15 - h_ * t)], R[min(5, c + int(g.random() * 2))] if g.random() < .8 else DEEP[2]) for t in np.linspace(.35, 1, 8) for d, c in ((-1, 3), (0, 2), (1, 1))]
     snowbox(e, 8, 58, f - 14); lumps(e, ((24, f - 30, 5, 3), (41, f - 30, 5, 3))); all_round(e, '081c28', DEEP, own_=(DEEP[0], CAM[1], WL, '2c1018', ICE[1])); return e
 def plantw_3():  # snowdrops come through the snow
     from stone import GREY, GL
