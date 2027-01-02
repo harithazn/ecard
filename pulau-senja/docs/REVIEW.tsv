@@ -1168,7 +1168,7 @@ thing outside	well	mid
 thing outside	lostdoor	mid						
 thing outside	trishaw	mid						
 thing outside	booth	mid						
-thing outside	lamp	mid						
+thing outside	lamp	new	x	x	x	x	x	street.py
 thing outside	stallr	mid						
 thing outside	stallt	mid						
 thing outside	fishtable	mid						
@@ -1200,7 +1200,7 @@ thing outside	spadepost	mid
 thing outside	bellpost	mid						
 thing outside	clothes	mid						
 thing outside	nets	mid						
-thing outside	cart	mid						
+thing outside	cart	new	x	x	x	x	x	street.py
 animal	donkey	new						
 thing outside	mayordesk	mid						
 thing outside	sheet00	mid						
@@ -1223,7 +1223,7 @@ thing outside	wreck	mid
 thing outside	hive	mid						
 thing outside	bushb	new	x	x	x	x	x	shrub.py, own seasons
 thing outside	losttable	mid						
-thing outside	mailbox	mid						
+thing outside	mailbox	new	x	x	x			street.py; not shown in the game yet
 animal	peafowl	new						
 thing outside	berg0	mid						
 animal	dog	new						
@@ -1231,10 +1231,10 @@ animal	spotdog	new
 thing outside	crabpot	mid						
 thing outside	offer	mid						
 thing outside	lantern2	mid						
-thing outside	roll	mid						
+thing outside	roll	new	x	x	x	x	x	street.py
 thing outside	sn_body	mid						
 animal	monkey	new						
-thing outside	crates	mid						
+thing outside	crates	new	x	x	x	x	x	street.py
 thing outside	fence	mid						
 thing outside	plot9	mid						
 thing outside	fence_2	mid						
@@ -1263,23 +1263,23 @@ thing outside	rowboat	mid
 thing outside	bigstump	new	x	x	x	x	x	stone.py, timber.py
 thing outside	fence_10	mid						
 thing outside	ironstump	new	x	x	x	x	x	stone.py, timber.py
-thing outside	barrel1	mid						
-thing outside	barrels	mid						
-thing outside	bench	mid						
+thing outside	barrel1	new	x	x	x	x	x	street.py
+thing outside	barrels	new	x	x	x	x	x	street.py
+thing outside	bench	new	x	x	x	x	x	street.py
 thing outside	fence_0	mid						
 thing outside	fence_3	mid						
 thing outside	fence_9	mid						
 thing outside	gate2	mid						
 thing outside	post1	new						
-thing outside	pots	mid						
+thing outside	pots	new	x	x	x	x	x	street.py
 water plant	reed1	new	x	x	x	x	x	pond.py
 animal	hen	new						
 animal	hen2	new						
-thing outside	bales	mid						
-thing outside	barrow	mid						
+thing outside	bales	new	x	x	x	x	x	street.py
+thing outside	barrow	new	x	x	x	x	x	street.py
 thing outside	basalt	new	x	x	x	x	x	stone.py, timber.py
 thing outside	boulder1	new	x	x	x	x	x	stone.py, timber.py
-thing outside	harvest	mid						
+thing outside	harvest	new	x	x	x	x	x	street.py
 thing outside	castle	mid						
 thing outside	goldrock	new	x	x	x	x	x	stone.py, timber.py
 thing outside	songpots	mid						

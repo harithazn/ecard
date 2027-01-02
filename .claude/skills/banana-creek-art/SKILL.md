@@ -72,6 +72,7 @@ Only then the next thing.
 | water plants | `pond.py` | `leaf` a lily pad, `bloom`, `blade`, `stalk`, `rim` a line round one thing, `all_round` the one dark line round the whole plant |
 | small flowers | `meadow.py` | `face` a flower of petals, `ruff` many narrow petals in rings |
 | bushes | `shrub.py` | `head` leaves like feathers round a middle, `twigs` a bare bush, `iced` and `lumps` snow on leaves, `bed` snow at the foot, `front` a planter of wood, clay or stone |
+| street things | `street.py` | `barrel`, `crate`, `vase` a pot with its rim seen from above (draw it first, then the plant, so the plant stands in it), `strawy` and `bale` hay, `wheel`, `heap` fruit with dark between, `logs_end` firewood, `white` snow on an edge, `topsnow` snow that follows a crown |
 | stone | `stone.py` | `rock` from flat planes, `moss`, `snow`, `pebs`, `val` soft noise |
 | wood | `timber.py` | `stick`, `bark`, `log_`, `disc_` a cut with rings |
 | snow, autumn | `frost.py` | `drift`, `pile` fallen leaves, `dry_` dry grass, `hips`; ramps `ICE`, `FALL` |
