@@ -1945,8 +1945,8 @@ ground	dirt path (walkway)	new	x	x	x	x	x	06ma-two-works.js
 ground	stone square (pavement)	new	x	x	x	x	x	06ma-two-works.js
 ground	planks of the jetty	new	x	x	x	x	x	06ma-two-works.js
 ground	planks of the bridge	new	x	x	x	x	x	06ma-two-works.js
-ground	cliff, face	mid						
-ground	cliff, top edge	mid						
+ground	cliff, face	new	x	x	x	x	x	06md-two-cliffs.js
+ground	cliff, top edge	new	x	x	x	x	x	06md-two-cliffs.js
 ground	jungle floor	mid						
 ground	mud	new	x	x	x	x	x	06ma-two-works.js
 ground	cave floor	mid						
@@ -1974,7 +1974,7 @@ ground	steps and stairs outside	mid
 joints	grass to sand	new	x	x	x	x	x	
 joints	grass to dirt path	new	x	x	x	x	x	
 joints	grass to pavement	new	x	x	x	x	x	
-joints	grass to cliff	mid						
+joints	grass to cliff	new	x	x	x	x	x	06md-two-cliffs.js
 joints	grass to water	mid						
 joints	sand to water	new	x	x	x	x	x	
 joints	sand to jetty	new	x	x	x	x	x	
@@ -1989,7 +1989,7 @@ joints	mud to water	new	x	x	x	x	x
 joints	jungle floor to grass	mid						
 joints	soil to grass	new	x	x	x	x	x	
 joints	snow on every ground	new	x	x	x	x	x	
-joints	edge of each map, way out	mid						
+joints	edge of each map, way out	new	x	x	x	x	x	06md-two-cliffs.js
 light and weather	sun and shadow of things	mid						
 light and weather	cloud shadow	mid						
 light and weather	morning	mid						

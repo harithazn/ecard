@@ -17,7 +17,10 @@ Owner: "Even the bridge, jeti and all", "Even pavement, walkway too", "Remember,
 - A thing on a deck no longer mirrors in the water below the deck (`10j-light.js`, water): the water must begin right under its foot. Fish are only drawn where there is water.
 - `GAME_FILE=/path/index.html` lets the filming tools open another build: that is how before/after sheets are made.
 - Painting a map takes about 2 seconds here in pieces of at most 0.13 s (village 2.1, farm 1.9, beach 1.7).
-- Next on this list: garden paths, dug soil, cliffs, jungle floor, caves, then the machines on the farm.
+- **`src/06mb-two-paths.js`**: the six paths you can lay (slices of wood, stone, shell, brick, crystal, road). `edgeOf(mask,x,y)` says how far inside a joined surface a dot is; one place = one 48x48 picture, kept.
+- **`src/06mc-two-soil.js`**: dug soil with furrows that run on from place to place, a wet line that soaks over the border, each fertiliser its own grains, rice field with a bank and shallow water.
+- **`src/06md-two-cliffs.js`**: the rock face (own stone for mountain, jungle, mangrove, and one for the rest), moss that runs down, grass that hangs over, a few vines, stones at the foot; in winter snow caps and icicles. Above it the **deep woods** (`woodsOf`: crowns of leaves from above, 384 dots, no seam, per map and season). `leafClump` draws one crown out of five leaf shapes: use it again for hedges and bushes. Crowns lean out over the meadow on all sides; `m.lean` tells the snow to leave them alone, `m.cast` is their shade on the grass.
+- Next on this list: jungle floor, grass, water, caves, then the machines on the farm.
 
 ## 2 January 2027, before sunrise: the yard, one thing at a time
 The owner said it again: **one by one**. So: draw ONE thing, look at it alone at 14 times its size beside a person and a fence, put right what is wrong, only then start the next.
