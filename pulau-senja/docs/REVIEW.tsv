@@ -1938,7 +1938,7 @@ person	otto, Otto, body and walk	mid
 person	otto, Otto, face in talks	mid						
 person	nell, Nell, body and walk	mid						
 person	nell, Nell, face in talks	mid						
-ground	grass	mid						
+ground	grass	new	x	x	x	x	x	06m-two-ground.js
 ground	grass, tall and mown	mid						
 ground	sand	new	x	x	x	x	x	06ma-two-works.js
 ground	dirt path (walkway)	new	x	x	x	x	x	06ma-two-works.js
@@ -1947,7 +1947,7 @@ ground	planks of the jetty	new	x	x	x	x	x	06ma-two-works.js
 ground	planks of the bridge	new	x	x	x	x	x	06ma-two-works.js
 ground	cliff, face	new	x	x	x	x	x	06md-two-cliffs.js
 ground	cliff, top edge	new	x	x	x	x	x	06md-two-cliffs.js
-ground	jungle floor	mid						
+ground	jungle floor	new	x	x	x	x	x	06me-two-floor.js
 ground	mud	new	x	x	x	x	x	06ma-two-works.js
 ground	cave floor	mid						
 ground	cave wall	mid						
@@ -1986,7 +1986,7 @@ joints	dirt path to bridge	new	x	x	x	x	x
 joints	pavement to dirt path	new	x	x	x	x	x	
 joints	pavement to shop door	mid						
 joints	mud to water	new	x	x	x	x	x	
-joints	jungle floor to grass	mid						
+joints	jungle floor to grass	new	x	x	x	x	x	
 joints	soil to grass	new	x	x	x	x	x	
 joints	snow on every ground	new	x	x	x	x	x	
 joints	edge of each map, way out	new	x	x	x	x	x	06md-two-cliffs.js

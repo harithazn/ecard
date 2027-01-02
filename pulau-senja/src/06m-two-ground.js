@@ -64,7 +64,7 @@ function* paintWater(m, c, W, H, px, ty, spots) {
 }
 // ---- the grass
 function* paintGrass(m, c, W, H, px, ty, shd, water) {
-  const W2 = W * 2, H2 = H * 2, se = SEASONS[S ? S.season : 0], snow = se === 'Winter', PB = BLADES[se], grass = maskOf(ty, t => t === G.GRASS || t === G.JUNGLE), area = W2 * H2 / 1989632, R = mulberry(m.seed + 3); let gi = 0; const N_ = () => GAUSS[gi = gi + 1 & 8191];
+  const W2 = W * 2, H2 = H * 2, se = SEASONS[S ? S.season : 0], snow = se === 'Winter', PB = BLADES[se], grass = maskOf(ty, t => t === G.GRASS || t === G.JUNGLE), area = W2 * H2 / 1989632, R = mulberry(m.seed + 3); if (m.litter) { const b = m.litter; for (let i = 0; i < b.length; i++) if (b[i]) grass[i] = 0; } let gi = 0; const N_ = () => GAUSS[gi = gi + 1 & 8191];
   const out = new Uint32Array(W2 * H2), tt = new Uint8Array(W2 * H2); // what is seen, and how high up the blade each dot sits
   const inn = nearest(maskOf(grass, g => !g), W, H); yield; const far = nearest(grass, W, H).d; yield;
   // under the edge of the grass lies whatever is beside it
@@ -93,6 +93,6 @@ const HIKEEP = 3, hiOrder = [];
   const W = c.width, H = c.height, px = c.px, ty = c.ty, spots = []; const pud = yield* dryPuddles(m, W, H, ty); yield* paintWater(m, c, W, H, px, ty, spots); c.wk = yield* paintWorks(m, W, H, px, ty, pud); c.shore = yield* shoreField(m, W, H, ty); const out = yield* paintGrass(m, c, W, H, px, ty, c.shd);
   const q = mk(W * 2, H * 2), g = q.getContext('2d'), im = g.createImageData(W * 2, H * 2); new Uint32Array(im.data.buffer).set(out); g.putImageData(im, 0, 0); yield;
   spots.sort((a, b) => a[2] - b[2]); for (const [k, x, y] of spots) { let s = two('g/' + k); if (s && S && S.season === 2) s = leafTo(s, 'late'); if (s) g.drawImage(s.hi, x * 2 - s.ax * 2, y * 2 - s.ay * 2); }
-  const s = c.getContext('2d'); s.imageSmoothingEnabled = false; s.drawImage(q, 0, 0, W, H); c.hi = q; c.px = c.ty = c.shd = c.wk = m.lean = null;
+  const s = c.getContext('2d'); s.imageSmoothingEnabled = false; s.drawImage(q, 0, 0, W, H); c.hi = q; c.px = c.ty = c.shd = c.wk = m.lean = m.litter = null;
   if (key) { gcache[key] = c; const k = hiOrder.indexOf(key); if (k >= 0) hiOrder.splice(k, 1); hiOrder.push(key); while (hiOrder.length > HIKEEP) { const o = hiOrder.shift(); if (gcache[o]) { delete gcache[o]; const n = gorder.indexOf(o); if (n >= 0) gorder.splice(n, 1); } } } else m.canvas = c;
   return c; }; }
