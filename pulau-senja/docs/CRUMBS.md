@@ -9,13 +9,20 @@ For whoever works on this next. **New here? Read `CONTINUE-HERE.md` first.** New
 5. **Say it when something is left out.** The owner asked for raylib, the preview used it, the game does not. That was only said later.
 
 
+## 2 January 2027, evening: all the trees
+- **Every tree in the game is drawn anew, one by one.** `tools/art/hand/tree.py`: the great rain tree on the square (swing, owl in its hole in winter, moss, stone ring) and the brushes for all trees. **`woods.py`**: 24 wild trees: kapok, strangler fig, breadfruit, orchid tree, evergreen, liana tree, beach almond, paperbark, tamarind, willow, jacaranda, flame tree, fir, blue spruce, old pine, three palms, three banana plants (leaves, bud, bunch), three mangroves. **`orchard.py`**: the eight fruit trees of the farm, their flowers and fruit, and five steps of growing up (`young(name, step)`), also for the wild sapling.
+- **Connected in `src/14z-two-woods.js`**: `TREEFOLK` says which tree each number of a kind is; `standTree(key)` puts a picture's foot where the tree code wants it; `ORCHARD` lays what hangs (`p/NAME_f` fruit, `p/NAME_b` flowers) over the tree of the season. The old machines that thinned and recoloured trees are not used for these any more.
+- **Seasons:** `_0` spring, `_2` autumn, `_3` winter. Winter is the same plan of arms without leaves, so a tree is the same tree all year. Trees that keep their leaves get caps of snow on every cloud of leaves. No snow on the beach.
+- Sheets: `docs/art/trees.png`, `trees-year.png`, `trees-year2.png`, `orchard.png`.
+- The fruit trees in the list that are not in `ORCHARD` were cut from game 2 long ago. Do not draw them.
+
 ## 2 January 2027, later: festivals, the old bakery, the lost town, Granny Joy's house
 - **`tools/art/hand/fest.py`**: prize booth (`booth`, `booth_2` with pumpkins, `booth_3` with snow), ice cream cart, long table, tub, singing pots, market box, towels, quilts, parcels, sheet ghosts, ballot box, the first spade, the mayor's desk. **`bread.py`**: brick oven cold and lit, bread rack, the table with three bowls, the wagon that flies. **`lost.py`**: everything under the lake, and the ferry "Gus & Son" with its bell post. **`home9.py`**: the plot with the sign HENS, the frame, stairs, loft bed with a slide, the wall where Finn is measured, rocking chair.
 - **Bug found and mended: lights hung in the air beside their lamps.** A picture `p/NAME*` holds only what shines at night. When a thing was drawn anew its old `*` stayed in `map.json` and was laid over the new one (oven, umbrella lamp, jar, clock, buoys, stalls, notice board). `pack_hand.py` now throws away every old `*` of a redrawn thing. New ones are cut out of the new drawing itself: `tools/art/hand/glow.py`, class `lit(function, box, ...)`. Use that, it cannot go out of step.
 - `standTwo` (festival things) goes through `ofYear`, so `_2` and `_3` pictures work there too. The flag string no longer hangs over the festival place. The trishaw stands at 55,45.
 - **A door must be higher than a grown-up (76 dots).** The first frame for the house had a door of 44. Looked fine alone, wrong beside a person.
 - Filmed: nap, Halloween night, snow, donkey night, market, election day, splash, ice cream, rain at night, the lost town, the bakery in the evening, the ferry day and night, plot and frame, both rooms of Granny Joy. Not filmed: mayor's desk in his room, market box, cold oven, flying wagon, the door at the top of the creek, rocking chair.
-- **Next: the trees.** They are the largest old thing left. In winter the great tree on the square keeps a clump of green leaves on one side, and its stone ring is old (`greattree` in `06z-two-maps.js`, colours in `06o-two-trees.js`, pictures `art/base/trees.png`).
+- Next: the trees (done, see above).
 
 ## 2 January 2027: the square, the harbour and the rig
 - **`tools/art/hand/plaza.py`**: the sea serpent fountain, trishaw, tide pole, flag string, the big harbour boat. **`tools/art/hand/rig.py`**: salmon pen with a walk of boards, kelp line, the captain's wreck (it lies on the sand, not in water), drill tower with its hut, flame pipe, sleeping crane, big tap, and new for the bare deck: drums with tomatoes, fire hose, pipes with a cat in them, a painted compass rose.

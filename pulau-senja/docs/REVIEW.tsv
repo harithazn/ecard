@@ -1348,7 +1348,7 @@ thing outside	coral	new	x	x	x	x	x	meadow.py
 thing outside	log1	new	x	x	x	x	x	stone.py, timber.py
 thing outside	marig	new	x	x	x	x	x	meadow.py
 thing outside	rosy	new	x	x	x	x	x	meadow.py
-thing outside	sapling	mid						
+thing outside	sapling	new	x	x	x	x	x	orchard.py, young_wild
 thing outside	buoy0	new	x	x	x	x	x	market.py, shore.py
 thing outside	buoy1	new	x	x	x	x	x	market.py, shore.py
 thing outside	sn_hat0	mid						
@@ -1488,16 +1488,16 @@ crop	sprA0	mid
 crop	sprA1	mid						
 crop, other	seed0	new						
 crop, other	seed1	new						
-winter	bare1n	mid						
-winter	bare1s	mid						
-winter	bare2s	mid						
-winter	bare0n	mid						
-winter	bare0s	mid						
-winter	bare2n	mid						
-winter	thin0s	mid						
-winter	thin0n	mid						
-winter	thin1s	mid						
-winter	thin1n	mid						
+winter	bare1n	new	x	x	x	x	x	every tree has its own winter now
+winter	bare1s	new	x	x	x	x	x	every tree has its own winter now
+winter	bare2s	new	x	x	x	x	x	every tree has its own winter now
+winter	bare0n	new	x	x	x	x	x	every tree has its own winter now
+winter	bare0s	new	x	x	x	x	x	every tree has its own winter now
+winter	bare2n	new	x	x	x	x	x	every tree has its own winter now
+winter	thin0s	new	x	x	x	x	x	every tree has its own winter now
+winter	thin0n	new	x	x	x	x	x	every tree has its own winter now
+winter	thin1s	new	x	x	x	x	x	every tree has its own winter now
+winter	thin1n	new	x	x	x	x	x	every tree has its own winter now
 winter	rose0n	mid						
 winter	rose0s	mid						
 winter	heap4	new	x	x	x	x	x	frost.py
@@ -1524,8 +1524,8 @@ crop	wheat0	new
 crop	wheat1	new						
 crop	potato0	new						
 crop	potato1	new						
-crop	banana0	new						
-crop	banana1	new						
+crop	banana0	new	x	x	x	x	x	woods.py bananaplant
+crop	banana1	new	x	x	x	x	x	woods.py bananaplant
 crop	sunflower0	new						
 crop	sunflower1	new						
 crop	sugarcane0	new						
@@ -1842,50 +1842,50 @@ monster	volcano_00_lizard	old
 monster	caves_38_bat	old						
 monster	temple_00_jelly	old						
 monster	volcano_08_bat	old						
-fruit tree	avocado	old						
-fruit tree	breadfruit	old						
-fruit tree	cacao	old						
-fruit tree	calamansi	old						
-fruit tree	cashew_apple	old						
-fruit tree	cempedak	old						
-fruit tree	cinnamon_bark	old						
-fruit tree	clove_bud	old						
-fruit tree	coconut	old						
-fruit tree	custard_apple	old						
-fruit tree	durian	old						
-fruit tree	emperor_durian	old						
-fruit tree	frangipani	old						
-fruit tree	golden_mango	old						
-fruit tree	guava	old						
-fruit tree	island_fig	old						
-fruit tree	jackfruit	old						
-fruit tree	kaffir_lime	old						
-fruit tree	langsat	old						
-fruit tree	lime	old						
-fruit tree	longan	old						
-fruit tree	lychee	old						
-fruit tree	mandarin	old						
-fruit tree	mango	old						
-fruit tree	mangosteen	old						
-fruit tree	miracle_berry	old						
-fruit tree	noni	old						
-fruit tree	nutmeg	old						
-fruit tree	pink_guava	old						
-fruit tree	pomelo	old						
-fruit tree	rambutan	old						
-fruit tree	rose_apple	old						
-fruit tree	sapodilla	old						
-fruit tree	soursop	old						
-fruit tree	starfruit	old						
-fruit tree	tamarind	old						
-wild tree	fruit	old						
-wild tree	jungle	old						
-wild tree	mangrove	old						
-wild tree	palm	old						
-wild tree	pine	old						
-wild tree	bloom	old						
-wild tree	ember	old						
-wild tree	mist	old						
+fruit tree	avocado	old	x	x	x	x	x	not in game 2, nothing to draw
+fruit tree	breadfruit	old	x	x	x	x	x	not in game 2, nothing to draw
+fruit tree	cacao	new	x	x	x	x	x	orchard.py
+fruit tree	calamansi	old	x	x	x	x	x	not in game 2, nothing to draw
+fruit tree	cashew_apple	old	x	x	x	x	x	not in game 2, nothing to draw
+fruit tree	cempedak	old	x	x	x	x	x	not in game 2, nothing to draw
+fruit tree	cinnamon_bark	old	x	x	x	x	x	not in game 2, nothing to draw
+fruit tree	clove_bud	old	x	x	x	x	x	not in game 2, nothing to draw
+fruit tree	coconut	new	x	x	x	x	x	orchard.py
+fruit tree	custard_apple	old	x	x	x	x	x	not in game 2, nothing to draw
+fruit tree	durian	old	x	x	x	x	x	not in game 2, nothing to draw
+fruit tree	emperor_durian	old	x	x	x	x	x	not in game 2, nothing to draw
+fruit tree	frangipani	old	x	x	x	x	x	not in game 2, nothing to draw
+fruit tree	golden_mango	old	x	x	x	x	x	not in game 2, nothing to draw
+fruit tree	guava	old	x	x	x	x	x	not in game 2, nothing to draw
+fruit tree	island_fig	new	x	x	x	x	x	orchard.py
+fruit tree	jackfruit	old	x	x	x	x	x	not in game 2, nothing to draw
+fruit tree	kaffir_lime	old	x	x	x	x	x	not in game 2, nothing to draw
+fruit tree	langsat	old	x	x	x	x	x	not in game 2, nothing to draw
+fruit tree	lime	new	x	x	x	x	x	orchard.py
+fruit tree	longan	old	x	x	x	x	x	not in game 2, nothing to draw
+fruit tree	lychee	new	x	x	x	x	x	orchard.py
+fruit tree	mandarin	new	x	x	x	x	x	orchard.py
+fruit tree	mango	new	x	x	x	x	x	orchard.py
+fruit tree	mangosteen	old	x	x	x	x	x	not in game 2, nothing to draw
+fruit tree	miracle_berry	old	x	x	x	x	x	not in game 2, nothing to draw
+fruit tree	noni	old	x	x	x	x	x	not in game 2, nothing to draw
+fruit tree	nutmeg	old	x	x	x	x	x	not in game 2, nothing to draw
+fruit tree	pink_guava	old	x	x	x	x	x	not in game 2, nothing to draw
+fruit tree	pomelo	old	x	x	x	x	x	not in game 2, nothing to draw
+fruit tree	rambutan	old	x	x	x	x	x	not in game 2, nothing to draw
+fruit tree	rose_apple	old	x	x	x	x	x	not in game 2, nothing to draw
+fruit tree	sapodilla	old	x	x	x	x	x	not in game 2, nothing to draw
+fruit tree	soursop	old	x	x	x	x	x	not in game 2, nothing to draw
+fruit tree	starfruit	new	x	x	x	x	x	orchard.py
+fruit tree	tamarind	old	x	x	x	x	x	not in game 2, nothing to draw
+wild tree	fruit	new	x	x	x	x	x	woods.py
+wild tree	jungle	new	x	x	x	x	x	woods.py
+wild tree	mangrove	new	x	x	x	x	x	woods.py
+wild tree	palm	new	x	x	x	x	x	woods.py
+wild tree	pine	new	x	x	x	x	x	woods.py
+wild tree	bloom	new	x	x	x	x	x	woods.py
+wild tree	ember	old	x	x	x	x	x	not in game 2
+wild tree	mist	old	x	x	x	x	x	not in game 2
 person	harun, Elder Henry, body and walk	mid						
 person	harun, Elder Henry, face in talks	mid						
 person	siti, Auntie Rosie, body and walk	mid						
@@ -2086,3 +2086,4 @@ person	you: every coat and trouser	mid
 person	you: every tool in the hand	mid						
 person	you: fishing, eating, sleeping, joy	mid						
 person	you: face in talks	mid						
+landmark	the great rain tree on the square	new	x	x	x	x	x	tree.py
