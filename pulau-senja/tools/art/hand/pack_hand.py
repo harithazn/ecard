@@ -32,6 +32,8 @@ ONE += [(f'p/{n}', getattr(street, n), None, x, y) for n, x, y in (('crates', 40
 import market, shore
 ONE += [(f'p/{n}', getattr(market, n), None, x, y) for n, x, y in (('stallr', 75, 118), ('stallt', 75, 118), ('parasol0', 56, 106), ('parasol1', 56, 106), ('parasol2', 56, 106), ('board', 52, 133), ('well', 52, 138), ('well_3', 52, 138), ('board_3', 52, 133), ('stallt_3', 75, 118))]
 ONE += [(f'p/{n}', getattr(shore, n), None, x, y) for n, x, y in (('boatup0', 68, 51), ('boatup1', 68, 51), ('boatup2', 68, 51), ('rowboat', 68, 47), ('nets', 58, 88), ('buoy0', 16, 41), ('buoy1', 16, 41), ('castle', 30, 46), ('crabpot', 22, 65), ('pole', 16, 108), ('pole_3', 16, 108), ('lantern2', 23, 66), ('clothes', 73, 89), ('sellbox', 40, 54), ('fishtable', 62, 116))]
+import plaza
+ONE += [(f'p/{n}', getattr(plaza, n), None, x, y) for n, x, y in (('statue', 62, 179), ('statue_3', 62, 179), ('trishaw', 72, 128), ('tidepole', 20, 101), ('tidepole_3', 20, 101), ('bunt', 177, 35), ('boat', 121, 180), ('boat_3', 121, 180))]
 import shrub
 ONE += [(f'p/{n}', getattr(shrub, n), None, x, y) for n, x, y in (*((q, *dict(bush=(37, 51), busho=(37, 53), bushp=(38, 55), bushv=(39, 55), bushw=(40, 53), bushs=(28, 47), bushb=(46, 76), hedge=(31, 45), planto=(33, 43), plantp=(33, 43), plantw=(33, 49))[q[:-2]]) for q in 'bush_2 bush_3 busho_0 busho_3 bushp_2 bushp_3 bushv_0 bushv_2 bushv_3 bushw_2 bushw_3 bushs_2 bushs_3 bushb_2 bushb_3 hedge_3 planto_3 plantp_2 plantp_3 plantw_3'.split()), ('bush', 37, 51), ('busho', 37, 53), ('bushp', 38, 55), ('bushv', 39, 55), ('bushw', 40, 53), ('bushs', 28, 47), ('bushb', 46, 76), ('hedge', 31, 45), ('planto', 33, 43), ('plantp', 33, 43), ('plantw', 33, 49), ('sapling', 21, 63), ('dead0', 48, 116), ('dead1', 48, 116))]
 import frost
@@ -57,6 +59,11 @@ for k, f in table.ALL.items(): P['i/' + k] = np.array(f()), 13, 26
 import finds
 for k in finds.SHORE_ + finds.WOODS_ + finds.HILLS_:
     a = np.array(getattr(finds, k)().image()); ys, xs = np.nonzero(a[..., 3]); a = a[ys.min():ys.max() + 1, xs.min():xs.max() + 1]; P['f/' + k] = a, a.shape[1] / 2, a.shape[0]; P['i/' + k] = np.array(getattr(finds, k + '_b')().image()), 13, 26
+# what shines at night: the lit parts alone (key with a star) and the places where light falls from
+LAMPS = {}
+for mod in (plaza,):
+    at_ = {k: (ax, ay) for k, m, v, ax, ay in ONE}
+    for n, (f, L) in mod.NIGHT.items(): P[f'p/{n}*'] = cut([np.array(f().image())], *at_['p/' + n])[0]; LAMPS['p/' + n] = L
 # one sheet, rows by height
 W = 1000; x = y = row = 0; at = {}
 for k in sorted(P, key=lambda k: -P[k][0].shape[0]):
@@ -70,6 +77,7 @@ d = json.load(open(OUT + 'map.json'))
 if 'hand' not in d['a']: d['a'].append('hand')
 n = d['a'].index('hand')
 for k, (x, y) in at.items(): a, ax, ay = P[k]; d['m'][k] = [n, x, y, a.shape[1], a.shape[0], ax, ay]
+d['lamp'].update(LAMPS)
 json.dump(d, open(OUT + 'map.json', 'w'), separators=(',', ':'))
 # the clinic's sign, also where a pole of the scaffold or a fallen plank hangs in front of it: only dots that showed the old sign change
 old = here + '/clinic-old-sign.png'; SH = {q: Image.open(OUT + q + '.png').convert('RGBA') for q in ('builds', 'broken')}; X0, Y0 = 105, 125; BW, BH = 47, 49
