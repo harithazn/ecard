@@ -1,0 +1,4525 @@
+{
+"tile": 32,
+"things": [
+{
+"kind": "ride",
+"id": "carousel",
+"file": "ride/carousel.png",
+"w": 216,
+"h": 234,
+"cols": 5,
+"frames": 16,
+"fps": 10,
+"footx": 107,
+"footy": 232,
+"name": "The Gallopers",
+"place": "England",
+"tiles": [
+7,
+2
+]
+},
+{
+"kind": "ride",
+"id": "ferris",
+"file": "ride/ferris.png",
+"w": 239,
+"h": 266,
+"cols": 5,
+"frames": 16,
+"fps": 10,
+"footx": 118,
+"footy": 264,
+"name": "Great Wheel",
+"place": "United States",
+"tiles": [
+7,
+2
+]
+},
+{
+"kind": "ride",
+"id": "viking",
+"file": "ride/viking.png",
+"w": 246,
+"h": 207,
+"cols": 4,
+"frames": 16,
+"fps": 10,
+"footx": 123,
+"footy": 205,
+"name": "Longship",
+"place": "Norway",
+"tiles": [
+7,
+2
+]
+},
+{
+"kind": "ride",
+"id": "helter",
+"file": "ride/helter.png",
+"w": 130,
+"h": 255,
+"cols": 10,
+"frames": 48,
+"fps": 10,
+"footx": 64,
+"footy": 253,
+"name": "Helter Skelter",
+"place": "England",
+"tiles": [
+5,
+2
+]
+},
+{
+"kind": "ride",
+"id": "chairswing",
+"file": "ride/chairswing.png",
+"w": 277,
+"h": 221,
+"cols": 4,
+"frames": 16,
+"fps": 10,
+"footx": 136,
+"footy": 219,
+"name": "Mountain Swing",
+"place": "Austria",
+"tiles": [
+7,
+2
+]
+},
+{
+"kind": "ride",
+"id": "teacups",
+"file": "ride/teacups.png",
+"w": 222,
+"h": 121,
+"cols": 3,
+"frames": 16,
+"fps": 10,
+"footx": 110,
+"footy": 119,
+"name": "Blue Tile Cups",
+"place": "Portugal",
+"tiles": [
+7,
+1
+]
+},
+{
+"kind": "ride",
+"id": "matryoshka",
+"file": "ride/matryoshka.png",
+"w": 222,
+"h": 139,
+"cols": 4,
+"frames": 16,
+"fps": 10,
+"footx": 110,
+"footy": 137,
+"name": "Nesting Dolls",
+"place": "Russia",
+"tiles": [
+7,
+1
+]
+},
+{
+"kind": "ride",
+"id": "windmill",
+"file": "ride/windmill.png",
+"w": 222,
+"h": 252,
+"cols": 5,
+"frames": 16,
+"fps": 10,
+"footx": 110,
+"footy": 250,
+"name": "Windmill Wheel",
+"place": "Netherlands",
+"tiles": [
+7,
+2
+]
+},
+{
+"kind": "ride",
+"id": "geyser",
+"file": "ride/geyser.png",
+"w": 157,
+"h": 277,
+"cols": 8,
+"frames": 32,
+"fps": 10,
+"footx": 78,
+"footy": 275,
+"name": "Geyser Tower",
+"place": "Iceland",
+"tiles": [
+5,
+3
+]
+},
+{
+"kind": "ride",
+"id": "icehill",
+"file": "ride/icehill.png",
+"w": 285,
+"h": 181,
+"cols": 6,
+"frames": 48,
+"fps": 10,
+"footx": 142,
+"footy": 179,
+"name": "Ice Hill",
+"place": "Russia",
+"tiles": [
+9,
+2
+]
+},
+{
+"kind": "ride",
+"id": "dragoncoaster",
+"file": "ride/dragoncoaster.png",
+"w": 320,
+"h": 173,
+"cols": 6,
+"frames": 48,
+"fps": 10,
+"footx": 159,
+"footy": 171,
+"name": "Dragon and Pearl",
+"place": "China",
+"tiles": [
+10,
+2
+]
+},
+{
+"kind": "ride",
+"id": "koinobori",
+"file": "ride/koinobori.png",
+"w": 286,
+"h": 217,
+"cols": 4,
+"frames": 16,
+"fps": 10,
+"footx": 142,
+"footy": 215,
+"name": "Flying Carp",
+"place": "Japan",
+"tiles": [
+5,
+2
+]
+},
+{
+"kind": "ride",
+"id": "wau",
+"file": "ride/wau.png",
+"w": 276,
+"h": 205,
+"cols": 4,
+"frames": 16,
+"fps": 10,
+"footx": 137,
+"footy": 203,
+"name": "Moon Kites",
+"place": "Malaysia",
+"tiles": [
+4,
+2
+]
+},
+{
+"kind": "ride",
+"id": "gasing",
+"file": "ride/gasing.png",
+"w": 210,
+"h": 120,
+"cols": 4,
+"frames": 16,
+"fps": 10,
+"footx": 104,
+"footy": 118,
+"name": "Giant Tops",
+"place": "Malaysia",
+"tiles": [
+6,
+1
+]
+},
+{
+"kind": "ride",
+"id": "handwheel",
+"file": "ride/handwheel.png",
+"w": 180,
+"h": 209,
+"cols": 5,
+"frames": 16,
+"fps": 10,
+"footx": 89,
+"footy": 207,
+"name": "Wheel Without Engine",
+"place": "Myanmar",
+"tiles": [
+6,
+2
+]
+},
+{
+"kind": "ride",
+"id": "bamboo_swing",
+"file": "ride/bamboo_swing.png",
+"w": 170,
+"h": 207,
+"cols": 5,
+"frames": 16,
+"fps": 10,
+"footx": 85,
+"footy": 205,
+"name": "Bamboo Swing",
+"place": "Nepal",
+"tiles": [
+5,
+2
+]
+},
+{
+"kind": "ride",
+"id": "rocket",
+"file": "ride/rocket.png",
+"w": 186,
+"h": 231,
+"cols": 5,
+"frames": 16,
+"fps": 10,
+"footx": 92,
+"footy": 229,
+"name": "Rain Rockets",
+"place": "Thailand, Laos",
+"tiles": [
+6,
+2
+]
+},
+{
+"kind": "ride",
+"id": "basketboats",
+"file": "ride/basketboats.png",
+"w": 218,
+"h": 110,
+"cols": 3,
+"frames": 16,
+"fps": 10,
+"footx": 108,
+"footy": 108,
+"name": "Basket Boats",
+"place": "Vietnam",
+"tiles": [
+7,
+1
+]
+},
+{
+"kind": "ride",
+"id": "skylantern",
+"file": "ride/skylantern.png",
+"w": 198,
+"h": 255,
+"cols": 7,
+"frames": 32,
+"fps": 10,
+"footx": 98,
+"footy": 253,
+"name": "Wish Lanterns",
+"place": "Taiwan",
+"tiles": [
+5,
+2
+]
+},
+{
+"kind": "ride",
+"id": "buntower",
+"file": "ride/buntower.png",
+"w": 136,
+"h": 250,
+"cols": 6,
+"frames": 16,
+"fps": 10,
+"footx": 67,
+"footy": 248,
+"name": "Bun Tower",
+"place": "Hong Kong",
+"tiles": [
+5,
+2
+]
+},
+{
+"kind": "ride",
+"id": "seesaw",
+"file": "ride/seesaw.png",
+"w": 190,
+"h": 132,
+"cols": 4,
+"frames": 16,
+"fps": 10,
+"footx": 94,
+"footy": 130,
+"name": "Jumping Board",
+"place": "Korea",
+"tiles": [
+6,
+1
+]
+},
+{
+"kind": "ride",
+"id": "jeepney",
+"file": "ride/jeepney.png",
+"w": 270,
+"h": 195,
+"cols": 4,
+"frames": 16,
+"fps": 10,
+"footx": 134,
+"footy": 193,
+"name": "Flying Jeepneys",
+"place": "Philippines",
+"tiles": [
+5,
+2
+]
+},
+{
+"kind": "ride",
+"id": "autorick",
+"file": "ride/autorick.png",
+"w": 226,
+"h": 144,
+"cols": 4,
+"frames": 16,
+"fps": 10,
+"footx": 112,
+"footy": 142,
+"name": "Rickshaw Dance",
+"place": "India",
+"tiles": [
+7,
+1
+]
+},
+{
+"kind": "ride",
+"id": "palanquins",
+"file": "ride/palanquins.png",
+"w": 282,
+"h": 134,
+"cols": 3,
+"frames": 16,
+"fps": 10,
+"footx": 140,
+"footy": 132,
+"name": "Dream Palanquins",
+"place": "Ghana",
+"tiles": [
+8,
+1
+]
+},
+{
+"kind": "ride",
+"id": "umbrellas",
+"file": "ride/umbrellas.png",
+"w": 260,
+"h": 208,
+"cols": 4,
+"frames": 16,
+"fps": 10,
+"footx": 129,
+"footy": 206,
+"name": "Velvet Umbrellas",
+"place": "Ethiopia",
+"tiles": [
+6,
+2
+]
+},
+{
+"kind": "ride",
+"id": "jumpers",
+"file": "ride/jumpers.png",
+"w": 218,
+"h": 128,
+"cols": 4,
+"frames": 16,
+"fps": 10,
+"footx": 108,
+"footy": 126,
+"name": "High Jumpers",
+"place": "Kenya, Tanzania",
+"tiles": [
+7,
+1
+]
+},
+{
+"kind": "ride",
+"id": "dhow",
+"file": "ride/dhow.png",
+"w": 228,
+"h": 210,
+"cols": 4,
+"frames": 16,
+"fps": 10,
+"footx": 113,
+"footy": 208,
+"name": "Dhow on a Wave",
+"place": "Zanzibar",
+"tiles": [
+8,
+2
+]
+},
+{
+"kind": "ride",
+"id": "baobab",
+"file": "ride/baobab.png",
+"w": 202,
+"h": 220,
+"cols": 5,
+"frames": 16,
+"fps": 10,
+"footx": 100,
+"footy": 218,
+"name": "Upside Down Tree",
+"place": "Madagascar",
+"tiles": [
+7,
+2
+]
+},
+{
+"kind": "ride",
+"id": "flume",
+"file": "ride/flume.png",
+"w": 319,
+"h": 184,
+"cols": 6,
+"frames": 48,
+"fps": 10,
+"footx": 159,
+"footy": 182,
+"name": "Dugout Flume",
+"place": "Botswana",
+"tiles": [
+10,
+2
+]
+},
+{
+"kind": "ride",
+"id": "pyramid",
+"file": "ride/pyramid.png",
+"w": 330,
+"h": 183,
+"cols": 6,
+"frames": 48,
+"fps": 10,
+"footx": 164,
+"footy": 181,
+"name": "Pyramid Mine Train",
+"place": "Egypt",
+"tiles": [
+11,
+2
+]
+},
+{
+"kind": "ride",
+"id": "swingboats",
+"file": "ride/swingboats.png",
+"w": 226,
+"h": 162,
+"cols": 4,
+"frames": 16,
+"fps": 10,
+"footx": 112,
+"footy": 160,
+"name": "Street Swing Boats",
+"place": "Egypt",
+"tiles": [
+7,
+2
+]
+},
+{
+"kind": "ride",
+"id": "tagines",
+"file": "ride/tagines.png",
+"w": 230,
+"h": 153,
+"cols": 4,
+"frames": 16,
+"fps": 10,
+"footx": 114,
+"footy": 151,
+"name": "Dancing Tagines",
+"place": "Morocco",
+"tiles": [
+7,
+1
+]
+},
+{
+"kind": "ride",
+"id": "danfo",
+"file": "ride/danfo.png",
+"w": 205,
+"h": 124,
+"cols": 4,
+"frames": 16,
+"fps": 10,
+"footx": 103,
+"footy": 122,
+"name": "Yellow Bus",
+"place": "Nigeria",
+"tiles": [
+7,
+1
+]
+},
+{
+"kind": "ride",
+"id": "chukudu",
+"file": "ride/chukudu.png",
+"w": 260,
+"h": 126,
+"cols": 3,
+"frames": 16,
+"fps": 10,
+"footx": 129,
+"footy": 124,
+"name": "Wooden Scooters",
+"place": "DR Congo",
+"tiles": [
+7,
+1
+]
+},
+{
+"kind": "ride",
+"id": "ostrich",
+"file": "ride/ostrich.png",
+"w": 226,
+"h": 140,
+"cols": 4,
+"frames": 16,
+"fps": 10,
+"footx": 112,
+"footy": 138,
+"name": "Ostrich Race",
+"place": "South Africa",
+"tiles": [
+7,
+1
+]
+},
+{
+"kind": "ride",
+"id": "carpet",
+"file": "ride/carpet.png",
+"w": 250,
+"h": 178,
+"cols": 4,
+"frames": 16,
+"fps": 10,
+"footx": 124,
+"footy": 176,
+"name": "Flying Carpet",
+"place": "Turkey",
+"tiles": [
+7,
+2
+]
+},
+{
+"kind": "ride",
+"id": "pearls",
+"file": "ride/pearls.png",
+"w": 242,
+"h": 173,
+"cols": 5,
+"frames": 32,
+"fps": 10,
+"footx": 120,
+"footy": 171,
+"name": "Pearl Divers",
+"place": "Bahrain, Kuwait",
+"tiles": [
+8,
+2
+]
+},
+{
+"kind": "ride",
+"id": "voladores",
+"file": "ride/voladores.png",
+"w": 250,
+"h": 258,
+"cols": 6,
+"frames": 32,
+"fps": 10,
+"footx": 124,
+"footy": 256,
+"name": "The Flyers",
+"place": "Mexico",
+"tiles": [
+4,
+2
+]
+},
+{
+"kind": "ride",
+"id": "alebrijes",
+"file": "ride/alebrijes.png",
+"w": 246,
+"h": 191,
+"cols": 4,
+"frames": 16,
+"fps": 10,
+"footx": 120,
+"footy": 189,
+"name": "Fever Animals",
+"place": "Mexico",
+"tiles": [
+8,
+2
+]
+},
+{
+"kind": "ride",
+"id": "bobsled",
+"file": "ride/bobsled.png",
+"w": 326,
+"h": 188,
+"cols": 6,
+"frames": 48,
+"fps": 10,
+"footx": 162,
+"footy": 186,
+"name": "Bobsled Without Snow",
+"place": "Jamaica",
+"tiles": [
+11,
+2
+]
+},
+{
+"kind": "ride",
+"id": "steelpans",
+"file": "ride/steelpans.png",
+"w": 238,
+"h": 141,
+"cols": 4,
+"frames": 16,
+"fps": 10,
+"footx": 118,
+"footy": 139,
+"name": "Steel Pan Bounce",
+"place": "Trinidad",
+"tiles": [
+7,
+1
+]
+},
+{
+"kind": "ride",
+"id": "oldcars",
+"file": "ride/oldcars.png",
+"w": 290,
+"h": 161,
+"cols": 3,
+"frames": 16,
+"fps": 10,
+"footx": 144,
+"footy": 159,
+"name": "Old Car Bumpers",
+"place": "Cuba",
+"tiles": [
+10,
+2
+]
+},
+{
+"kind": "ride",
+"id": "flowerwheel",
+"file": "ride/flowerwheel.png",
+"w": 202,
+"h": 226,
+"cols": 5,
+"frames": 16,
+"fps": 10,
+"footx": 99,
+"footy": 224,
+"name": "Flower Wheel",
+"place": "Colombia",
+"tiles": [
+6,
+2
+]
+},
+{
+"kind": "ride",
+"id": "cablecar",
+"file": "ride/cablecar.png",
+"w": 329,
+"h": 172,
+"cols": 6,
+"frames": 48,
+"fps": 10,
+"footx": 163,
+"footy": 170,
+"name": "Mountain Cable Car",
+"place": "Bolivia",
+"tiles": [
+11,
+2
+]
+},
+{
+"kind": "ride",
+"id": "samba",
+"file": "ride/samba.png",
+"w": 226,
+"h": 221,
+"cols": 4,
+"frames": 16,
+"fps": 10,
+"footx": 112,
+"footy": 219,
+"name": "Carnival Toucan",
+"place": "Brazil",
+"tiles": [
+7,
+2
+]
+},
+{
+"kind": "ride",
+"id": "bananasled",
+"file": "ride/bananasled.png",
+"w": 307,
+"h": 190,
+"cols": 6,
+"frames": 48,
+"fps": 10,
+"footx": 152,
+"footy": 188,
+"name": "Banana Trunk Sled",
+"place": "Rapa Nui",
+"tiles": [
+10,
+2
+]
+},
+{
+"kind": "ride",
+"id": "kitewheel",
+"file": "ride/kitewheel.png",
+"w": 212,
+"h": 241,
+"cols": 5,
+"frames": 16,
+"fps": 10,
+"footx": 105,
+"footy": 239,
+"name": "Giant Paper Kite",
+"place": "Guatemala",
+"tiles": [
+7,
+2
+]
+},
+{
+"kind": "ride",
+"id": "condor",
+"file": "ride/condor.png",
+"w": 282,
+"h": 157,
+"cols": 3,
+"frames": 16,
+"fps": 10,
+"footx": 140,
+"footy": 155,
+"name": "Condor",
+"place": "Argentina, Chile",
+"tiles": [
+7,
+1
+]
+},
+{
+"kind": "ride",
+"id": "timber",
+"file": "ride/timber.png",
+"w": 334,
+"h": 184,
+"cols": 6,
+"frames": 48,
+"fps": 10,
+"footx": 166,
+"footy": 182,
+"name": "Timber Coaster",
+"place": "Canada",
+"tiles": [
+11,
+2
+]
+},
+{
+"kind": "ride",
+"id": "blanket",
+"file": "ride/blanket.png",
+"w": 212,
+"h": 181,
+"cols": 4,
+"frames": 16,
+"fps": 10,
+"footx": 105,
+"footy": 179,
+"name": "Blanket Toss",
+"place": "Alaska, Greenland",
+"tiles": [
+7,
+2
+]
+},
+{
+"kind": "ride",
+"id": "cornmaze",
+"file": "ride/cornmaze.png",
+"w": 253,
+"h": 184,
+"cols": 5,
+"frames": 32,
+"fps": 10,
+"footx": 126,
+"footy": 182,
+"name": "Corn Maze",
+"place": "United States",
+"tiles": [
+8,
+2
+]
+},
+{
+"kind": "ride",
+"id": "landdive",
+"file": "ride/landdive.png",
+"w": 201,
+"h": 241,
+"cols": 8,
+"frames": 48,
+"fps": 10,
+"footx": 99,
+"footy": 239,
+"name": "Land Dive Tower",
+"place": "Vanuatu",
+"tiles": [
+7,
+2
+]
+},
+{
+"kind": "ride",
+"id": "bigwave",
+"file": "ride/bigwave.png",
+"w": 274,
+"h": 153,
+"cols": 5,
+"frames": 32,
+"fps": 10,
+"footx": 136,
+"footy": 151,
+"name": "The Wave",
+"place": "Hawaii",
+"tiles": [
+9,
+1
+]
+},
+{
+"kind": "ride",
+"id": "drysail",
+"file": "ride/drysail.png",
+"w": 322,
+"h": 122,
+"cols": 5,
+"frames": 48,
+"fps": 10,
+"footx": 160,
+"footy": 120,
+"name": "Dry River Race",
+"place": "Australia",
+"tiles": [
+10,
+1
+]
+},
+{
+"kind": "ride",
+"id": "kangaroo",
+"file": "ride/kangaroo.png",
+"w": 244,
+"h": 145,
+"cols": 4,
+"frames": 16,
+"fps": 10,
+"footx": 121,
+"footy": 143,
+"name": "Kangaroo Hop",
+"place": "Australia",
+"tiles": [
+7,
+1
+]
+},
+{
+"kind": "ride",
+"id": "zorb",
+"file": "ride/zorb.png",
+"w": 316,
+"h": 185,
+"cols": 6,
+"frames": 48,
+"fps": 10,
+"footx": 160,
+"footy": 183,
+"name": "Zorb Hill",
+"place": "New Zealand",
+"tiles": [
+10,
+2
+]
+},
+{
+"kind": "ride",
+"id": "stonemoney",
+"file": "ride/stonemoney.png",
+"w": 266,
+"h": 130,
+"cols": 4,
+"frames": 32,
+"fps": 10,
+"footx": 132,
+"footy": 128,
+"name": "Rolling Stone Money",
+"place": "Yap, Micronesia",
+"tiles": [
+9,
+1
+]
+},
+{
+"kind": "ride",
+"id": "outrigger",
+"file": "ride/outrigger.png",
+"w": 282,
+"h": 137,
+"cols": 3,
+"frames": 16,
+"fps": 10,
+"footx": 140,
+"footy": 135,
+"name": "Outriggers",
+"place": "Marshall Islands",
+"tiles": [
+9,
+1
+]
+},
+{
+"kind": "ride",
+"id": "frigates",
+"file": "ride/frigates.png",
+"w": 274,
+"h": 204,
+"cols": 4,
+"frames": 16,
+"fps": 10,
+"footx": 136,
+"footy": 202,
+"name": "Frigate Birds",
+"place": "Nauru",
+"tiles": [
+5,
+2
+]
+},
+{
+"kind": "ride",
+"id": "kiiking",
+"file": "ride/kiiking.png",
+"w": 178,
+"h": 215,
+"cols": 7,
+"frames": 32,
+"fps": 10,
+"footx": 88,
+"footy": 213,
+"name": "Over the Top Swing",
+"place": "Estonia",
+"tiles": [
+5,
+2
+]
+},
+{
+"kind": "ride",
+"id": "castle",
+"file": "ride/castle.png",
+"w": 277,
+"h": 223,
+"cols": 7,
+"frames": 48,
+"fps": 10,
+"footx": 137,
+"footy": 221,
+"name": "The Count Is Home",
+"place": "Romania",
+"tiles": [
+9,
+2
+]
+},
+{
+"kind": "ride",
+"id": "nessie",
+"file": "ride/nessie.png",
+"w": 310,
+"h": 158,
+"cols": 3,
+"frames": 16,
+"fps": 10,
+"footx": 154,
+"footy": 156,
+"name": "Monster of the Loch",
+"place": "Scotland",
+"tiles": [
+10,
+1
+]
+},
+{
+"kind": "ride",
+"id": "gondolas",
+"file": "ride/gondolas.png",
+"w": 310,
+"h": 156,
+"cols": 5,
+"frames": 48,
+"fps": 10,
+"footx": 154,
+"footy": 154,
+"name": "Gondolas and Masks",
+"place": "Italy",
+"tiles": [
+10,
+1
+]
+},
+{
+"kind": "ride",
+"id": "flamenca",
+"file": "ride/flamenca.png",
+"w": 244,
+"h": 227,
+"cols": 4,
+"frames": 16,
+"fps": 10,
+"footx": 121,
+"footy": 225,
+"name": "The Skirt",
+"place": "Spain",
+"tiles": [
+7,
+2
+]
+},
+{
+"kind": "ride",
+"id": "aeroplanes",
+"file": "ride/aeroplanes.png",
+"w": 282,
+"h": 199,
+"cols": 4,
+"frames": 16,
+"fps": 10,
+"footx": 140,
+"footy": 197,
+"name": "Flying Machines",
+"place": "France",
+"tiles": [
+4,
+2
+]
+},
+{
+"kind": "ride",
+"id": "alpslide",
+"file": "ride/alpslide.png",
+"w": 324,
+"h": 181,
+"cols": 6,
+"frames": 48,
+"fps": 10,
+"footx": 161,
+"footy": 179,
+"name": "Alpine Slide",
+"place": "Switzerland",
+"tiles": [
+11,
+2
+]
+},
+{
+"kind": "ride",
+"id": "sauna",
+"file": "ride/sauna.png",
+"w": 305,
+"h": 171,
+"cols": 6,
+"frames": 48,
+"fps": 10,
+"footx": 160,
+"footy": 169,
+"name": "Sauna Splash",
+"place": "Finland",
+"tiles": [
+9,
+2
+]
+},
+{
+"kind": "ride",
+"id": "horse_troy",
+"file": "ride/horse_troy.png",
+"w": 280,
+"h": 218,
+"cols": 7,
+"frames": 48,
+"fps": 10,
+"footx": 139,
+"footy": 216,
+"name": "Wooden Horse",
+"place": "Greece",
+"tiles": [
+9,
+2
+]
+},
+{
+"kind": "ride",
+"id": "dragonslide",
+"file": "ride/dragonslide.png",
+"w": 265,
+"h": 137,
+"cols": 3,
+"frames": 16,
+"fps": 10,
+"footx": 132,
+"footy": 135,
+"name": "Air Dragon",
+"place": "Poland",
+"tiles": [
+9,
+1
+]
+},
+{
+"kind": "ride",
+"id": "karts",
+"file": "ride/karts.png",
+"w": 300,
+"h": 113,
+"cols": 5,
+"frames": 48,
+"fps": 10,
+"footx": 149,
+"footy": 111,
+"name": "Harbour Grand Prix",
+"place": "Monaco",
+"tiles": [
+9,
+1
+]
+},
+{
+"kind": "ride",
+"id": "eggs",
+"file": "ride/eggs.png",
+"w": 238,
+"h": 123,
+"cols": 3,
+"frames": 16,
+"fps": 10,
+"footx": 118,
+"footy": 121,
+"name": "Painted Eggs",
+"place": "Ukraine",
+"tiles": [
+7,
+1
+]
+},
+{
+"kind": "ride",
+"id": "seafort",
+"file": "ride/seafort.png",
+"w": 284,
+"h": 200,
+"cols": 5,
+"frames": 32,
+"fps": 10,
+"footx": 141,
+"footy": 198,
+"name": "Fort in the Sea",
+"place": "Sealand",
+"tiles": [
+9,
+2
+]
+},
+{
+"kind": "ride",
+"id": "camels",
+"file": "ride/camels.png",
+"w": 284,
+"h": 128,
+"cols": 3,
+"frames": 16,
+"fps": 10,
+"footx": 141,
+"footy": 126,
+"name": "Rock Art Camels",
+"place": "Somaliland",
+"tiles": [
+8,
+1
+]
+},
+{
+"kind": "ride",
+"id": "cargobikes",
+"file": "ride/cargobikes.png",
+"w": 254,
+"h": 124,
+"cols": 3,
+"frames": 16,
+"fps": 10,
+"footx": 126,
+"footy": 122,
+"name": "Cargo Bikes",
+"place": "Freetown Christiania",
+"tiles": [
+8,
+1
+]
+},
+{
+"kind": "ride",
+"id": "trolley",
+"file": "ride/trolley.png",
+"w": 314,
+"h": 132,
+"cols": 5,
+"frames": 48,
+"fps": 10,
+"footx": 156,
+"footy": 130,
+"name": "Trolleybus 19",
+"place": "Transnistria",
+"tiles": [
+10,
+1
+]
+},
+{
+"kind": "ride",
+"id": "tangerine",
+"file": "ride/tangerine.png",
+"w": 222,
+"h": 226,
+"cols": 6,
+"frames": 32,
+"fps": 10,
+"footx": 110,
+"footy": 224,
+"name": "Tangerine Drop",
+"place": "Abkhazia",
+"tiles": [
+7,
+2
+]
+},
+{
+"kind": "ride",
+"id": "shadowplay",
+"file": "ride/shadowplay.png",
+"w": 202,
+"h": 153,
+"cols": 4,
+"frames": 16,
+"fps": 10,
+"footx": 100,
+"footy": 151,
+"name": "Shadow Theatre",
+"place": "Northern Cyprus",
+"tiles": [
+6,
+1
+]
+},
+{
+"kind": "ride",
+"id": "duneslide",
+"file": "ride/duneslide.png",
+"w": 316,
+"h": 145,
+"cols": 5,
+"frames": 48,
+"fps": 10,
+"footx": 157,
+"footy": 143,
+"name": "Dune Slide",
+"place": "Western Sahara",
+"tiles": [
+10,
+1
+]
+},
+{
+"kind": "ride",
+"id": "embroidery",
+"file": "ride/embroidery.png",
+"w": 236,
+"h": 181,
+"cols": 4,
+"frames": 16,
+"fps": 10,
+"footx": 117,
+"footy": 179,
+"name": "Red Thread Swing",
+"place": "Palestine",
+"tiles": [
+7,
+2
+]
+},
+{
+"kind": "ride",
+"id": "puffins",
+"file": "ride/puffins.png",
+"w": 258,
+"h": 184,
+"cols": 5,
+"frames": 32,
+"fps": 10,
+"footx": 128,
+"footy": 182,
+"name": "Puffin Jump",
+"place": "Faroe Islands",
+"tiles": [
+8,
+2
+]
+},
+{
+"kind": "ride",
+"id": "driftwood",
+"file": "ride/driftwood.png",
+"w": 218,
+"h": 202,
+"cols": 4,
+"frames": 16,
+"fps": 10,
+"footx": 108,
+"footy": 200,
+"name": "Driftwood Tower",
+"place": "Ladonia",
+"tiles": [
+7,
+2
+]
+},
+{
+"kind": "ride",
+"id": "penguins",
+"file": "ride/penguins.png",
+"w": 282,
+"h": 161,
+"cols": 6,
+"frames": 48,
+"fps": 10,
+"footx": 141,
+"footy": 159,
+"name": "Penguin Slide",
+"place": "Antarctica",
+"tiles": [
+9,
+2
+]
+},
+{
+"kind": "ride",
+"id": "elephants",
+"file": "ride/elephants.png",
+"w": 290,
+"h": 159,
+"cols": 3,
+"frames": 16,
+"fps": 10,
+"footx": 144,
+"footy": 157,
+"name": "Elephants in Silk",
+"place": "Sri Lanka",
+"tiles": [
+9,
+1
+]
+},
+{
+"kind": "ride",
+"id": "luckycat",
+"file": "ride/luckycat.png",
+"w": 198,
+"h": 206,
+"cols": 6,
+"frames": 32,
+"fps": 10,
+"footx": 92,
+"footy": 204,
+"name": "The Lucky Cat",
+"place": "Japan",
+"tiles": [
+6,
+2
+]
+},
+{
+"kind": "ride",
+"id": "jingletruck",
+"file": "ride/jingletruck.png",
+"w": 250,
+"h": 144,
+"cols": 4,
+"frames": 16,
+"fps": 10,
+"footx": 124,
+"footy": 142,
+"name": "Jingle Truck",
+"place": "Pakistan",
+"tiles": [
+8,
+1
+]
+},
+{
+"kind": "ride",
+"id": "lighttrees",
+"file": "ride/lighttrees.png",
+"w": 270,
+"h": 224,
+"cols": 4,
+"frames": 16,
+"fps": 10,
+"footx": 132,
+"footy": 222,
+"name": "Trees of Light",
+"place": "Singapore",
+"tiles": [
+9,
+2
+]
+},
+{
+"kind": "ride",
+"id": "tiletower",
+"file": "ride/tiletower.png",
+"w": 154,
+"h": 286,
+"cols": 8,
+"frames": 32,
+"fps": 10,
+"footx": 76,
+"footy": 284,
+"name": "Blue Tile Tower",
+"place": "Uzbekistan",
+"tiles": [
+5,
+3
+]
+},
+{
+"kind": "ride",
+"id": "yurts",
+"file": "ride/yurts.png",
+"w": 246,
+"h": 181,
+"cols": 4,
+"frames": 16,
+"fps": 10,
+"footx": 122,
+"footy": 179,
+"name": "Whirling Yurts",
+"place": "Mongolia",
+"tiles": [
+8,
+2
+]
+},
+{
+"kind": "ride",
+"id": "bullrace",
+"file": "ride/bullrace.png",
+"w": 316,
+"h": 120,
+"cols": 4,
+"frames": 32,
+"fps": 10,
+"footx": 158,
+"footy": 118,
+"name": "Mud Bull Race",
+"place": "Indonesia",
+"tiles": [
+10,
+1
+]
+},
+{
+"kind": "ride",
+"id": "looper",
+"file": "ride/looper.png",
+"w": 365,
+"h": 218,
+"cols": 6,
+"frames": 48,
+"fps": 10,
+"footx": 181,
+"footy": 216,
+"name": "Double You Coaster",
+"place": "Every fair",
+"tiles": [
+12,
+2
+]
+},
+{
+"kind": "ride",
+"id": "octopus",
+"file": "ride/octopus.png",
+"w": 258,
+"h": 173,
+"cols": 4,
+"frames": 16,
+"fps": 10,
+"footx": 128,
+"footy": 171,
+"name": "The Octopus",
+"place": "Every fair",
+"tiles": [
+8,
+2
+]
+},
+{
+"kind": "ride",
+"id": "funhouse",
+"file": "ride/funhouse.png",
+"w": 264,
+"h": 210,
+"cols": 7,
+"frames": 48,
+"fps": 10,
+"footx": 131,
+"footy": 208,
+"name": "House of Mirrors",
+"place": "Every fair",
+"tiles": [
+9,
+2
+]
+},
+{
+"kind": "ride",
+"id": "steamtrain",
+"file": "ride/steamtrain.png",
+"w": 316,
+"h": 167,
+"cols": 6,
+"frames": 48,
+"fps": 10,
+"footx": 157,
+"footy": 165,
+"name": "Small Steam Train",
+"place": "Every fair",
+"tiles": [
+9,
+2
+]
+},
+{
+"kind": "ride",
+"id": "swans",
+"file": "ride/swans.png",
+"w": 254,
+"h": 135,
+"cols": 3,
+"frames": 16,
+"fps": 10,
+"footx": 126,
+"footy": 133,
+"name": "Swan Boats",
+"place": "Every fair",
+"tiles": [
+8,
+1
+]
+},
+{
+"kind": "ride",
+"id": "topspin",
+"file": "ride/topspin.png",
+"w": 222,
+"h": 207,
+"cols": 6,
+"frames": 32,
+"fps": 10,
+"footx": 110,
+"footy": 205,
+"name": "Pocket Emptier",
+"place": "Every fair",
+"tiles": [
+7,
+2
+]
+},
+{
+"kind": "ride",
+"id": "moonbase",
+"file": "ride/moonbase.png",
+"w": 284,
+"h": 148,
+"cols": 3,
+"frames": 16,
+"fps": 10,
+"footx": 141,
+"footy": 146,
+"name": "Piece of Moon",
+"place": "Not on earth",
+"tiles": [
+9,
+1
+]
+},
+{
+"kind": "ride",
+"id": "bigtop",
+"file": "ride/bigtop.png",
+"w": 280,
+"h": 222,
+"cols": 4,
+"frames": 16,
+"fps": 10,
+"footx": 139,
+"footy": 220,
+"name": "Circus Tent",
+"place": "Every fair",
+"tiles": [
+9,
+2
+]
+},
+{
+"kind": "ride",
+"id": "lookout",
+"file": "ride/lookout.png",
+"w": 126,
+"h": 292,
+"cols": 9,
+"frames": 32,
+"fps": 10,
+"footx": 62,
+"footy": 290,
+"name": "Lookout Ring",
+"place": "Every fair",
+"tiles": [
+4,
+3
+]
+},
+{
+"kind": "ride",
+"id": "cakecastle",
+"file": "ride/cakecastle.png",
+"w": 206,
+"h": 169,
+"cols": 4,
+"frames": 16,
+"fps": 10,
+"footx": 102,
+"footy": 167,
+"name": "Bouncy Cake",
+"place": "Every birthday",
+"tiles": [
+7,
+2
+]
+},
+{
+"kind": "ride",
+"id": "whale",
+"file": "ride/whale.png",
+"w": 314,
+"h": 180,
+"cols": 4,
+"frames": 16,
+"fps": 10,
+"footx": 156,
+"footy": 178,
+"name": "Inside the Whale",
+"place": "The deep sea",
+"tiles": [
+10,
+2
+]
+},
+{
+"kind": "ride",
+"id": "monorail",
+"file": "ride/monorail.png",
+"w": 340,
+"h": 125,
+"cols": 5,
+"frames": 48,
+"fps": 10,
+"footx": 169,
+"footy": 123,
+"name": "Monorail",
+"place": "Above the park",
+"tiles": [
+11,
+1
+]
+},
+{
+"kind": "ride",
+"id": "balloons",
+"file": "ride/balloons.png",
+"w": 265,
+"h": 232,
+"cols": 4,
+"frames": 16,
+"fps": 10,
+"footx": 132,
+"footy": 230,
+"name": "Stone Chimney Balloons",
+"place": "Cappadocia",
+"tiles": [
+9,
+2
+]
+},
+{
+"kind": "shop",
+"id": "icecream",
+"file": "shop/icecream.png",
+"w": 76,
+"h": 127,
+"cols": 4,
+"frames": 8,
+"fps": 8,
+"footx": 37,
+"footy": 125,
+"name": "Ice Cream Cone",
+"place": "Italy",
+"tiles": [
+2,
+1
+]
+},
+{
+"kind": "shop",
+"id": "burger",
+"file": "shop/burger.png",
+"w": 116,
+"h": 90,
+"cols": 3,
+"frames": 8,
+"fps": 8,
+"footx": 57,
+"footy": 88,
+"name": "Burger House",
+"place": "United States",
+"tiles": [
+3,
+1
+]
+},
+{
+"kind": "shop",
+"id": "popcorn",
+"file": "shop/popcorn.png",
+"w": 69,
+"h": 107,
+"cols": 4,
+"frames": 8,
+"fps": 8,
+"footx": 33,
+"footy": 105,
+"name": "Popcorn Box",
+"place": "Every fair",
+"tiles": [
+2,
+1
+]
+},
+{
+"kind": "shop",
+"id": "bubbletea",
+"file": "shop/bubbletea.png",
+"w": 68,
+"h": 131,
+"cols": 4,
+"frames": 8,
+"fps": 8,
+"footx": 33,
+"footy": 129,
+"name": "Bubble Tea Cup",
+"place": "Taiwan",
+"tiles": [
+2,
+1
+]
+},
+{
+"kind": "shop",
+"id": "coconut",
+"file": "shop/coconut.png",
+"w": 107,
+"h": 98,
+"cols": 3,
+"frames": 8,
+"fps": 8,
+"footx": 62,
+"footy": 96,
+"name": "Coconut Hut",
+"place": "Samoa",
+"tiles": [
+3,
+1
+]
+},
+{
+"kind": "shop",
+"id": "pretzel",
+"file": "shop/pretzel.png",
+"w": 108,
+"h": 112,
+"cols": 3,
+"frames": 8,
+"fps": 8,
+"footx": 53,
+"footy": 110,
+"name": "Pretzel Window",
+"place": "Germany",
+"tiles": [
+3,
+1
+]
+},
+{
+"kind": "shop",
+"id": "sushi",
+"file": "shop/sushi.png",
+"w": 145,
+"h": 85,
+"cols": 3,
+"frames": 8,
+"fps": 8,
+"footx": 72,
+"footy": 83,
+"name": "Sushi Boats",
+"place": "Japan",
+"tiles": [
+5,
+1
+]
+},
+{
+"kind": "shop",
+"id": "churros",
+"file": "shop/churros.png",
+"w": 94,
+"h": 98,
+"cols": 3,
+"frames": 8,
+"fps": 8,
+"footx": 45,
+"footy": 96,
+"name": "Churros Cart",
+"place": "Spain, Mexico",
+"tiles": [
+3,
+1
+]
+},
+{
+"kind": "shop",
+"id": "chestnuts",
+"file": "shop/chestnuts.png",
+"w": 97,
+"h": 93,
+"cols": 3,
+"frames": 8,
+"fps": 8,
+"footx": 48,
+"footy": 91,
+"name": "Chestnut Cart",
+"place": "Turkey",
+"tiles": [
+3,
+1
+]
+},
+{
+"kind": "shop",
+"id": "satay",
+"file": "shop/satay.png",
+"w": 102,
+"h": 98,
+"cols": 3,
+"frames": 8,
+"fps": 8,
+"footx": 53,
+"footy": 96,
+"name": "Satay Cart",
+"place": "Malaysia",
+"tiles": [
+3,
+1
+]
+},
+{
+"kind": "shop",
+"id": "floss",
+"file": "shop/floss.png",
+"w": 94,
+"h": 98,
+"cols": 3,
+"frames": 8,
+"fps": 8,
+"footx": 45,
+"footy": 96,
+"name": "Candyfloss Cart",
+"place": "Every fair",
+"tiles": [
+3,
+1
+]
+},
+{
+"kind": "shop",
+"id": "balloons",
+"file": "shop/balloons.png",
+"w": 84,
+"h": 117,
+"cols": 4,
+"frames": 8,
+"fps": 8,
+"footx": 41,
+"footy": 115,
+"name": "Balloon Seller",
+"place": "Every fair",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "shop",
+"id": "souvenirs",
+"file": "shop/souvenirs.png",
+"w": 101,
+"h": 114,
+"cols": 4,
+"frames": 8,
+"fps": 8,
+"footx": 49,
+"footy": 112,
+"name": "Souvenir Globe",
+"place": "Everywhere",
+"tiles": [
+3,
+1
+]
+},
+{
+"kind": "shop",
+"id": "hats",
+"file": "shop/hats.png",
+"w": 118,
+"h": 94,
+"cols": 3,
+"frames": 8,
+"fps": 8,
+"footx": 58,
+"footy": 92,
+"name": "The Hat Shop",
+"place": "Ecuador",
+"tiles": [
+3,
+1
+]
+},
+{
+"kind": "game",
+"id": "striker",
+"file": "game/striker.png",
+"w": 56,
+"h": 153,
+"cols": 6,
+"frames": 12,
+"fps": 8,
+"footx": 27,
+"footy": 151,
+"name": "High Striker",
+"place": "Every fair",
+"tiles": [
+2,
+1
+]
+},
+{
+"kind": "game",
+"id": "ducks",
+"file": "game/ducks.png",
+"w": 122,
+"h": 90,
+"cols": 3,
+"frames": 8,
+"fps": 8,
+"footx": 60,
+"footy": 88,
+"name": "Hook a Duck",
+"place": "England",
+"tiles": [
+4,
+1
+]
+},
+{
+"kind": "game",
+"id": "ringtoss",
+"file": "game/ringtoss.png",
+"w": 119,
+"h": 92,
+"cols": 3,
+"frames": 8,
+"fps": 8,
+"footx": 58,
+"footy": 90,
+"name": "Ring Toss",
+"place": "Every fair",
+"tiles": [
+4,
+1
+]
+},
+{
+"kind": "game",
+"id": "cans",
+"file": "game/cans.png",
+"w": 113,
+"h": 88,
+"cols": 3,
+"frames": 10,
+"fps": 8,
+"footx": 55,
+"footy": 86,
+"name": "Tin Can Alley",
+"place": "Every fair",
+"tiles": [
+4,
+1
+]
+},
+{
+"kind": "game",
+"id": "fortune",
+"file": "game/fortune.png",
+"w": 84,
+"h": 112,
+"cols": 4,
+"frames": 8,
+"fps": 8,
+"footx": 41,
+"footy": 110,
+"name": "Fortune Teller",
+"place": "Every fair",
+"tiles": [
+3,
+1
+]
+},
+{
+"kind": "house",
+"id": "gate",
+"file": "house/gate.png",
+"w": 314,
+"h": 189,
+"cols": 3,
+"frames": 12,
+"fps": 8,
+"footx": 156,
+"footy": 187,
+"name": "Park Gate",
+"place": "Your park",
+"tiles": [
+10,
+2
+]
+},
+{
+"kind": "house",
+"id": "toilets",
+"file": "house/toilets.png",
+"w": 130,
+"h": 71,
+"cols": 1,
+"frames": 1,
+"fps": 8,
+"footx": 64,
+"footy": 69,
+"name": "Toilets",
+"place": "Everywhere",
+"tiles": [
+4,
+1
+]
+},
+{
+"kind": "house",
+"id": "firstaid",
+"file": "house/firstaid.png",
+"w": 92,
+"h": 59,
+"cols": 1,
+"frames": 1,
+"fps": 8,
+"footx": 45,
+"footy": 57,
+"name": "First Aid",
+"place": "Everywhere",
+"tiles": [
+3,
+1
+]
+},
+{
+"kind": "house",
+"id": "workshop",
+"file": "house/workshop.png",
+"w": 133,
+"h": 83,
+"cols": 3,
+"frames": 8,
+"fps": 8,
+"footx": 63,
+"footy": 81,
+"name": "Workshop",
+"place": "Everywhere",
+"tiles": [
+4,
+1
+]
+},
+{
+"kind": "house",
+"id": "staffroom",
+"file": "house/staffroom.png",
+"w": 122,
+"h": 65,
+"cols": 2,
+"frames": 6,
+"fps": 8,
+"footx": 60,
+"footy": 63,
+"name": "Staff Room",
+"place": "Everywhere",
+"tiles": [
+4,
+1
+]
+},
+{
+"kind": "house",
+"id": "kiosk",
+"file": "house/kiosk.png",
+"w": 72,
+"h": 99,
+"cols": 3,
+"frames": 4,
+"fps": 8,
+"footx": 35,
+"footy": 97,
+"name": "Information",
+"place": "Everywhere",
+"tiles": [
+2,
+1
+]
+},
+{
+"kind": "house",
+"id": "security",
+"file": "house/security.png",
+"w": 50,
+"h": 68,
+"cols": 3,
+"frames": 4,
+"fps": 8,
+"footx": 24,
+"footy": 66,
+"name": "Security Post",
+"place": "Everywhere",
+"tiles": [
+2,
+1
+]
+},
+{
+"kind": "tree",
+"id": "cherry",
+"file": "tree/cherry.png",
+"w": 99,
+"h": 109,
+"cols": 3,
+"frames": 8,
+"fps": 8,
+"footx": 48,
+"footy": 107,
+"name": "Cherry Tree",
+"place": "Japan",
+"tiles": [
+2,
+1
+]
+},
+{
+"kind": "tree",
+"id": "maple",
+"file": "tree/maple.png",
+"w": 88,
+"h": 111,
+"cols": 4,
+"frames": 8,
+"fps": 8,
+"footx": 45,
+"footy": 109,
+"name": "Maple",
+"place": "Canada",
+"tiles": [
+3,
+1
+]
+},
+{
+"kind": "tree",
+"id": "pine",
+"file": "tree/pine.png",
+"w": 62,
+"h": 107,
+"cols": 4,
+"frames": 8,
+"fps": 8,
+"footx": 30,
+"footy": 105,
+"name": "Pine",
+"place": "Norway",
+"tiles": [
+2,
+1
+]
+},
+{
+"kind": "tree",
+"id": "birch",
+"file": "tree/birch.png",
+"w": 64,
+"h": 106,
+"cols": 4,
+"frames": 8,
+"fps": 8,
+"footx": 32,
+"footy": 104,
+"name": "Birch",
+"place": "Latvia",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "tree",
+"id": "acacia",
+"file": "tree/acacia.png",
+"w": 119,
+"h": 92,
+"cols": 3,
+"frames": 8,
+"fps": 8,
+"footx": 56,
+"footy": 90,
+"name": "Acacia",
+"place": "Kenya",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "tree",
+"id": "bamboo",
+"file": "tree/bamboo.png",
+"w": 83,
+"h": 103,
+"cols": 4,
+"frames": 8,
+"fps": 8,
+"footx": 41,
+"footy": 101,
+"name": "Bamboo",
+"place": "Bhutan",
+"tiles": [
+2,
+1
+]
+},
+{
+"kind": "tree",
+"id": "cypress",
+"file": "tree/cypress.png",
+"w": 29,
+"h": 108,
+"cols": 6,
+"frames": 8,
+"fps": 8,
+"footx": 13,
+"footy": 106,
+"name": "Cypress",
+"place": "Italy",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "tree",
+"id": "olive",
+"file": "tree/olive.png",
+"w": 84,
+"h": 81,
+"cols": 3,
+"frames": 8,
+"fps": 8,
+"footx": 38,
+"footy": 79,
+"name": "Olive Tree",
+"place": "Greece",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "tree",
+"id": "palmtree",
+"file": "tree/palmtree.png",
+"w": 66,
+"h": 114,
+"cols": 4,
+"frames": 8,
+"fps": 8,
+"footx": 24,
+"footy": 112,
+"name": "Palm",
+"place": "Tuvalu",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "tree",
+"id": "jacaranda",
+"file": "tree/jacaranda.png",
+"w": 106,
+"h": 104,
+"cols": 3,
+"frames": 8,
+"fps": 8,
+"footx": 52,
+"footy": 102,
+"name": "Jacaranda",
+"place": "South Africa",
+"tiles": [
+3,
+1
+]
+},
+{
+"kind": "tree",
+"id": "cactus",
+"file": "tree/cactus.png",
+"w": 56,
+"h": 84,
+"cols": 4,
+"frames": 8,
+"fps": 8,
+"footx": 27,
+"footy": 82,
+"name": "Cactus",
+"place": "Mexico",
+"tiles": [
+2,
+1
+]
+},
+{
+"kind": "tree",
+"id": "topiary",
+"file": "tree/topiary.png",
+"w": 92,
+"h": 63,
+"cols": 3,
+"frames": 8,
+"fps": 8,
+"footx": 49,
+"footy": 61,
+"name": "Hedge Elephant",
+"place": "The gardener",
+"tiles": [
+3,
+1
+]
+},
+{
+"kind": "deco",
+"id": "bed1",
+"file": "deco/bed1.png",
+"w": 68,
+"h": 30,
+"cols": 2,
+"frames": 8,
+"fps": 8,
+"footx": 33,
+"footy": 28,
+"name": "Red and Gold Bed",
+"place": "",
+"tiles": [
+3,
+1
+]
+},
+{
+"kind": "deco",
+"id": "bed2",
+"file": "deco/bed2.png",
+"w": 68,
+"h": 30,
+"cols": 2,
+"frames": 8,
+"fps": 8,
+"footx": 33,
+"footy": 28,
+"name": "Rose Bed",
+"place": "",
+"tiles": [
+3,
+1
+]
+},
+{
+"kind": "deco",
+"id": "bed3",
+"file": "deco/bed3.png",
+"w": 68,
+"h": 31,
+"cols": 2,
+"frames": 8,
+"fps": 8,
+"footx": 33,
+"footy": 29,
+"name": "Blue Bed",
+"place": "",
+"tiles": [
+3,
+1
+]
+},
+{
+"kind": "deco",
+"id": "bed4",
+"file": "deco/bed4.png",
+"w": 68,
+"h": 29,
+"cols": 2,
+"frames": 8,
+"fps": 8,
+"footx": 33,
+"footy": 27,
+"name": "Mixed Bed",
+"place": "",
+"tiles": [
+3,
+1
+]
+},
+{
+"kind": "deco",
+"id": "fountain",
+"file": "deco/fountain.png",
+"w": 106,
+"h": 85,
+"cols": 3,
+"frames": 8,
+"fps": 8,
+"footx": 52,
+"footy": 83,
+"name": "Three Bowl Fountain",
+"place": "",
+"tiles": [
+4,
+1
+]
+},
+{
+"kind": "deco",
+"id": "musicfountain",
+"file": "deco/musicfountain.png",
+"w": 142,
+"h": 95,
+"cols": 3,
+"frames": 8,
+"fps": 8,
+"footx": 70,
+"footy": 93,
+"name": "Dancing Fountain",
+"place": "",
+"tiles": [
+5,
+1
+]
+},
+{
+"kind": "deco",
+"id": "statue",
+"file": "deco/statue.png",
+"w": 51,
+"h": 104,
+"cols": 5,
+"frames": 8,
+"fps": 8,
+"footx": 24,
+"footy": 102,
+"name": "The Founder",
+"place": "",
+"tiles": [
+2,
+1
+]
+},
+{
+"kind": "deco",
+"id": "lilypond",
+"file": "deco/lilypond.png",
+"w": 126,
+"h": 54,
+"cols": 2,
+"frames": 8,
+"fps": 8,
+"footx": 62,
+"footy": 52,
+"name": "Lily Pond",
+"place": "",
+"tiles": [
+4,
+1
+]
+},
+{
+"kind": "deco",
+"id": "clock",
+"file": "deco/clock.png",
+"w": 90,
+"h": 56,
+"cols": 3,
+"frames": 8,
+"fps": 8,
+"footx": 44,
+"footy": 54,
+"name": "Flower Clock",
+"place": "",
+"tiles": [
+3,
+1
+]
+},
+{
+"kind": "deco",
+"id": "lamp0",
+"file": "deco/lamp0.png",
+"w": 32,
+"h": 84,
+"cols": 5,
+"frames": 8,
+"fps": 8,
+"footx": 15,
+"footy": 82,
+"name": "Globe Lamp",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "deco",
+"id": "lamp1",
+"file": "deco/lamp1.png",
+"w": 38,
+"h": 72,
+"cols": 4,
+"frames": 8,
+"fps": 8,
+"footx": 18,
+"footy": 70,
+"name": "Lantern Lamp",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "deco",
+"id": "lamp2",
+"file": "deco/lamp2.png",
+"w": 24,
+"h": 88,
+"cols": 6,
+"frames": 8,
+"fps": 8,
+"footx": 11,
+"footy": 86,
+"name": "Dome Lamp",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "deco",
+"id": "lamp3",
+"file": "deco/lamp3.png",
+"w": 27,
+"h": 76,
+"cols": 5,
+"frames": 8,
+"fps": 8,
+"footx": 12,
+"footy": 74,
+"name": "Stone Lamp",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "deco",
+"id": "lamp4",
+"file": "deco/lamp4.png",
+"w": 24,
+"h": 83,
+"cols": 6,
+"frames": 8,
+"fps": 8,
+"footx": 11,
+"footy": 81,
+"name": "Lollipop Lamp",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "deco",
+"id": "lamp5",
+"file": "deco/lamp5.png",
+"w": 20,
+"h": 77,
+"cols": 6,
+"frames": 8,
+"fps": 8,
+"footx": 9,
+"footy": 75,
+"name": "Torch",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "deco",
+"id": "flags",
+"file": "deco/flags.png",
+"w": 117,
+"h": 67,
+"cols": 3,
+"frames": 8,
+"fps": 8,
+"footx": 49,
+"footy": 65,
+"name": "Flag Row",
+"place": "",
+"tiles": [
+4,
+1
+]
+},
+{
+"kind": "deco",
+"id": "totem_clown",
+"file": "deco/totem_clown.png",
+"w": 34,
+"h": 100,
+"cols": 5,
+"frames": 8,
+"fps": 8,
+"footx": 16,
+"footy": 98,
+"name": "Silly Stack",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "deco",
+"id": "snowglobe",
+"file": "deco/snowglobe.png",
+"w": 56,
+"h": 69,
+"cols": 4,
+"frames": 8,
+"fps": 8,
+"footx": 27,
+"footy": 67,
+"name": "Giant Snow Globe",
+"place": "",
+"tiles": [
+2,
+1
+]
+},
+{
+"kind": "deco",
+"id": "bench",
+"file": "deco/bench.png",
+"w": 56,
+"h": 34,
+"cols": 1,
+"frames": 1,
+"fps": 8,
+"footx": 27,
+"footy": 32,
+"name": "Bench",
+"place": "",
+"tiles": [
+2,
+1
+]
+},
+{
+"kind": "deco",
+"id": "benchcroc",
+"file": "deco/benchcroc.png",
+"w": 92,
+"h": 29,
+"cols": 1,
+"frames": 1,
+"fps": 8,
+"footx": 33,
+"footy": 27,
+"name": "Crocodile Bench",
+"place": "",
+"tiles": [
+2,
+1
+]
+},
+{
+"kind": "deco",
+"id": "bin",
+"file": "deco/bin.png",
+"w": 26,
+"h": 46,
+"cols": 1,
+"frames": 1,
+"fps": 8,
+"footx": 12,
+"footy": 44,
+"name": "Hungry Bin",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "deco",
+"id": "signpost",
+"file": "deco/signpost.png",
+"w": 66,
+"h": 87,
+"cols": 1,
+"frames": 1,
+"fps": 8,
+"footx": 32,
+"footy": 85,
+"name": "Signpost",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "deco",
+"id": "hedge",
+"file": "deco/hedge.png",
+"w": 66,
+"h": 31,
+"cols": 1,
+"frames": 1,
+"fps": 8,
+"footx": 32,
+"footy": 29,
+"name": "Hedge",
+"place": "",
+"tiles": [
+3,
+1
+]
+},
+{
+"kind": "deco",
+"id": "queue",
+"file": "deco/queue.png",
+"w": 64,
+"h": 28,
+"cols": 1,
+"frames": 1,
+"fps": 8,
+"footx": 31,
+"footy": 26,
+"name": "Queue Rope",
+"place": "",
+"tiles": [
+2,
+1
+]
+},
+{
+"kind": "deco",
+"id": "fence",
+"file": "deco/fence.png",
+"w": 64,
+"h": 31,
+"cols": 1,
+"frames": 1,
+"fps": 8,
+"footx": 31,
+"footy": 29,
+"name": "Fence",
+"place": "",
+"tiles": [
+2,
+1
+]
+},
+{
+"kind": "deco",
+"id": "arch0",
+"file": "deco/arch0.png",
+"w": 116,
+"h": 99,
+"cols": 1,
+"frames": 1,
+"fps": 8,
+"footx": 56,
+"footy": 97,
+"name": "Rose Arch",
+"place": "",
+"tiles": [
+4,
+1
+]
+},
+{
+"kind": "deco",
+"id": "arch1",
+"file": "deco/arch1.png",
+"w": 116,
+"h": 90,
+"cols": 1,
+"frames": 1,
+"fps": 8,
+"footx": 57,
+"footy": 88,
+"name": "Lantern Gate",
+"place": "",
+"tiles": [
+3,
+1
+]
+},
+{
+"kind": "deco",
+"id": "arch2",
+"file": "deco/arch2.png",
+"w": 106,
+"h": 102,
+"cols": 1,
+"frames": 1,
+"fps": 8,
+"footx": 52,
+"footy": 100,
+"name": "Blue Arch",
+"place": "",
+"tiles": [
+4,
+1
+]
+},
+{
+"kind": "deco",
+"id": "arch3",
+"file": "deco/arch3.png",
+"w": 110,
+"h": 83,
+"cols": 1,
+"frames": 1,
+"fps": 8,
+"footx": 54,
+"footy": 81,
+"name": "Log Gate",
+"place": "",
+"tiles": [
+3,
+1
+]
+},
+{
+"kind": "deco",
+"id": "umbrella_table",
+"file": "deco/umbrella_table.png",
+"w": 78,
+"h": 67,
+"cols": 1,
+"frames": 1,
+"fps": 8,
+"footx": 38,
+"footy": 65,
+"name": "Picnic Table",
+"place": "",
+"tiles": [
+3,
+1
+]
+},
+{
+"kind": "deco",
+"id": "busstop",
+"file": "deco/busstop.png",
+"w": 101,
+"h": 66,
+"cols": 1,
+"frames": 1,
+"fps": 8,
+"footx": 50,
+"footy": 64,
+"name": "Bus Stop",
+"place": "",
+"tiles": [
+3,
+1
+]
+},
+{
+"kind": "car",
+"id": "bus1",
+"file": "car/bus1.png",
+"w": 135,
+"h": 61,
+"cols": 2,
+"frames": 4,
+"fps": 8,
+"footx": 67,
+"footy": 59,
+"name": "Green Bus",
+"place": "",
+"tiles": [
+5,
+1
+]
+},
+{
+"kind": "car",
+"id": "bus2",
+"file": "car/bus2.png",
+"w": 119,
+"h": 79,
+"cols": 2,
+"frames": 4,
+"fps": 8,
+"footx": 59,
+"footy": 77,
+"name": "Double Decker",
+"place": "",
+"tiles": [
+4,
+1
+]
+},
+{
+"kind": "car",
+"id": "bus3",
+"file": "car/bus3.png",
+"w": 141,
+"h": 55,
+"cols": 2,
+"frames": 4,
+"fps": 8,
+"footx": 70,
+"footy": 53,
+"name": "School Bus",
+"place": "",
+"tiles": [
+5,
+1
+]
+},
+{
+"kind": "car",
+"id": "van",
+"file": "car/van.png",
+"w": 91,
+"h": 65,
+"cols": 2,
+"frames": 4,
+"fps": 8,
+"footx": 45,
+"footy": 63,
+"name": "Camper",
+"place": "",
+"tiles": [
+3,
+1
+]
+},
+{
+"kind": "car",
+"id": "truck",
+"file": "car/truck.png",
+"w": 111,
+"h": 58,
+"cols": 2,
+"frames": 4,
+"fps": 8,
+"footx": 55,
+"footy": 56,
+"name": "Supply Truck",
+"place": "",
+"tiles": [
+4,
+1
+]
+},
+{
+"kind": "guest",
+"id": "tourist",
+"file": "guest/tourist.png",
+"w": 36,
+"h": 54,
+"cols": 6,
+"frames": 24,
+"fps": 8,
+"footx": 18,
+"footy": 51,
+"name": "Tourist",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "guest",
+"id": "summer_girl",
+"file": "guest/summer_girl.png",
+"w": 36,
+"h": 54,
+"cols": 6,
+"frames": 24,
+"fps": 8,
+"footx": 18,
+"footy": 51,
+"name": "Summer Girl",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "guest",
+"id": "father",
+"file": "guest/father.png",
+"w": 36,
+"h": 54,
+"cols": 6,
+"frames": 24,
+"fps": 8,
+"footx": 18,
+"footy": 51,
+"name": "Father",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "guest",
+"id": "dashiki",
+"file": "guest/dashiki.png",
+"w": 36,
+"h": 54,
+"cols": 6,
+"frames": 24,
+"fps": 8,
+"footx": 18,
+"footy": 51,
+"name": "Dashiki",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "guest",
+"id": "headscarf",
+"file": "guest/headscarf.png",
+"w": 36,
+"h": 54,
+"cols": 6,
+"frames": 24,
+"fps": 8,
+"footx": 18,
+"footy": 51,
+"name": "Headscarf",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "guest",
+"id": "sari",
+"file": "guest/sari.png",
+"w": 36,
+"h": 54,
+"cols": 6,
+"frames": 24,
+"fps": 8,
+"footx": 18,
+"footy": 51,
+"name": "Sari",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "guest",
+"id": "kilt",
+"file": "guest/kilt.png",
+"w": 36,
+"h": 54,
+"cols": 6,
+"frames": 24,
+"fps": 8,
+"footx": 18,
+"footy": 51,
+"name": "Kilt",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "guest",
+"id": "kimono",
+"file": "guest/kimono.png",
+"w": 36,
+"h": 54,
+"cols": 6,
+"frames": 24,
+"fps": 8,
+"footx": 18,
+"footy": 51,
+"name": "Kimono",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "guest",
+"id": "hanbok",
+"file": "guest/hanbok.png",
+"w": 36,
+"h": 54,
+"cols": 6,
+"frames": 24,
+"fps": 8,
+"footx": 18,
+"footy": 51,
+"name": "Hanbok",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "guest",
+"id": "poncho",
+"file": "guest/poncho.png",
+"w": 36,
+"h": 54,
+"cols": 6,
+"frames": 24,
+"fps": 8,
+"footx": 18,
+"footy": 51,
+"name": "Poncho",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "guest",
+"id": "long_white_shirt",
+"file": "guest/long_white_shirt.png",
+"w": 36,
+"h": 54,
+"cols": 6,
+"frames": 24,
+"fps": 8,
+"footx": 18,
+"footy": 51,
+"name": "Long White Shirt",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "guest",
+"id": "turban",
+"file": "guest/turban.png",
+"w": 36,
+"h": 54,
+"cols": 6,
+"frames": 24,
+"fps": 8,
+"footx": 18,
+"footy": 51,
+"name": "Turban",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "guest",
+"id": "leaf_hat",
+"file": "guest/leaf_hat.png",
+"w": 36,
+"h": 54,
+"cols": 6,
+"frames": 24,
+"fps": 8,
+"footx": 18,
+"footy": 51,
+"name": "Leaf Hat",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "guest",
+"id": "island_girl",
+"file": "guest/island_girl.png",
+"w": 36,
+"h": 54,
+"cols": 6,
+"frames": 24,
+"fps": 8,
+"footx": 18,
+"footy": 51,
+"name": "Island Girl",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "guest",
+"id": "herdsman",
+"file": "guest/herdsman.png",
+"w": 36,
+"h": 54,
+"cols": 6,
+"frames": 24,
+"fps": 8,
+"footx": 18,
+"footy": 51,
+"name": "Herdsman",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "guest",
+"id": "midsummer",
+"file": "guest/midsummer.png",
+"w": 36,
+"h": 54,
+"cols": 6,
+"frames": 24,
+"fps": 8,
+"footx": 18,
+"footy": 51,
+"name": "Midsummer",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "guest",
+"id": "grandmother",
+"file": "guest/grandmother.png",
+"w": 36,
+"h": 54,
+"cols": 6,
+"frames": 24,
+"fps": 8,
+"footx": 18,
+"footy": 51,
+"name": "Grandmother",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "guest",
+"id": "grandfather",
+"file": "guest/grandfather.png",
+"w": 36,
+"h": 54,
+"cols": 6,
+"frames": 24,
+"fps": 8,
+"footx": 18,
+"footy": 51,
+"name": "Grandfather",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "guest",
+"id": "backpacker",
+"file": "guest/backpacker.png",
+"w": 36,
+"h": 54,
+"cols": 6,
+"frames": 24,
+"fps": 8,
+"footx": 18,
+"footy": 51,
+"name": "Backpacker",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "guest",
+"id": "office",
+"file": "guest/office.png",
+"w": 36,
+"h": 54,
+"cols": 6,
+"frames": 24,
+"fps": 8,
+"footx": 18,
+"footy": 51,
+"name": "Office",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "guest",
+"id": "fur_hat",
+"file": "guest/fur_hat.png",
+"w": 36,
+"h": 54,
+"cols": 6,
+"frames": 24,
+"fps": 8,
+"footx": 18,
+"footy": 51,
+"name": "Fur Hat",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "guest",
+"id": "fez",
+"file": "guest/fez.png",
+"w": 36,
+"h": 54,
+"cols": 6,
+"frames": 24,
+"fps": 8,
+"footx": 18,
+"footy": 51,
+"name": "Fez",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "guest",
+"id": "mountain_girl",
+"file": "guest/mountain_girl.png",
+"w": 36,
+"h": 54,
+"cols": 6,
+"frames": 24,
+"fps": 8,
+"footx": 18,
+"footy": 51,
+"name": "Mountain Girl",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "guest",
+"id": "candyfloss",
+"file": "guest/candyfloss.png",
+"w": 36,
+"h": 54,
+"cols": 6,
+"frames": 24,
+"fps": 8,
+"footx": 18,
+"footy": 51,
+"name": "Candyfloss",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "guest",
+"id": "girl_with_balloon",
+"file": "guest/girl_with_balloon.png",
+"w": 36,
+"h": 54,
+"cols": 6,
+"frames": 24,
+"fps": 8,
+"footx": 18,
+"footy": 51,
+"name": "Girl With Balloon",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "guest",
+"id": "boy_with_ice",
+"file": "guest/boy_with_ice.png",
+"w": 36,
+"h": 54,
+"cols": 6,
+"frames": 24,
+"fps": 8,
+"footx": 18,
+"footy": 51,
+"name": "Boy With Ice",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "guest",
+"id": "cap_kid",
+"file": "guest/cap_kid.png",
+"w": 36,
+"h": 54,
+"cols": 6,
+"frames": 24,
+"fps": 8,
+"footx": 18,
+"footy": 51,
+"name": "Cap Kid",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "guest",
+"id": "little_scarf",
+"file": "guest/little_scarf.png",
+"w": 36,
+"h": 54,
+"cols": 6,
+"frames": 24,
+"fps": 8,
+"footx": 18,
+"footy": 51,
+"name": "Little Scarf",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "guest",
+"id": "small_hero",
+"file": "guest/small_hero.png",
+"w": 36,
+"h": 54,
+"cols": 6,
+"frames": 24,
+"fps": 8,
+"footx": 18,
+"footy": 51,
+"name": "Small Hero",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "guest",
+"id": "princess",
+"file": "guest/princess.png",
+"w": 36,
+"h": 54,
+"cols": 6,
+"frames": 24,
+"fps": 8,
+"footx": 18,
+"footy": 51,
+"name": "Princess",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "guest",
+"id": "afro_kid",
+"file": "guest/afro_kid.png",
+"w": 36,
+"h": 54,
+"cols": 6,
+"frames": 24,
+"fps": 8,
+"footx": 18,
+"footy": 51,
+"name": "Afro Kid",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "guest",
+"id": "cat_ears",
+"file": "guest/cat_ears.png",
+"w": 36,
+"h": 54,
+"cols": 6,
+"frames": 24,
+"fps": 8,
+"footx": 18,
+"footy": 51,
+"name": "Cat Ears",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "staff",
+"id": "cleaner",
+"file": "staff/cleaner.png",
+"w": 36,
+"h": 54,
+"cols": 6,
+"frames": 24,
+"fps": 8,
+"footx": 18,
+"footy": 51,
+"name": "Cleaner",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "staff",
+"id": "mechanic",
+"file": "staff/mechanic.png",
+"w": 36,
+"h": 54,
+"cols": 6,
+"frames": 24,
+"fps": 8,
+"footx": 18,
+"footy": 51,
+"name": "Mechanic",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "staff",
+"id": "guard",
+"file": "staff/guard.png",
+"w": 36,
+"h": 54,
+"cols": 6,
+"frames": 24,
+"fps": 8,
+"footx": 18,
+"footy": 51,
+"name": "Guard",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "staff",
+"id": "cook",
+"file": "staff/cook.png",
+"w": 36,
+"h": 54,
+"cols": 6,
+"frames": 24,
+"fps": 8,
+"footx": 18,
+"footy": 51,
+"name": "Cook",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "staff",
+"id": "first_aid",
+"file": "staff/first_aid.png",
+"w": 36,
+"h": 54,
+"cols": 6,
+"frames": 24,
+"fps": 8,
+"footx": 18,
+"footy": 51,
+"name": "First Aid",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "staff",
+"id": "drummer",
+"file": "staff/drummer.png",
+"w": 36,
+"h": 54,
+"cols": 6,
+"frames": 24,
+"fps": 8,
+"footx": 18,
+"footy": 51,
+"name": "Drummer",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "mascot",
+"id": "tapir",
+"file": "mascot/tapir.png",
+"w": 44,
+"h": 60,
+"cols": 6,
+"frames": 24,
+"fps": 8,
+"footx": 22,
+"footy": 57,
+"name": "Tapir",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "mascot",
+"id": "panda",
+"file": "mascot/panda.png",
+"w": 44,
+"h": 60,
+"cols": 6,
+"frames": 24,
+"fps": 8,
+"footx": 22,
+"footy": 57,
+"name": "Panda",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "mascot",
+"id": "hornbill",
+"file": "mascot/hornbill.png",
+"w": 44,
+"h": 60,
+"cols": 6,
+"frames": 24,
+"fps": 8,
+"footx": 22,
+"footy": 57,
+"name": "Hornbill",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "mascot",
+"id": "frog",
+"file": "mascot/frog.png",
+"w": 44,
+"h": 60,
+"cols": 6,
+"frames": 24,
+"fps": 8,
+"footx": 22,
+"footy": 57,
+"name": "Frog",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "item",
+"id": "burger",
+"file": "item/burger.png",
+"w": 26,
+"h": 26,
+"cols": 1,
+"frames": 1,
+"fps": 1,
+"footx": 13,
+"footy": 25,
+"name": "Burger",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "item",
+"id": "popcorn",
+"file": "item/popcorn.png",
+"w": 26,
+"h": 26,
+"cols": 1,
+"frames": 1,
+"fps": 1,
+"footx": 13,
+"footy": 25,
+"name": "Popcorn",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "item",
+"id": "coconut",
+"file": "item/coconut.png",
+"w": 26,
+"h": 26,
+"cols": 1,
+"frames": 1,
+"fps": 1,
+"footx": 13,
+"footy": 25,
+"name": "Coconut",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "item",
+"id": "pretzel",
+"file": "item/pretzel.png",
+"w": 26,
+"h": 26,
+"cols": 1,
+"frames": 1,
+"fps": 1,
+"footx": 13,
+"footy": 25,
+"name": "Pretzel",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "item",
+"id": "sushi",
+"file": "item/sushi.png",
+"w": 26,
+"h": 26,
+"cols": 1,
+"frames": 1,
+"fps": 1,
+"footx": 13,
+"footy": 25,
+"name": "Sushi",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "item",
+"id": "satay",
+"file": "item/satay.png",
+"w": 26,
+"h": 26,
+"cols": 1,
+"frames": 1,
+"fps": 1,
+"footx": 13,
+"footy": 25,
+"name": "Satay",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "item",
+"id": "floss",
+"file": "item/floss.png",
+"w": 26,
+"h": 26,
+"cols": 1,
+"frames": 1,
+"fps": 1,
+"footx": 13,
+"footy": 25,
+"name": "Floss",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "item",
+"id": "cone",
+"file": "item/cone.png",
+"w": 26,
+"h": 26,
+"cols": 1,
+"frames": 1,
+"fps": 1,
+"footx": 13,
+"footy": 25,
+"name": "Cone",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "item",
+"id": "churro",
+"file": "item/churro.png",
+"w": 26,
+"h": 26,
+"cols": 1,
+"frames": 1,
+"fps": 1,
+"footx": 13,
+"footy": 25,
+"name": "Churro",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "item",
+"id": "taco",
+"file": "item/taco.png",
+"w": 26,
+"h": 26,
+"cols": 1,
+"frames": 1,
+"fps": 1,
+"footx": 13,
+"footy": 25,
+"name": "Taco",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "item",
+"id": "tea",
+"file": "item/tea.png",
+"w": 26,
+"h": 26,
+"cols": 1,
+"frames": 1,
+"fps": 1,
+"footx": 13,
+"footy": 25,
+"name": "Tea",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "item",
+"id": "corn",
+"file": "item/corn.png",
+"w": 26,
+"h": 26,
+"cols": 1,
+"frames": 1,
+"fps": 1,
+"footx": 13,
+"footy": 25,
+"name": "Corn",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "item",
+"id": "waffle",
+"file": "item/waffle.png",
+"w": 26,
+"h": 26,
+"cols": 1,
+"frames": 1,
+"fps": 1,
+"footx": 13,
+"footy": 25,
+"name": "Waffle",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "item",
+"id": "dumpling",
+"file": "item/dumpling.png",
+"w": 26,
+"h": 26,
+"cols": 1,
+"frames": 1,
+"fps": 1,
+"footx": 13,
+"footy": 25,
+"name": "Dumpling",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "item",
+"id": "lemonade",
+"file": "item/lemonade.png",
+"w": 26,
+"h": 26,
+"cols": 1,
+"frames": 1,
+"fps": 1,
+"footx": 13,
+"footy": 25,
+"name": "Lemonade",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "item",
+"id": "balloon",
+"file": "item/balloon.png",
+"w": 26,
+"h": 26,
+"cols": 1,
+"frames": 1,
+"fps": 1,
+"footx": 13,
+"footy": 25,
+"name": "Balloon",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "item",
+"id": "bear",
+"file": "item/bear.png",
+"w": 26,
+"h": 26,
+"cols": 1,
+"frames": 1,
+"fps": 1,
+"footx": 13,
+"footy": 25,
+"name": "Bear",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "item",
+"id": "hat",
+"file": "item/hat.png",
+"w": 26,
+"h": 26,
+"cols": 1,
+"frames": 1,
+"fps": 1,
+"footx": 13,
+"footy": 25,
+"name": "Hat",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "item",
+"id": "map",
+"file": "item/map.png",
+"w": 26,
+"h": 26,
+"cols": 1,
+"frames": 1,
+"fps": 1,
+"footx": 13,
+"footy": 25,
+"name": "Map",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "item",
+"id": "ticket",
+"file": "item/ticket.png",
+"w": 26,
+"h": 26,
+"cols": 1,
+"frames": 1,
+"fps": 1,
+"footx": 13,
+"footy": 25,
+"name": "Ticket",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "item",
+"id": "coin",
+"file": "item/coin.png",
+"w": 26,
+"h": 26,
+"cols": 1,
+"frames": 1,
+"fps": 1,
+"footx": 13,
+"footy": 25,
+"name": "Coin",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "item",
+"id": "heart",
+"file": "item/heart.png",
+"w": 26,
+"h": 26,
+"cols": 1,
+"frames": 1,
+"fps": 1,
+"footx": 13,
+"footy": 25,
+"name": "Heart",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "item",
+"id": "sick",
+"file": "item/sick.png",
+"w": 26,
+"h": 26,
+"cols": 1,
+"frames": 1,
+"fps": 1,
+"footx": 13,
+"footy": 25,
+"name": "Sick",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "item",
+"id": "happy",
+"file": "item/happy.png",
+"w": 26,
+"h": 26,
+"cols": 1,
+"frames": 1,
+"fps": 1,
+"footx": 13,
+"footy": 25,
+"name": "Happy",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "item",
+"id": "wrench",
+"file": "item/wrench.png",
+"w": 26,
+"h": 26,
+"cols": 1,
+"frames": 1,
+"fps": 1,
+"footx": 13,
+"footy": 25,
+"name": "Wrench",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "item",
+"id": "broom",
+"file": "item/broom.png",
+"w": 26,
+"h": 26,
+"cols": 1,
+"frames": 1,
+"fps": 1,
+"footx": 13,
+"footy": 25,
+"name": "Broom",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "item",
+"id": "umbrella",
+"file": "item/umbrella.png",
+"w": 26,
+"h": 26,
+"cols": 1,
+"frames": 1,
+"fps": 1,
+"footx": 13,
+"footy": 25,
+"name": "Umbrella",
+"place": "",
+"tiles": [
+1,
+1
+]
+},
+{
+"kind": "item",
+"id": "gift",
+"file": "item/gift.png",
+"w": 26,
+"h": 26,
+"cols": 1,
+"frames": 1,
+"fps": 1,
+"footx": 13,
+"footy": 25,
+"name": "Gift",
+"place": "",
+"tiles": [
+1,
+1
+]
+}
+],
+"ways": [
+{
+"id": "cobble",
+"name": "Old cobbles",
+"file": "ground/cobble.png",
+"code": "a"
+},
+{
+"id": "slabs",
+"name": "Cream slabs",
+"file": "ground/slabs.png",
+"code": "b"
+},
+{
+"id": "brick",
+"name": "Herringbone",
+"file": "ground/brick.png",
+"code": "c"
+},
+{
+"id": "deck",
+"name": "Boardwalk",
+"file": "ground/deck.png",
+"code": "d"
+},
+{
+"id": "mosaic",
+"name": "Star mosaic",
+"file": "ground/mosaic.png",
+"code": "e"
+},
+{
+"id": "wave",
+"name": "Wave stones",
+"file": "ground/wave.png",
+"code": "f"
+},
+{
+"id": "candy",
+"name": "Candy stripes",
+"file": "ground/candy.png",
+"code": "g"
+},
+{
+"id": "petal",
+"name": "Petal path",
+"file": "ground/petal.png",
+"code": "h"
+},
+{
+"id": "glow",
+"name": "Night lights",
+"file": "ground/glow.png",
+"code": "i"
+},
+{
+"id": "rubber",
+"name": "Play floor",
+"file": "ground/rubber.png",
+"code": "j"
+},
+{
+"id": "crazy",
+"name": "Broken stone",
+"file": "ground/crazy.png",
+"code": "k"
+},
+{
+"id": "lava",
+"name": "Lava crack",
+"file": "ground/lava.png",
+"code": "l"
+},
+{
+"id": "sand",
+"name": "Sand",
+"file": "ground/sand.png",
+"code": "m"
+},
+{
+"id": "asphalt",
+"name": "Road",
+"file": "ground/asphalt.png",
+"code": "n"
+},
+{
+"id": "snow",
+"name": "Snow",
+"file": "ground/snow.png",
+"code": "o"
+}
+]
+}

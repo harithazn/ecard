@@ -22,4 +22,11 @@ def main(out, title, cols, z, cw, ch, names, N=12):
     if gif: P = F[0].quantize(255, dither=0); F = [f.quantize(palette=F[0].quantize(200, method=2), dither=0) for f in F]; F[0].save(out, save_all=True, append_images=F[1:], duration=90, loop=0, optimize=True)
     else: F[0].save(out)
     print(out, S.size)
+def plain(out, title, draws, z=2, N=8):  # a strip sheet of ready drawings that move
+    F = []
+    for k in range(N):
+        I = [d(k / N).image() for d in draws]; w = max(i.width for i in I) * z + 24; S = Image.new('RGB', (w, 44 + sum(i.height * z + 22 for i in I)), BG); t = text(title, 'fdee9c', 3); S.paste(t, (12, 10), t); y = 44
+        for i in I: C = Image.new('RGB', (i.width, i.height + 5), GROUND); C.paste(i, (0, 1), i); S.paste(C.resize((C.width * z, C.height * z), 0), (12, y)); y += i.height * z + 22
+        F.append(S)
+    F = [f.quantize(palette=F[0].quantize(220, method=2), dither=0) for f in F]; F[0].save(out, save_all=True, append_images=F[1:], duration=130, loop=0, optimize=True) if N > 1 else F[0].save(out); print(out, F[0].size)
 if __name__ == '__main__': a = sys.argv[1:]; main(*a[:6], a[6:])

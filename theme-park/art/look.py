@@ -1,6 +1,6 @@
 # look at drawings alone, large: python3 look.py rides/europe.py carousel viking [-z 3] [-f 1]   -> scratch/look.png
 import sys, importlib.util, os, numpy as np
-H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); sys.path.insert(0, H + '/rides')
+H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); sys.path.insert(0, H + '/rides'); sys.path.insert(0, H + '/park')
 from PIL import Image
 a = sys.argv[1:]; z = 3; fr = 1; out = os.environ.get('OUT', '/tmp/look.png')
 if '-z' in a: i = a.index('-z'); z = int(a[i + 1]); del a[i:i + 2]

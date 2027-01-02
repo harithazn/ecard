@@ -202,6 +202,7 @@ def head(e, x, y, p, back=False, happy=1):  # x is the middle, y the chin
     if not (back and st == 'scarf'): e.rows(x, y + 3, F, c, L if st != 'scarf' else None)
     if st == 'scarf' and not back: e.rows(x, y + 2, ['.ttttttttt.', 'ttt.....ttt', 'tt.......tt', 't.........t', 't.........t', 't.........t', 'tt.......tt', 'ttt.....tTT'], c)
     if st in ('short', 'long', 'bun', 'tails', 'curl'): e.rows(x, y, ['...hhhhh...', '.hhHHHhhhd.', 'hhHHhhhhhdd', 'hhHhhhhhhdd', 'hhhhdhhhddd' if seed_of(p) else 'hhhhhh.hhdd', 'hh.......dd', 'h.........d'] if not back else ['...hhhhh...', '.hhHHHhhhd.', 'hhHHhhhhhdd', 'hhHhhhhhhdd'], c, L)
+    if back and st in ('short', 'long', 'bun', 'tails', 'curl'): e.rows(x, y + 3, F, c)
     if st == 'curl': [e.dots([(x + a, y + b)], H[5] if (a + b) % 3 else H[1]) for a, b in ((1, 1), (3, 0), (5, 1), (7, 0), (9, 2), (2, 3), (4, 3), (6, 3), (8, 3), (0, 4))]
     if st == 'bun': e.ball(x + 5.5, y - 2, 3, 2.6, H, .5, spec=0)
     if st == 'afro' and not back: e.rows(x, y + 3, FACE, c)

@@ -1,0 +1,247 @@
+#kind	id	file	w	h	cols	frames	fps	footx	footy	tilesw	tilesh	name	place
+ride	carousel	ride/carousel.png	216	234	5	16	10	107	232	7	2	The Gallopers	England
+ride	ferris	ride/ferris.png	239	266	5	16	10	118	264	7	2	Great Wheel	United States
+ride	viking	ride/viking.png	246	207	4	16	10	123	205	7	2	Longship	Norway
+ride	helter	ride/helter.png	130	255	10	48	10	64	253	5	2	Helter Skelter	England
+ride	chairswing	ride/chairswing.png	277	221	4	16	10	136	219	7	2	Mountain Swing	Austria
+ride	teacups	ride/teacups.png	222	121	3	16	10	110	119	7	1	Blue Tile Cups	Portugal
+ride	matryoshka	ride/matryoshka.png	222	139	4	16	10	110	137	7	1	Nesting Dolls	Russia
+ride	windmill	ride/windmill.png	222	252	5	16	10	110	250	7	2	Windmill Wheel	Netherlands
+ride	geyser	ride/geyser.png	157	277	8	32	10	78	275	5	3	Geyser Tower	Iceland
+ride	icehill	ride/icehill.png	285	181	6	48	10	142	179	9	2	Ice Hill	Russia
+ride	dragoncoaster	ride/dragoncoaster.png	320	173	6	48	10	159	171	10	2	Dragon and Pearl	China
+ride	koinobori	ride/koinobori.png	286	217	4	16	10	142	215	5	2	Flying Carp	Japan
+ride	wau	ride/wau.png	276	205	4	16	10	137	203	4	2	Moon Kites	Malaysia
+ride	gasing	ride/gasing.png	210	120	4	16	10	104	118	6	1	Giant Tops	Malaysia
+ride	handwheel	ride/handwheel.png	180	209	5	16	10	89	207	6	2	Wheel Without Engine	Myanmar
+ride	bamboo_swing	ride/bamboo_swing.png	170	207	5	16	10	85	205	5	2	Bamboo Swing	Nepal
+ride	rocket	ride/rocket.png	186	231	5	16	10	92	229	6	2	Rain Rockets	Thailand, Laos
+ride	basketboats	ride/basketboats.png	218	110	3	16	10	108	108	7	1	Basket Boats	Vietnam
+ride	skylantern	ride/skylantern.png	198	255	7	32	10	98	253	5	2	Wish Lanterns	Taiwan
+ride	buntower	ride/buntower.png	136	250	6	16	10	67	248	5	2	Bun Tower	Hong Kong
+ride	seesaw	ride/seesaw.png	190	132	4	16	10	94	130	6	1	Jumping Board	Korea
+ride	jeepney	ride/jeepney.png	270	195	4	16	10	134	193	5	2	Flying Jeepneys	Philippines
+ride	autorick	ride/autorick.png	226	144	4	16	10	112	142	7	1	Rickshaw Dance	India
+ride	palanquins	ride/palanquins.png	282	134	3	16	10	140	132	8	1	Dream Palanquins	Ghana
+ride	umbrellas	ride/umbrellas.png	260	208	4	16	10	129	206	6	2	Velvet Umbrellas	Ethiopia
+ride	jumpers	ride/jumpers.png	218	128	4	16	10	108	126	7	1	High Jumpers	Kenya, Tanzania
+ride	dhow	ride/dhow.png	228	210	4	16	10	113	208	8	2	Dhow on a Wave	Zanzibar
+ride	baobab	ride/baobab.png	202	220	5	16	10	100	218	7	2	Upside Down Tree	Madagascar
+ride	flume	ride/flume.png	319	184	6	48	10	159	182	10	2	Dugout Flume	Botswana
+ride	pyramid	ride/pyramid.png	330	183	6	48	10	164	181	11	2	Pyramid Mine Train	Egypt
+ride	swingboats	ride/swingboats.png	226	162	4	16	10	112	160	7	2	Street Swing Boats	Egypt
+ride	tagines	ride/tagines.png	230	153	4	16	10	114	151	7	1	Dancing Tagines	Morocco
+ride	danfo	ride/danfo.png	205	124	4	16	10	103	122	7	1	Yellow Bus	Nigeria
+ride	chukudu	ride/chukudu.png	260	126	3	16	10	129	124	7	1	Wooden Scooters	DR Congo
+ride	ostrich	ride/ostrich.png	226	140	4	16	10	112	138	7	1	Ostrich Race	South Africa
+ride	carpet	ride/carpet.png	250	178	4	16	10	124	176	7	2	Flying Carpet	Turkey
+ride	pearls	ride/pearls.png	242	173	5	32	10	120	171	8	2	Pearl Divers	Bahrain, Kuwait
+ride	voladores	ride/voladores.png	250	258	6	32	10	124	256	4	2	The Flyers	Mexico
+ride	alebrijes	ride/alebrijes.png	246	191	4	16	10	120	189	8	2	Fever Animals	Mexico
+ride	bobsled	ride/bobsled.png	326	188	6	48	10	162	186	11	2	Bobsled Without Snow	Jamaica
+ride	steelpans	ride/steelpans.png	238	141	4	16	10	118	139	7	1	Steel Pan Bounce	Trinidad
+ride	oldcars	ride/oldcars.png	290	161	3	16	10	144	159	10	2	Old Car Bumpers	Cuba
+ride	flowerwheel	ride/flowerwheel.png	202	226	5	16	10	99	224	6	2	Flower Wheel	Colombia
+ride	cablecar	ride/cablecar.png	329	172	6	48	10	163	170	11	2	Mountain Cable Car	Bolivia
+ride	samba	ride/samba.png	226	221	4	16	10	112	219	7	2	Carnival Toucan	Brazil
+ride	bananasled	ride/bananasled.png	307	190	6	48	10	152	188	10	2	Banana Trunk Sled	Rapa Nui
+ride	kitewheel	ride/kitewheel.png	212	241	5	16	10	105	239	7	2	Giant Paper Kite	Guatemala
+ride	condor	ride/condor.png	282	157	3	16	10	140	155	7	1	Condor	Argentina, Chile
+ride	timber	ride/timber.png	334	184	6	48	10	166	182	11	2	Timber Coaster	Canada
+ride	blanket	ride/blanket.png	212	181	4	16	10	105	179	7	2	Blanket Toss	Alaska, Greenland
+ride	cornmaze	ride/cornmaze.png	253	184	5	32	10	126	182	8	2	Corn Maze	United States
+ride	landdive	ride/landdive.png	201	241	8	48	10	99	239	7	2	Land Dive Tower	Vanuatu
+ride	bigwave	ride/bigwave.png	274	153	5	32	10	136	151	9	1	The Wave	Hawaii
+ride	drysail	ride/drysail.png	322	122	5	48	10	160	120	10	1	Dry River Race	Australia
+ride	kangaroo	ride/kangaroo.png	244	145	4	16	10	121	143	7	1	Kangaroo Hop	Australia
+ride	zorb	ride/zorb.png	316	185	6	48	10	160	183	10	2	Zorb Hill	New Zealand
+ride	stonemoney	ride/stonemoney.png	266	130	4	32	10	132	128	9	1	Rolling Stone Money	Yap, Micronesia
+ride	outrigger	ride/outrigger.png	282	137	3	16	10	140	135	9	1	Outriggers	Marshall Islands
+ride	frigates	ride/frigates.png	274	204	4	16	10	136	202	5	2	Frigate Birds	Nauru
+ride	kiiking	ride/kiiking.png	178	215	7	32	10	88	213	5	2	Over the Top Swing	Estonia
+ride	castle	ride/castle.png	277	223	7	48	10	137	221	9	2	The Count Is Home	Romania
+ride	nessie	ride/nessie.png	310	158	3	16	10	154	156	10	1	Monster of the Loch	Scotland
+ride	gondolas	ride/gondolas.png	310	156	5	48	10	154	154	10	1	Gondolas and Masks	Italy
+ride	flamenca	ride/flamenca.png	244	227	4	16	10	121	225	7	2	The Skirt	Spain
+ride	aeroplanes	ride/aeroplanes.png	282	199	4	16	10	140	197	4	2	Flying Machines	France
+ride	alpslide	ride/alpslide.png	324	181	6	48	10	161	179	11	2	Alpine Slide	Switzerland
+ride	sauna	ride/sauna.png	305	171	6	48	10	160	169	9	2	Sauna Splash	Finland
+ride	horse_troy	ride/horse_troy.png	280	218	7	48	10	139	216	9	2	Wooden Horse	Greece
+ride	dragonslide	ride/dragonslide.png	265	137	3	16	10	132	135	9	1	Air Dragon	Poland
+ride	karts	ride/karts.png	300	113	5	48	10	149	111	9	1	Harbour Grand Prix	Monaco
+ride	eggs	ride/eggs.png	238	123	3	16	10	118	121	7	1	Painted Eggs	Ukraine
+ride	seafort	ride/seafort.png	284	200	5	32	10	141	198	9	2	Fort in the Sea	Sealand
+ride	camels	ride/camels.png	284	128	3	16	10	141	126	8	1	Rock Art Camels	Somaliland
+ride	cargobikes	ride/cargobikes.png	254	124	3	16	10	126	122	8	1	Cargo Bikes	Freetown Christiania
+ride	trolley	ride/trolley.png	314	132	5	48	10	156	130	10	1	Trolleybus 19	Transnistria
+ride	tangerine	ride/tangerine.png	222	226	6	32	10	110	224	7	2	Tangerine Drop	Abkhazia
+ride	shadowplay	ride/shadowplay.png	202	153	4	16	10	100	151	6	1	Shadow Theatre	Northern Cyprus
+ride	duneslide	ride/duneslide.png	316	145	5	48	10	157	143	10	1	Dune Slide	Western Sahara
+ride	embroidery	ride/embroidery.png	236	181	4	16	10	117	179	7	2	Red Thread Swing	Palestine
+ride	puffins	ride/puffins.png	258	184	5	32	10	128	182	8	2	Puffin Jump	Faroe Islands
+ride	driftwood	ride/driftwood.png	218	202	4	16	10	108	200	7	2	Driftwood Tower	Ladonia
+ride	penguins	ride/penguins.png	282	161	6	48	10	141	159	9	2	Penguin Slide	Antarctica
+ride	elephants	ride/elephants.png	290	159	3	16	10	144	157	9	1	Elephants in Silk	Sri Lanka
+ride	luckycat	ride/luckycat.png	198	206	6	32	10	92	204	6	2	The Lucky Cat	Japan
+ride	jingletruck	ride/jingletruck.png	250	144	4	16	10	124	142	8	1	Jingle Truck	Pakistan
+ride	lighttrees	ride/lighttrees.png	270	224	4	16	10	132	222	9	2	Trees of Light	Singapore
+ride	tiletower	ride/tiletower.png	154	286	8	32	10	76	284	5	3	Blue Tile Tower	Uzbekistan
+ride	yurts	ride/yurts.png	246	181	4	16	10	122	179	8	2	Whirling Yurts	Mongolia
+ride	bullrace	ride/bullrace.png	316	120	4	32	10	158	118	10	1	Mud Bull Race	Indonesia
+ride	looper	ride/looper.png	365	218	6	48	10	181	216	12	2	Double You Coaster	Every fair
+ride	octopus	ride/octopus.png	258	173	4	16	10	128	171	8	2	The Octopus	Every fair
+ride	funhouse	ride/funhouse.png	264	210	7	48	10	131	208	9	2	House of Mirrors	Every fair
+ride	steamtrain	ride/steamtrain.png	316	167	6	48	10	157	165	9	2	Small Steam Train	Every fair
+ride	swans	ride/swans.png	254	135	3	16	10	126	133	8	1	Swan Boats	Every fair
+ride	topspin	ride/topspin.png	222	207	6	32	10	110	205	7	2	Pocket Emptier	Every fair
+ride	moonbase	ride/moonbase.png	284	148	3	16	10	141	146	9	1	Piece of Moon	Not on earth
+ride	bigtop	ride/bigtop.png	280	222	4	16	10	139	220	9	2	Circus Tent	Every fair
+ride	lookout	ride/lookout.png	126	292	9	32	10	62	290	4	3	Lookout Ring	Every fair
+ride	cakecastle	ride/cakecastle.png	206	169	4	16	10	102	167	7	2	Bouncy Cake	Every birthday
+ride	whale	ride/whale.png	314	180	4	16	10	156	178	10	2	Inside the Whale	The deep sea
+ride	monorail	ride/monorail.png	340	125	5	48	10	169	123	11	1	Monorail	Above the park
+ride	balloons	ride/balloons.png	265	232	4	16	10	132	230	9	2	Stone Chimney Balloons	Cappadocia
+shop	icecream	shop/icecream.png	76	127	4	8	8	37	125	2	1	Ice Cream Cone	Italy
+shop	burger	shop/burger.png	116	90	3	8	8	57	88	3	1	Burger House	United States
+shop	popcorn	shop/popcorn.png	69	107	4	8	8	33	105	2	1	Popcorn Box	Every fair
+shop	bubbletea	shop/bubbletea.png	68	131	4	8	8	33	129	2	1	Bubble Tea Cup	Taiwan
+shop	coconut	shop/coconut.png	107	98	3	8	8	62	96	3	1	Coconut Hut	Samoa
+shop	pretzel	shop/pretzel.png	108	112	3	8	8	53	110	3	1	Pretzel Window	Germany
+shop	sushi	shop/sushi.png	145	85	3	8	8	72	83	5	1	Sushi Boats	Japan
+shop	churros	shop/churros.png	94	98	3	8	8	45	96	3	1	Churros Cart	Spain, Mexico
+shop	chestnuts	shop/chestnuts.png	97	93	3	8	8	48	91	3	1	Chestnut Cart	Turkey
+shop	satay	shop/satay.png	102	98	3	8	8	53	96	3	1	Satay Cart	Malaysia
+shop	floss	shop/floss.png	94	98	3	8	8	45	96	3	1	Candyfloss Cart	Every fair
+shop	balloons	shop/balloons.png	84	117	4	8	8	41	115	1	1	Balloon Seller	Every fair
+shop	souvenirs	shop/souvenirs.png	101	114	4	8	8	49	112	3	1	Souvenir Globe	Everywhere
+shop	hats	shop/hats.png	118	94	3	8	8	58	92	3	1	The Hat Shop	Ecuador
+game	striker	game/striker.png	56	153	6	12	8	27	151	2	1	High Striker	Every fair
+game	ducks	game/ducks.png	122	90	3	8	8	60	88	4	1	Hook a Duck	England
+game	ringtoss	game/ringtoss.png	119	92	3	8	8	58	90	4	1	Ring Toss	Every fair
+game	cans	game/cans.png	113	88	3	10	8	55	86	4	1	Tin Can Alley	Every fair
+game	fortune	game/fortune.png	84	112	4	8	8	41	110	3	1	Fortune Teller	Every fair
+house	gate	house/gate.png	314	189	3	12	8	156	187	10	2	Park Gate	Your park
+house	toilets	house/toilets.png	130	71	1	1	8	64	69	4	1	Toilets	Everywhere
+house	firstaid	house/firstaid.png	92	59	1	1	8	45	57	3	1	First Aid	Everywhere
+house	workshop	house/workshop.png	133	83	3	8	8	63	81	4	1	Workshop	Everywhere
+house	staffroom	house/staffroom.png	122	65	2	6	8	60	63	4	1	Staff Room	Everywhere
+house	kiosk	house/kiosk.png	72	99	3	4	8	35	97	2	1	Information	Everywhere
+house	security	house/security.png	50	68	3	4	8	24	66	2	1	Security Post	Everywhere
+tree	cherry	tree/cherry.png	99	109	3	8	8	48	107	2	1	Cherry Tree	Japan
+tree	maple	tree/maple.png	88	111	4	8	8	45	109	3	1	Maple	Canada
+tree	pine	tree/pine.png	62	107	4	8	8	30	105	2	1	Pine	Norway
+tree	birch	tree/birch.png	64	106	4	8	8	32	104	1	1	Birch	Latvia
+tree	acacia	tree/acacia.png	119	92	3	8	8	56	90	1	1	Acacia	Kenya
+tree	bamboo	tree/bamboo.png	83	103	4	8	8	41	101	2	1	Bamboo	Bhutan
+tree	cypress	tree/cypress.png	29	108	6	8	8	13	106	1	1	Cypress	Italy
+tree	olive	tree/olive.png	84	81	3	8	8	38	79	1	1	Olive Tree	Greece
+tree	palmtree	tree/palmtree.png	66	114	4	8	8	24	112	1	1	Palm	Tuvalu
+tree	jacaranda	tree/jacaranda.png	106	104	3	8	8	52	102	3	1	Jacaranda	South Africa
+tree	cactus	tree/cactus.png	56	84	4	8	8	27	82	2	1	Cactus	Mexico
+tree	topiary	tree/topiary.png	92	63	3	8	8	49	61	3	1	Hedge Elephant	The gardener
+deco	bed1	deco/bed1.png	68	30	2	8	8	33	28	3	1	Red and Gold Bed	-
+deco	bed2	deco/bed2.png	68	30	2	8	8	33	28	3	1	Rose Bed	-
+deco	bed3	deco/bed3.png	68	31	2	8	8	33	29	3	1	Blue Bed	-
+deco	bed4	deco/bed4.png	68	29	2	8	8	33	27	3	1	Mixed Bed	-
+deco	fountain	deco/fountain.png	106	85	3	8	8	52	83	4	1	Three Bowl Fountain	-
+deco	musicfountain	deco/musicfountain.png	142	95	3	8	8	70	93	5	1	Dancing Fountain	-
+deco	statue	deco/statue.png	51	104	5	8	8	24	102	2	1	The Founder	-
+deco	lilypond	deco/lilypond.png	126	54	2	8	8	62	52	4	1	Lily Pond	-
+deco	clock	deco/clock.png	90	56	3	8	8	44	54	3	1	Flower Clock	-
+deco	lamp0	deco/lamp0.png	32	84	5	8	8	15	82	1	1	Globe Lamp	-
+deco	lamp1	deco/lamp1.png	38	72	4	8	8	18	70	1	1	Lantern Lamp	-
+deco	lamp2	deco/lamp2.png	24	88	6	8	8	11	86	1	1	Dome Lamp	-
+deco	lamp3	deco/lamp3.png	27	76	5	8	8	12	74	1	1	Stone Lamp	-
+deco	lamp4	deco/lamp4.png	24	83	6	8	8	11	81	1	1	Lollipop Lamp	-
+deco	lamp5	deco/lamp5.png	20	77	6	8	8	9	75	1	1	Torch	-
+deco	flags	deco/flags.png	117	67	3	8	8	49	65	4	1	Flag Row	-
+deco	totem_clown	deco/totem_clown.png	34	100	5	8	8	16	98	1	1	Silly Stack	-
+deco	snowglobe	deco/snowglobe.png	56	69	4	8	8	27	67	2	1	Giant Snow Globe	-
+deco	bench	deco/bench.png	56	34	1	1	8	27	32	2	1	Bench	-
+deco	benchcroc	deco/benchcroc.png	92	29	1	1	8	33	27	2	1	Crocodile Bench	-
+deco	bin	deco/bin.png	26	46	1	1	8	12	44	1	1	Hungry Bin	-
+deco	signpost	deco/signpost.png	66	87	1	1	8	32	85	1	1	Signpost	-
+deco	hedge	deco/hedge.png	66	31	1	1	8	32	29	3	1	Hedge	-
+deco	queue	deco/queue.png	64	28	1	1	8	31	26	2	1	Queue Rope	-
+deco	fence	deco/fence.png	64	31	1	1	8	31	29	2	1	Fence	-
+deco	arch0	deco/arch0.png	116	99	1	1	8	56	97	4	1	Rose Arch	-
+deco	arch1	deco/arch1.png	116	90	1	1	8	57	88	3	1	Lantern Gate	-
+deco	arch2	deco/arch2.png	106	102	1	1	8	52	100	4	1	Blue Arch	-
+deco	arch3	deco/arch3.png	110	83	1	1	8	54	81	3	1	Log Gate	-
+deco	umbrella_table	deco/umbrella_table.png	78	67	1	1	8	38	65	3	1	Picnic Table	-
+deco	busstop	deco/busstop.png	101	66	1	1	8	50	64	3	1	Bus Stop	-
+car	bus1	car/bus1.png	135	61	2	4	8	67	59	5	1	Green Bus	-
+car	bus2	car/bus2.png	119	79	2	4	8	59	77	4	1	Double Decker	-
+car	bus3	car/bus3.png	141	55	2	4	8	70	53	5	1	School Bus	-
+car	van	car/van.png	91	65	2	4	8	45	63	3	1	Camper	-
+car	truck	car/truck.png	111	58	2	4	8	55	56	4	1	Supply Truck	-
+guest	tourist	guest/tourist.png	36	54	6	24	8	18	51	1	1	Tourist	-
+guest	summer_girl	guest/summer_girl.png	36	54	6	24	8	18	51	1	1	Summer Girl	-
+guest	father	guest/father.png	36	54	6	24	8	18	51	1	1	Father	-
+guest	dashiki	guest/dashiki.png	36	54	6	24	8	18	51	1	1	Dashiki	-
+guest	headscarf	guest/headscarf.png	36	54	6	24	8	18	51	1	1	Headscarf	-
+guest	sari	guest/sari.png	36	54	6	24	8	18	51	1	1	Sari	-
+guest	kilt	guest/kilt.png	36	54	6	24	8	18	51	1	1	Kilt	-
+guest	kimono	guest/kimono.png	36	54	6	24	8	18	51	1	1	Kimono	-
+guest	hanbok	guest/hanbok.png	36	54	6	24	8	18	51	1	1	Hanbok	-
+guest	poncho	guest/poncho.png	36	54	6	24	8	18	51	1	1	Poncho	-
+guest	long_white_shirt	guest/long_white_shirt.png	36	54	6	24	8	18	51	1	1	Long White Shirt	-
+guest	turban	guest/turban.png	36	54	6	24	8	18	51	1	1	Turban	-
+guest	leaf_hat	guest/leaf_hat.png	36	54	6	24	8	18	51	1	1	Leaf Hat	-
+guest	island_girl	guest/island_girl.png	36	54	6	24	8	18	51	1	1	Island Girl	-
+guest	herdsman	guest/herdsman.png	36	54	6	24	8	18	51	1	1	Herdsman	-
+guest	midsummer	guest/midsummer.png	36	54	6	24	8	18	51	1	1	Midsummer	-
+guest	grandmother	guest/grandmother.png	36	54	6	24	8	18	51	1	1	Grandmother	-
+guest	grandfather	guest/grandfather.png	36	54	6	24	8	18	51	1	1	Grandfather	-
+guest	backpacker	guest/backpacker.png	36	54	6	24	8	18	51	1	1	Backpacker	-
+guest	office	guest/office.png	36	54	6	24	8	18	51	1	1	Office	-
+guest	fur_hat	guest/fur_hat.png	36	54	6	24	8	18	51	1	1	Fur Hat	-
+guest	fez	guest/fez.png	36	54	6	24	8	18	51	1	1	Fez	-
+guest	mountain_girl	guest/mountain_girl.png	36	54	6	24	8	18	51	1	1	Mountain Girl	-
+guest	candyfloss	guest/candyfloss.png	36	54	6	24	8	18	51	1	1	Candyfloss	-
+guest	girl_with_balloon	guest/girl_with_balloon.png	36	54	6	24	8	18	51	1	1	Girl With Balloon	-
+guest	boy_with_ice	guest/boy_with_ice.png	36	54	6	24	8	18	51	1	1	Boy With Ice	-
+guest	cap_kid	guest/cap_kid.png	36	54	6	24	8	18	51	1	1	Cap Kid	-
+guest	little_scarf	guest/little_scarf.png	36	54	6	24	8	18	51	1	1	Little Scarf	-
+guest	small_hero	guest/small_hero.png	36	54	6	24	8	18	51	1	1	Small Hero	-
+guest	princess	guest/princess.png	36	54	6	24	8	18	51	1	1	Princess	-
+guest	afro_kid	guest/afro_kid.png	36	54	6	24	8	18	51	1	1	Afro Kid	-
+guest	cat_ears	guest/cat_ears.png	36	54	6	24	8	18	51	1	1	Cat Ears	-
+staff	cleaner	staff/cleaner.png	36	54	6	24	8	18	51	1	1	Cleaner	-
+staff	mechanic	staff/mechanic.png	36	54	6	24	8	18	51	1	1	Mechanic	-
+staff	guard	staff/guard.png	36	54	6	24	8	18	51	1	1	Guard	-
+staff	cook	staff/cook.png	36	54	6	24	8	18	51	1	1	Cook	-
+staff	first_aid	staff/first_aid.png	36	54	6	24	8	18	51	1	1	First Aid	-
+staff	drummer	staff/drummer.png	36	54	6	24	8	18	51	1	1	Drummer	-
+mascot	tapir	mascot/tapir.png	44	60	6	24	8	22	57	1	1	Tapir	-
+mascot	panda	mascot/panda.png	44	60	6	24	8	22	57	1	1	Panda	-
+mascot	hornbill	mascot/hornbill.png	44	60	6	24	8	22	57	1	1	Hornbill	-
+mascot	frog	mascot/frog.png	44	60	6	24	8	22	57	1	1	Frog	-
+item	burger	item/burger.png	26	26	1	1	1	13	25	1	1	Burger	-
+item	popcorn	item/popcorn.png	26	26	1	1	1	13	25	1	1	Popcorn	-
+item	coconut	item/coconut.png	26	26	1	1	1	13	25	1	1	Coconut	-
+item	pretzel	item/pretzel.png	26	26	1	1	1	13	25	1	1	Pretzel	-
+item	sushi	item/sushi.png	26	26	1	1	1	13	25	1	1	Sushi	-
+item	satay	item/satay.png	26	26	1	1	1	13	25	1	1	Satay	-
+item	floss	item/floss.png	26	26	1	1	1	13	25	1	1	Floss	-
+item	cone	item/cone.png	26	26	1	1	1	13	25	1	1	Cone	-
+item	churro	item/churro.png	26	26	1	1	1	13	25	1	1	Churro	-
+item	taco	item/taco.png	26	26	1	1	1	13	25	1	1	Taco	-
+item	tea	item/tea.png	26	26	1	1	1	13	25	1	1	Tea	-
+item	corn	item/corn.png	26	26	1	1	1	13	25	1	1	Corn	-
+item	waffle	item/waffle.png	26	26	1	1	1	13	25	1	1	Waffle	-
+item	dumpling	item/dumpling.png	26	26	1	1	1	13	25	1	1	Dumpling	-
+item	lemonade	item/lemonade.png	26	26	1	1	1	13	25	1	1	Lemonade	-
+item	balloon	item/balloon.png	26	26	1	1	1	13	25	1	1	Balloon	-
+item	bear	item/bear.png	26	26	1	1	1	13	25	1	1	Bear	-
+item	hat	item/hat.png	26	26	1	1	1	13	25	1	1	Hat	-
+item	map	item/map.png	26	26	1	1	1	13	25	1	1	Map	-
+item	ticket	item/ticket.png	26	26	1	1	1	13	25	1	1	Ticket	-
+item	coin	item/coin.png	26	26	1	1	1	13	25	1	1	Coin	-
+item	heart	item/heart.png	26	26	1	1	1	13	25	1	1	Heart	-
+item	sick	item/sick.png	26	26	1	1	1	13	25	1	1	Sick	-
+item	happy	item/happy.png	26	26	1	1	1	13	25	1	1	Happy	-
+item	wrench	item/wrench.png	26	26	1	1	1	13	25	1	1	Wrench	-
+item	broom	item/broom.png	26	26	1	1	1	13	25	1	1	Broom	-
+item	umbrella	item/umbrella.png	26	26	1	1	1	13	25	1	1	Umbrella	-
+item	gift	item/gift.png	26	26	1	1	1	13	25	1	1	Gift	-

@@ -45,7 +45,7 @@ def swans(t=0):  # swan boats. They look romantic and need four strong legs
     x = 24; e.box(x - 20, cy - 52, x + 24, cy - 46, PINE, .64, tex=planks(5)); [e.beam(q, cy - 46, q, cy - 30, 3, PINE) for q in (x - 16, x + 20)]; e.beam(x - 14, cy - 52, x - 14, cy - 74, 3, WHITE, .6, (RED, 7, 0)); e.ball(x - 14, cy - 78, 4, 4, YEL, .76); rider(e, x + 6, cy - 52, 2101, 'wave', t=t); return e
 def topspin(t=0):  # a bench between two arms. It goes over, it goes under, the coins fall out of every pocket
     e = Fair(240, 236); cx, f = 120, 230; a = t * TAU; base(e, 10, 230, f, 7, STEEL, RED, planks(10, .2), 14); hy = 112; r = 66; x, y = cx + r * .24 * np.sin(a), hy + r * np.cos(a); 
-    for s in (-1, 1): e.lathe(cx + s * 88, f - 16, [(15, 0), (12, 10), (9, 100)], [VIOLET, YEL], .28, 0, 0, pat=lambda sd, S: (np.where(((sd * 4 + S * 6) % 1) < .3, 1, 0), 0 * S))
+    for s in (-1, 1): e.lathe(cx + s * 88, f - 16, [(15, 0), (12, 10), (8, 100), (7, 152)], [VIOLET, YEL], .28, 0, 0, pat=lambda sd, S: (np.where(((sd * 4 + S * 6) % 1) < .3, 1, 0), 0 * S))
     A = .5 * np.sin(a * 2); ang = A
     def bench(): q = loc(x, y, 0); [rider(e, x - 46 + i * 15.4, y + 2, 2110 + i, 'up', t=t) for i in range(7)]; e.box(x - 60, y - 2, x + 60, y + 9, RED, .56); [e.ball(x - 46 + i * 15.4, y + 4, 3, 3, YEL, .7, line=0, spec=0) for i in range(7)]; [e.beam(x - 46 + i * 15.4 + d, y + 9, x - 46 + i * 15.4 + d + 3 * np.sin(a * 2 + i), y + 18, 2.4, [BLUE, BROWN, DARK, TEAL][i % 4], .5) for i in range(7) for d in (-2.6, 2.6)]
     e.beam(x - 76, y + 3, x + 76, y + 3, 5, STEEL, .56); bench()

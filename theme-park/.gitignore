@@ -1,1 +1,6 @@
 __pycache__/
+.exported.json
+fair
+fair.exe
+.godot/
+*.import
