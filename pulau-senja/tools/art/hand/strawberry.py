@@ -21,16 +21,13 @@ def berry(e, x, y, s, rot, light=0):
 def flower(e, x, y):
     for dx, dy in ((0, -3), (3, -1), (2, 2), (-2, 2), (-3, -1)): e.dots([(x + dx + i, y + dy + j) for i in (-1, 0, 1) for j in (-1, 0, 1) if abs(i) + abs(j) < 2], 'fff8ee'); e.dots([(x + dx, y + dy + 1)], 'd8cbe0')
     e.dots([(x - 1, y - 1), (x, y - 1), (x + 1, y - 1), (x - 1, y), (x, y), (x + 1, y), (x, y + 1)], 'f4bc2c'); e.dots([(x, y - 1), (x - 1, y - 1)], 'ffe88a'); e.dots([(x + 1, y + 1), (x - 1, y + 1)], 'b87a1c')
-def draw():
-    e = Easel(W, H)
-    for x, y, r, a, l, s in ((18, 18, 13, -122, -.1, .1), (32, 18, 13, -58, -.17, .5), (25, 15, 12.5, -92, -.06, .3)): trefoil(e, x, y, r, a, l, s)
-    trefoil(e, 14, 23, 13, 172, .02, .2, 1); trefoil(e, 36, 23, 13, 6, -.1, .7, 1)
-    bush = (((np.mgrid[0:H, 0:W][1] - 25) / 13.) ** 2 + ((np.mgrid[0:H, 0:W][0] - 20) / 7.) ** 2 < 1) & ~e.a; e.c[bush] = rgb(G[0]); e.a |= bush  # no hole in the middle of a bush
-    # stalks the fruit hangs on
-    for P in ([(24, 20), (17, 22), (13, 27)], [(25, 20), (25, 24), (24, 27)], [(26, 20), (33, 22), (37, 27)]): Q = curve(P); e.dots([(int(a) + 1, int(b)) for a, b in Q], GL); e.dots([(int(a), int(b)) for a, b in Q], G[4])
-    berry(e, 36.5, 30, 1.02, 12, -.05); berry(e, 13, 31, 1.08, -8, .03)
-    trefoil(e, 25, 20, 12, 92, .08, .4, 1); berry(e, 25, 31.5, 1.2, 4, .04)
-    flower(e, 33, 15); flower(e, 15, 15)
+def draw(v=0):
+    e = Easel(W, H); mx = lambda x: 25 + ((50 - x if v else x) - 25) * .86; my = lambda y: 38 + (y - 38) * .86; ma = lambda a: 180 - a if v else a; T = lambda x, y, r, *a: trefoil(e, mx(50 - x if v else x), my(y), r * .84, *a); B_ = lambda x, y, *a: berry(e, mx(50 - x if v else x), my(y), *a)
+    for x, y, r, a, l, s in ((18, 18, 13, -122, -.1, .1), (32, 18, 13, -58, -.17, .5), (25, 15 - v, 12.5, -92 + 9 * v, -.06, .3 + .2 * v)): T(x, y, r, a, l, s)
+    T(14 - v, 23 - v, 13, 172 + 8 * v, .02, .2, 1); T(36 + v, 23 + v, 13, 6, -.1, .7, 1)
+    bush = (((np.mgrid[0:H, 0:W][1] - 25) / 11.) ** 2 + ((np.mgrid[0:H, 0:W][0] - 22) / 6.) ** 2 < 1) & ~e.a; e.c[bush] = rgb(G[0]); e.a |= bush  # no hole in the middle of a bush
+    if v: B_(11, 29, .92, -12, .02); B_(38.5, 30.5, 1.08, 9, -.03); T(25, 19, 11, 96, .08, .1, 1); B_(20, 31.5, 1.06, -6, .05); B_(29.5, 32.5, .88, 8, -.02); flower(e, 25, 14); flower(e, 36, 20)
+    else: B_(38, 29.5, 1, 12, -.05); B_(12, 30.5, 1.05, -8, .03); T(25, 18.5, 11, 92, .08, .4, 1); B_(25, 31.5, 1.14, 4, .04); flower(e, 32, 17); flower(e, 17, 17)
     return e
 if __name__ == '__main__':
-    import sys; show([draw().image()], sys.argv[1], 16)
+    import sys; show([draw(0).image(), draw(1).image()], sys.argv[1], 12)

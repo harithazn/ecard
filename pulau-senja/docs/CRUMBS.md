@@ -9,6 +9,18 @@ For whoever works on this next. **New here? Read `CONTINUE-HERE.md` first.** New
 5. **Say it when something is left out.** The owner asked for raylib, the preview used it, the game does not. That was only said later.
 
 
+## 2 January 2027, night: drawn by hand, one at a time
+
+The owner: "Make sheet asset style and art and colour style matched to them. Deep learn", and then: **"I want you to act like a real artist that take its time to really work on an asset. Not like a template robot that mass produce."** So: no recolour over everything as the answer. One asset, built, looked at large, put right, then the next. Show it, then go on.
+
+- **Where:** `tools/art/hand/`. `easel.py` (paint in few steps, leaves, shade that goes down the ramp of what it falls on) and `flesh.py` (soft bodies, legs, wool laid on tuft by tuft, hair) are the tools; every drawing has its own file. `python pack_hand.py` puts all of them into `art/two/hand.png` and map.json; it runs after `tools/art/pack.py`. Needs pillow and numpy.
+- **Done:** plants pumpkin, cabbage, strawberry, potato, watermelon, wheat (two drawings each, laid out differently, same light); cow, sheep, goat, donkey (six poses: stand, blink, four steps); goat cheese, pumpkin porridge, grilled squid, wood, hardwood; the meteorite; the clinic's sign (also behind scaffold and plank).
+- **What makes it work, learned from the benchmark by measuring and looking:** form first (light from the upper left, the belly two or three steps darker), 6 or 7 steps in one ramp that turn in hue (light goes yellow, shade goes violet or wine red), a dark coloured line and never black, veins and wrinkles only ONE step away from what they run over, texture where a step turns (hair, tufts), one wet light, and a shade where one part lies on another.
+- **Sizes in the field:** a tile is 32 fine dots. A low plant may be 48 wide and 37 high, no more, or the row in front hides the fruit. Wheat may be 60 high. Checked in a field planted tile to tile.
+- **Icons:** `icon(id)` takes `i/<id>` from art/two first (`twoRaw`), 26 dots square.
+- **Learned ramps** (`tools/style/ramps.page.js`, used by `STY.pic`): numbers only, per kind, hue and light. Good for showing where a colour should go; not put over the game.
+- **Next:** the other animals (cat, dog, hen, duck, rabbit, buffalo, quail, goose, pig), because next to the new cow they look flat; then the other field plants; then furniture of wood.
+
 ## 2 January 2027, last: our drawings next to the benchmark, 333 pairs by job
 Asked for by the owner. 17 sheets (crops, harvest, wild, fish, stones, goods, food, tools, machines, furniture, animals, monsters, houses, trees, people, faces), three pictures each: benchmark, ours now, ours in the new style. They were sent in the chat only. **They must never come into git, the game, the wiki or a page**: half of every sheet is somebody else's art.
 What the sheets taught:

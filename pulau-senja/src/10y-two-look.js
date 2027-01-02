@@ -50,8 +50,8 @@ function twoBunting(put, g, x0, y, x1) {
 { const plain = mailSprite; mailSprite = () => twoFoot('p/mailbox') || plain(); }
 { const plain = crateSprite; crateSprite = () => twoFoot('p/sellbox') || plain(); }
 { const plain = fenceSprite; fenceSprite = (st, m) => { const c = twoOn && two('p/fence_' + m); if (!c) return plain(st, m); c.art = 1; c.top = 0; c.left = 0; c.wide = c.width; return c; }; }
-// ---- crops. The owner kept three of the old ones: strawberry, tomato and the head of the sunflower (its stem was a pole and is new)
-const CROPPIC = { sunflower: 'd/sunf', cabbage: 'c/cabb', eggplant: 'c/eggp', pineapple: 'c/pine', pumpkin: 'c/pump', rice: 'c/paddy', glutinous_rice: 'c/paddy', carrot: 'd/carrot', cassava: 'd/cassava', cherry_tomato: 'd/cherry', cucumber: 'd/cucumber', daikon: 'd/daikon', lotus_root: 'd/lotus', malabar_spinach: 'd/malabar', mustard_greens: 'd/mustard', purple_yam: 'd/yam', red_amaranth: 'd/amar', red_chili: 'd/chili', chili: 'd/chili', shallot: 'd/shallot', sweet_corn: 'd/corn', corn: 'd/corn', sweet_potato: 'd/sweetp', taro: 'd/taro', watermelon: 'd/melon' };
+// ---- crops. Tomato and the head of the sunflower are the first ones. Pumpkin, cabbage, strawberry, potato, watermelon and wheat are drawn by hand (tools/art/hand)
+const CROPPIC = { strawberry: 'c/straw', potato: 'c/potato', wheat: 'c/wheat', sunflower: 'd/sunf', cabbage: 'c/cabb', eggplant: 'c/eggp', pineapple: 'c/pine', pumpkin: 'c/pump', rice: 'c/paddy', glutinous_rice: 'c/paddy', carrot: 'd/carrot', cassava: 'd/cassava', cherry_tomato: 'd/cherry', cucumber: 'd/cucumber', daikon: 'd/daikon', lotus_root: 'd/lotus', malabar_spinach: 'd/malabar', mustard_greens: 'd/mustard', purple_yam: 'd/yam', red_amaranth: 'd/amar', red_chili: 'd/chili', chili: 'd/chili', shallot: 'd/shallot', sweet_corn: 'd/corn', corn: 'd/corn', sweet_potato: 'd/sweetp', taro: 'd/taro', watermelon: 'd/melon' };
 // Small painted things (crops, flowers, animals, what lies on the ground) have their own light and shade drawn in. The light of the world may only touch their edge, or a carrot turns brown
 const softly = c => { if (c) c.body = 1; return c; };
 const cropTwo = k => spr('crop2' + k, () => { const q = two(k), m = mk(PLW * 2, PLH * 2); m.getContext('2d').drawImage(q.hi, PLW - Math.round(q.ax * 2), (PBY + 2) * 2 - Math.round(q.ay * 2)); return softly(fine(m)); });
@@ -73,4 +73,4 @@ const BEASTPIC = { chicken: 'hen', hen: 'hen', duck: 'duck', cow: 'cow', goat: '
 // ---- the fish: a small picture for the bag and a big one for everything that shows them off (tools/art/fishes.py)
 function fishIcon(id) { const q = two('i/' + id + '_s'); if (!q) return null; const c = mk(32, 32); c.getContext('2d').drawImage(q.hi, Math.floor((32 - q.hi.width) / 2), Math.floor((32 - q.hi.height) / 2)); return c; }
 const bigFish = id => two('i/' + id);
-twoReady.push(() => { for (const k in iconCache) if (hasTwo('i/' + k.replace(/\/s$/, '') + '_s')) { delete iconCache[k]; delete url_['i' + k]; } for (const k in sprCache) delete sprCache[k]; for (const k in gcache) delete gcache[k]; });
+twoReady.push(() => { for (const k in iconCache) if (hasTwo('i/' + k.replace(/\/s$/, '') + '_s') || hasTwo('i/' + k)) { delete iconCache[k]; delete url_['i' + k]; } for (const k in sprCache) delete sprCache[k]; for (const k in gcache) delete gcache[k]; });
