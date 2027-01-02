@@ -79,6 +79,10 @@ for i, (name, f, c, ax, ay) in enumerate(SIX):
     z = getattr(f, 'z', 1)  # how large it is drawn
     for n, q in enumerate(cut(R[len(ONE) + i * 6:len(ONE) + i * 6 + 6], ax * z, ay * z)): P[f'a/{name}/{n}'] = q
 for k, f in table.ALL.items(): P['i/' + k] = np.array(f()), 13, 26
+# the harvest, the seeds and the young trees in the bag
+import harvest, packets, pantry
+for mod in (harvest, packets, pantry):
+    for k, f in mod.ALL.items(): P['i/' + k] = np.array(harvest.bag(f)()), 13, 26
 # what you find outside: f/NAME how it grows or lies there, i/NAME how it looks in the bag
 import finds
 for k in finds.SHORE_ + finds.WOODS_ + finds.HILLS_:
