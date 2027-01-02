@@ -785,7 +785,7 @@ stands on the farm	bamboo_torch	new	x	x	x	x	x
 stands on the farm	stone_lantern	new	x	x	x	x	x	
 stands on the farm	fence	new	x	x	x	x	x	
 stands on the farm	garden_gate	new	x	x	x	x	x	
-stands on the farm	garden_path	old						
+stands on the farm	garden_path	new	x	x	x	x	x	06mb-two-paths.js
 stands on the farm	campfire	new	x	x	x	x	x	
 stands on the farm	mini_shipping_box	new	x	x	x	x	x	
 stands on the farm	sawmill_bench	old						
@@ -1965,11 +1965,11 @@ ground	pond	mid
 ground	sea	mid						
 ground	sea foam and wet sand	new	x	x	x	x	x	06ma-two-works.js
 ground	tide pools	mid						
-ground	garden path, wood	mid						
-ground	garden path, stone	mid						
-ground	garden path, shell	mid						
-ground	garden path, terracotta	mid						
-ground	road	mid						
+ground	garden path, wood	new	x	x	x	x	x	06mb-two-paths.js
+ground	garden path, stone	new	x	x	x	x	x	06mb-two-paths.js
+ground	garden path, shell	new	x	x	x	x	x	06mb-two-paths.js
+ground	garden path, terracotta	new	x	x	x	x	x	06mb-two-paths.js
+ground	road	new	x	x	x	x	x	06mb-two-paths.js
 ground	steps and stairs outside	mid						
 joints	grass to sand	new	x	x	x	x	x	
 joints	grass to dirt path	new	x	x	x	x	x	
