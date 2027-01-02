@@ -16,6 +16,12 @@ ONE += [(f'f/{k}.{m}/{v}', (lambda v, f=f, m=m: f(m, v)), v, fence.C, fence.F) f
 ONE += [('m/garden_gate/0', yard.gate, 0, 28, 62), ('m/garden_gate/1', yard.gate, 1, 28, 62), ('m/scarecrow', yard.scare, None, 42, 104), ('m/stone_lantern', yard.lantern, None, 24, 79)] + [(f'm/bamboo_torch/{v}', yard.torch, v, 20, 79) for v in range(3)]
 import farm1
 ONE += [('m/storage_chest', farm1.chest, None, 26, 47), ('m/simple_sprinkler', farm1.sprink1, None, 26, 50), ('m/good_sprinkler', farm1.sprink2, None, 28, 54), ('m/beehive_box', farm1.hive, None, 30, 70), ('m/mini_shipping_box', farm1.shipbox, None, 25, 47)] + [(f'm/campfire/{v}', farm1.fire, v, 28, 57) for v in range(3)] + [(f'm/bee/{v}', farm1.bee, v, 4, 4) for v in (0, 1)]
+import machbag
+# the machines: m/ID rests, m/ID/1 and m/ID/2 when it works (the three helpers stir a little all day)
+ONE += [(f'm/{k}' + (f'/{v}' if v else ''), f, v, x, y) for k, (f, x, y) in machbag.WORLD.items() for v in range(3)]
+ONE += [(f'm/{k}' + (f'/{v}' if v else '') + '*', lambda q: machbag.glow(*q), (k, v), *machbag.WORLD[k][1:]) for k, (_, w) in machbag.GLOW.items() for v in range(3) if v or not w]
+ONE += [(f'm/{k}/{v}*', lambda q: machbag.glow(*q), (k, v), x, y) for k, (_, _, x, y) in machbag.EXTRA.items() for v in range(3)]
+import station; ONE += [(k, *t) for k, t in station.PICS.items()]
 import wild
 ONE += [(f'p/{n}', getattr(wild, n), None, x, y) for n, x, y in (('fern1', 42, 60), ('fern3', 28, 34), ('fern4', 30, 44), ('fern5', 25, 36))]
 import pond
@@ -80,8 +86,8 @@ for i, (name, f, c, ax, ay) in enumerate(SIX):
     for n, q in enumerate(cut(R[len(ONE) + i * 6:len(ONE) + i * 6 + 6], ax * z, ay * z)): P[f'a/{name}/{n}'] = q
 for k, f in table.ALL.items(): P['i/' + k] = np.array(f()), 13, 26
 # the harvest, the seeds and the young trees in the bag
-import harvest, packets, pantry, stuff, kit, arms, larder, gifts, dishes, feast, catch, small, relics, wear, made
-for mod in (harvest, packets, pantry, stuff, kit, arms, larder, gifts, dishes, feast, catch, small, relics, wear, made):
+import harvest, packets, pantry, stuff, kit, arms, larder, gifts, dishes, feast, catch, small, relics, wear, made, machbag
+for mod in (harvest, packets, pantry, stuff, kit, arms, larder, gifts, dishes, feast, catch, small, relics, wear, made, machbag):
     for k, f in mod.ALL.items(): P['i/' + k] = np.array(harvest.bag(f)()), 13, 26
 # what you find outside: f/NAME how it grows or lies there, i/NAME how it looks in the bag
 import finds

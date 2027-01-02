@@ -9,9 +9,9 @@ COP = ['3c1414', '742c1c', 'b04c28', 'dc7840', 'f4a868', 'fcd4a0', 'fff4dc']; CO
 here = os.path.dirname(os.path.abspath(__file__))
 def world(w, h): e = Easel(w, h); e.late = []; return e
 def done(e): outline(e); [e.dots(p, c) for p, c in e.late]; return e
-def put(e, m, c): e.c[m & e.a] = rgb(c)
+def put(e, m, c): e.c[m & e.a] = rgb(c); e.stuff(m & e.a, c)
 def planks(e, x0, y0, x1, y1, n, R=OAK, line=OL, flat=0, l=0., seed=0, m=None, part=.9, g=2):  # boards of different width and light, their grain runs the long way
-    X, Y = e.grid(); rng = np.random.default_rng(seed + 3); cut = np.cumsum(rng.uniform(.82, 1.18, n)); cut = np.concatenate([[0], cut / cut[-1]]); m = (X > x0) & (X < x1) & (Y > y0) & (Y < y1) if m is None else m; a, b, s, z = (Y, X, y0, y1) if flat else (X, Y, x0, x1); k = (a - s) / (z - s); i = np.clip(np.digitize(k, cut) - 1, 0, n - 1); w = (k - cut[i]) * (z - s); wd = (cut[i + 1] - cut[i]) * (z - s)
+    X, Y = e.grid(); rng = np.random.default_rng(abs(seed + 3)); cut = np.cumsum(rng.uniform(.82, 1.18, n)); cut = np.concatenate([[0], cut / cut[-1]]); m = (X > x0) & (X < x1) & (Y > y0) & (Y < y1) if m is None else m; a, b, s, z = (Y, X, y0, y1) if flat else (X, Y, x0, x1); k = (a - s) / (z - s); i = np.clip(np.digitize(k, cut) - 1, 0, n - 1); w = (k - cut[i]) * (z - s); wd = (cut[i + 1] - cut[i]) * (z - s)
     L = .55 + l + rng.uniform(-.07, .07, n)[i] + .11 * (w < 1.3) - .10 * (w > wd - 1.4) - .10 * ((X - x0) / max(x1 - x0, 1) - .5) - .07 * ((Y - y0) / max(y1 - y0, 1) - .5); lo, hi = (x0, x1) if flat else (y0, y1)
     for j in range(n):
         for q in range(g): p, ln = rng.uniform(.03, .7), rng.uniform(.16, .36); o = s + (cut[j] + (cut[j + 1] - cut[j]) * (.34 + .34 * q)) * (z - s); bend = .5 * np.sin(b * .35 + j * 2 + q); L = L - .14 * ((np.abs(a - o - bend) < .5) & (b > lo + p * (hi - lo)) & (b < lo + (p + ln) * (hi - lo)))

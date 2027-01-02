@@ -22,11 +22,14 @@ def spot(pts, at=None):  # where dots land when we draw smaller: the group moves
 def rgb(h): return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
 class Easel:
     def __init__(s, w, h): s.W, s.H = w, h; w, h = px(w), px(h); s.at = None; s.w, s.h = w, h; s.c = np.zeros((h, w, 3), int); s.a = np.zeros((h, w), bool); s.part = np.zeros((h, w), int); s.n = 0; s.lines = {}
+    mat = None  # indoors.py: which dots are made of wood and cloth whose colour the game chooses
+    def stuff(s, m, ramp):
+        if s.mat is not None: s.mat[m] = getattr(ramp, 'mat', 0)
     def grid(s): y, x = (np.mgrid[0:s.h, 0:s.w] + .5) / Z[0]; return x, y
     def has(s, x, y): x, y = int(x * Z[0]), int(y * Z[0]); return 0 <= x < s.w and 0 <= y < s.h and s.a[y, x]
     # paint a part: mask, light 0..1, ramp from dark to light, edges between the steps. line: colour of its contour (None: no contour)
     def paint(s, m, light, ramp, cuts=None, line=None, lit=None, where='all'):
-        light = light + np.zeros((s.h, s.w)); s.n += 1; cuts = cuts or [(i + 1) / len(ramp) for i in range(len(ramp) - 1)]; k = np.digitize(light, cuts); C = np.array([rgb(r) for r in ramp]); s.c[m] = C[np.clip(k, 0, len(ramp) - 1)][m]; s.a |= m; s.part[m] = s.n
+        light = light + np.zeros((s.h, s.w)); s.n += 1; cuts = cuts or [(i + 1) / len(ramp) for i in range(len(ramp) - 1)]; k = np.digitize(light, cuts); C = np.array([rgb(r) for r in ramp]); s.c[m] = C[np.clip(k, 0, len(ramp) - 1)][m]; s.a |= m; s.part[m] = s.n; s.stuff(m, ramp)
         if line:
             p = np.pad(m, 1); up, dn, lf, rt = p[:-2, 1:-1], p[2:, 1:-1], p[1:-1, :-2], p[1:-1, 2:]; e = m & ~(up & dn & lf & rt); s.c[e] = rgb(line)
             if lit: t = e & (~up | ~lf) & dn & rt; s.c[t] = rgb(lit)
@@ -34,7 +37,7 @@ class Easel:
     def dots(s, pts, col):
         for x, y in spot(pts, s.at):
             x, y = int(x), int(y)
-            if 0 <= x < s.w and 0 <= y < s.h: s.c[y, x] = rgb(col); s.a[y, x] = True
+            if 0 <= x < s.w and 0 <= y < s.h: s.c[y, x] = rgb(col); s.a[y, x] = True; s.stuff((y, x), col)
     def wipe(s, pts):
         for x, y in pts: s.a[y, x] = False
     def path(s, P, col, wide=1):
