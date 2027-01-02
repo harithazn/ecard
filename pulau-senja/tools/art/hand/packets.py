@@ -27,13 +27,13 @@ def purse(e, C):  # midnight velvet, gold cord, a star; something inside gives a
     lay(e, (np.abs(Y - 6.4) < 1.1) & (np.abs(X - 13) < 5.6), .5, ['d89c24'], '5c3410', part=.5); e.c[(np.abs(Y - 5.8) < .6) & (np.abs(X - 13) < 5)] = rgb('fce070'); knot(e, 13, 6, ('5c3410', 'd89c24', 'fccc48', 'fff4b0')); q = np.hypot(X - 13, (Y - 16.4) * 1.02); e.c[q < 8.3] = rgb(VEL[4]); e.c[q < 7.6] = rgb('e6e0ff'); e.c[(q < 7.6) & (Y > 21)] = rgb('c8c0fc'); spark(e, (3, 5, 'fff4b0'), (23, 4, 'fff4b0'), (24, 7, C[2])); [e.dots([p], 'fff4b0') for p in ((4, 13), (22, 19), (5, 21), (20, 11))]; return 13, 16.4
 def crate(e, C):  # roots are not sown, they are planted: a small box of earth, and something already looks out
     X, Y = e.grid(); body(e, [(3, 12), (7, 10.6), (19, 10.6), (23, 12), (23, 15), (3, 15)], ['24141c', '3c2226', '583430', '78503c', '98704e'], '180c14', .0, 3); return 13, 9
-def seedsof(e, K, R, line, P=((17, 22.8), (21, 23.2), (22.2, 19.6))):  # K: round, flat, long, big, fluff, glow
-    if K in ('flat', 'long', 'glow'): P = ((17.6, 23), (21.4, 20.4))
+def seedsof(e, K, R, line, P=((9.4, 22.8), (5.2, 23.2), (4, 19.6))):  # left: the bag writes the number at the right. K: round, flat, long, big, fluff, glow
+    if K in ('flat', 'long', 'glow'): P = ((8.6, 23), (4.6, 20.4))
     for i, (x, y) in enumerate(P):
         l = .05 - .05 * i
         if K == 'round': orb_(e, x, y, 1.75, [R[0], R[0], R[1], R[1], R[2], R[2], 'ffffff'], line, l + .1, part=.8, back=0)
-        elif K == 'flat': a = (20, -30, 70)[i]; X, Y = e.grid(); u = (X - x) * np.cos(np.radians(a)) + (Y - y) * np.sin(np.radians(a)); v = -(X - x) * np.sin(np.radians(a)) + (Y - y) * np.cos(np.radians(a)); m = (u / 2.5) ** 2 + (v / (1.1 + .25 * u)) ** 2 < 1; lay(e, m & (np.abs(u) < 2.5), .6 + l - .2 * v, R, line, [.4, .7], part=.8)
-        elif K == 'long': blade_(e, x - 1.8, y + .6, 4.4, 1.05, (-24, 14, -50)[i], R, line, l + .1, part=.8)
+        elif K == 'flat': a = (-20, 30, 70)[i]; X, Y = e.grid(); u = (X - x) * np.cos(np.radians(a)) + (Y - y) * np.sin(np.radians(a)); v = -(X - x) * np.sin(np.radians(a)) + (Y - y) * np.cos(np.radians(a)); m = (u / 2.5) ** 2 + (v / (1.1 + .25 * u)) ** 2 < 1; lay(e, m & (np.abs(u) < 2.5), .6 + l - .2 * v, R, line, [.4, .7], part=.8)
+        elif K == 'long': blade_(e, x - 1.8, y + .6, 4.4, 1.05, (14, -24, -50)[i], R, line, l + .1, part=.8)
         elif K == 'big': orb_(e, x, y, 2.3, [R[0], R[0], R[1], R[1], R[2], R[2], 'ffffff'], line, l + .1, 1.9, part=.8, back=0); e.dots([(x, y + 1), (x - 1, y + 1)], R[0])
         elif K == 'fluff': orb_(e, x, y, 2.1, ['8c8cac', 'bcbcd0', 'e0dfe6', 'f6f3ee', 'ffffff', 'ffffff', 'ffffff'], line, l + .1, part=.8, back=0); e.dots([(x, y)], R[0])
         elif K == 'glow': orb_(e, x, y, 2.1, [R[0], R[0], R[1], R[1], R[2], 'ffffff', 'ffffff'], line, l + .12, part=.8, back=0)
@@ -52,7 +52,7 @@ def packet(name):
         if w == 'G': [orb_(e, 6.4 + i * 2.2, 5 - (i % 2) * 1.1 - 1.3 * np.sin(i / 6 * 3.14), 1.5, [R[0], R[0], R[1], R[1], R[2], R[2], 'fffbe8'], '2c1810', .06 - .02 * i, 1.15, part=.5, back=0, hi=0) for i in range(7)]
         paste(e, name, x - .4, y - .2, dict(V=13, F=12, G=11, S=12, L=13, X=13)[w], .0)
         seedsof(e, k, R, '201418' if w != 'X' else '140c34')
-        if k == 'glow': spark(e, (25, 17, R[2]), (15, 25, R[1]))
+        if k == 'glow': spark(e, (1, 17, R[2]), (11, 25, R[1]))
     return f
 def starter(name):
     def f(e):
