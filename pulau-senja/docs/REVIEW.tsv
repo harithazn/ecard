@@ -763,11 +763,11 @@ stands on the farm	drum_stool	mid
 stands on the farm	cabinet	mid						
 stands on the farm	aquarium	mid						
 stands on the farm	wall_shrine	old						
-stands on the farm	storage_chest	old						
+stands on the farm	storage_chest	new	x	x	x	x	x	
 stands on the farm	preserves_crock	old						
 stands on the farm	cordial_press	old						
 stands on the farm	clay_furnace	old						
-stands on the farm	beehive_box	mid						
+stands on the farm	beehive_box	new	x	x	x	x	x	
 stands on the farm	cheese_churn	old						
 stands on the farm	loom	old						
 stands on the farm	smokehouse	old						
@@ -778,16 +778,16 @@ stands on the farm	recycler	old
 stands on the farm	gem_garden	old						
 stands on the farm	mushroom_log	old						
 stands on the farm	fish_trap	old						
-stands on the farm	simple_sprinkler	mid						
-stands on the farm	good_sprinkler	old						
-stands on the farm	scarecrow	mid						
-stands on the farm	bamboo_torch	old						
-stands on the farm	stone_lantern	old						
-stands on the farm	fence	mid						
-stands on the farm	garden_gate	old						
+stands on the farm	simple_sprinkler	new	x	x	x	x	x	
+stands on the farm	good_sprinkler	new	x	x	x	x	x	
+stands on the farm	scarecrow	new	x	x	x	x	x	
+stands on the farm	bamboo_torch	new	x	x	x	x	x	
+stands on the farm	stone_lantern	new	x	x	x	x	x	
+stands on the farm	fence	new	x	x	x	x	x	
+stands on the farm	garden_gate	new	x	x	x	x	x	
 stands on the farm	garden_path	old						
-stands on the farm	campfire	old						
-stands on the farm	mini_shipping_box	old						
+stands on the farm	campfire	new	x	x	x	x	x	
+stands on the farm	mini_shipping_box	new	x	x	x	x	x	
 stands on the farm	sawmill_bench	old						
 stands on the farm	clay_oven	old						
 stands on the farm	apothecary_table	old						
@@ -1300,7 +1300,7 @@ thing outside	boulder2	mid
 thing outside	droneb	mid						
 thing outside	dronef	mid						
 thing outside	drones	mid						
-thing outside	fern1	mid						
+thing outside	fern1	new	x	x	x	x	x	
 thing outside	post0	mid						
 thing outside	wtrough	mid						
 animal	catsit	new						
@@ -1332,7 +1332,7 @@ thing outside	stumpa	mid
 thing outside	stumpb	mid						
 water plant	wfern1	mid						
 thing outside	aroid	mid						
-thing outside	fern4	mid						
+thing outside	fern4	new	x	x	x	x	x	
 thing outside	lilac	mid						
 thing outside	log0	mid						
 thing outside	palmlet	mid						
@@ -1355,7 +1355,7 @@ thing outside	sn_hat0	mid
 thing outside	sn_head1	mid						
 thing outside	daisy	mid						
 thing outside	dande	mid						
-thing outside	fern3	mid						
+thing outside	fern3	new	x	x	x	x	x	
 thing outside	kelp	mid						
 thing outside	parcel1	mid						
 thing outside	penny	mid						
@@ -1368,7 +1368,7 @@ thing outside	searock0	mid
 thing outside	sn_hat3	mid						
 thing outside	sn_melt	mid						
 thing outside	violet	mid						
-thing outside	fern5	mid						
+thing outside	fern5	new	x	x	x	x	x	
 thing outside	fside	mid						
 thing outside	snowrock0	mid						
 thing outside	htrough	mid						
@@ -1624,6 +1624,91 @@ crop, other	lowC0	new
 crop, other	lowC1	new						
 crop, other	lowB0	new						
 crop, other	lowB1	new						
+fence	2.28	new	x	x	x	x	x	
+fence	2.4	new	x	x	x	x	x	
+fence	2.5	new	x	x	x	x	x	
+fence	2.6	new	x	x	x	x	x	
+fence	2.7	new	x	x	x	x	x	
+fence	2.12	new	x	x	x	x	x	
+fence	2.13	new	x	x	x	x	x	
+fence	2.14	new	x	x	x	x	x	
+fence	2.15	new	x	x	x	x	x	
+fence	3.28	new	x	x	x	x	x	
+fence	0.28	new	x	x	x	x	x	
+fence	1.4	new	x	x	x	x	x	
+fence	1.5	new	x	x	x	x	x	
+fence	1.6	new	x	x	x	x	x	
+fence	1.7	new	x	x	x	x	x	
+fence	1.13	new	x	x	x	x	x	
+fence	1.14	new	x	x	x	x	x	
+fence	1.15	new	x	x	x	x	x	
+fence	3.4	new	x	x	x	x	x	
+fence	3.5	new	x	x	x	x	x	
+fence	3.6	new	x	x	x	x	x	
+fence	3.7	new	x	x	x	x	x	
+fence	3.12	new	x	x	x	x	x	
+fence	3.13	new	x	x	x	x	x	
+fence	3.14	new	x	x	x	x	x	
+fence	3.15	new	x	x	x	x	x	
+fence	1.12	new	x	x	x	x	x	
+fence	1.28	new	x	x	x	x	x	
+fence	0.4	new	x	x	x	x	x	
+fence	0.5	new	x	x	x	x	x	
+fence	0.6	new	x	x	x	x	x	
+fence	0.7	new	x	x	x	x	x	
+fence	0.12	new	x	x	x	x	x	
+fence	0.13	new	x	x	x	x	x	
+fence	0.14	new	x	x	x	x	x	
+fence	0.15	new	x	x	x	x	x	
+fence	2.0	new	x	x	x	x	x	
+fence	2.1	new	x	x	x	x	x	
+fence	2.2	new	x	x	x	x	x	
+fence	2.3	new	x	x	x	x	x	
+fence	2.8	new	x	x	x	x	x	
+fence	2.9	new	x	x	x	x	x	
+fence	2.10	new	x	x	x	x	x	
+fence	2.11	new	x	x	x	x	x	
+fence	1.0	new	x	x	x	x	x	
+fence	1.1	new	x	x	x	x	x	
+fence	1.2	new	x	x	x	x	x	
+fence	1.8	new	x	x	x	x	x	
+fence	1.9	new	x	x	x	x	x	
+fence	1.10	new	x	x	x	x	x	
+fence	1.11	new	x	x	x	x	x	
+fence	0.0	new	x	x	x	x	x	
+fence	0.1	new	x	x	x	x	x	
+fence	0.2	new	x	x	x	x	x	
+fence	0.3	new	x	x	x	x	x	
+fence	0.8	new	x	x	x	x	x	
+fence	0.9	new	x	x	x	x	x	
+fence	0.10	new	x	x	x	x	x	
+fence	0.11	new	x	x	x	x	x	
+fence	3.0	new	x	x	x	x	x	
+fence	3.1	new	x	x	x	x	x	
+fence	3.2	new	x	x	x	x	x	
+fence	3.3	new	x	x	x	x	x	
+fence	3.8	new	x	x	x	x	x	
+fence	3.9	new	x	x	x	x	x	
+fence	3.10	new	x	x	x	x	x	
+fence	3.11	new	x	x	x	x	x	
+fence	1.3	new	x	x	x	x	x	
+fence	4.28	new	x	x	x	x	x	
+fence	4.4	new	x	x	x	x	x	
+fence	4.5	new	x	x	x	x	x	
+fence	4.6	new	x	x	x	x	x	
+fence	4.7	new	x	x	x	x	x	
+fence	4.12	new	x	x	x	x	x	
+fence	4.13	new	x	x	x	x	x	
+fence	4.14	new	x	x	x	x	x	
+fence	4.15	new	x	x	x	x	x	
+fence	4.0	new	x	x	x	x	x	
+fence	4.1	new	x	x	x	x	x	
+fence	4.2	new	x	x	x	x	x	
+fence	4.3	new	x	x	x	x	x	
+fence	4.8	new	x	x	x	x	x	
+fence	4.9	new	x	x	x	x	x	
+fence	4.10	new	x	x	x	x	x	
+fence	4.11	new	x	x	x	x	x	
 wild creature	y096	old						
 wild creature	y094	old						
 wild creature	y100	old						

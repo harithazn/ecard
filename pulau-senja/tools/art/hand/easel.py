@@ -26,7 +26,7 @@ class Easel:
     def has(s, x, y): x, y = int(x * Z[0]), int(y * Z[0]); return 0 <= x < s.w and 0 <= y < s.h and s.a[y, x]
     # paint a part: mask, light 0..1, ramp from dark to light, edges between the steps. line: colour of its contour (None: no contour)
     def paint(s, m, light, ramp, cuts=None, line=None, lit=None, where='all'):
-        s.n += 1; cuts = cuts or [(i + 1) / len(ramp) for i in range(len(ramp) - 1)]; k = np.digitize(light, cuts); C = np.array([rgb(r) for r in ramp]); s.c[m] = C[np.clip(k, 0, len(ramp) - 1)][m]; s.a |= m; s.part[m] = s.n
+        light = light + np.zeros((s.h, s.w)); s.n += 1; cuts = cuts or [(i + 1) / len(ramp) for i in range(len(ramp) - 1)]; k = np.digitize(light, cuts); C = np.array([rgb(r) for r in ramp]); s.c[m] = C[np.clip(k, 0, len(ramp) - 1)][m]; s.a |= m; s.part[m] = s.n
         if line:
             p = np.pad(m, 1); up, dn, lf, rt = p[:-2, 1:-1], p[2:, 1:-1], p[1:-1, :-2], p[1:-1, 2:]; e = m & ~(up & dn & lf & rt); s.c[e] = rgb(line)
             if lit: t = e & (~up | ~lf) & dn & rt; s.c[t] = rgb(lit)

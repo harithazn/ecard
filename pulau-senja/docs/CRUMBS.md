@@ -9,6 +9,14 @@ For whoever works on this next. **New here? Read `CONTINUE-HERE.md` first.** New
 5. **Say it when something is left out.** The owner asked for raylib, the preview used it, the game does not. That was only said later.
 
 
+## 2 January 2027, before sunrise: the yard, one thing at a time
+The owner said it again: **one by one**. So: draw ONE thing, look at it alone at 14 times its size beside a person and a fence, put right what is wrong, only then start the next.
+- Done, all five reviews: five fences (`tools/art/hand/fence.py`: pickets, stone, hardwood, logs, cane), the gate (`yard.py`; it opens when you come near: `gateOpen`), scarecrow, stone lantern, torch, and in `farm1.py` chest, campfire, both sprinklers, beehive, shipping box. Four ferns in `wild.py`, because the old ones had a white stick through them.
+- A fence without a finish is now **logs** (`st` 3). Plank = pickets, sugarcane = cane (`st` 4). Names in the picture sheet: `f/KIND.LINKS/0-1`, and `m/ID` for what stands on the farm (`m/ID/0-2` if it burns).
+- `footed()` in `10y-two-look.js`: the grass at the foot of a thing takes the colour of the season, and in winter snow lies on every edge that looks up (not where a fire burns). Everything drawn as `m/` or `f/` gets this by itself.
+- Carpenter's brushes for the machines are in `bits.py` (boards, straps, table tops, legs, jars). Bees fly round the hive by day (`hiveBees`), not in rain or winter.
+- Order from here: jetty, bridge, pavement, paths and the other joints (asked for by name), then the machines.
+
 ## 2 January 2027, later that night: every picture of the game, five reviews each
 The owner saw old fences and an old scarecrow beside the new crops, and then said: **"Dont settled until you review every assets for 5 times. One by one. Every thing in the game. Every inch of it. Even something that is combines by more than one assets. All. Even the bridge, jeti and all"** and **"Even pavement, walkway too"**.
 

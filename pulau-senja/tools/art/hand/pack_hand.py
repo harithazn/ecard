@@ -14,6 +14,10 @@ import fence, yard
 # what stands in the yard. f/KIND.LINKS/0-1: a fence, see fence.py; m/ID: what stands on the farm, with /0-2 where it moves
 ONE += [(f'f/{k}.{m}/{v}', (lambda v, f=f, m=m: f(m, v)), v, fence.C, fence.F) for k, f in enumerate(fence.KINDS) for m in [*range(16), 28] for v in (0, 1)]
 ONE += [('m/garden_gate/0', yard.gate, 0, 28, 62), ('m/garden_gate/1', yard.gate, 1, 28, 62), ('m/scarecrow', yard.scare, None, 42, 104), ('m/stone_lantern', yard.lantern, None, 24, 79)] + [(f'm/bamboo_torch/{v}', yard.torch, v, 20, 79) for v in range(3)]
+import farm1
+ONE += [('m/storage_chest', farm1.chest, None, 26, 47), ('m/simple_sprinkler', farm1.sprink1, None, 26, 50), ('m/good_sprinkler', farm1.sprink2, None, 28, 54), ('m/beehive_box', farm1.hive, None, 30, 70), ('m/mini_shipping_box', farm1.shipbox, None, 25, 47)] + [(f'm/campfire/{v}', farm1.fire, v, 28, 57) for v in range(3)] + [(f'm/bee/{v}', farm1.bee, v, 4, 4) for v in (0, 1)]
+import wild
+ONE += [(f'p/{n}', getattr(wild, n), None, x, y) for n, x, y in (('fern1', 42, 60), ('fern3', 28, 34), ('fern4', 30, 44), ('fern5', 25, 36))]
 SIX = [('sheep', sheep.draw, None, 58.7, 68.5), ('goat', goat.draw, None, 49.6, 68.2), ('donkey', donkey.draw, None, 58.3, 74.5), ('cow', cow.draw, None, 57, 72), ('hen', hen.draw, hen.WHITE, 29, 47), ('hen2', hen.draw, hen.RUSSET, 29, 47), ('duck', duck.draw, None, 29, 44), ('rabbit', rabbit.draw, None, 27, 45.5), ('quail', quail.draw, None, 20, 35), ('buff', buffalo.draw, None, 60, 89.5),
        ('monkey', monkey.draw, None, 47, 61.5), ('peafowl', peafowl.draw, None, 75, 67), ('silkworm', silkworm.draw, None, 29, 28), ('cat', cat.draw, cat.ORANGE, 33, 47.5), ('blackcat', cat.draw, cat.SOOT, 33, 47.5), ('greycat', cat.draw, cat.SMOKE, 33, 47.5), ('catsit', cat.sit, None, 23, 50), ('catnap', cat.nap, None, 24, 30.5), ('dog', dog.draw, dog.GOLD, 50, 63.5), ('spotdog', dog.draw, dog.SPOT, 50, 63.5)]
 def work(j):
