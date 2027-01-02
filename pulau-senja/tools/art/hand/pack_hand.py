@@ -53,6 +53,10 @@ for i, (name, f, c, ax, ay) in enumerate(SIX):
     z = getattr(f, 'z', 1)  # how large it is drawn
     for n, q in enumerate(cut(R[len(ONE) + i * 6:len(ONE) + i * 6 + 6], ax * z, ay * z)): P[f'a/{name}/{n}'] = q
 for k, f in table.ALL.items(): P['i/' + k] = np.array(f()), 13, 26
+# what you find outside: f/NAME how it grows or lies there, i/NAME how it looks in the bag
+import finds
+for k in finds.SHORE_ + finds.WOODS_ + finds.HILLS_:
+    a = np.array(getattr(finds, k)().image()); ys, xs = np.nonzero(a[..., 3]); a = a[ys.min():ys.max() + 1, xs.min():xs.max() + 1]; P['f/' + k] = a, a.shape[1] / 2, a.shape[0]; P['i/' + k] = np.array(getattr(finds, k + '_b')().image()), 13, 26
 # one sheet, rows by height
 W = 1000; x = y = row = 0; at = {}
 for k in sorted(P, key=lambda k: -P[k][0].shape[0]):
