@@ -764,20 +764,20 @@ stands on the farm	cabinet	new						drawn anew; not yet looked at set down by th
 stands on the farm	aquarium	new						drawn anew; not yet looked at set down by the player
 stands on the farm	wall_shrine	new						drawn anew; not yet looked at set down by the player
 stands on the farm	storage_chest	new	x	x	x	x	x	
-stands on the farm	preserves_crock	new	x	x	x	x		summer and autumn not filmed yet
-stands on the farm	cordial_press	new	x	x	x	x		summer and autumn not filmed yet
-stands on the farm	clay_furnace	new	x	x	x	x		summer and autumn not filmed yet
+stands on the farm	preserves_crock	new	x	x	x	x	x	seen working: day and night, every season
+stands on the farm	cordial_press	new	x	x	x	x	x	seen working: day and night, every season
+stands on the farm	clay_furnace	new	x	x	x	x	x	seen working: day and night, every season
 stands on the farm	beehive_box	new	x	x	x	x	x	
-stands on the farm	cheese_churn	new	x	x	x	x		summer and autumn not filmed yet
-stands on the farm	loom	new	x	x	x	x		summer and autumn not filmed yet
-stands on the farm	smokehouse	new	x	x	x	x		summer and autumn not filmed yet
-stands on the farm	rice_mill	new	x	x	x	x		summer and autumn not filmed yet
-stands on the farm	ferment_barrel	new	x	x	x	x		summer and autumn not filmed yet
-stands on the farm	seed_extractor	new	x	x	x	x		summer and autumn not filmed yet
-stands on the farm	recycler	new	x	x	x	x		summer and autumn not filmed yet
-stands on the farm	gem_garden	new	x	x	x	x		summer and autumn not filmed yet
-stands on the farm	mushroom_log	new	x	x	x	x		summer and autumn not filmed yet
-stands on the farm	fish_trap	new	x	x	x	x		summer and autumn not filmed yet
+stands on the farm	cheese_churn	new	x	x	x	x	x	seen working: day and night, every season
+stands on the farm	loom	new	x	x	x	x	x	seen working: day and night, every season
+stands on the farm	smokehouse	new	x	x	x	x	x	seen working: day and night, every season
+stands on the farm	rice_mill	new	x	x	x	x	x	seen working: day and night, every season
+stands on the farm	ferment_barrel	new	x	x	x	x	x	seen working: day and night, every season
+stands on the farm	seed_extractor	new	x	x	x	x	x	seen working: day and night, every season
+stands on the farm	recycler	new	x	x	x	x	x	seen working: day and night, every season
+stands on the farm	gem_garden	new	x	x	x	x	x	seen working: day and night, every season
+stands on the farm	mushroom_log	new	x	x	x	x	x	seen working: day and night, every season
+stands on the farm	fish_trap	new	x	x	x	x	x	seen working: day and night, every season
 stands on the farm	simple_sprinkler	new	x	x	x	x	x	
 stands on the farm	good_sprinkler	new	x	x	x	x	x	
 stands on the farm	scarecrow	new	x	x	x	x	x	
@@ -788,23 +788,23 @@ stands on the farm	garden_gate	new	x	x	x	x	x
 stands on the farm	garden_path	new	x	x	x	x	x	06mb-two-paths.js
 stands on the farm	campfire	new	x	x	x	x	x	
 stands on the farm	mini_shipping_box	new	x	x	x	x	x	
-stands on the farm	sawmill_bench	new	x	x	x	x		summer and autumn not filmed yet
-stands on the farm	clay_oven	new	x	x	x	x		summer and autumn not filmed yet
-stands on the farm	apothecary_table	new	x	x	x	x		summer and autumn not filmed yet
-stands on the farm	ageing_cask	new	x	x	x	x		summer and autumn not filmed yet
-stands on the farm	jewellers_bench	new	x	x	x	x		summer and autumn not filmed yet
-stands on the farm	tailors_table	new	x	x	x	x		summer and autumn not filmed yet
-stands on the farm	parts_bench	new	x	x	x	x		summer and autumn not filmed yet
-stands on the farm	packing_table	new	x	x	x	x		summer and autumn not filmed yet
-stands on the farm	tool_table	new	x	x	x	x		summer and autumn not filmed yet
-stands on the farm	storm_mast	new	x	x	x	x		summer and autumn not filmed yet
-stands on the farm	tempo_coil	new	x	x	x	x		summer and autumn not filmed yet
-stands on the farm	season_dome	new	x	x	x	x		summer and autumn not filmed yet
-stands on the farm	twin_gate	new	x	x	x	x		summer and autumn not filmed yet
-stands on the farm	crab_porter	new	x	x	x	x		summer and autumn not filmed yet
-stands on the farm	monkey_foreman	new	x	x	x	x		summer and autumn not filmed yet
+stands on the farm	sawmill_bench	new	x	x	x	x	x	seen working: day and night, every season
+stands on the farm	clay_oven	new	x	x	x	x	x	seen working: day and night, every season
+stands on the farm	apothecary_table	new	x	x	x	x	x	seen working: day and night, every season
+stands on the farm	ageing_cask	new	x	x	x	x	x	seen working: day and night, every season
+stands on the farm	jewellers_bench	new	x	x	x	x	x	seen working: day and night, every season
+stands on the farm	tailors_table	new	x	x	x	x	x	seen working: day and night, every season
+stands on the farm	parts_bench	new	x	x	x	x	x	seen working: day and night, every season
+stands on the farm	packing_table	new	x	x	x	x	x	seen working: day and night, every season
+stands on the farm	tool_table	new	x	x	x	x	x	seen working: day and night, every season
+stands on the farm	storm_mast	new	x	x	x	x	x	seen working: day and night, every season
+stands on the farm	tempo_coil	new	x	x	x	x	x	seen working: day and night, every season
+stands on the farm	season_dome	new	x	x	x	x	x	seen working: day and night, every season
+stands on the farm	twin_gate	new	x	x	x	x	x	seen working: day and night, every season
+stands on the farm	crab_porter	new	x	x	x	x	x	seen working: day and night, every season
+stands on the farm	monkey_foreman	new	x	x	x	x	x	seen working: day and night, every season
 stands on the farm	drone_station	new						drawn anew; not yet looked at set down by the player
-stands on the farm	golem_farmhand	new	x	x	x	x		summer and autumn not filmed yet
+stands on the farm	golem_farmhand	new	x	x	x	x	x	seen working: day and night, every season
 stands on the farm	fx_lamp	new						drawn anew; not yet looked at set down by the player
 stands on the farm	fx_cart	new						drawn anew; not yet looked at set down by the player
 stands on the farm	fx_hay	new						drawn anew; not yet looked at set down by the player

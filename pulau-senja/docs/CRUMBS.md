@@ -15,10 +15,10 @@ For whoever works on this next. **New here? Read `CONTINUE-HERE.md` first.** New
 - **`bigfish.py`: the fish on the catch card** are the bag drawings at twice the fineness (`i/NAME_l`, 52 x 52), made by the same code. `bigFish(id)` picks them. Used by the catch card, the item page and the leap out of the water.
 - **All 36 machines and helpers** (`machines1.py` to `machines5.py`, `station.py`): idle, at work (moving parts), finished; what glows at night is its own picture (`m/NAME*`). Smoke: `BREATH` in `10y-two-look.js`. The drone station and its drone are new and larger.
 - **All rooms.** Furniture: `indoors seats beds tables shelves stoves tall store2 wallart`; wall patterns: `roomwalls`; the six shops: `shopkit`; the sea hole in Elder Marlin's floor: `hole`. Packed by **`pack_rooms.py`** (7 seconds) into one sheet, `handr.png`. Keys: `x/` furniture that takes any wood and cloth colour (the dots are stored as steps of a ramp, `HAND9` and `handOf` in `10z-two-rooms.js`), `r/` shop pieces with their own colours, `*` what shines.
-- **Lamps inside** are softer: 2-dot cells, nine steps, woven edges (`10j-light.js`). By day rooms are calmer, so white things are not burnt out. This light is also used OUTSIDE at night: not checked there yet.
+- **Lamps inside** are softer: 2-dot cells, nine steps, woven edges (`10j-light.js`). By day rooms are calmer, so white things are not burnt out. Outside at night too, seen in all four seasons. A lamp no longer blocks its own light (`carries`): that drew a straight line across the path.
 - **`tools/look/hidden.js [least percent] [room]`** says which furniture is hidden behind other furniture. Six rooms were laid out better because of it.
 - Sheets: `docs/art/bag1.png`, `bag2.png`, `machines.png`, `rooms.png`.
-- **Not checked:** the big test has not run since the houses. Machines in summer and autumn, the drone in flight, furniture set down by the player, most bag pictures in the real bag, lamps outside at night. Still old: rugs, mats, floors, people, wild animals, monsters, menus. `docs/REVIEW.tsv` is honest about each one.
+- **Not checked:** the big test has not run since the houses. The drone in flight, furniture set down by the player, most bag pictures in the real bag. Still old: rugs, mats, floors, people, wild animals, monsters, menus. `docs/REVIEW.tsv` is honest about each one.
 - Next: these checks, then the big test, then people.
 
 ## 2 January 2027, night: every house, whole, broken and half built
