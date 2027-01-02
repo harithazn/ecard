@@ -166,4 +166,115 @@ def songpots(at=0):  # every pot of the village stands out tonight. Copper, enam
     kettle(e, 70, f + 2, 10.4, 17, SUN, SNL, None, drop=1, belly=.28); z = np.zeros_like(e.a)
     kettle(e, 42, f + 3, 8, 12, ENAM, '24305c', COBALT, drop=0, belly=.02); kettle(e, 97, f + 3, 8.4, 18, CLAY_, CLL, None, drop=-1, belly=.20); kettle(e, 111, f - 3, 5.6, 11, ZINC, ZCL, None, drop=1, belly=0.)
     puddle(e, 24, f + 5, 15, 2.8, 2); puddle(e, 84, f + 6, 9, 2.4, 7); puddle(e, 113, f + 1, 9, 2.2, 4); return e
+STRAWB = ['5c3418', '8c5820', 'c08430', 'e4b04c', 'f8d47c', 'fdf0b4', 'fffce4']; SBL = '30180c'
+def fbox(at=0):  # the market box by the farm gate: it goes out full and comes back with coins. Two poles to carry it, a slate for the price
+    e = Easel(104, 62); f = 54; x0, x1 = 20, 84; X, Y = e.grid(); u = (X - x0) / (x1 - x0)
+    [stick(e, [(a, f - 24), (b, f - 25.5)], 2., .1, R=WOODB, line=WBL, ends=(1, 1)) for a, b in ((x0 + 4, 6), (x1 - 4, 98))]
+    b = (X > x0 + 2) & (X < x1 - 2) & (Y > f - 40) & (Y < f - 24); e.paint(b & (Y > f - 34), .10, WOODB, CUT, line=None)
+    heap(e, [(x0 + 7 + i * 10, f - 36, k) for i, k in enumerate('oamaoc')] + [(x0 + 11 + i * 9.4, f - 31, k) for i, k in enumerate('aocaom')], 4.9); orb(e, x0 + 34, f - 40.5, 4.8, VIO, VL_, .04, 4.6, hi=1, back=1); e.dots([(x0 + 34, f - 45), (x0 + 35, f - 46)], LEAF[2])
+    m = (X > x0) & (X < x1) & (Y > f - 27) & (Y < f); k = np.floor((Y - f + 27) / 9).astype(int); q = (Y - f + 27) / 9 - k; own = np.array([.7, .2, .5, .5])[np.clip(k, 0, 3)]; gr = val(e.w, e.h, 1, 7)[np.clip((Y * 1.4).astype(int), 0, e.h - 1), np.clip((X / 6 + k * 9).astype(int), 0, e.w - 1)]; e.paint(m, .58 - .22 * u + .14 * (own - .5) + .14 * (gr - .5) + .12 * (q < .16) - .34 * (q > .88), PINE, CUT, line=None); rim(e, m, PNL)
+    for a, l in ((x0 + 2.4, .05), (x1 - 2.4, -.07)): z = (np.abs(X - a) < 3.4) & (Y > f - 30) & (Y < f + 2); e.paint(z, .62 + l - .07 * (X - a), PINE, CUT, line=None); rim(e, z, PNL); nail(e, a, f - 23); nail(e, a, f - 5)
+    z = (X > 36) & (X < 68) & (Y > f - 24) & (Y < f - 5); e.paint(z, .58 - .2 * u, WOODB, CUT, line=None); rim(e, z, WBL); z = (X > 38.4) & (X < 65.6) & (Y > f - 21.6) & (Y < f - 7.4); e.paint(z, .30 - .1 * u + .06 * (val(e.w, e.h, 4, 3) - .5), SLATE, CUT, line=None)
+    APC = 'e8f0e8'; e.dots([(42 + a, f - 18 + b) for a, b in ((1, 0), (2, 0), (0, 1), (3, 1), (0, 2), (3, 2), (1, 3), (2, 3))] + [(43.5, f - 19)], 'f4a07c'); e.dots([(48 + i, f - 16) for i in (0, 1, 2)], APC); e.dots([(53 + a, f - 18 + b) for a, b in ((1, 0), (2, 0), (0, 1), (3, 1), (0, 2), (3, 2), (1, 3), (2, 3))], 'fcd468'); e.dots([(58 + a, f - 18 + b) for a, b in ((1, 0), (2, 0), (0, 1), (3, 1), (0, 2), (3, 2), (1, 3), (2, 3))], 'fcd468'); e.dots([(43 + i, f - 11) for i in range(18) if i % 5], APC)
+    tufts(e, ((x0 + 1, f + 2, 5), (x1 - 1, f + 2, 5), (52, f + 1, 4))); return e
+def rattan(at=0):  # the ball they kick at the beach: bands of rattan, over and under, with holes you could put a finger in
+    e = Easel(30, 30); c = 14; y = 14; r = 11; X, Y = e.grid(); m = np.hypot(X - c, Y - y) < r; U, V = (X - c) / r, (Y - y) / r; e.paint(m, .66 - .26 * U - .28 * V, STRAWB, CUT, line=None); H = [(0, 0)] + [(.70 * np.cos(a), .70 * np.sin(a)) for a in np.radians(np.arange(5) * 72 - 54)]; R_ = [(1.02 * np.cos(a), 1.02 * np.sin(a)) for a in np.radians(np.arange(5) * 72 - 18)]
+    for a, b in H[1:]:  # each band is three strips: two fine lines run along it from hole to hole
+        n = np.array([-b, a]) / np.hypot(a, b)
+        for k in (-.15, .15): e.dots([(c + r * (a * t + n[0] * k), y + r * (b * t + n[1] * k)) for t in np.linspace(.42, 1.35, 14) if np.hypot(a * t + n[0] * k, b * t + n[1] * k) < .96], STRAWB[2])
+    for i_ in range(5):
+        (a, b), (p, q) = H[1 + i_], H[1 + (i_ + 1) % 5]
+        for k in (.78, 1.16): e.dots([(c + r * k * (a + (p - a) * t), y + r * k * (b + (q - b) * t)) for t in np.linspace(.26, .74, 9) if np.hypot(k * (a + (p - a) * t), k * (b + (q - b) * t)) < .95], STRAWB[2])
+    for a, b in H: z = np.hypot(U - a, (V - b)) < (.19 if (a or b) else .22); e.c[z & m] = rgb(STRAWB[0]); e.c[z & m & ~np.roll(z, -1, 0)] = rgb(STRAWB[4])
+    rim(e, m, SBL); return e
+def towel(R, L, B=CANV, kind=0):  # a towel that somebody has just got up from: stripes, two creases, a fringe at both ends, a rolled one for the head; and what they left on it
+    e = Easel(96, 46); X, Y = e.grid(); x0, x1, y0, y1 = 6, 88, 11, 37; sk = (Y - y0) * -.16; u = (X - sk - x0) / (x1 - x0); v = (Y - y0) / (y1 - y0) + .03 * np.sin(X * .16); m = (u > 0) & (u < 1) & (v > 0) & (v < 1); k = np.floor(u * 9); q = u * 9 - k
+    cr = .10 * np.sin(u * 9.4 + v * 1.6) - .10 * (np.abs(u - .46 - .05 * np.sin(v * 3)) < .012) - .08 * (np.abs(u - .74 + .04 * v) < .010)
+    for s_, C in ((0, R), (1, B)): e.paint(m & (k % 2 == s_), (.56 if s_ == 0 else .78) + cr - .10 * u - .08 * v, C, CUT, line=None)
+    e.paint(m & ((v < .10) | (v > .90)), .46 + cr - .1 * u, R, CUT, line=None); rim(e, m, L); b = np.roll(m, 2, 0) & ~m & ~grow1(m); e.c[b] = rgb('8c6c48'); e.a |= b
+    for x_, d in ((x0, -1), (x1, 1)): [e.dots([(x_ + sk_ + d * (1 + i), y) for i in range(3)], B[4] if (y % 4) else R[3]) for y in range(y0 + 1, y1, 2) for sk_ in (-(y - y0) * .16,)]
+    p = (np.hypot(np.clip(np.abs(Y - 23.4) - 8, 0, None) / 4., (X - 17.5) / 5.6) < 1); cast(e, p, R, by=2, dx=2, dy=1); e.paint(p, .70 - .30 * (X - 17.5) / 5.6 + .0 * Y, B, CUT, line=None); rim(e, p, CVL); z = p & (np.abs((Y - 23.4) % 8 - 4) < 1.2); e.paint(z, .56 - .3 * (X - 17.5) / 5.6, R, CUT, line=None)
+    if kind == 0:  # a straw hat with its ribbon
+        m = np.hypot((X - 58) / 13, (Y - 22) / 7.4) < 1; cast(e, m, R, by=2, dx=1, dy=2); e.paint(m, .70 - .16 * (X - 58) / 13 - .12 * (((X + Y * 2) % 4) < 1), STRAWB, CUT, line=None); rim(e, m, SBL); m = (np.hypot((X - 57) / 7, (Y - 19) / 6.4) < 1) & (Y < 21 + .03 * (X - 57) ** 2); e.paint(m, .72 - .2 * (X - 57) / 7 - .12 * (((X * 2 + Y) % 4) < 1), STRAWB, CUT, line=None); e.paint(m & (Y > 18.4), .5 - .2 * (X - 57) / 7, APP if R is not APP else COBALT, CUT, line=None); e.c[grow1(m) & ~m & (Y > 12)] = rgb(SBL)
+    if kind == 1:  # a book face down, sun glasses
+        m = (np.abs(X - 56) < 8) & (np.abs(Y - 23 + .12 * (X - 56)) < 5.6); cast(e, m, R, by=2, dx=1, dy=2); e.paint(m, .56 - .22 * (X - 56) / 8, TEAL, CUT, line=None); z = m & (np.abs(X - 56) < 1); e.paint(z, .76, TEAL, CUT, line=None); z = (np.abs(X - 51) < 2.6) & (np.abs(Y - 22.6) < 1.6); e.c[z] = rgb(CANV[4]); rim(e, m, TL); [(lambda q: (e.paint(q, .2 - .1 * (X - x), IRON, CUT, line=None), rim(e, q, IL), e.dots([(x - 1, 27)], IRON[5])))(np.hypot((X - x) / 3.2, (Y - 28) / 2.5) < 1) for x in (69, 76)]; e.dots([(72, 27), (73, 27)], IL)
+    if kind == 2:  # a young coconut with a straw, two sandals beside each other
+        orb(e, 57, 21, 6.8, LIMEY, '0e2818', .0, 6.4, hi=1, back=1); z = np.hypot((X - 57) / 4.6, (Y - 16) / 2.1) < 1; e.paint(z, .9, CANV, CUT, line=None); rim(e, z, '0e2818'); bar(e, 58, 16, 61, 8, 1., APP, '38081c')
+        for x in (70, 77): m = np.hypot((X - x) / 2.7, (Y - 26) / 5.6) < 1; e.paint(m, .60 - .1 * (X - x), COBALT, CUT, line=None); rim(e, m, '0c1440'); e.dots([(x - 1, 24), (x, 23), (x + 1, 24), (x - 2, 25), (x + 2, 25)], ROSEC[3])
+    return e
+def mat0(): return towel(APP, '38081c', CANV, 1)
+def mat1(): return towel(COBALT, '0c1440', CANV, 0)
+def mat2(): return towel(SUN, SNL, CANV, 2)
+def quilt(R1, L1, R2, R3, sd=0):  # a quilt of leftover cloth on the grass: every patch is its own little field, the seams are pulled in, one corner is turned over; a fat pillow
+    e = Easel(118, 50); X, Y = e.grid(); x0, x1, y0, y1 = 8, 110, 10, 44; g = np.random.default_rng(sd); sk = (Y - y0) * -.12; u = (X - sk - x0) / (x1 - x0); v = (Y - y0) / (y1 - y0) + .025 * np.sin(X * .13 + sd) + .012 * np.sin(X * .4); m = (u > .0) & (u < 1) & (v > 0) & (v < 1); nx, ny = 9, 4; kx, ky = np.floor(u * nx).astype(int), np.floor(v * ny).astype(int); qx, qy = u * nx - kx, v * ny - ky; kind = (kx * 2 + ky * 3 + kx * ky) % 5
+    puff = .15 * np.sin(np.clip(qx, 0, 1) * np.pi) ** .6 * np.sin(np.clip(qy, 0, 1) * np.pi) ** .6 - .10; l = puff - .14 * u - .08 * (qx - .5) - .10 * (qy - .5)
+    for k, R, b in ((0, R1, .58), (1, CANV, .76), (2, R2, .60), (3, R3, .60), (4, R1, .72)): e.paint(m & (kind == k), b + l, R, CUT, line=None)
+    for a in range(nx):  # on the cream ones flowers, on some stripes or dots
+        for b in range(ny):
+            k = (a * 2 + b * 3 + a * b) % 5; cy = y0 + (b + .5) / ny * (y1 - y0); cx = x0 + (a + .5) / nx * (x1 - x0) - (cy - y0) * .12
+            if k == 1: e.dots([(cx - 1, cy), (cx + 1, cy), (cx, cy - 1), (cx, cy + 1)], R1[3]); e.dots([(cx, cy)], SUN[3])
+            if k == 2: e.dots([(cx + i, cy + j) for i, j in ((-3, -2), (0, -2), (3, -2), (-2, 1), (1, 1), (-3, 3), (3, 3), (0, 3))], R2[5])
+            if k == 4: [e.dots([(cx + i, cy + j) for j in range(-3, 4)], R1[2]) for i in (-3, 0, 3)]
+    e.c[m & ((qx < 1.0 / ((x1 - x0) / nx)) | (qy < 1.0 / ((y1 - y0) / ny)))] = (e.c[m & ((qx < 1.0 / ((x1 - x0) / nx)) | (qy < 1.0 / ((y1 - y0) / ny)))] * .74).astype(e.c.dtype)
+    ed = m & ((u < .018) | (u > .982) | (v < .07) | (v > .93)); e.paint(ed, .60 - .16 * u, R2, CUT, line=None); rim(e, m, L1); b = np.roll(m, 2, 0) & ~m & ~grow1(m); e.c[b] = rgb('1c3c24'); e.a |= b
+    c_ = ((1 - u) * 7 + (1 - v) * 2.6 < 1.2) & (X > x1 - 32); t = (X > x1 - 20) & (X < x1 - 5) & ((1 - u) * 7 + (1 - v) * 2.6 >= 1.2) & (((1 - u) * 7 + (1 - v) * 2.6) < 2.1) & m; e.paint(t, .66 - .1 * (X - x1 + 12) / 8, R3, CUT, line=None); e.a &= ~c_; rim(e, t, L1)
+    pq = np.maximum(np.abs((X - 22 - (23 - Y) * .12) / 10.6) * (1 + .10 * np.cos((Y - 23) / 10.6 * 1.5)), np.abs((Y - 23) / 11.6) * (1 + .10 * np.cos((X - 22) / 10.6 * 1.5))); p = pq < 1.02; cast(e, p, R1, by=2, dx=2, dy=2); e.paint(p, .80 - .20 * (X - 23) / 12 - .16 * (Y - 22) / 11 - .10 * (np.hypot((X - 24) / 7, (Y - 23) / 6) < 1), CANV, CUT, line=None); rim(e, p, CVL); z = p & (pq > .88); e.paint(z, .62 - .2 * (X - 23) / 12, R2, CUT, line=None); return e
+def quilt0(): return quilt(COBALT, '0c1440', TEAL, VIO, 1)
+def quilt1(): return quilt(CARROT, CRL, APP, SUN, 2)
+def quilt2(): return quilt(ROSEC, RCL, VIO, SUN, 3)
+def quilt3(): return quilt(LIMEY, '0e2818', TEAL, SUN, 4)
+def parcel(w, h, R, L, C, seed=0, top_=7):  # something in paper, seen a little from above: its lid, its front, a ribbon both ways and a bow
+    e = Easel(w * 2 + 14, h + top_ + 18); f = h + top_ + 13; x = w + 7; X, Y = e.grid(); F = (np.abs(X - x) < w) & (Y > f - h) & (Y < f); T = (np.abs(X - x) < w) & (Y > f - h - top_) & (Y <= f - h)
+    pat = (((X - x + 60) % 6 < 1.4) & ((Y + 60) % 6 < 1.4)) if seed == 0 else ((X + Y) % 7 < 2) if seed == 1 else (((X - x + 60) % 8 < 1) | ((Y - f + 60) % 8 < 1)); e.paint(F, .52 - .18 * (X - x) / w - .12 * (Y - f + h) / h, R, CUT, line=None); e.paint(T, .74 - .16 * (X - x) / w, R, CUT, line=None); z = (F | T) & pat; shade(e, z, R, -1) if 0 else e.c.__setitem__(z & F, rgb(R[4])); e.c[z & T] = rgb(R[5])
+    rb = (np.abs(X - x + 1) < 2.2) & (F | T) | (np.abs(Y - f + h * .52) < 1.8) & F; e.paint(rb, .60 - .2 * (X - x) / w + .12 * T, C, CUT, line=None); e.c[F & (Y < f - h + 1.2)] = rgb(R[1]); e.c[F & (Y > f - h * .52 + 1.8) & (Y < f - h * .52 + 2.9) & (np.abs(X - x + 1) > 2.2)] = rgb(R[1]); rim(e, F | T, L); bow(e, x - 1, f - h - top_ * .5, .9, C, L, tails=0); return e
+def sheet_(k): return ghost_(int(k) // 10, int(k) % 10)
+def parcel0(): return parcel(12, 15, CARROT, CRL, APP, 0, 7)
+def parcel1(): return parcel(9.5, 21, COBALT, '0c1440', CANV, 1, 6)
+def parcel2(): return parcel(15, 11, CANV, CVL, LIMEY, 2, 8)
+SHEET = ['5c5080', '8c84b0', 'b8b4d4', 'dcdcec', 'f2f2f8', 'ffffff', 'ffffff']; SHL = '2c2448'
+def ghost_(d=0, fr=0):  # somebody in a bed sheet: two holes cut with kitchen scissors, a patch, and shoes that give it away
+    e = Easel(48, 92); f = 86; c = 24; X, Y = e.grid(); s = (1 if fr else -1); t = np.clip((Y - f + 80) / 76, 0, 1); hw = np.where(t < .24, 11.6 * np.sqrt(np.clip(1 - (1 - t / .24) ** 2, 0, 1)) + .6, 11.8 + 4.2 * np.clip((t - .24) / .76, 0, 1) ** .9); sw = s * 1.2 * np.clip(t - .5, 0, 1); q = (X - c - sw) / np.maximum(hw, 1)
+    for a, up in ((-4.4, fr), (4.4, 1 - fr)): z = (np.abs(X - c - a) < 3.6) & (Y > f - 7 - up * 1.6) & (Y < f - up * 1.6); e.paint(z, .5 - .1 * (X - c - a), OAK, CUT, line=None); rim(e, z, OL)
+    hem = f - 4.4 - 1.6 * np.sin(q * 6.5 + (1.4 if fr else 0)) - .8 * np.sin(q * 13); m = (np.abs(q) < 1) & (Y > f - 80) & (Y < hem); k = np.sin(q * 6.5 + .5 * np.sin(t * 5 + s)); e.paint(m, .76 - .26 * q - .10 * q * q + .15 * k * np.clip(t * 1.6 - .36, 0, 1) - .14 * (t > .93) - .12 * (np.abs(t - .30) < .03) * (np.abs(q) > .5), SHEET, CUT, line=None); rim(e, m, SHL)
+    if d != 3:
+        if d == 0: L = ((-4.6, 3.1, 4.2), (4.8, 2.7, 3.6))
+        else: L = ((-7.2 if d == 1 else 7.2, 2.4, 4.),)
+        for a, w_, h_ in L: z = np.hypot((X - c - a) / w_, (Y - f + 61) / h_) < 1; e.c[z] = rgb('1c1630'); rim(e, z, SHEET[1]); e.dots([(c + a - 1, f - 63), (c + a, f - 63), (c + a - 1, f - 62)], 'ffffff')
+    if d in (0, 3): px_, py_ = (c + 5, f - 28) if d == 0 else (c - 5, f - 36); z = (np.abs(X - px_) < 4.4) & (np.abs(Y - py_) < 4.4); e.paint(z, .6 - .05 * (X - px_), ROSEC if d == 0 else COBALT, CUT, line=None); e.c[z & (((X - px_ + 20) % 3 < 1) & ((Y - py_ + 20) % 3 < 1))] = rgb('ffffff'); e.dots([(px_ + i, py_ + j) for i in range(-5, 6, 2) for j in (-5, 5)] + [(px_ + j, py_ + i) for i in range(-5, 6, 2) for j in (-5, 5)], SHL)
+    return e
+def ballot(at=0):  # the ballot box: oak with a brass lock, one paper half in, a pencil on a string so that nobody takes it home
+    e = Easel(140, 102); f = 94; x0, x1 = 12, 128; c = 70; X, Y = e.grid(); u = (X - x0) / (x1 - x0)
+    for x in (22, 118): m = (np.abs(X - x) < 3.2) & (Y > f - 14) & (Y < f); e.paint(m, .40 - .09 * (X - x), OAK, CUT, line=None); rim(e, m, OL)
+    t = (X > x0) & (X < x1) & (Y > f - 46) & (Y < f - 30); e.paint(t, .74 - .18 * u - .06 * (Y > f - 34), TEAL, CUT, line=None); rim(e, t, TL); velvet(e, x0, x1, f - 31, f - 7, TEAL, TL, 9, 6, l=.02, fr=CANV, frl=CVL)
+    m = np.hypot((X - c) / 11.4, (Y - f + 20) / 9.6) < 1; e.paint(m, .84 - .1 * (X - c) / 11, CANV, CUT, line=None); rim(e, m, TL)  # a round badge with a tick
+    for P in ([(c - 5.4, f - 20), (c - 1.6, f - 15.6)], [(c - 1.6, f - 15.6), (c + 6, f - 25.4)]): arm(e, P, 1.5, 1.5, APP, '38081c', .0)
+    b0, b1, bt, bb = c - 21, c + 21, f - 80, f - 36; B = (X > b0) & (X < b1) & (Y > bt + 8) & (Y < bb); q = (X - b0) / 8.4; k = np.floor(q).astype(int); gr = val(e.w, e.h, 1, 5)[np.clip((Y / 6 + k * 7).astype(int), 0, e.h - 1), np.clip((X * 1.3).astype(int), 0, e.w - 1)]; e.paint(B, .54 - .24 * (X - b0) / 42 + .16 * (gr - .5) + .1 * (np.array([.5, .1, .8, .3, .6, .4])[np.clip(k, 0, 5)] - .5) - .24 * ((q - k) < .12), OAK, CUT, line=None); rim(e, B, OL)
+    L = (X > b0 - 2.5) & (X < b1 + 2.5) & (Y > bt) & (Y < bt + 10); e.paint(L, .80 - .2 * (X - b0) / 42 - .30 * (Y > bt + 6.4), OAK, CUT, line=None); rim(e, L, OL); z = (np.abs(X - c) < 11) & (np.abs(Y - bt - 3.2) < 1.3); e.c[z] = rgb(OL)
+    p = (np.abs(X - c - 1) < 7.5) & (Y > bt - 9 + .10 * (X - c)) & (Y < bt + 3.4); e.paint(p, .84 - .12 * (X - c) / 7, CANV, CUT, line=None); rim(e, p, CVL); [e.dots([(c - 3 + i, bt - 5 + j * 3) for i in range(7 - j * 2)], CANV[1]) for j in (0, 1)]
+    for a in (b0 + 3.4, b1 - 3.4): z = (np.abs(X - a) < 2.6) & (Y > bt + 10) & (Y < bb); e.paint(z, .58 - .08 * (X - a) - .12 * (a > c), BRASS, CUT, line=None); rim(e, z, BRL); [e.dots([(a, bt + 14 + i * 8)], BRL) for i in range(4)]
+    z = np.hypot((X - c) / 6, (Y - bt - 24) / 7) < 1; e.paint(z, .62 - .1 * (X - c) / 3, BRASS, CUT, line=None); rim(e, z, BRL); e.dots([(c - 1, bt + 22), (c, bt + 22), (c - 1, bt + 23), (c, bt + 23), (c - .5, bt + 24), (c - .5, bt + 25), (c - .5, bt + 26)], BRL)
+    for i in range(4): m = (np.abs(X - 30 - (i % 2)) < 9) & (np.abs(Y - f + 38 + i * 2) < 1.6); e.paint(m, .80 - .1 * (X - 30) / 9 - .2 * (Y > f - 38 - i * 2 + .6), CANV, CUT, line=None); rim(e, m, CVL)
+    e.dots([(25 + i, f - 45.5) for i in range(8)], CANV[1]); bar(e, 42, f - 36, 33, f - 47, 1.3, SUN, SNL); e.dots([(42, f - 36), (43, f - 35)], OL); C = curve([(33, f - 47), (22, f - 52), (16, f - 42), (18, f - 32)], 40); e.dots(C, CARROT[1])
+    orb(e, 104, f - 39, 6, BRASS, BRL, .04, 5.4, hi=1, back=1); z = (np.abs(X - 104) < 7.6) & (np.abs(Y - f + 35.4) < 1.6); e.paint(z, .56 - .04 * (X - 104), BRASS, CUT, line=None); rim(e, z, BRL); orb(e, 104, f - 45.6, 1.9, BRASS, BRL, .1, 1.9, hi=0, back=0); posy(e, 120, f - 35); return e
+def spadepost(at=0):  # the spade that started it, stuck into a stone with a brass plate, and somebody puts fresh flowers there every week
+    e = Easel(66, 104); f = 94; c = 33; X, Y = e.grid()
+    for a, b, y0, y1, sd in ((20, 20, f - 12, f, 3), (15, 15, f - 24, f - 11, 5)): m = (np.abs(X - c) < a) & (Y > y0) & (Y < y1); n = val(e.w, e.h, 3, sd); q = ((X - c + 40 + (sd == 5) * 7) % 14) / 14; e.paint(m, .58 - .24 * (X - c) / a + .2 * (n - .5) + .14 * (Y < y0 + 2.4) - .18 * (q < .08), GREY, CUT, line=None); rim(e, m, GL)
+    m = (np.abs(X - c) < 10) & (Y > f - 22) & (Y < f - 13.4); e.paint(m, .58 - .02 * (X - c), BRASS, CUT, line=None); rim(e, m, BRL); [e.dots([(c - 7 + i, f - 20 + j * 3) for i in range(14 - j * 4) if (i + j) % 5], BRL) for j in (0, 1)]
+    z = np.hypot((X - c) / 9, (Y - f + 24) / 2) < 1; e.c[z] = rgb(GL); t = (Y - f + 47) / 23; hw = 10.6 - 1.4 * (t < .07) - 5.4 * np.clip(t, 0, 1) ** 2.4; m = (np.abs(X - c) < hw) & (t > 0) & (t < 1); v = (X - c) / 10; e.paint(m, .60 - .30 * v + .22 * (np.abs(v + .62) < .12) - .14 * (np.abs(v - .16) < .10) + .12 * (np.abs(v) < .08) - .10 * (t > .8), ZINC, CUT, line=None); rim(e, m, ZCL); z = (t > 0) & (t < .1) & (np.abs(X - c) < 9) & (np.abs(X - c) > 4); e.c[z] = rgb(ZINC[6]); [e.dots([(c + a, f - 32 + i) for i in range(3)], RUST[3]) for a in (5, 6)]
+    z = (np.abs(X - c) < 3.4 - 1.2 * np.clip((Y - f + 44) / 10, 0, 1) * 1.6) & (Y > f - 56) & (Y < f - 36); e.paint(z, .44 - .10 * (X - c), ZINC, CUT, line=None); rim(e, z, ZCL); nail(e, c, f - 50); nail(e, c, f - 44)
+    m = (np.abs(X - c) < 2.4) & (Y > f - 84) & (Y < f - 55); e.paint(m, .60 - .14 * (X - c), OAK, CUT, line=None); rim(e, m, OL); m = (np.abs(X - c) < 8.6) & (np.abs(Y - f + 86) < 2.5); e.paint(m, .66 - .03 * (X - c) - .06 * (Y - f + 86), OAK, CUT, line=None); rim(e, m, OL); bow(e, c, f - 66, 1.35)
+    for x, y, R in ((15, f - 3, SUN), (20, f - 6, ROSEC), (47, f - 6, CANV), (52, f - 3, ROSEC), (43, f - 2, SUN)):
+        [lf(e, x, y + 2, 7, 1.9, a, .0, LEAF, LL, None, .2, .5, .6, 0) for a in (-150, -30, 20, 160)]; M = np.zeros_like(e.a); [M.__ior__(np.hypot(X - x - 2.3 * np.cos(a), Y - y - 2.1 * np.sin(a)) < 1.7) for a in np.arange(5) * 1.257 - 1.57]; e.paint(M, .66 - .08 * (X - x), R, CUT, line=None); rim(e, M, '241420'); e.dots([(x, y), (x + 1, y)], SUN[2] if R is not SUN else CARROT[1])
+    return e
+def mayordesk(at=0):  # the mayor's desk: green leather, brass knobs, a lamp with a glass shade, and a banana for later
+    e = Easel(146, 104); f = 96; x0, x1 = 10, 134; X, Y = e.grid(); u = (X - x0) / (x1 - x0)
+    m = (X > x0 + 40) & (X < x1 - 40) & (Y > f - 46) & (Y < f - 6); e.paint(m, .14 - .05 * u, OAK, CUT, line=None)
+    for a, b in ((x0 + 3, x0 + 42), (x1 - 42, x1 - 3)):
+        m = (X > a) & (X < b) & (Y > f - 46) & (Y < f); n = val(e.w, e.h, 1, 9)[np.clip((Y * 1.2).astype(int), 0, e.h - 1), np.clip((X / 7).astype(int), 0, e.w - 1)]; e.paint(m, .42 - .16 * u + .12 * (n - .5), OAK, CUT, line=None); rim(e, m, OL)
+        for i in range(3): y = f - 43 + i * 13.6; z = (X > a + 3) & (X < b - 3) & (Y > y) & (Y < y + 11.4); e.paint(z, .58 - .2 * (X - a) / 39 + .12 * (n - .5) + .14 * (Y < y + 1.6) - .16 * (Y > y + 9.6), OAK, CUT, line=None); e.c[grow1(z) & ~z & m] = rgb(OAK[0]); k = np.hypot((X - (a + b) / 2) / 3.4, (Y - y - 5.6) / 2) < 1; e.paint(k, .62 - .1 * (X - (a + b) / 2), BRASS, CUT, line=None); rim(e, k, OAK[0])
+    t = (X > x0 - 3) & (X < x1 + 3) & (Y > f - 62) & (Y < f - 44); e.paint(t, .66 - .2 * u - .22 * (Y > f - 48.6), OAK, CUT, line=None); rim(e, t, OL); z = (X > x0 + 3) & (X < x1 - 3) & (Y > f - 60) & (Y < f - 50); e.paint(z, .50 - .18 * u, GREENP, CUT, line=None); ed = z & ~((X > x0 + 5) & (X < x1 - 5) & (Y > f - 58.6) & (Y < f - 51.4)); e.c[ed] = rgb(SUN[2])
+    for i in range(7): m = (np.abs(X - 24 - (i % 2) * 1.4 + (i % 3)) < 9) & (np.abs(Y - f + 52 + i * 2.2) < 1.7); e.paint(m, .80 - .1 * (X - 24) / 9 - .2 * (Y > f - 52 - i * 2.2 + .7), CANV, CUT, line=None); rim(e, m, CVL)
+    bar(e, 50, f - 53, 50, f - 72, 1.4, BRASS, BRL); z = np.hypot((X - 50) / 6, (Y - f + 53) / 2) < 1; e.paint(z, .6 - .1 * (X - 50), BRASS, CUT, line=None); rim(e, z, BRL); m = (Y > f - 84) & (Y < f - 72) & (np.abs(X - 50) < 6 + 7 * np.clip((Y - f + 84) / 12, 0, 1) ** 1.4); e.paint(m, .58 - .24 * (X - 50) / 12 + .2 * (Y > f - 74), TEAL, CUT, line=None); rim(e, m, TL); e.dots([(50 - 2 + i, f - 86) for i in range(4)], SUN[3])
+    p = (np.abs(X - 74 + .3 * (Y - f + 55)) < 9) & (np.abs(Y - f + 55) < 3.4); e.paint(p, .86 - .01 * (X - 74), CANV, CUT, line=None); rim(e, p, CVL); [e.dots([(69 + i + j * .3, f - 57 + j * 2) for i in range(10 - j * 2)], CANV[1]) for j in range(3)]
+    m = np.hypot((X - 93) / 4.4, (Y - f + 55.4) / 3.8) < 1; e.paint(m, .46 - .1 * (X - 93), COBALT, CUT, line=None); rim(e, m, '0c1440'); lf(e, 93, f - 58, 19, 3.2, -62, .1, CANV, CVL, None, .25, .5, .6, 1); [lf(e, 112, f - 53, 15, 2.8, a, l, SUN, SNL, None, -.5, .6, .5, 0) for a, l in ((-166, .04), (-150, -.02))]; e.dots([(112, f - 54), (113, f - 54), (113, f - 55)], SNL); z = (np.abs(X - 122) < 4.4) & (Y > f - 62) & (Y < f - 52); e.paint(z, .64 - .07 * (X - 122), CANV, CUT, line=None); rim(e, z, CVL); e.c[z & (Y < f - 60)] = rgb(OAK[1]); z = z & (np.abs(Y - f + 56) < 1); e.c[z] = rgb(APP[2]); return e
 LB = [[34 - 86, -73, 0, 96], [138 - 86, -73, 0, 96], [0, -30, 0, 60]]; NIGHT = {'booth': (prizebooth_night, LB), 'booth_2': (prizebooth_night, LB), 'booth_3': (prizebooth_night, LB)}
