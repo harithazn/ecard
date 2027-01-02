@@ -1,4 +1,6 @@
 # Continue here
+
+**Drawing? The whole art style and way of working is a skill: `.claude/skills/banana-creek-art/SKILL.md`.** Finished sheets to measure yourself against: `docs/art/`. Looking tools: `tools/art/hand/look/`.
 A note for whoever works on Banana Creek 2 next, a person or an AI. Written 31 December 2026, changed 1 January 2027. It needs nothing but this branch.
 
 ## In one minute

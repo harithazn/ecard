@@ -3,6 +3,7 @@ This is Banana Creek 2, an offline pixel farming game. Work only inside `pulau-s
 
 1. Read `pulau-senja/docs/CONTINUE-HERE.md`: how to start, what to do next in order, how the owner wants it.
 2. Read the top of `pulau-senja/docs/CRUMBS.md`: what was done last and why, what the owner decided, the table of sizes.
+   **Before you draw or recolour anything, read `.claude/skills/banana-creek-art/SKILL.md` from the repository root**, and look at the sheets in `pulau-senja/docs/art/`.
 3. Do the list "What to do next" from the top. Do not ask for permission in the middle. List what the owner should look at when you are finished.
 4. After every piece of work add a crumb on top of `CRUMBS.md`, commit and push. If you can only open a pull request, open it against `banana-creek-v2`, never against `main`.
 

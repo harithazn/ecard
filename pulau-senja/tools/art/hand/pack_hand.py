@@ -27,6 +27,8 @@ import stone
 ONE += [(f'p/{n}', getattr(stone, n), None, x, y) for n, x, y in (('boulder1', 39, 47), ('boulder0', 36, 43), ('boulder2', 40, 42), ('basalt', 37, 49), ('goldrock', 37, 48), ('rocka', 22, 28), ('rockb', 22, 31), ('rockc', 22, 25), ('rock1', 18, 20), ('rock2', 18, 18), ('rock3', 17, 14), ('searock0', 27, 29), ('searock1', 24, 38), ('snowrock0', 32, 32), ('snowrock1', 25, 39))]
 import timber
 ONE += [(f'p/{n}', getattr(timber, n), None, x, y) for n, x, y in (('stumpa', 26, 31), ('stumpb', 26, 37), ('stumpc', 26, 39), ('bigstump', 40, 56), ('ironstump', 40, 56), ('log0', 36, 36), ('log1', 34, 38), ('twiga', 23, 16), ('twigb', 23, 21), ('twigc', 22, 17))]
+import shrub
+ONE += [(f'p/{n}', getattr(shrub, n), None, x, y) for n, x, y in (('bush', 37, 51), ('busho', 37, 53), ('bushp', 38, 55), ('bushv', 39, 55), ('bushw', 40, 53), ('bushs', 28, 47), ('bushb', 46, 76), ('hedge', 31, 45), ('planto', 33, 43), ('plantp', 33, 43), ('plantw', 33, 49), ('sapling', 21, 63), ('dead0', 48, 116), ('dead1', 48, 116))]
 import frost
 ONE += [(f'w/{n}', getattr(frost, n), None, x, y) for n, x, y in (('heap0', 16, 15), ('heap1', 22, 20), ('heap2', 31, 33), ('heap3', 42, 39), ('heap4', 54, 53), ('heap5', 60, 29), ('heap6', 36, 18), ('leaf0', 26, 17), ('leaf1', 35, 25), ('leaf2', 47, 35), ('dry0', 11, 15), ('dry1', 15, 21), ('dry2', 14, 27), ('weed3', 19, 28), ('weed0', 24, 36), ('berry0', 17, 29), ('berry1', 25, 31), ('weed1', 24, 40), ('weed2', 27, 48), ('hole', 23, 18))]
 ONE += [(f'm/rail/{k}', works.rail, k, 23, 48) for k in range(5)] + [(f'p/post{k}', works.post, k, 20, 66) for k in range(3)]
