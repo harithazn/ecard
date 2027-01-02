@@ -92,8 +92,8 @@ def stone(m, v=0):
         stones(e, [(C - 8, F - 30, C + 8, F - 20, .0, 4), (C - 8, F - 21, C + 1, F - 10, -.06, 3.4), (C, F - 21, C + 8, F - 9, -.12, 3.2), (C - 8, F - 11, C + 8, F + 1, -.1, 4)])
     if m & 3:  # the wall. In every course the stone that lies over the edge of the tile is the same one, so any two tiles fit
         g = (X > (4 if m & 2 else C)) & (X < (42 if m & 1 else C)) & (Y > F - 27) & (Y < F); e2 = Easel(W, H); e2.c[g] = rgb(SL); e2.a |= g
-        for y0, y1, c0, c1, mid, l in ((0, 10, 10, -10, (-2 if v else 3,), -.08), (9, 18, 19, -13, (1, 10) if v else (-2, 9), -.02), (17, 27, 13, -19, (-4, 5) if v else (-8, 4), .04)):
-            B = [c0 - 32, c1, *mid, c0] if c1 > c0 - 32 else [c1, *mid, c0]; B = B + [c1 + 32] if c1 + 32 > B[-1] else B + [B[1] + 32]
+        for y0, y1, c0, J, l in ((0, 10, 10, (-10, -2 if v else 2, 10), -.08), (9, 18, 7, (-14, -3 if v else -5, 7, 18), -.02), (17, 27, 13, (-19, -6 if v else -9, 3, 13), .04)):
+            B = sorted({j + k for j in J for k in (-32, 0, 32)}); B = [b for b in B if -30 < b < 30]
             stones(e2, [(C + p - .3, F - y1, C + q + .6, F - y0 + .3, l + .05 * np.sin(i * 2.4 + y0 + v), 3.4) for i, (p, q) in enumerate(zip(B, B[1:])) if (p < 0 or m & 1) and (q > 0 or m & 2)])
         for p, q, h in ((-27, -12, 31), (-12, 5 - v * 4, 32), (5 - v * 4, 20, 31.4 + v * .5), (20, 37, 32)): stones(e2, [(C + p, F - h, C + q + .4, F - 25, .14, 4.2)])
         k = e2.a & g | e2.a & (Y <= F - 27) & (X > (4 if m & 2 else C)) & (X < (42 if m & 1 else C)); e.c[k] = e2.c[k]; e.a |= k; trim(e)
@@ -127,9 +127,30 @@ def hardwood(m, v=0):
     b = (np.abs(X - C) < 7.4) & (Y > F - 43) & (Y < F - 38.4); band(e, b, .66 - .03 * (X - C) - .22 * (Y > F - 40), R, line); p = (np.abs(X - C) < (Y - F + 49.5) * 1.15) & (Y > F - 49) & (Y < F - 42); e.paint(p, .80 - .36 * (X > C) + .06 * (F - 42 - Y) * (X < C) * .3, R, CU, line=line)
     for y in (F - 36, F - 33): e.dots([(C - 2, y)], 'd8d4e0'); e.dots([(C - 1, y)], '5a5070')
     tuft(e, C - 9, F + 1, (3, 6, 4)); tuft(e, C + 5, F + 1, (4, 3, 7) if v else (5, 3)); return e
-KINDS = [bamboo, stone, hardwood, logs]
+# ---- light planks: a picket fence, every board cut by the same hand but not to the same length
+PLANK = ['5c3434', '906052', 'bc8c6c', 'dcb88c', 'f2dcb0', 'fcf2d6', 'fffdf4']; PL = '341c24'
+def picket(e, x, foot, h, w, v, l=0.):
+    X, Y = e.grid(); tip = foot - h + np.abs(X - x) * 1.15; m = (np.abs(X - x) < w) & (Y > tip) & (Y < foot); q = (X - x) / w; cast(e, m, PLANK, by=2); e.paint(m, .70 + l - .13 * q - .16 * np.clip((Y - foot + 8) / 8, 0, 1) + .05 * np.sin(Y * .42 + v * 1.7 + q), PLANK, CU, line=PL); inn = m & ~ring(m)
+    if w > 2.5: n = 6 + v * 3 % 5; grain(e, [(x - .4 + (k > n * .5) * .8, foot - h * .7 + k + v % 3) for k in range(n)], PLANK, -1, inn)
+def pickets(m, v=0):
+    e = Easel(W, H); m &= 15; X, Y = e.grid(); row = m in (3, 12); R, line = PLANK, PL
+    if m & 4 or m == 12:  # going away: one narrow board behind the other
+        k = (np.abs(X - C - 1.5) < 1.5) & (Y < F - 8) & (Y > F - 46); e.paint(k, .30 + 0 * X, R, CU)
+        for i in range(4 if not row else 3, -1 if row else 0, -1): picket(e, C + (.4 if (i + v) % 2 else -.3), F - i * 8, 31 + (i * 3 + v * 2) % 4 * .7, 2.5, i, -.05)
+    if m & 3 or not m & 15:
+        a, b = (4 if m & 2 else C - (0 if m & 15 else 12)), (42 if m & 1 else C + (0 if m & 15 else 12))
+        for y in (F - 9, F - 22): k = (X > a) & (X < b) & (np.abs(Y - y) < 2.5); band(e, k, .44 - .10 * (Y - y) / 2.5, R, line)
+        for i, d in enumerate((-12, -4, 4, 12)):
+            if (d < 0 and m & 2 or d > 0 and m & 1) and not (not row and abs(d) < 5): picket(e, C + d, F - .5, 30.5 + (i * 5 + v * 3) % 4 * .8, 3.3, i + v * 2)
+        [e.dots([(C + d, y)], R[1]) for d in (-12, -4, 4, 12) for y in (F - 9, F - 22) if (d < 0 and m & 2 or d > 0 and m & 1) and not (not row and abs(d) < 5)]; trim(e)
+    if not row:  # ends and corners: a square post with a ball on it
+        k = (np.abs(X - C) < 4.6) & (Y > F - 37) & (Y < F); band(e, k, .66 + .12 * (X < C - 2.4) - .24 * (X > C + 2.2) + .04 * np.sin(Y * .4), R, line); inn = k & ~ring(k); grain(e, [(C - .6 + (i > 6) * .8, F - 28 + i) for i in range(13)], R, -1, inn); k = (np.abs(X - C) < 6.2) & (np.abs(Y - F + 37) < 2.2); band(e, k, .74 - .03 * (X - C) - .1 * (Y - F + 37), R, line); orb(e, C, F - 42, 4, R, line, -.02, 3.8)
+    tuft(e, C - 15 if m & 2 else C - 8, F + 1, (3, 5, 4) if v else (4, 6, 3, 2)); tuft(e, C + 3, F + 1, (3, 6, 4) if v else (3, 4)); 
+    if row and v and m == 3: stamp(e, C - 7, F - 4, ['.w.', 'wyw', '.wg', '.g.'], {'w': 'fffdf4', 'y': 'fcc83c', 'g': '3c9444'}); stamp(e, C + 9, F - 3, ['.w.', 'wyw', '.w.', '.g.'], {'w': 'f8d0e0', 'y': 'fcc83c', 'g': '3c9444'})
+    return e
+KINDS = [pickets, stone, hardwood, logs, bamboo]
 def sheet(path, z=3):  # a small yard of each kind: a row, a corner, a row going away, and one post alone
-    Y_ = ['111111.1', '1......1', '1......1', '1......1', '11111111', '........', '1.11....']; O = Image.new('RGBA', (8 * 32 * 2 + 60, 2 * (7 * 32 + 60)), (146, 190, 92, 255))
+    Y_ = ['111111.1', '1......1', '1......1', '1......1', '11111111', '........', '1.11....']; O = Image.new('RGBA', (8 * 32 * 2 + 60, 3 * (7 * 32 + 60)), (146, 190, 92, 255))
     for n, f in enumerate(KINDS):
         ox, oy = (n % 2) * (8 * 32 + 30) + 10, (n // 2) * (7 * 32 + 50) + 60
         for y, r in enumerate(Y_):

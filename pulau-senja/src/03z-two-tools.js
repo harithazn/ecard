@@ -13,4 +13,4 @@ const TRICKS = {
     TRICKS[t].forEach((d, l) => { ITEMS[`${t}_${l}`].d = d; }); } }
 // what you hold against a chair or a fence to give it another look: only things that exist here
 { const look = (L, n, name, mat) => { const q = L.find(s => s[0] === n); q[0] = name; q[3] = mat; };
-  look(FINISHES.home, 'Bamboo', 'Light Wood', 'plank'); look(FINISHES.home, 'Coral', 'Coral', 'sunset_coral'); look(FINISHES.home, 'Volcanic', 'Coal Black', 'coal'); look(FINISHES.home, 'Royal Sundown', 'Red Silk', 'silk_cloth'); look(FINISHES.fence, 'Bamboo', 'Light Wood', 'plank'); }
+  look(FINISHES.home, 'Bamboo', 'Light Wood', 'plank'); look(FINISHES.home, 'Coral', 'Coral', 'sunset_coral'); look(FINISHES.home, 'Volcanic', 'Coal Black', 'coal'); look(FINISHES.home, 'Royal Sundown', 'Red Silk', 'silk_cloth'); FINISHES.fence[0][0] = 'Light Wood'; FINISHES.fence[0][3] = 'plank'; }

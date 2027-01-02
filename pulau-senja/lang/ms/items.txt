@@ -1712,7 +1712,7 @@ Stone Lantern	Lampu Batu
 Night bugs gather around its light.	Serangga malam berkumpul di sekeliling cahayanya.
 Fence	Pagar
 Keeps animals where you want them.	Mengurung haiwan di tempat yang awak mahu.
-Use a plank, stone or hardwood on it to change its look.	Guna papan kayu, batu atau kayu keras padanya untuk tukar rupanya.
+Use wood, a plank, stone, hardwood or sugarcane on it to change its look.	Guna kayu, papan kayu, batu, kayu keras atau tebu padanya untuk tukar rupanya.
 Garden Gate	Pintu Pagar
 You can walk through it.	Awak boleh lalu.
 Buffalo cannot.	Kerbau tak boleh.

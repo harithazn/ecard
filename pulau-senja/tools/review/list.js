@@ -17,7 +17,7 @@ const MORE = {
     const M = TWOA.m, H = M['a/hen/0'][0], how = k => M[k][0] === H ? 'new' : 'mid';
     for (const i of Object.values(ITEMS)) put('icon', i.id, two1('i/' + i.id) ? how('i/' + i.id) : 'old');
     for (const i of Object.values(ITEMS)) if (i.place) { let c = null; try { c = i.id === 'fence' ? fenceSprite(0, 3) : placedCanvas(i.id); } catch (e) { } put('stands on the farm', i.id, c && c.hi ? 'mid' : 'old'); }
-    const G = { b: 'building', p: 'thing outside', x: 'thing in a room', r: 'thing in a shop', w: 'winter', g: 'water plant', a: 'animal', c: 'crop', d: 'crop, other' }, seen = {};
+    const G = { b: 'building', p: 'thing outside', x: 'thing in a room', r: 'thing in a shop', w: 'winter', g: 'water plant', a: 'animal', f: 'fence', c: 'crop', d: 'crop, other' }, seen = {};
     for (const k in M) { const t = k.split('/')[0]; if (!G[t] || k.endsWith('*')) continue; const n = t === 'a' ? k.split('/')[1] : k.slice(2).replace(/\\/\\d+$/, '').replace(/^(c\\/.*?)[01]$/, '$1'); if (seen[t + n]) continue; seen[t + n] = 1; put(G[t], n, how(k)); }
     const W = {}; for (const k in WART.m) { const [t, n] = k.split('/'); if ('cMtowyL'.includes(t) && !W[t + n]) { W[t + n] = 1; put({ c: 'wild creature', M: 'monster', t: 'fruit tree', o: 'rig', w: 'wild tree', y: 'forest wonder', L: 'landmark' }[t], n, 'old'); } }
     for (const id in NPCS) { const q = NPCS[id].n; put('person', id + ', ' + q + ', body and walk', 'mid'); put('person', id + ', ' + q + ', face in talks', 'mid'); }

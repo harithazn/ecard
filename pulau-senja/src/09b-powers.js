@@ -88,7 +88,7 @@ function updatePowers(dt) {
 const learned = k => !!(S.know || {})[k];
 function readBook(it) { const S1 = S.know = S.know || {}; if (!S1[it.know]) { S1[it.know] = 1; dirtyEff(); sfx('level'); toast(`You learned a trick: ${it.d.split(' Reading it again')[0]}`, it.id); } else { gainXP(it.skill, it.xp); toast(`You learn something about ${SKILLS[it.skill].toLowerCase()}.`, it.id); } }
 // ---- finishes: the look of a thing is painted on with a material, never bought as another item
-const finishFor = (it, mat) => it.fin ? FINISHES[it.fin].findIndex(f => f[3] === mat) : -1, curFinish = o => o.st === undefined ? (ITEMS[o.id].fin === 'home' ? 2 : 0) : o.st;
+const finishFor = (it, mat) => it.fin ? FINISHES[it.fin].findIndex(f => f[3] === mat) : -1, curFinish = o => o.st === undefined ? ({ home: 2, fence: 3 }[ITEMS[o.id].fin] || 0) : o.st;
 function refinish(o) { const h = held(), i = finishFor(ITEMS[o.id], h.id); o.st = i; (S.finish = S.finish || {})[o.id] = i; useHeld(); sfx('place_soft'); toast(`${ITEMS[o.id].n}: ${FINISHES[ITEMS[o.id].fin][i][0].toLowerCase()} finish.`, o.id); }
 const homeObjs = () => S.maps.house ? Object.values(S.maps.house.objs).filter(o => o.t === 'p') : [], hasPiece = id => homeObjs().find(o => o.id === id && !o.off);
 // ---- furniture

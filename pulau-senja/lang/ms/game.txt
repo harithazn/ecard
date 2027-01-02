@@ -220,6 +220,8 @@ Stone	Batu
 Shell	Cangkerang
 Terracotta	Tanah Liat Bakar
 Hardwood	Kayu Keras
+Log	Kayu Bulat
+Cane	Tebu
 The carpenter, or a Cabinet Bench	Tukang kayu, atau Meja Perabot
 Combat	Bertarung
 Cooking	Memasak

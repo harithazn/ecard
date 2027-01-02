@@ -101,9 +101,9 @@ let scrapSprite = v => spr('scrapheap' + v, () => {
   return p.out().canvas();
 });
 // ---- fences join to whatever fence or gate stands beside them. links: right 1, left 2, up 4, down 8
-const fenceLinks = (O, x, y) => [[1, 0], [-1, 0], [0, -1], [0, 1]].reduce((m, [a, b], i) => { const o = O[K(x + a, y + b)]; return m | (o && o.t === 'p' && (o.id === 'fence' || o.id === 'garden_gate' && i < 2) ? 1 << i : 0); }, 0);
-let fenceSprite = (st, m) => spr('fence' + st + '/' + m, () => {
-  const p = new Px(18, 25), [, a, b] = FINISHES.fence[st || 0], rail = (x, w) => { for (const y of [11, 17]) p.rect(x, y, w, 3, b).rect(x, y, w, 1, tone(b, 1.2)).rect(x, y + 2, w, 1, tone(b, -1.2)); };
+let fenceLinks = (O, x, y) => [[1, 0], [-1, 0], [0, -1], [0, 1]].reduce((m, [a, b], i) => { const o = O[K(x + a, y + b)]; return m | (o && o.t === 'p' && (o.id === 'fence' || o.id === 'garden_gate' && i < 2) ? 1 << i : 0); }, 0);
+let fenceSprite = (st, m) => spr('fence' + st + '/' + (m &= 15), () => {
+  const p = new Px(18, 25), [, a, b] = FINISHES.fence[st || 0] || FINISHES.fence[0], rail = (x, w) => { for (const y of [11, 17]) p.rect(x, y, w, 3, b).rect(x, y, w, 1, tone(b, 1.2)).rect(x, y + 2, w, 1, tone(b, -1.2)); };
   if (m & 1) rail(10, 8); if (m & 2) rail(0, 8); if (!m) rail(3, 12);
   const run = m & 8, foot = run ? 16 : 23; if (run) p.rect(7, 16, 4, 9, b).rect(7, 16, 1, 9, tone(b, 1.1)).rect(10, 16, 1, 9, tone(b, -1.2)); if (m & 4) p.rect(7, 5, 4, 4, b).rect(7, 5, 1, 4, tone(b, 1.1)).rect(10, 5, 1, 4, tone(b, -1.2));
   p.rect(6, 7, 6, foot - 7, a).rect(6, 7, 2, foot - 7, tone(a, .9)).rect(10, 7, 2, foot - 7, tone(a, -1.1)).rect(7, 6, 4, 1, tone(a, 1.6)).rect(6, 7, 6, 1, tone(a, 1.4)).rect(6, foot - 1, 6, 1, tone(a, -1.6)); return p.out().canvas();
