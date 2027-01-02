@@ -32,7 +32,7 @@ const padSprite = (mask, v, n) => spr('paddy' + mask + '/' + v + '/' + n, () => 
 });
 function drawPaddy(g, x, y, px, py, h) {
   const A = paddyHere(), k = K(x, y); if (!A.open) return; const n = stillLife() ? 1 : (clock * 1.6 + h * 4 | 0) % 4;
-  if (A.wet.has(k)) { const mask = PADNEAR.reduce((m, [a, b], i) => m | (A.wet.has(K(x + a, y + b)) || A.open(x + a, y + b) ? 1 << i : 0), 0); g.drawImage(padSprite(mask, h * 5 | 0, n), px, py); return; }
+  if (A.wet.has(k)) { const mask = PADNEAR.reduce((m, [a, b], i) => m | (A.wet.has(K(x + a, y + b)) || A.open(x + a, y + b) ? 1 << i : 0), 0); if (twoOn) g.drawImage(padPic(mask, x, y, n), px - 4, py - 4, 24, 24); else g.drawImage(padSprite(mask, h * 5 | 0, n), px, py); return; }
   if (A.next.has(k) && wetSeed()) { g.fillStyle = '#9fe0ea'; for (let i = 0; i < 3; i++) { const w = [2, 4, 5, 3][(n + i) % 4]; g.fillRect(px + 3 + (i * 5 + (h * 7 | 0)) % 7, py + 3 + i * 4, w, 1); } } // seeds in hand: the ripples show where they would stand in water
 }
 // one sentence for the item page and the wiki

@@ -1954,10 +1954,10 @@ ground	cave wall	mid
 ground	lava	mid						
 ground	ash	mid						
 ground	ice	mid						
-ground	dug soil, dry	mid						
-ground	dug soil, wet	mid						
-ground	soil, every joint (16)	mid						
-ground	rice field and its bank	mid						
+ground	dug soil, dry	new	x	x	x	x	x	06mc-two-soil.js
+ground	dug soil, wet	new	x	x	x	x	x	06mc-two-soil.js
+ground	soil, every joint (16)	new	x	x	x	x	x	06mc-two-soil.js
+ground	rice field and its bank	new	x	x	x	x	x	06mc-two-soil.js
 ground	creek, deep	mid						
 ground	creek, shallow	mid						
 ground	creek bed, dry	new	x	x	x	x	x	
@@ -1987,7 +1987,7 @@ joints	pavement to dirt path	new	x	x	x	x	x
 joints	pavement to shop door	mid						
 joints	mud to water	new	x	x	x	x	x	
 joints	jungle floor to grass	mid						
-joints	soil to grass	mid						
+joints	soil to grass	new	x	x	x	x	x	
 joints	snow on every ground	new	x	x	x	x	x	
 joints	edge of each map, way out	mid						
 light and weather	sun and shadow of things	mid						
