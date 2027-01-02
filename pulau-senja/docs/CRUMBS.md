@@ -21,6 +21,8 @@ The owner: "Make sheet asset style and art and colour style matched to them. Dee
 - **Learned ramps** (`tools/style/ramps.page.js`, used by `STY.pic`): numbers only, per kind, hue and light. Good for showing where a colour should go; not put over the game.
 - **Then all the other animals:** hen (white, russet), duck, quail, rabbit (a real hop), peacock, monkey, silkworm, buffalo, three cats (walking, sitting, asleep), two dogs. No old animal picture is left.
 - **Size:** `@size(.82)` over a drawing makes it smaller the right way: shapes shrink, lines stay one dot, eyes, beaks and feet keep their dots (`spot` in easel.py). Never scale a finished picture. Hen, duck, quail and rabbit are .8 to .82, the silkworm .66, because a hen must not reach the back of a cow.
+- **Sheet and game had different colours, and it was our light, not the engine.** 10j-light.js gave a flat standing picture 94.5 % of its colour at noon and then shaded its edges a second time. Everything on the sheet `hand` now has `c.body = 2`: at noon it shows exactly the colours it was painted in (measured: the sheep 100 %, before 95 %). Evening, rain and lamps still work on it. A picture put together from others must hand on `body`.
+- Town cats: `COATS` in 14z-two-tin.js gives every colour of the drawn ginger cat its partner. If a colour in `cat.py` changes, change `COATKEY` too.
 - `pack_hand.py` takes about 15 seconds on four cores.
 - **Next:** the other field plants; then furniture of wood; then rocks, fish, houses, people.
 
