@@ -2,12 +2,12 @@
 import shelves; from shelves import *
 STONE = ['3c3848', '64607a', '8c889c', 'b4b0b8', 'd8d0cc', 'f0e8dc', 'fffaf0']; STL = '1c1826'; SHADE = ['c87c2c', 'ecb04c', 'fcd880', 'fff0bc', 'fffce4']; SHL = '5c2c10'; WAX = ['b89878', 'dcc4a0', 'f4e4c0', 'fff8e0', 'ffffff']; WXL = '4c3430'
 ENAM = ['5c0c14', '94181c', 'c83028', 'e85c40', 'fc9474', 'fcd0b8', 'ffffff']; ENL = '24040a'; BLUEP = ['10344c', '1c5c78', '3490a4', '68c0c0', 'acE4d8'.lower(), 'e0fcf0', 'ffffff']; BPL = '081828'
-def shine(e, m):  # these dots give light
+def shine(e, m, w=.45):  # these dots give light, w: how much of the lamp's own colour is in it
     if not hasattr(e, 'lit_'): e.lit_ = []
-    e.lit_.append((m & e.a, e.c.copy()))
+    e.lit_.append((m & e.a, e.c.copy(), w))
 def lit(e):  # only what shines, where nothing was painted over it later
     o = np.zeros((e.h, e.w, 4), np.uint8); c = np.array(e.c)
-    for m, q in getattr(e, 'lit_', []): k = m & (q == c).all(-1); o[k] = np.dstack([np.clip(q * .55 + np.array([255, 236, 176]) * .45, 0, 255), np.full(m.shape, 255)])[k]
+    for m, q, w in getattr(e, 'lit_', []): k = m & (q == c).all(-1); o[k] = np.dstack([np.clip(q * (1 - w) + np.array([255, 236, 176]) * w, 0, 255), np.full(m.shape, 255)])[k]
     return o
 def flames(e, x, y, w, h, n=3, seed=0, R=None):  # tongues of fire, the middle one the highest, white at the foot
     X, Y = e.grid(); rng = np.random.default_rng(seed); tot = np.zeros((e.h, e.w), bool); L = np.zeros((e.h, e.w))

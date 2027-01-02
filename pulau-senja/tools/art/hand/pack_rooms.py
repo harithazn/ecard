@@ -2,7 +2,7 @@
 # x/NAME takes the two colours of its house (its dots are written down as codes, see indoors.py); r/NAME belongs to one of the six shops and has its colours already; a star at the end is what shines there after dark
 import json, os, numpy as np
 from PIL import Image
-import shopkit, roomwalls, seats, beds, tables, shelves, stoves, tall, store2, wallart
+import shopkit, hole, roomwalls, seats, beds, tables, shelves, stoves, tall, store2, wallart
 from indoors import raw, dyed
 from stoves import lit
 here = os.path.dirname(os.path.abspath(__file__)); OUT = here + '/../../../art/two/'; d = json.load(open(OUT + 'map.json')); P = {}
@@ -17,7 +17,7 @@ def job(j):
     if kind == 'w': return np.array(raw(roomwalls.strip(k))), None, 15.5, 139
     if kind == 's': p, n = roomwalls.shopwall(k); return np.array(p), None if n is None else np.array(n), 116, 139
     if kind == 'r': f, a, b, ax, ay = shopkit.SHOP[k]; e = f(); return np.array(dyed(e, a, b)), lit(e), ax, ay
-X_ = {}
+X_ = {}; shopkit.SHOP.update(hole.SHOP)
 for M in (seats, beds, tables, shelves, stoves, tall, store2, wallart): X_.update(getattr(M, 'PICS', {}))
 X_.update(wallart.HANG)
 J = [('x', k) for k in X_] + [('w', k) for k in roomwalls.KINDS] + [('s', k) for k in roomwalls.SHOPW] + [('r', k) for k in shopkit.SHOP]
