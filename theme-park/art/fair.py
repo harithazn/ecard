@@ -3,7 +3,8 @@
 # A moving ride is a function of t (0 to 1, one round); the same function paints every frame.
 import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'brushes'))
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image
+from scipy import ndimage
 from easel import Easel, rgb, SUN
 CUT = [.16, .29, .42, .56, .70, .86]; PI = np.pi; TAU = 2 * np.pi
 class Ramp(list):
@@ -97,9 +98,8 @@ class Fair(Easel):
         for i in range(N):
             c = cx + lean * h[i]; u = (cols - c) / max(r[i], .01); ok = np.abs(u) < 1; fy = cy - h[i] + r[i] * tilt * np.sqrt(np.clip(1 - u * u, 0, 1)); by = cy - h[i] - r[i] * tilt * np.sqrt(np.clip(1 - u * u, 0, 1)); e_ = (Y <= fy + .7) & (Y >= np.where(i == 0, np.where(dr[0] > -.02, by, cy - h[0]), fy - .9)) & ok; T[e_] = i; A[e_] = np.broadcast_to(np.arcsin(np.clip(u, -1, 1)), Y.shape)[e_]
             if i == N - 1: top = (Y <= fy + .3) & (Y >= by) & ok
-        for _ in range(2):  # no holes where the far side meets the near side
-            for sh, ax in ((1, 0), (-1, 0), (1, 1), (-1, 1)):
-                B = np.roll(T, sh, ax); O = np.roll(T, -sh, ax); z = np.isnan(T) & ~np.isnan(B) & ~np.isnan(O); T[z] = B[z]; A[z] = np.roll(A, sh, ax)[z]
+        hole = ndimage.binary_closing(np.pad(~np.isnan(T), 4), np.ones((3, 3)), 2)[4:-4, 4:-4]; hole = ndimage.binary_fill_holes(hole) & np.isnan(T)  # no holes where the far side meets the near side
+        if hole.any(): near_ = ndimage.distance_transform_edt(np.isnan(T), return_distances=False, return_indices=True); T[hole] = T[tuple(near_)][hole]; A[hole] = A[tuple(near_)][hole]
         m = ~np.isnan(T); I = np.where(m, T, 0).astype(int); nr, nz = dh[I], -dr[I]; z_ = np.hypot(nr, nz) + 1e-6; nr, nz = nr / z_, nz / z_; g = np.sin(A) * nr * SUN[0] + np.cos(A) * nr * .52 - nz * SUN[1] * .9; L = l - .2 + k * g; sd = (A / TAU + ph) % 1; S = q[I] / d[-1]; idx = np.zeros(X.shape, int)
         if n: f = sd * n; idx = np.floor(f).astype(int) % len(Rs); L = L - seam * ((f % 1) < np.clip(n / (TAU * np.maximum(r[I], 1) * np.maximum(np.cos(A), .25)), 0, .5)) + .08 * np.sin((f % 1) * PI)
         if tex: L = L + tex(sd * TAU * rm, q[I])
